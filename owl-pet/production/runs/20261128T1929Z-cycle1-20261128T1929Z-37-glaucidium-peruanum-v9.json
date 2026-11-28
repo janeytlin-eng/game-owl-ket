@@ -9,9 +9,21 @@
     {
       "stage": "STARTED",
       "at": "2026-11-28T19:47:52.670Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-28T19:49:03.007Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1929Z-cycle1-20261128T1929Z-37-glaucidium-peruanum-v9.json",
-  "stage": "STARTED"
+  "stage": "RESEARCH_READY",
+  "research": "2026-11-28UTC/29Shanghai,#37 Glaucidium peruanum v8→v9,new0/reuse3/correction0. Current scientific name retained, historic G.brasilianum and some G.jardinii specimen identifications are context, not current synonym collapse; scope251 unchanged.\nSRC-BOOK-037-01 — Heimo Mikkola2013,Owls of the World: A Photographic Guide,user-upload:Heimo-Mikkola-2013 (accessible guide),printed398–399/PDF400–401 text and printed398 actual rendered brown-adult photo(Dubi Shapiro;caption399) read/viewed. Adult brown morph dark earth-brown, same basic markings as grey, tail pale webspots notshafts; greenish-yellow bill/cere/yellow iris/bristled yellow toes/dark horn claws. Red morph distinctly rusty and different tail rules. Mesoptile plain crown does not establish timed individual chronology. Habitat arid riparian/mesquite thickets; no exact scale from average female+5g.\nPEPO-KONIG-1991 — Claus König1991,Zur Taxonomie und Ökologie der Sperlingskäuze (Glaucidium) der Neotropis,Ökol.Vögel13:15–76, https://www.zobodat.at/pdf/Oekologie-Voegel_13_0015-0076.pdf ,targeted external search and actual original PDF printed57–59/PDF43–45 read this cycle. Primary description/type series identifies brown morph darker brown, rufous lighter reddish-brown, dry riparian woodlands, old brasilianum/jardinii labels. N=13 skins, not juvenile growth series or family photograph.\nPEPO-PERROCHEAU-2008-DIPE65099 — Didier Perrocheau2008,Oiseaux.net,Chevêchette du Pérou, https://www.oiseaux.net/photos/didier.perrocheau/chevechette.du.perou.3.html ,actual page La photo read and original800x533 dipe.3g.jpg pixels downloaded/viewed. Juvenile-labelled Lima August2008, greyish small branch bird with formed marked wings/tail and yellow visible eye; exact age/sex/flight unknown, feet obscured. Web image direct-open errored but direct downloaded/viewed succeeded. No source photo archived.\nActual v8 selected brown adults are orange-tan enough to approach rufous impression despite brown tail rule. Design inference: darken/desaturate adult upperparts modestly to earth-brown, retaining markings/white streaked underparts and juvenile entirely. Lighting/style uncalibrated; not a measured hue target. Mixed-morph fictional group not documented family; no nest/eggs, existing branch grips retained. Scientific false, PWL if local correction works; untouched juvenile stays photo-bounded not universally mesoptile.",
+  "full_prompt": "Local edit of #37 Peruvian Pygmy Owl v8,1536x1024 warm parchment watercolor/gouache board. BOTH ADULTS are selected brown morph but their upperparts are too pale orange-tan. Adjust ONLY adult crown/mantle/back/upperwing ground hue to distinctly DARK EARTH BROWN, gently desaturated with restrained warm undertone; preserve all white spots and fine streak shapes and lighting. Do not make uniform rufous birds or remove adult spotted crowns/nape false eyes. Keep adult boldly streaked white underparts and yellow eyes/current horn-greenish yellow bills, all toes/branch grips and already-correct adult tail webspots exactly unchanged. ENTIRE central grey photo-referenced juvenile remains unchanged including sparse wing spots, formed wing/tail, yellow eye, pose and support; do not apply adult morph recolor to it. Keep riparian arid landscape/no nests/eggs, role labels, near-equal uncalibrated adult size. Title MUST '37 · PERUVIAN PYGMY OWL v9 · Glaucidium peruanum'. Preserve central 'PHOTO-REFERENCED JUVENILE · AGE UNKNOWN' and footer 'MIXED-MORPH CONCEPT · AGE/FLIGHT/SEX UNVERIFIED · NOT A DOCUMENTED FAMILY'. Scientific calibration remains pending.",
+  "source_ids": [
+    "SRC-BOOK-037-01",
+    "PEPO-KONIG-1991",
+    "PEPO-PERROCHEAU-2008-DIPE65099"
+  ],
+  "new_sources": 0
 }

@@ -21,11 +21,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T20:50:33.308Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T20:51:58.922Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-28UTC/29Shanghai,#44 Strix uralensis (historical Syrnium uralense),v7→v8. New1/reuse2; no new species.\nUROW-BEKMANSUROV-2014-RC29: Rinur H.Bekmansurov2014,Results of the Action for Attracting Ural Owl into Nestboxes in the North-East of the Republic of Tatarstan in2014,Russia,Raptors Conservation29:52–57,DOI10.19074/1814-8654-2014-29-52-57,https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf . Fresh external discovery; webreader rejected20,830,959bytePDF as too large, directdownload succeeded; actual original52–55 body and55 Fig3 caption+rendered photograph pixels A–E read/viewed. Primary nestbox field study; Fig3B chicksinbox15May2014, Cveryyoung, Eoldermesoptile atboxentrance, photographs R.Bekmansurov/R.Rahmatullin. E shows soft grey/whitish irregular mottled feathering rather than uniform tightly coiled wool rings. Exact age/flight/sex/subspecies not given. Method-created nestbox sawdust/shavings not universal natural cavity lining; do not copy into concept. Regionalnestbox example not current family identification. Sourcephotos not archived.\nUROW-MIKKOLA-2013: Heimo Mikkola2013,Owls of the World,user-upload:Heimo-Mikkola-2013,printed350–351/PDF352–353 freshly read. Adultdarkbrown eyes/pinkeyelids/yellowhornbill/long5–7barredtail/thick featheredlegs/darktipyellowbrownclaws; juvenilelesswhite thanTawny andmoredevelopeddisc byfourweeks, no exactimageage. Femaleup300g heavier not fixedheight ratio.\nUROW-KAZAMA-JBBA-2005-P28-32: Tatsuo Kazama2005,Banding and Research on Chick Diet for Ural Owl Strix uralensis utilizing NestingBoxes,JBBA18(2):28–32,https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en DOI10.14491/jbba.AR135 . Fresh actual abstract and originalPDF28–30/Englishsummary30–31 read. Niigata blackpine boxes; postexit fledglings on branches nearbox forfirsttwoweeks, not evidence universalflightday/Europeanmorphclaws/individualage.\nActualv7 juvenile head/body down has repeated curly boucle-ringlet clumps. Design inference replace only this synthetic-looking texture with fine irregular grey-whitish airy down/short softcontour wisps like Fig3E's olderstage; preserve posture/formedshortwing/feetandbelly branchcontact. No woolloop diagnostic claim from limitedimage; no neonataldown or exactmeasurement. Adult smoothdiscs/eyes/clawbase correction unchanged. Scientificfalse, material outcome must actuallyview and queueifresidualringlets. UNVERIFIED_LEAD: Sunny365days Commons IMG5494 metadata2021/CCBY4page read but original403, no sourcepixels adopted, not countednewverifiedsource.",
   "full_prompt": "Use case precise-object-edit. #44 Ural Owl v7 same1536x1024 warm natural painterly parchment board. RIGHT JUVENILE ONLY replace its woolly curly boucle-ringlet down texture: remove repeated tight loop curls, little spirals and knotted/tubular tufts on crown, cheeks, chest and sides. Instead show airy irregular fine GREY-WHITISH wisps with softly mottled short contour feathers, natural feather strands, no uniform curls or plush fleece. Retain full young body size, head orientation/face/blackbrowneyes/yellowhornbill, selected older mesoptile brancher; do not make white newborn or erase existing formed short folded wing feathers/shorthidden tail. Bothfeet and lowerbelly remain securely supported bybranch, no flight pose or unsupported limbs. All ADULTS unchanged including smooth discs/pearlruff/pinkeyelids/darkeyes/yellowhornbills/longbarredtails/featheredtoes and yellowbrownclawbases withdarktips; keep female fullness. Keep forest/cavity/labels/unknownageflightfooter. Title '44 · URAL OWL v8 · Strix uralensis'. No extra birds/nest lining or exactday.",
   "source_ids": [
@@ -39,6 +43,12 @@
       "started_at": "2026-11-28T20:50:09.155Z",
       "ended_at": "2026-11-28T20:50:28.219Z",
       "elapsed_seconds": 19.064,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    },
+    {
+      "started_at": "2026-11-28T20:51:41.027Z",
+      "ended_at": "2026-11-28T20:51:58.899Z",
+      "elapsed_seconds": 17.872,
       "scope": "base64 preparation+blob transfer+hash validation"
     }
   ],
@@ -55,5 +65,18 @@
     },
     "review": "Actualview still prominent long looping/hairlike down and shoulder curls. Failed texture gate; second edit required."
   },
-  "second_edit_prompt": "Replace ONLY RIGHT JUVENILE body/head surface rendering. Current output still has long curly yarn/wool loops and spaghetti hairs. REMOVE ALL long visible filaments, corkscrew curls, looped strands and knotted shoulder tufts. Render grey-brown/whitish SHORT MATTED-DOWN feather texture, soft smooth feather fields with subtle irregular mottling and tiny short feather tips, NOT individually drawn hairs. Neck/chest/body should read a real older owl nestling with soft flat short contour feathers over down, not a shaggy toy. Keep developing folded wing panel/face/yellowbill/darkeyes/head angle/feet/bellysupport and silhouette, no new maturefeathers or white hatchling. Do not change adults, scene, titlev8 or labels/footer. This is texture repair only; no exactage/flightclaim."
+  "second_edit_prompt": "Replace ONLY RIGHT JUVENILE body/head surface rendering. Current output still has long curly yarn/wool loops and spaghetti hairs. REMOVE ALL long visible filaments, corkscrew curls, looped strands and knotted shoulder tufts. Render grey-brown/whitish SHORT MATTED-DOWN feather texture, soft smooth feather fields with subtle irregular mottling and tiny short feather tips, NOT individually drawn hairs. Neck/chest/body should read a real older owl nestling with soft flat short contour feathers over down, not a shaggy toy. Keep developing folded wing panel/face/yellowbill/darkeyes/head angle/feet/bellysupport and silhouette, no new maturefeathers or white hatchling. Do not change adults, scene, titlev8 or labels/footer. This is texture repair only; no exactage/flightclaim.",
+  "image_metadata": {
+    "bytes": 2563704,
+    "sha256": "296eaf9aeddbbd053578ba83be187161519b4e359ff31fd714a7fcec30bae4c0",
+    "gitblob": "48816b1d1c5f98559552c59bd2d0b423374a6e5d",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-6ddc16a6-78da-40f7-b25b-a89722d1f188.png",
+  "imagegen_wait_seconds": 49.271,
+  "editing_wait_seconds": 45.457,
+  "review_result": "NEEDS_REVISION"
 }

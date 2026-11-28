@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T21:32:39.032Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T21:33:56.004Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2028Z-cycle3-20261128T2127Z-44-strix-uralensis-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "Accessed 2026-11-29 Shanghai (2026-11-28 UTC). Reuse UROW-BEKMANSUROV-2014-RC29, Rinur H. Bekmansurov (2014), Results of the Action for Attracting Ural Owl into Nestboxes in the North-East of the Republic of Tatarstan in 2014, Russia, Raptors Conservation 29:52–57, DOI 10.19074/1814-8654-2014-29-52-57, https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf . Original local PDF re-read and printed55 Fig3 actually viewed this run: bottom E older mesoptile young at box entrance shows compact grey-brown mottled surface, not decorative wool rings. Photograph is low resolution; age, flight capability, sex, subspecies unknown; regional photo is not a universal feather-texture experiment. Design inference: reference-guided regional rebuild may avoid repeated curly-generation artifact; must test actual image. No copying full journal into repository.\nReuse UROW-KAZAMA-JBBA-2005-P28-32: Tatsuo Kazama2005, JBBA18(2):28–32, DOI10.14491/jbba.AR135, https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en . Fresh external search and full abstract actually read: Niigata black-pine nest boxes; young perch within30m during first2weeks after exiting. Supports supported nearby branch pose, not exact age/first-flight or European subspecies morphology. Reuse UROW-MIKKOLA-2013, uploaded Mikkola2013 guide printed350–351/PDF352–353: adults dark eyes, yellow-horn bill, long barred tails, feathered feet; female mass trend is not fixed height ratio. Strix uralensis, old Syrnium uralense. Adult/sex presentation preserved, not newly scientifically approved. v8 actual view still shows curly rings despite two previous edits; v9 full juvenile-region rebuild tests new reference-guided approach. No exact age or hatchling details invented. Source metadata/limits retained under stable IDs. Research stage began21:29:58UTC, ready timestamp in run; new sources0/reused3/corrected0.",
   "full_prompt": "Edit the first image, preserving its established warm natural-history gouache/pet concept style, layout, two adult Ural Owls, woodland, text and branch support. Reference image 2 is a scientific journal page: use ONLY the older Ural Owl juvenile in bottom panel E as a developmental appearance reference; do not reproduce the page, photos, box or text. Rebuild the ENTIRE right juvenile from new strokes, replacing its existing curly tubular sheep-wool surface and all looping fibers with compact grey-brown softly mottled short feather/down masses like panel E. NO ringlets, curls, ropes or filigree outlines on head, neck, shoulder or belly. Give juvenile a natural slight head turn toward the adults, compact folded partly feathered wings appropriate to this older mesoptile stage; keep both feet gripping its broad supporting branch, body safely supported. Dark eyes and yellow bill; avoid adult streaked breast or mature long adult tail. Exact age and flight unknown. Do not change adult plumage, feet, tails or relative size, do not invent sexual markings. Keep juvenile older mesoptile brancher, unsexed. Change title v8 to v9, retain footer AGE UNMEASURED / FLIGHT ABILITY UNKNOWN / SCIENTIFIC CALIBRATION PENDING. Natural flattened soft grey-brown mottling rather than decorative wool.",
   "source_ids": [
@@ -25,5 +29,27 @@
     "UROW-KAZAMA-JBBA-2005-P28-32",
     "UROW-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T21:33:37.652Z",
+      "ended_at": "2026-11-28T21:33:55.983Z",
+      "elapsed_seconds": 18.331,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "attempt1": {
+    "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-6478ae08-0d8a-45bd-9c60-9a26349432ff.png",
+    "metadata": {
+      "bytes": 2547172,
+      "sha256": "15a7c4dbcc035fe8448745f85aa246ffb458d21b4f3880c3536daa317a757dd8",
+      "gitblob": "6a6591bf1263bdaf25ddfb5a56f43dd46464a070",
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "review": "Actual view: head turn changed but curly down rings remain across shoulder and breast. Reference-assisted prompt alone not effective. Needs second regional repaint."
+  },
+  "imagegen_wait_seconds": 37.528
 }

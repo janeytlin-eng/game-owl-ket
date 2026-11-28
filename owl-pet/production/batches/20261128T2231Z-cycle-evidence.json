@@ -1,0 +1,407 @@
+{
+  "owner": "20261128T2231Z",
+  "baseline": "917ce33a035f26a9d31f8132ece8379ecc866755",
+  "counts": {
+    "unique": 207,
+    "versions": 1578,
+    "old": 1572,
+    "old_changed": 0
+  },
+  "results": [
+    {
+      "run_id": "20261128T2231Z-44-strix-uralensis-v10",
+      "batch_id": "20261128T2127Z",
+      "cycle": 3,
+      "target": "44-strix-uralensis-v10",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:33:10.963Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:33:11.007Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:33:40.426Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:35:02.640Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:35:08.269Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:35:13.008Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:35:33.132Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle3-20261128T2231Z-44-strix-uralensis-v10.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. Reuse UROW-BEKMANSUROV-2014-RC29 RinurH.Bekmansurov2014 RaptorsConservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57 https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf ; fresh targeted external search and actual cached original printed55 Fig3E pixels viewed. Older mesoptile at nestbox entrance shows small-scale grey-brown mottling; exactage/sex/subspecies/flight unknown, low-resolution photo not a quantitative featherkey. Reuse UROW-KAZAMA-JBBA-2005-P28-32 TatsuoKazama2005 JBBA18:28–32 DOI10.14491/jbba.AR135 https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en actualfresh abstractread: postexit young remain supported on nearbybranches; Niigata blackpine region not all Ural populations. UROW-MIKKOLA-2013 uploadedguide350–351/PDF352–353 historicalreuse, adult morphology preserved, no newlyfixedsexratio. Strixuralensis/oldSyrniumuralense mapping unchanged. V9 actualview/bodyreview read: broad regular pale/dark bodyrows introduced by last loopremoval; now break continuity/contrast only, keep foldedwing genuinebars and naturalfeet. New0/reuse3. Hypothesis low-contrast irregular mottling avoids substituting zebra for wool; not validated until actualimageinspection. Not a stage/age calibration or exactcopy ofprimaryphoto.",
+      "full_prompt": "Precise-object-edit: #44 Ural Owl v9 -> v10. ONLY right juvenile BODY SURFACE. Break up the existing broad continuous horizontal cream/taupe stripes across breast and belly into small irregular interrupted mottled grey-brown patches, low contrast, varying spacing and angles. No continuous rows, no zebra bands, no outlined rings, curls, loops or tubular wool. Keep head/face/eye/bill, formed compact folded wing and its genuine wingfeather bars, body silhouette and both gripping feet, branch contact unchanged. Do not turn short down into long adult streaks. Adult owls, forest/cavity, all anatomy and relative sizes unchanged. Warm soft painterly texture retained. Title v10. Age unmeasured, supported older mesoptile brancher, unsexed, flight unknown and scientific calibration pending footer unchanged. Source photograph panelE in second reference only developmental texture guide, not exactage/subspecies, do not copy box or photograph.",
+      "source_ids": [
+        "UROW-BEKMANSUROV-2014-RC29",
+        "UROW-KAZAMA-JBBA-2005-P28-32",
+        "UROW-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2408763,
+        "sha256": "75e264e22d6de858d3667624bf1d8996bfcf0acb9680e9ef4a0b24459eb2a433",
+        "gitblob": "317833234d21f5941675984920aa2d0ce0a2bc96",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-c8e8121d-1c26-47fb-8687-c79b2bdcf0ef.png",
+      "imagegen_wait_seconds": 36.198,
+      "editing_wait_seconds": 0,
+      "review_result": "NEEDS_REVISION",
+      "review": "Actual v10 view: body horizontal rows slightly interrupted but broad alternating pattern remains; fine looping outlines have reappeared. NOT a validated mesoptile match. Adults darkeyes/yellowhornbill/longbarredtails and feathered feet preserved; rightyoung foldedwing, darkeyes, yellowbill, twofeet branch support retained, age/flight/region unknown. Reference-guided lowcontrast interruption failed to remove both pattern regularity and loops simultaneously. NEEDS_REVISION, sciencefalse. v9 preserved; rule hypothesis tested ineffective, do not claim local improvement scientifically. Carry forward and avoid another identical softening recipe. New0/reuse3; primary lowresolution limitation retained.",
+      "reviewed_at": "2026-11-28T22:35:08.256Z",
+      "archived_at": "2026-11-28T22:35:12.995Z",
+      "archive_commit": "520c948c1d31aad7b24308755f8d32235dc03468",
+      "ended_at": "2026-11-28T22:35:33.112Z",
+      "verification_exit_code": 0,
+      "commit_sha": "4e64823ac6e576fa36b59cc83f13f77cf754f162",
+      "credit_commit": "09d776ba337c7fc67c5ecf0fbdcb36e2e3025ebd"
+    },
+    {
+      "run_id": "20261128T2231Z-49-strix-woodfordii-v8",
+      "batch_id": "20261128T2127Z",
+      "cycle": 4,
+      "target": "49-strix-woodfordii-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:35:42.009Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:35:42.054Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:36:12.201Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:37:29.543Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:37:34.585Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:37:39.564Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:37:59.173Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle4-20261128T2231Z-49-strix-woodfordii-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #49 Strixwoodfordii /oldCiccabawoodfordii, Tanzanian nigricantior concept preserved. Reuse AWOO-MIKKOLA-2013-P320-321 HeimoMikkola2013 printed320/PDF322 actualuploadedtextfreshread: pale yellowbrown adultdisc darker concentric lines, darkiris/pinklid/yellowcere/bill, bareyellowhorntoes/greybrownclaws, femalesmassheavier notheightmultiplier. AWOO-SANBI-2018 SANBI AfricanWoodOwl 7Nov2018/update2Feb2021 https://www.sanbi.org/animal-of-the-week/african-wood-owl/ actualDescription30–32,habitat40,life46 read aftertargetedsearch: pale rufousdisc finegreybarring, sexplumagealike, palejuveniledownpersists; treeholenest. Regionalaccountnotnigricantiorbiometry;30–37dnestperiod conflictsothercompilation23–27d, nofixedage. V7actualview adultdiscsplainorange vsfinegraybars; bounded adultface-only finearcs, do notapplytoyoung. Juvenile laterdependent/age/flight unknown; no anatomy correction from unsupportedhatchage. New0/reuse2, rulehypothesis facialbarspatialfinenessmustmatchsource andnotalterpinklid oriris. Existing source metadata/limits retained.",
+      "full_prompt": "Precise-object-edit #49 African Wood Owl v7 to v8. ONLY both ADULT facial discs: add subtle fine grey-brown concentric curved feather bars within pale rufous/yellow-brown discs, currently almost plain orange. Very fine broken soft arcs following face contour, not thick black rings or zebra stripes; keep dark eye-surround, fleshy-pink eyelid edges, darkbrown iris/pupils, yellow bill/cere and pale brows unchanged. Juvenile untouched, including down/formedwing/feet/ageunknown. Preserve adults feathering/size/footbaretoes, every support, forest and warm style. Add v8 in title and small CONCEPT · SCIENTIFIC CALIBRATION PENDING while preserving Tanzanian nigricantior and featherage/flight unverified footer.",
+      "source_ids": [
+        "AWOO-MIKKOLA-2013-P320-321",
+        "AWOO-SANBI-2018"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2456101,
+        "sha256": "824c01adee23f1156787aa8e87399959125bb1d6d5c71812a8b6a4c008f7df6b",
+        "gitblob": "50cebf0a8cc1aff98ab7e3cb3e7c5ecdfc0f0025",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-4b7886ad-5e65-444e-bfb1-31f054f88caf.png",
+      "imagegen_wait_seconds": 34.84,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v8: concentric fine darkgray-brown arcs now visible on adult discs; more graphic than source prose, density/colour not quantitative. Pink barelid/dark iris/yellowbill/dark feather eyezones preserved; no juvenile edit. Adultfeet barehorn toes/grey-brownclaws/branchgrips, supportedolderyoung formedwing/down and unknownageflight preserved. Local PASS_WITH_LIMITATIONS, sciencefalse; no sexheight rule. Source discbar hypothesis applied locally, visibility confirmed but not independently measured fidelity. v7 retained; do not propagate facebars to all Strix oryoung. Rule distinguishes discfeatherbars from eyelid/pupil, backcheck v7 plainface superseded only.",
+      "reviewed_at": "2026-11-28T22:37:34.571Z",
+      "archived_at": "2026-11-28T22:37:39.550Z",
+      "archive_commit": "f073d23dc8f59a2aba5eec849a58f0a0bd2e0df5",
+      "ended_at": "2026-11-28T22:37:59.155Z",
+      "verification_exit_code": 0,
+      "commit_sha": "bd4d72a68ebf4f9811a8a0583b744fed0162d8ec",
+      "credit_commit": "d2c20f17926f7ed9f402d6607ff62a42f001febf"
+    },
+    {
+      "run_id": "20261128T2231Z-50-strix-virgata-v7",
+      "batch_id": "20261128T2127Z",
+      "cycle": 5,
+      "target": "50-strix-virgata-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:38:08.889Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:38:08.934Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:38:32.682Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:40:00.107Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:40:05.605Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:40:10.406Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:40:30.569Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle5-20261128T2231Z-50-strix-virgata-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #50 Strixvirgata oldCiccabavirgata/Syrniumvirgatum, Colombian nominateconcept not Mexican/squamulata. Reuse MOWL-MIKKOLA-2013-P332 Mikkola2013 uploadedprinted332/PDF334 actualfreshread: lightmorph whitish/dullyellowunderparts darkbrownstreaks, darkiris/yellowishbill, tarsifeathered/baregrey-yellowtoes/palehornclaws; mesoptiledullyellow/whiteface/pinkbill differsadult. Reuse MOWL-OWLPAGES-ID-2020 existingID collision retained #50 URL1530is#46 notthisspecies: DeaneLewis updated27Oct2020 https://www.owlpages.com/owls/species.php?s=1640 actualDescription64–68/Habitat afterfreshsearch: whitish/palebuff lightmorph ground, darkmorph ochraceous; targetchosenlightmorph only, not claim allgoldinvalid. Priorv6 species/reviewandactualimage read: goldsaturation high; reduceadultground only, not alter streakgeometry. MOWL-GERHARDT-1997-P190-196 historicalreuse Guatemala20adultbiometry notfreshfullbody/currentColombianheightcalibration. New0/reuse3, no newage orflight threshold. Cavitiesnaturalwoodsupportretained, no youngfeatherchangewithoutchronology. Rule candidate lightmorph colourground must remain distinguishable fromdarkmorphwarm palette, qualitative notcolorimetry.",
+      "full_prompt": "Precise-object-edit #50 Mottled Owl v6 to v7. BOTH ADULTS ONLY: desaturate currently strongly golden/orange-yellow underpart GROUND COLOUR between the dark vertical streaks to natural off-white/pale dull yellow-buff. Keep every dark-brown vertical streak and breast-side mottling, no bars added, no uniform bleached white. Warm scene light stays but cream underbody no longer gold. Preserve adult face/brow/whiskers/eyes/bill/cere and feathers above, palehorn claws/darktips/bare toes, exact supports and near-equal heights. Central juvenile entire body unchanged, especially pinkbill/whiteface/down and formedshortwing/tailhidden/twofootbellycavityfloor support; do not adultize young. Title v7 and preserve Guatemala sex-size transfer warning; add SCIENTIFIC CALIBRATION PENDING without obscuring footer.",
+      "source_ids": [
+        "MOWL-MIKKOLA-2013-P332",
+        "MOWL-OWLPAGES-ID-2020",
+        "MOWL-GERHARDT-1997-P190-196"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2835795,
+        "sha256": "157e73f058c3edf742f4cf179a5c084742f0290cf0c0fca575769b7aa13d0d6a",
+        "gitblob": "33633c5ff2e8b9cefb66f165a37ddd947ce5c4e2",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-495f1f88-4abf-42d7-9472-8e9f705e3e4a.png",
+      "imagegen_wait_seconds": 38.497,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv7 adultunderpartground noticeably cream/paledullyellow rather thangold, darkbrownverticalstreaks remain, no ventralbars introduced. Eye/brow/whiskers/cere/bill/white scapularrow preserved; baretoes/palehornclaws and grip preserved. Youngpinkbill/whiteface/down/shortformedwing/cavityfloorfeetbelly supportunchanged. Selectedlightmorph colourground correction PWL, not calibratedcolour or allmorphrule. Guatemala-to-Colombia sexsize boundary remains, unknownyoungageflight/scientificfalse. New0/reuse3; problemwarmgold→sourcepaleground→adultonlydesaturate→actualeffective. Backcheckv6 supersededonlythisscope; not transfer#45blackbars or#49facearcs tothisspecies.",
+      "reviewed_at": "2026-11-28T22:40:05.592Z",
+      "archived_at": "2026-11-28T22:40:10.391Z",
+      "archive_commit": "5195f810779ef70f62f18a7a7e4dfdfa698e6106",
+      "ended_at": "2026-11-28T22:40:30.551Z",
+      "verification_exit_code": 0,
+      "commit_sha": "f8ffc2af9b64792acacfccb0ea85571326568866",
+      "credit_commit": "ddd203f0a528e657385526ad135c5c596545b4c6"
+    },
+    {
+      "run_id": "20261128T2231Z-51-strix-rufipes-v9",
+      "batch_id": "20261128T2127Z",
+      "cycle": 6,
+      "target": "51-strix-rufipes-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:40:40.135Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:40:40.183Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:41:16.591Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:42:35.550Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:42:40.194Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:42:44.597Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:43:04.865Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle6-20261128T2231Z-51-strix-rufipes-v9.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #51 Strixrufipes oldSyrniumrufipes/Ulularufipes. New0/reuse2/correctedboundary1. RLO-VUKASOVIC-2006-P172-174 M.AngélicaVukasovic,MartínA.H.Escobar,JorgeA.Tomasevic,CristiánF.Estades2006 J.RaptorRes40(2)172–174 DOI10.3356/0892-1016(2006)40[172:NROROS]2.0.CO;2 https://levs.cl/wp-content/uploads/2023/07/25.-Vukasovic-M.-A.-M.-A.-H.-Escobar-J.-A.-Tomasevic-C.F.-Estades.-2006.-Nesting-Record-of-Rufous-legged-Owl-Strix-rufipes-King-in-central-Chile.pdf actualprimaryMethods172/Results173read aftertargetedsearch. Original chick <=oneweek only inferredfromotherStrix growth, not knownhatch. Brokenhualocup/onechick/peckedwoodsource supports boundedscene, not currentpicture age. RLO-MIKKOLA-2013-P333 Mikkola2013 actualuploaded333/PDF335textread: whitishdownchick vswarmbuffmesoptile, darkeyes/yellowbill/featheredtoes; palemalemorphcaption preventssexcolourdiagnosis. Latestv8 actualviewestimated<=oneweeklabel gives illustration falseprecision despitefooter; withdrawagefromimage, preservehistoricalfieldsourceinference. Annotation correction only, no morphologyimprovement claim. Chickaction/support remainconcept not measured motor series, precisefeathertexture/flightunknown. Rule observedbird/sourceestimatedage/drawnindividual must be separate; actual application toimage pendingview.",
+      "full_prompt": "Annotation-only precise edit #51 Rufous-legged Owl suppliedv8 to v9. Preserve all 3 birds/feathers/eyes/bills/toes/poses/support/nest/forest/sex morph colors unchanged. Replace central label 'CHICK · ESTIMATED ≤1 WEEK' with 'DOWNY CHICK CONCEPT · AGE UNMEASURED'. Replace bottomwarning with 'MORPHS NOT SEX-DIAGNOSTIC · SOURCE CHICK AGE INFERRED FROM OTHER STRIX'. Add small 'CONCEPT · SCIENTIFIC CALIBRATION PENDING' and '51 · v9' near title. Primarypaper age is an interspecies inference for its fieldchick, not measured age of our drawn bird. Do not invent a different youngstage or flightcapability.",
+      "source_ids": [
+        "RLO-VUKASOVIC-2006-P172-174",
+        "RLO-MIKKOLA-2013-P333"
+      ],
+      "new_sources": 0,
+      "source_corrections": 1,
+      "image_metadata": {
+        "bytes": 2488718,
+        "sha256": "1a439a723eb68794187874f8f592bda707e4581c502daa7920ac39af4008bd72",
+        "gitblob": "6fc169d2e870b51278766655bd823145463e62a5",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-f76ff0dc-eb2f-4d60-9b55-f139f3d2850a.png",
+      "imagegen_wait_seconds": 36.307,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv9 labelAGEUNMEASURED andsourceinferencefooter legible; <=oneweek withdrawnfromdrawnindividual. Threebirds anatomy/plumage, rufousfeatheredfeet/darkeyes/yellowbill/adultmorphs, white-downyoung/peckwallpose/noadultflightfeathers/twofeetbellysupport/cupwooddebris visuallyretained. This is evidenceannotation PWL only, not biologicaltexturefix; exactyoungage/actions/featherfaithfulness/flight stillunknown. Primary173explicitcrossStrixinference preservedas sourcefact, not universalage. New0/reuse2, sourceboundarycorrection1. Rule sourceagevsillustrationage separate appliedandreadable, notfullscienceapproval orcolour-sexdiagnosis. v8 preserved.",
+      "reviewed_at": "2026-11-28T22:42:40.179Z",
+      "archived_at": "2026-11-28T22:42:44.583Z",
+      "archive_commit": "2f53c58b79f311c53649ee13c514cf5ecc433cd9",
+      "ended_at": "2026-11-28T22:43:04.846Z",
+      "verification_exit_code": 0,
+      "commit_sha": "062d2cb20873d3d2e3dd19dde01c89985ccb7f06",
+      "credit_commit": "fe95384a8c8f087caa8a760b742826a5185825e0"
+    },
+    {
+      "run_id": "20261128T2231Z-52-strix-hylophila-v9",
+      "batch_id": "20261128T2231Z",
+      "cycle": 1,
+      "target": "52-strix-hylophila-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:43:15.958Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:43:16.034Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:44:15.044Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:45:40.226Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:45:44.833Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:45:49.709Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:46:12.532Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle1-20261128T2231Z-52-strix-hylophila-v9.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #52 Strixhylophila oldCiccabahylophila unchanged. New0/reuse3, existingphotopixels reread1 notnewsource. RBO-MIKKOLA-2013-P337 HeimoMikkola2013 uploaded337/PDF339 actualfreshread: adultdisc duskyconcentriclines; mesoptile lacksfaceconcentriclines, distinctfromadult. Yellowhornbaretoes, nearwhitebelly/chestflankbars/narrowtailbars; nofixedheightsexratio. RBO-AVESRAPINA-2018 WillianMenq Apr2018 https://www.avesderapinabrasil.com/strix_hylophila.htm fullDescription21–29 actualread aftertargetedsearch: olderyoung darkback/barredcream-brownbelly; youngface no darkadultdisccontour. RBO-VERISSIMO-2015-JUV LuizVeríssimo Jan2015 RibeirãoGrandeSP, sourcephoto linkedsamepage https://www.avesderapinabrasil.com/images/especies/c_listrada/strix_hyphila2.JPG actual880x628pixels downloaded/viewed: soft mottled innerface, paleouteredge and darkeyes, formedwing visible; age/sex/flight unknown. Do not mistakepaleouteredge for adultmultipleinnerconcentricrings; bookstatement andphoto coexist atthisqualitativeboundary, not universalstagechronology. V8actualface multiplegraphicnestedinnerloops; targetinteriormottling only, keepouteredge andselectedolderstage. Shelter remainsunconfirmednestarchitecture, noexactage label. Sourcecaptionbodyandpixels distinct; fullphotocopyrightnotarchived. Rule diagnosticnegativepattern appliesinnertract not allfaceedges, actualeditneedsrecheck.",
+      "full_prompt": "Precise-object-edit #52 Rusty-barred Owl v8 to v9. RIGHT/centre juvenile face ONLY: reduce the multiple sharply painted nested concentric rings INSIDE each facial disc to fine soft grey-brown/buff mottling and short irregular feather speckles, with no adult-like internal concentric stripes. Retain a subtle pale outer disc edge as in reference2 juvenile photo; do not erase eye-surround darkness, dark irises/pupils, yellowhornbill, crownfinebars, overall headshape. All young bodyfinebars and formed foldedwing, supportedfeet/belly remain unchanged. Adults completely unchanged including adultdisc patterns and narrowtailbars. Keep 3birds/forest/shelter and uncertaintyfooter. Title v9 and small SCIENTIFIC CALIBRATION PENDING. Reference2 real photo is a developmental facial-pattern guide, not a copied pose or exactday; don't move photographedbranch into scene.",
+      "source_ids": [
+        "RBO-MIKKOLA-2013-P337",
+        "RBO-AVESRAPINA-2018",
+        "RBO-VERISSIMO-2015-JUV"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2486581,
+        "sha256": "8189140910cbd93fda47162218f41bc4053cfd7e740035cb57bfa5a4e53a0525",
+        "gitblob": "1ead65c08ecfc07fad18c0ca7a161d68ea92fe84",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-da34cc82-415c-4e93-8064-9edcbecf0f41.png",
+      "imagegen_wait_seconds": 36.189,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv9 juvenile innerfacialring stripes reduced to broken speckles/mottling, paleouteredge/darkeyes/bill/crown retained. Bodyfinebars and formedfoldedwing, foot/bellyshelterfloor contact retained; bothadultdiscpatterns/narrowtailbars/whitebelly/baretoes-grips unchanged. Local PWL, exactstage/facialdensity/ageflight andnestarchitecture unverified; noall-faceedge removal. Guide337lackconcentriclines interpretedwithrealVeríssimo2015youngphoto softinterior pluspaleouteredge. Same sourcephotopixels reread notnewpublication. Rule anatomicaltract-specific negativepattern appliedlocally effective, #49adultconcentriclines do nottransfer here. v8 historical preserved, sciencefalse.",
+      "reviewed_at": "2026-11-28T22:45:44.820Z",
+      "archived_at": "2026-11-28T22:45:49.696Z",
+      "archive_commit": "3a49ae64b49b262e786610179a43d262f746c05f",
+      "ended_at": "2026-11-28T22:46:12.514Z",
+      "verification_exit_code": 0,
+      "commit_sha": "4da696fd29d9d4cbb76e4a99a2eece266ef13e94",
+      "credit_commit": "55af8ce9faf0b2366d534bb7049ca17cae29ec1c"
+    },
+    {
+      "run_id": "20261128T2231Z-53-strix-nebulosa-v6",
+      "batch_id": "20261128T2231Z",
+      "cycle": 2,
+      "target": "53-strix-nebulosa-v6",
+      "action": "REVISION",
+      "started_at": "2026-11-28T22:46:22.833Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T22:46:22.878Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T22:47:18.466Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T22:48:41.192Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T22:48:45.958Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T22:48:50.825Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T22:49:32.176Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle2-20261128T2231Z-53-strix-nebulosa-v6.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #53 Strixnebulosa (same species#08, no newcount). New1/reuse2. WHSO-MIKKOLA-2013 HeimoMikkola2013 uploadedprinted353/PDF355 actualfreshread: ivoryyellowbill blackbeard/whitemoustache, darkventralvermiculations, densegraytoeplumage/weakshortslightlycurvedblackclaws; youngmesoptile distinct, noforcedsexheight. GGO-USFS-FEIS-2007 ElenaD.UlevMarch2007 https://research.fs.usda.gov/feis/species-reviews/stne DOI10.2737/feis-species-review-stne actualfreshDevelopment/Fledging/Habitatread aftertargetedsearch: preflight young climb leaningtreeswithbill/wings/talons, timelinefromspecificstudiesnotdrawnage; foot/beakbranchsupport stays, exactiris/flight unknown. NEW GGO-BECK-WINTER-2000-SURVEY: ThomasW.Beck & JonWinter, May2000, Survey Protocol for the Great Gray Owl in the Sierra Nevada of California, preparedUSDAForestServicePacificSouthwestRegion; original institutionalPDF https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=83965, accessed29Nov2026Shanghai. Title/authorship/biologydiagnosticpassage actuallyread, 38PDFpages, biologypp5–6 includes darkchin/whitecrescents diagnostic marks. Regionalfieldprotocol reliable categoricaladultID, notcolourmeasurement/juvenileatlas; no copiedPDF orphoto. Existingindex exactURLabsent, sourcecountnew1notduplicationbook. V5 actualadultchin/beardmuddygrey amidwhitemoustache, localizeddarken smallpatchonly. No adultclawredo/no youngfeatherrecipe. Rule contrastpatchmustremainbounded betweenwhitejowls notlargeblackbib, applyandcheck locally; scientificallyfalse.",
+      "full_prompt": "Precise-object-edit #53 Great Gray Owl v5 to v6. BOTH ADULTS ONLY: below each ivory-yellow bill make the small central chin/beard feather patch clearly BLACKISH rather than muddy palegrey, bounded by the existing prominent white moustache/jowl patches. Keep patch small and natural, no large blackbib extendingdownchest, do not blacken eyes or yellow irises. Preserve white patches/face concentricrings/eyebrows, adultbodyplumage and shorter weaklycurvedclaws/denselyfeatheredtoes. Juvenile entireclimbingconcept unchanged including supported beak/feet/wing, ageirisflight unknown. Preserve forest, sticknestbackground and branchsupport/alllabels and sex-size-not-measured warning. Title v6; adultsexroles remain inferred, not determined fromstandingheight. Warm painterly styleunchanged.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "GGO-USFS-FEIS-2007",
+        "GGO-BECK-WINTER-2000-SURVEY"
+      ],
+      "new_sources": 1,
+      "image_metadata": {
+        "bytes": 2601695,
+        "sha256": "0334b9b1757d371b267f121ed351ef1a2e32e4fa52c147f81bc9ca037bfc22ff",
+        "gitblob": "9bbaadb9aead6b81c8456100e1f9ba798750648a",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-401ecaa3-b826-4967-a93b-c3fd1b94c943.png",
+      "imagegen_wait_seconds": 37.132,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv6 bothadultchinpatches nowblackishclear betweenwhitejowls, remain small notlargeblackbib. Yelloweyes/ivorybill/faceconcentricrings/whitecommas, grayfeatheredfeet/shortweakclaws/support retained. Youngbill/claw/wing leaningbranchsupport unchanged, unknownageirisflight/sexsizewarning and inferredsexroles readable; overallcurlyarttexture NOTsciencepassed. Localchincontrast PWL, no quantitativepatcharea/colour. NewGGO-BECK-WINTER-2000-SURVEY actualPDFprinted6 identification corroborates narrowblackpatch; source regionalnotglobalagekey. New1/reuse2, same#08 speciesnotnewcount. Hypothesisboundedcontrastpatch visuallyeffectiveonce; do not blackenallowlchins or transferadultpatchtoyoung. Oldv5 preserved.",
+      "reviewed_at": "2026-11-28T22:48:45.945Z",
+      "archived_at": "2026-11-28T22:48:50.812Z",
+      "archive_commit": "6ed7ba52fb747aaea789ac0f43bf4a69d9f3e4ba",
+      "ended_at": "2026-11-28T22:49:32.155Z",
+      "verification_exit_code": 0,
+      "commit_sha": "c49c3082bf2191e196694a05c70680d502e2bee4",
+      "credit_commit": "2400a53652cc90c33e6629549344d7bdf0f85586"
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "owner": "20261128T2028Z",
+  "counts": {
+    "baseline_versions": 1560,
+    "versions": 1566,
+    "species": 207,
+    "total": 251,
+    "old_blobs_unchanged": 1560,
+    "lost": [],
+    "manifest": 1521
+  },
+  "cycles": [
+    {
+      "target": "39-glaucidium-griseiceps-v8",
+      "batch_id": "20261128T1929Z",
+      "cycle": 3,
+      "verified": "588a33df3d6b337a0aa9bd95c194f1475ac6e9ce",
+      "credit": "b208698f941c3580d27b0f3e5c66b5755f91cc33",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle3-20261128T2028Z-39-glaucidium-griseiceps-v8.json",
+      "stage": "VERIFIED",
+      "status": "PASS_WITH_LIMITATIONS",
+      "scientifically_verified": false
+    },
+    {
+      "target": "40-glaucidium-nubicola-v8",
+      "batch_id": "20261128T1929Z",
+      "cycle": 4,
+      "verified": "7d40cddd7a23c4d39c8e722cdc80b94c45670aa3",
+      "credit": "e378b2208999fbb7e73fb628cfcbe13fc2497902",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle4-20261128T2028Z-40-glaucidium-nubicola-v8.json",
+      "stage": "VERIFIED",
+      "status": "NEEDS_REVISION",
+      "scientifically_verified": false
+    },
+    {
+      "target": "41-glaucidium-cobanense-v8",
+      "batch_id": "20261128T1929Z",
+      "cycle": 5,
+      "verified": "ff8457c13c64360aa2c13dd600fffc8fef1305b7",
+      "credit": "8d871b28519e9d673d049e3b36ee43390821324f",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle5-20261128T2028Z-41-glaucidium-cobanense-v8.json",
+      "stage": "VERIFIED",
+      "status": "NEEDS_REVISION",
+      "scientifically_verified": false
+    },
+    {
+      "target": "42-athene-brama-v8",
+      "batch_id": "20261128T1929Z",
+      "cycle": 6,
+      "verified": "2ce36af6f9cc8dc3e0cea301531e13e102dff166",
+      "credit": "3ec5fe0140f68f6bcb79bf58f1a8968d1890d7a1",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle6-20261128T2028Z-42-athene-brama-v8.json",
+      "stage": "VERIFIED",
+      "status": "PASS_WITH_LIMITATIONS",
+      "scientifically_verified": false
+    },
+    {
+      "target": "43-athene-blewitti-v8",
+      "batch_id": "20261128T2028Z",
+      "cycle": 1,
+      "verified": "2f7c42d43b871c844b00ebc7f626b2199524fb87",
+      "credit": "aa061fe7673c2fb7f14f927ab66cfbdc060cfad1",
+      "run": "owl-pet/production/runs/20261128T2028Z-cycle1-20261128T2028Z-43-athene-blewitti-v8.json",
+      "stage": "VERIFIED",
+      "status": "PASS_WITH_LIMITATIONS",
+      "scientifically_verified": false
+    },
+    {
+      "target": "44-strix-uralensis-v8",
+      "batch_id": "20261128T2028Z",
+      "cycle": 2,
+      "verified": "6dd5822c6bbc61208b237a64a30f755464ee2cb6",
+      "credit": "c827ff24004c5a48dc81b728a67382657eedbd1e",
+      "run": "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json",
+      "stage": "VERIFIED",
+      "status": "NEEDS_REVISION",
+      "scientifically_verified": false
+    }
+  ],
+  "timing": [
+    {
+      "target": "39-glaucidium-griseiceps-v8",
+      "research_to_ready_seconds": 41.93,
+      "generation_wait_seconds": 49.741,
+      "editing_wait_seconds": 0,
+      "archive_blob_prepare_transfer_hash_seconds": 16.825,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:30:01.167Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:30:43.097Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:32:06.561Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:32:11.064Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:32:16.788Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:32:35.103Z"
+        }
+      ]
+    },
+    {
+      "target": "40-glaucidium-nubicola-v8",
+      "research_to_ready_seconds": 43.789,
+      "generation_wait_seconds": 37.653,
+      "editing_wait_seconds": 0,
+      "archive_blob_prepare_transfer_hash_seconds": 17.341,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:32:43.501Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:33:27.290Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:34:38.611Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:34:43.185Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:34:47.632Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:35:07.833Z"
+        }
+      ]
+    },
+    {
+      "target": "41-glaucidium-cobanense-v8",
+      "research_to_ready_seconds": 78.543,
+      "generation_wait_seconds": 40.973,
+      "editing_wait_seconds": 42.856,
+      "archive_blob_prepare_transfer_hash_seconds": 38.72,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:35:17.638Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:36:36.181Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:37:58.750Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:38:04.099Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:39:23.020Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:39:27.645Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:39:58.001Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:40:17.319Z"
+        }
+      ]
+    },
+    {
+      "target": "42-athene-brama-v8",
+      "research_to_ready_seconds": 40.432,
+      "generation_wait_seconds": 49.615,
+      "editing_wait_seconds": 0,
+      "archive_blob_prepare_transfer_hash_seconds": 19.371,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:40:27.826Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:41:08.258Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:42:39.005Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:42:43.380Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:42:47.982Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:43:03.771Z"
+        }
+      ]
+    },
+    {
+      "target": "43-athene-blewitti-v8",
+      "research_to_ready_seconds": 78.186,
+      "generation_wait_seconds": 53.664,
+      "editing_wait_seconds": 0,
+      "archive_blob_prepare_transfer_hash_seconds": 18.95,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:43:12.960Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:44:31.146Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:46:06.496Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:46:10.866Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:46:15.667Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:46:37.783Z"
+        }
+      ]
+    },
+    {
+      "target": "44-strix-uralensis-v8",
+      "research_to_ready_seconds": 127.715,
+      "generation_wait_seconds": 49.271,
+      "editing_wait_seconds": 45.457,
+      "archive_blob_prepare_transfer_hash_seconds": 36.936,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T20:46:46.638Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:48:54.353Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:50:28.244Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T20:50:33.308Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T20:51:58.922Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T20:52:04.731Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T20:52:10.023Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T20:52:22.856Z"
+        }
+      ]
+    }
+  ],
+  "source_counts": {
+    "new": 1,
+    "reused_distinct_publications": 10,
+    "reused_ids": 15,
+    "total_cycle_references": 16,
+    "correction_records": 3,
+    "unverified_leads": 1
+  },
+  "errors": [
+    "Initial GitHub contents fetch Transport closed; ref retry succeeded",
+    "four wrongly guessed species paths404; corrected from actual tree before production",
+    "41 REVIEWED ref readback mismatch; fresh read confirmed same own childcommit and recovered",
+    "BHL76531 403",
+    "PMCcaptcha; same original paper mirror recovered",
+    "Rasmussen oldPDF410; samepaper mirror recovered",
+    "Commons originalimage403; no pixels adopted",
+    "RC29 webreader size20.8MB rejected; directPDF read/view succeeded",
+    "44 texture edit1 and2 failed, NEEDS_REVISION"
+  ],
+  "all_old_images_preserved": true,
+  "unrelated_changes": 0,
+  "fdRecovery": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 422: {\"message\":\"No commit found for SHA: fd9d70d\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 422: {\"message\":\"No commit found for SHA: fd9d70d\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "message": "No commit found for SHA: fd9d70d",
+        "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+        "status": "422"
+      }
+    },
+    "isError": true
+  }
+}

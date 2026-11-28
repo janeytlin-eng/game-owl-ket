@@ -9881,3 +9881,7 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261128T2326Z 58-ketupa-coromanda-v9
 访问2026-11-28 UTC。新增0复用2：DEO-REDDY-RAMACHANDRAN-2023-P44-47，Sriram Reddy & Gopalakrishna Ramachandran，2023-08-14，Breeding of the Dusky Eagle Owl Ketupa coromanda in Telangana, and its status in southern India，Indian BIRDS19(2):44–47，https://indianbirds.in/pdfs/IB_19_2_Reddy_Ramachandran_DuskyEagleOwl.pdf 。本轮定向网络检索并原PDF44–45实读、照片73实际渲染查看：2021-03-13幼鸟邻树枝活动，8–10周仅外观行为估计；干枝大巢Dalbergia约20m、建造者未知、附近水体林地稻田。一次交配确认的雌鸟略大不是普遍定量高度比。照片日光暖、部分遮挡，仅支持该阶段概貌/支撑，不提供定量颜色校准。WHSO-MIKKOLA-2013，Heimo Mikkola2013用户上传图鉴，本轮实读印刷292/PDF294：幼鸟红褐、长绒尖粉状感，头颈脏灰；成年亮黄眼、蓝灰蜡膜、蓝角质喙浅黄角色尖、羽跗到蓝灰趾基/黑褐爪。当前v8幼鸟头颈几乎同体暖橙，设计局部头颈改柔和灰褐/污灰，保留暖红褐身体、已形成翼羽/短耳簇/落脚支撑；不将图鉴新生纯白绒套给该阶段。Bubo coromandus旧名对应本仓Ketupa coromanda，论文44脚注解释属阴性词尾；不计新种、不更改251。限制：照片无色标、日龄/性别/飞行未知；当前全身卷绒问题仍在待修，不因仅头色改善算科学完成。
 [Research/prompt](species/58-ketupa-coromanda-v9.md) · [Review](reviews/58-ketupa-coromanda-v9-review.md)
+
+
+### 20261128T2326Z 去重与勘误
+本次新增来源0，复用稳定ID10个、出版物8份：UROW-MIKKOLA-2013、SEO-MIKKOLA-2013-P280-281、WHSO-MIKKOLA-2013是同一Mikkola2013图鉴的历史条目标识，合并计1本，不重造来源。其余7份为Bekmansurov2014、Kazama2005、SANBI物种页、Peregrine Fund物种页、IOC已知日龄图、Srinivasan2013、Reddy/Ramachandran2023。来源事实更正0。#56研究文本virgininianus是一次拼写笔误，规范Bubo virginianus，旧名Strix virginiana；保留原运行文本并追加勘误，不改变名录。六轮均研究/生成/查看/复查/归档/VERIFIED，科学完整通过0。[集中交付](../production/batches/20261128T2326Z-six-cycle-review.md)。

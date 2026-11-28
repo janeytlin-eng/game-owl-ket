@@ -1,0 +1,469 @@
+{
+  "results": [
+    {
+      "run_id": "20261128T2326Z-44-strix-uralensis-v11",
+      "batch_id": "20261128T2231Z",
+      "cycle": 3,
+      "target": "44-strix-uralensis-v11",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:28:49.894Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:28:49.937Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:29:19.901Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:30:46.116Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:30:50.963Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:30:56.697Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:31:18.957Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle3-20261128T2326Z-44-strix-uralensis-v11.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #44 Strixuralensis oldSyrniumuralense. New0/reuse3. UROW-BEKMANSUROV-2014-RC29 RinurH.Bekmansurov2014 RaptorsConservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57 https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf cachedoriginalprinted55Fig3E actualviewed plusfreshtargetedexternaldiscovery: older mesoptile upright atboxentrance supports verticalstandingpose andcompactgrey-brownmottling only; sourceexactage/sex/subspecies/flight unknown. UROW-KAZAMA-JBBA-2005-P28-32 TatsuoKazama2005 JBBA18:28–32 DOI10.14491/jbba.AR135 https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en actualfreshabstract bodyread: nearbybranchperchesfirsttwoweeks afterexit inNiigata; notglobalfirstflight orposegeometry calibration. UROW-MIKKOLA-2013 printed350–351/PDF352–353 historicalreuse adultfeatures, notfreshguidebodyclaim. V10/review actualread: patchonlyeditsretainorreturnwoolloops/regularrows. Newdesignhypothesis regeneratewholejuvenile withsource-supporteduprightpose maybreaksourcepixeltexturecopy; not universalbiologicalrule. Twofeet broadbranchandtree support designinference, originalboxnotcopied. Preserveadultsize/sexdisplay notnewratio. Exactyoungage/stagefinefeatherkey uncertain. Alloldversionsretained; fullrebuildtestnotyetpassed.",
+      "full_prompt": "Precise-object-edit #44 Ural Owl v10->v11. Preserve both adults, entireforest/cavity/branch and all labels. Completely DELETE and REBUILD the right juvenile as a NEW upright older mesoptile owl, using the vertical relaxed standing torso/small head of panelE bottom photograph in reference2 as pose/stage inspiration. Its two feet must grip same broad branch firmly, slight upright lean against tree, compact wings folded. Do NOT retain or trace any current juvenile torso feather pixels, wool loops or alternating horizontal strips. Paint grey-brown fine grain-like mottled down in tiny irregular short brush marks, lowcontrast, with soft uneven patches; NO curly strands, no outline rings, no rows, no broad lightbands. Keep dark eyes, small yellow bill, short developing foldedwing featherededge, no adulttail or adultbreaststreaks. Different upright silhouette from current hunched round young is required to avoid copying old texture. Same warm detailed naturalhistory painting asadults, no photo pasted/copybox. Change title v11; preserve AGE UNMEASURED, FLIGHT ABILITY UNKNOWN, CONCEPT SCIENTIFIC CALIBRATION PENDING. This is an older ageunknown young, not newborn or flight demonstration.",
+      "source_ids": [
+        "UROW-BEKMANSUROV-2014-RC29",
+        "UROW-KAZAMA-JBBA-2005-P28-32",
+        "UROW-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2571343,
+        "sha256": "49b1371cbb40359294bf9d20d3681dcbfc1d3f8dd6cc500105ff9f24ea36d62f",
+        "gitblob": "470a9532186e8e633c64c61106c97469c1c041de",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-4e76c0b9-08cb-4e21-a279-6aaafafd5516.png",
+      "imagegen_wait_seconds": 36.963,
+      "editing_wait_seconds": 0,
+      "review_result": "NEEDS_REVISION",
+      "review": "Actualv11 wholejuvenile reconstruction changed posture to upright, broad bodyzebrabands removed; fine outlinedwool/ringlets persist throughout torso, silhouette renderedveryelongated vsreference, so NEEDS_REVISION notscientificallyfaithful. Bothfeet broadbranchgrips andcompactformedfoldedwing/darkeyes/yellowbill supported, noflight; adults unchanged categoricaleyes/disc/bill/tail/footfeatures. Exactage/sex/subspecies/poseproportionsunknown; do nottreatheight asdevelopmentmeasure. New0/reuse3. Problempriorpixeltexturecopy→referenceguidednewuprighttorso→actualposechanged butloopprior persists. Hypothesis failed forfullfidelity; no claim full-region regeneration solvedtexture. Preservev10; postponeidenticalrecipe, seekreference/representation evidence beforefurtherattempt. Sciencefalse.",
+      "reviewed_at": "2026-11-28T23:30:50.950Z",
+      "archived_at": "2026-11-28T23:30:56.685Z",
+      "archive_commit": "d866b3b15cb617a380c379e47ff80f024f1fc72a",
+      "ended_at": "2026-11-28T23:31:18.937Z",
+      "verification_exit_code": 0,
+      "commit_sha": "f5c30ead5e1dfc0e94448cdf77c1087afc84df34",
+      "credit_commit": "99cee0cdaa9f9dfe3381e7f987cba7b0c9e8ae79"
+    },
+    {
+      "run_id": "20261128T2326Z-54-bubo-africanus-v7",
+      "batch_id": "20261128T2231Z",
+      "cycle": 4,
+      "target": "54-bubo-africanus-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:31:28.227Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:31:28.269Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:32:03.928Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:33:23.532Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:33:27.918Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:33:32.233Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:33:50.337Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle4-20261128T2326Z-54-bubo-africanus-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #54 Buboafricanus oldStrixafricana historicalmapping unchanged. New0/reuse2. SEO-MIKKOLA-2013-P280-281 HeimoMikkola2013 uploadedprinted280/PDF282 actualfreshread: whitish/paleochre adultdisc fine darkbarring, blackruff/yelloweyes/blacklid/bill; near-tip toeplumage/darkclaws, plainlowbellyvsbarredchest, masssextrendnotheightfactor. SEO-SANBI-2018 SANBI SpottedEagleOwl20May2018/update9Oct2025 https://www.sanbi.org/animal-of-the-week/spotted-eagle-owl/ actualfreshRecognition30–33/Habitat48–53 bodyaftertargetedsearch: sexesalike, variableplumage/rare brownform, rocks/savanna supports; institutionalnotdailyyoungatlas. SANBI'sfinebreastcontrast vsCape andguidefewupperblotches notcollapsedintoallspotserasure. V6actualface largelyplainpale, addfineadultdiscbarsonly; blacklid mustnotcopypinkrule#49/#48. Juvenileolderformedwing/supportedrockcrouch ageflightunknown, nothatchling, neverreducewingtofit inventedday. Preservev6lowerbellycorrectionandsexstandingdesign. Designbar-density approximate; no quantitativecalibration. Hypothesis finefeatherbars shouldnotbecomethickfacialrings; actualview required.",
+      "full_prompt": "Precise-object-edit #54 Spotted Eagle-Owl v6->v7. BOTH ADULT facialdisc feather surfaces ONLY: add fine muted darkbrown short transverse bars on the pale whitish/lightochre disc, following feather direction, very fine soft discontinuous marks, not thick rings/blackmask. Keep brightyellow irises, BLACK exposed eyelid edges and blackbill, dark ruff, brows/tufts unchanged. Do NOT colour eyelids pink. Keep all breastpatterns/plain lowerbelly/footfeathers/claws/adultsize/rock support and entire juvenile unchanged; juvenile age/wingstage/flight remain unknown, no allwingfeather erasure. Keep wholewarmstyle/savannarocks; title v7, small CONCEPT · SCIENTIFIC CALIBRATION PENDING · JUVENILE AGE/FLIGHT UNVERIFIED at bottom.",
+      "source_ids": [
+        "SEO-MIKKOLA-2013-P280-281",
+        "SEO-SANBI-2018"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2662156,
+        "sha256": "389163edc0d3f67eeb40835d9ece8d1e5222748ace2007e02f33541097b051de",
+        "gitblob": "8a6d0f7b68b2ca30df4747a8e37d7fc48c7a3a3e",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-efe9d745-47ca-46e3-bf2b-0f77ebadd99f.png",
+      "imagegen_wait_seconds": 33.903,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv7 adultdisc finebrokenbrown marksvisible, blacklid/yellowiris/blackbill/darkruff intact, no pinklid. Whitechin/plainlowerbelly/upperchestflankbars/scapularpatches/tufts preserved; bothadultfeatheredtoes/darkclawrockgrips and youngformedwing/body-rocktwofeet support retained. Youngageflight/wingprecision stillunknown, no stageclaimorsexheightcalibration. LocalPWL only finefacemark visibility not measuredspeciesfidelity. New0/reuse2. Separate facialfeatherbars/barelid/iris constraints appliedonce visuallyeffective; do notpropagate toallage/species. Historicalv6retained/sciencefalse.",
+      "reviewed_at": "2026-11-28T23:33:27.905Z",
+      "archived_at": "2026-11-28T23:33:32.220Z",
+      "archive_commit": "f905561ea136b09c9a954ea2fa6acc1a9fe28839",
+      "ended_at": "2026-11-28T23:33:50.317Z",
+      "verification_exit_code": 0,
+      "commit_sha": "0dc3643f51f8e932b05e14f75b9d0937a8bd64ac",
+      "credit_commit": "f4a964b7b2247a7204cd6c253a77e3cd656b23ae"
+    },
+    {
+      "run_id": "20261128T2326Z-55-bubo-lacteus-v8",
+      "batch_id": "20261128T2231Z",
+      "cycle": 5,
+      "target": "55-bubo-lacteus-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:33:59.511Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:33:59.553Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:34:31.168Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:36:02.291Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:36:07.142Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:36:11.896Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:36:35.195Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle5-20261128T2326Z-55-bubo-lacteus-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai #55 Bubolacteus (currentrepo name; Ketupalactea synonym mapping historical notscopechange). New0/reuse2. WHSO-MIKKOLA-2013 HeimoMikkola2013 uploadedprinted286/PDF288 actualfreshread: tarsifeathered/toesPARTLYfeathered, exposedskin greyishhorn, darkbrownclawsblacktips; adultcreamhornbill/upperpinkbarelid/brownmargin/darkiris, finebodyvermiculations notjuvenilebars. VEO-PEREGRINE-FUND-CURRENT PeregrineFund undated VerreauxEagleOwl https://peregrinefund.org/explore-raptors-species/owls/verreauxs-eagle-owl freshWhatTheyDo48–49/Habitat45read aftertargetedexternalresearch: adultpartlyfeatheredtoes/bluecere/creambill/pinklids, drysavanna notrainforest. Institutionalobservations/synthesis not dailyyoungatlas or toeextentmeasurement; oneweekpinklidclaim NOT used toageyoung. V7 actualfootviewfurcovermosttoes toclaws; exposeadultdistaljointsqualitatively, nofractiondeclaredanatomicalmeasure, noyoungfoottransfer. Brown1965 referenceandyoungc6weekstudylabelhistoricalrecord retainednotfreshprimarybodyclaimthiscycle. Exactyoungageflight/feetontogeny/sexheightunknown. Rule feetmustcheckcoverANDskincolourandgrip, #54near-tipfeathersdifferentfrom#55partialcover, notuniformallBubo.",
+      "full_prompt": "Precise-object-edit #55 Verreaux Eagle-Owl v7->v8. BOTH ADULT FEET ONLY: feathers cover tarsi and proximal toe backs but distal toe portions must be visibly bare muted greyish-horn/grey-brown scaly skin before the claws. Current toes look fully enveloped in featherfur toclaws; reveal distinct distal joints on individual gripping digits without shortening digits or changing grasp. Keep proximal feathers/black-tipped darkbrownclaws and separation of toes, no boot or fusedfoot, no white baretoe skin, no yelloworange toes. EXACT extent is illustrative not measured. Entire juvenile feet/legs/anatomy/featherstage unchanged; do NOT apply adult rule toyoung. Preserve adultcreamhornbill/bluegreycere/pinkupperlid/brownlidedges/darkiris, bodyplumage/relative sizes/sticknest/savanna/style. Title v8, retain AGE UNMEASURED/BROWN1965studyreference/ageflightunverified, small SCIENTIFIC CALIBRATION PENDING.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "VEO-PEREGRINE-FUND-CURRENT"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2802036,
+        "sha256": "d5d4046c9cdc2f04144471ad03dc329647bb00475bc8744a684cbf521d764a87",
+        "gitblob": "1b2ea4733d87e57d60c4fd2d06bef969b7110bf9",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-ed79379d-c80c-4f66-a6f5-9999dad1356d.png",
+      "imagegen_wait_seconds": 38.205,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actualv8 adultdistaljoints visiblebare/scalygray-brown horn, proximalfeathersremain, blacktippeddarkclaws/separateddigits/branchgrips intact. Exposedskinwarmlylit notquantitativelygraycalibrated, coverextentunmeasured; localPWL only. Adultcreambill/bluecere/pinkupperlid/darkiris andbodyretained; youngbluegraybill/whitelegs/softfinebarredmesoptile/shortformedwing/bellyfeetsupportednest unchanged. AgeunmeasuredvsBrownstudyreference legible, nojuvenilefootruletransfer. New0/reuse2, originalBrownnotfreshread; partialadultcoveragefact vsrenderedextentdesign separate. v7 preserved; #54nearlyfulltoeplumage notgeneralizedto#55. Sciencefalse.",
+      "reviewed_at": "2026-11-28T23:36:07.127Z",
+      "archived_at": "2026-11-28T23:36:11.884Z",
+      "archive_commit": "6078adcc93e87f075c74fc167096fd482cb827ba",
+      "ended_at": "2026-11-28T23:36:35.175Z",
+      "verification_exit_code": 0,
+      "commit_sha": "058d2de97b1e1362839d813c52e0438c1b6b816f",
+      "credit_commit": "016b93378abf8b16c163ad833e98aab039ed8091"
+    },
+    {
+      "run_id": "20261128T2326Z-56-bubo-virginianus-v6",
+      "batch_id": "20261128T2231Z",
+      "cycle": 6,
+      "target": "56-bubo-virginianus-v6",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:36:43.925Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:36:43.970Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:39:42.721Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:41:02.706Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:41:07.405Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:41:12.915Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:41:27.439Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2231Z-cycle6-20261128T2326Z-56-bubo-virginianus-v6.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-28 UTC。复用2来源（新增0）：GHO-IOC-AGECHART-2017，International Owl Center《Great Horned Owl Age Chart》，未注明出版年，2013/2014/2017为样本年，https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf 。本轮定向网络检索并读取原始PDF第1、14页及实际照片：指名亚种3窝圈养、理想食物，血检性别；第14页38/42/44日三鸟与48日个体，后者翼羽长而身体仍有弥散柔绒，非全身卷曲毛线。样本不能给野外图鸟定龄/定性别/证明飞行。WHSO-MIKKOLA-2013《Owls of the World》Heimo Mikkola 2013，用户上传PDF本轮实读印刷262–263/PDF264–265：雌平均较重，羽色相同，个体/地理差异强；幼鸟浅褐至暗黄绒羽、背蓬松、腹部模糊横斑；足羽密。旧名Strix virginiana 对应 Bubo virgininianus（规范Bubo virginianus；保留仓库编号56），#14同种不重复计数。设计推断：只将年轻鸟胸腹卷曲纤维换成软而不卷的细羽丝/低对比断横斑，保留形成翼羽与静止双足支撑，不宣称精确日龄/首飞。场景为开阔林缘旧枝巢概念，非原始照片复刻。前3轮发现全区重绘会改变姿态，故本次限制胸腹，验证范围仅该部位。",
+      "full_prompt": "Edit this existing scientific-pet concept sheet, preserve composition, confirmed painterly-realistic cute style, all adults, feet grips, habitat and labels except version v5 to v6. Only revise the RIGHT older juvenile's breast/belly down texture: remove rope curls, knitted loops and tiny circular wool ringlets; use soft straight tapered individual feather wisps with faint irregular low contrast horizontal buff/brown juvenile mesoptile markings. Reference second image, actual International Owl Center age-chart p14, for feather texture and coexistence of residual body down with developed flight feathers; do NOT copy humans/captive background/poses. Preserve the juvenile's folded developed barred wing, short tail, head size, yellow iris, small tufts and same supported upright relaxed pose, two feet wrapped on sloping branch. It is older juvenile of unknown exact age, not neonatal. Do not reduce developed wing feathers, do not give adult breast bars, do not invent flight ability. Text footer remains science pending and flight unverified. Adults' sex is inferred; no forced size correction.",
+      "source_ids": [
+        "GHO-IOC-AGECHART-2017",
+        "WHSO-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 3009629,
+        "sha256": "7d787b202b3379511e8078363d01f257c14c38c06a512cf2b8137c3d7c9e51ee",
+        "gitblob": "328596242fa78ccf473af224583e0de80612ffff",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-0a7e4bc5-2c6b-4f50-ae16-c9522f1838a2.png",
+      "imagegen_wait_seconds": 36.335,
+      "editing_wait_seconds": 0,
+      "review_result": "NEEDS_REVISION",
+      "review": "实际查看v6：胸腹小环状毛线纹减少，改为长羽丝/波浪状羽簇，但依然过度条理、像蕨叶/长毛，未达到原始照片弥散柔绒；仍需修正，不标科学通过。两成人黄眼/灰喙/耳簇/喉白与足羽、双足抓枝保留；幼鸟形成的闭合横斑翼、短尾、黄眼、两足支撑与静止姿态保留，未凭空画新生翼/飞行。低对比腹横斑未明显实现，头及肩仍有环绒。问题—证据—修改—复查：IOC第14页显示羽丝弥散，限制胸腹局部编辑改善环纹但产生过长规律羽簇，提示纯负面去卷不保证真实结构；以后需比较短散羽片与明确局部遮罩，当前未验证。#44同类问题本轮已实际回查并失败归档，不重复计成功。性别/精确年龄/飞行/亚种及绝对体型仍未知；已归档概念修订，科学待修正。",
+      "reviewed_at": "2026-11-28T23:41:07.392Z",
+      "archived_at": "2026-11-28T23:41:12.901Z",
+      "archive_commit": "42dfc7da4493018e0e4ca1fdb1d14858835209e5",
+      "ended_at": "2026-11-28T23:41:27.398Z",
+      "verification_exit_code": 0,
+      "commit_sha": "6834ff48ae3e2ea002aab3c0640885caf49e655d",
+      "credit_commit": "0560ab03f2dc38d7f7240a2ec9434c97bb16f46d"
+    },
+    {
+      "run_id": "20261128T2326Z-57-bubo-nipalensis-v9",
+      "batch_id": "20261128T2326Z",
+      "cycle": 1,
+      "target": "57-bubo-nipalensis-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:41:45.347Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:41:45.380Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:42:22.518Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:43:40.122Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:43:44.611Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:43:49.347Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:44:04.636Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle1-20261128T2326Z-57-bubo-nipalensis-v9.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-28 UTC。新增0复用2：SBEO-SRINIVASAN-2013-P106-107，Sathyanarayana Srinivasan 2013（7月26日），Spot-bellied Eagle Owl Bubo nipalensis in northern Eastern Ghats, Andhra Pradesh, India，Indian BIRDS8(4):106–107，https://indianbirds.in/pdfs/IB8.4_Srinivasan_BuboNipalensis.pdf 。本轮主动定向网络检索，读取原论文两页文字及直接渲染p107图114/115/116照片：图114救护幼鸟有薄V胸纹、短耳簇、浅黄喙/乳黄腿和明显形成的重横斑翼尾；作者推断尚未飞行并非能力实测。救护笼境不能作野巢证据，年龄/性别未知，原自然树叉支撑为设计推断。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷289/PDF291：无已知雌雄体型/羽色差异；成年无暗面盘边缘、长近水平耳羽、深棕眼、蜡黄喙；脚羽到趾基，暗黄灰趾、角质色爪有深色尖。v8成人爪全灰黑，故仅成人爪近端改角质褐、保留黑尖；不把成年趾覆羽套给幼鸟。幼鸟现有淡面盘/薄V纹/形成翼/小耳簇维持；眼色图鉴蓝黑与现图暖棕及照片光照存在不确定，保持科学待校对。Bubo nipalensis/现分类Ketupa nipalensis对应同种，保留#57不改251。",
+      "full_prompt": "Edit this existing #57 Spot-bellied Eagle-Owl concept sheet in exactly the same style. One small anatomical correction only: the ADULT male left and ADULT female right currently have uniformly charcoal-gray talons. Change the proximal shafts of their curved claws to muted translucent brownish horn colour, retaining distinct dark charcoal terminal tips, naturally shaded, not bright yellow. Keep dusky yellowish-grey bare adult toes, feathered tarsi ending at toe bases, digit number and secure branch grip. Do NOT alter the middle juvenile or any body plumage, facial features, bill, eyes, tufts, proportions, pose, habitat or layout. Source Mikkola 2013 printed289 describes horn-coloured claws with dark tips in adults. Preserve unknown sex-size differences rather than invent dimorphism. Bottom footer should read CONCEPT · SCIENTIFIC CALIBRATION PENDING · ADULT CLAW COLOUR v9. Preserve middle rescued-stage/age unknown text. No claims of scientific approval.",
+      "source_ids": [
+        "SBEO-SRINIVASAN-2013-P106-107",
+        "WHSO-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2451618,
+        "sha256": "b05b0c36c86eaafeeef94bee6f722733cb447983851784a44a19fb449181524d",
+        "gitblob": "96590494e1f814a792ce9d4919c534f1f505722b",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-fe22f450-5dea-4a21-9ab9-41eef2b84fa9.png",
+      "imagegen_wait_seconds": 34.675,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际查看v9与v8：左右成年爪近端由冷深灰转为暗褐角质色，末端保持深黑灰，足趾仍暗黄灰、足羽止趾基、双足树叉支撑可见；改色幅度局部而非整足变黄。成年淡盘无粗黑ruff/黄喙/暗眼/长水平耳簇、V形胸斑与幼鸟全部原有特征保留。局部PASS_WITH_LIMITATIONS，科学false。幼鸟暖棕眼与书中蓝黑描述、实际年龄/性别/首次飞行仍未知，未标已解决。问题—证据—修改—复查：书中成人角质爪深尖与v8全灰爪有差距，局部近端改色后可见暗尖分区；定量色标和野外光照未验证。不能迁移成所有猫头鹰爪均褐；本轮回查#54已按本种黑爪保留，不受该规则影响。新0复用2。",
+      "reviewed_at": "2026-11-28T23:43:44.598Z",
+      "archived_at": "2026-11-28T23:43:49.335Z",
+      "archive_commit": "163f805ba9bc3a7ca641ea0f1f0ebc70018b6ced",
+      "ended_at": "2026-11-28T23:44:04.618Z",
+      "verification_exit_code": 0,
+      "commit_sha": "8622a4add5bb3e55a6f6d56d602ccbd4336ff512",
+      "credit_commit": "07857254387eb25622bdc973a9066c13199fad9e"
+    },
+    {
+      "run_id": "20261128T2326Z-58-ketupa-coromanda-v9",
+      "batch_id": "20261128T2326Z",
+      "cycle": 2,
+      "target": "58-ketupa-coromanda-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T23:44:22.092Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T23:44:22.127Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T23:45:02.407Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T23:46:17.946Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T23:46:23.157Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T23:46:28.538Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T23:46:43.275Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle2-20261128T2326Z-58-ketupa-coromanda-v9.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-28 UTC。新增0复用2：DEO-REDDY-RAMACHANDRAN-2023-P44-47，Sriram Reddy & Gopalakrishna Ramachandran，2023-08-14，Breeding of the Dusky Eagle Owl Ketupa coromanda in Telangana, and its status in southern India，Indian BIRDS19(2):44–47，https://indianbirds.in/pdfs/IB_19_2_Reddy_Ramachandran_DuskyEagleOwl.pdf 。本轮定向网络检索并原PDF44–45实读、照片73实际渲染查看：2021-03-13幼鸟邻树枝活动，8–10周仅外观行为估计；干枝大巢Dalbergia约20m、建造者未知、附近水体林地稻田。一次交配确认的雌鸟略大不是普遍定量高度比。照片日光暖、部分遮挡，仅支持该阶段概貌/支撑，不提供定量颜色校准。WHSO-MIKKOLA-2013，Heimo Mikkola2013用户上传图鉴，本轮实读印刷292/PDF294：幼鸟红褐、长绒尖粉状感，头颈脏灰；成年亮黄眼、蓝灰蜡膜、蓝角质喙浅黄角色尖、羽跗到蓝灰趾基/黑褐爪。当前v8幼鸟头颈几乎同体暖橙，设计局部头颈改柔和灰褐/污灰，保留暖红褐身体、已形成翼羽/短耳簇/落脚支撑；不将图鉴新生纯白绒套给该阶段。Bubo coromandus旧名对应本仓Ketupa coromanda，论文44脚注解释属阴性词尾；不计新种、不更改251。限制：照片无色标、日龄/性别/飞行未知；当前全身卷绒问题仍在待修，不因仅头色改善算科学完成。",
+      "full_prompt": "Edit the existing #58 Dusky Eagle-Owl Ketupa coromanda v8 concept sheet, retaining its warm painterly-realistic style, all layout and every adult detail. Only change the CENTER juvenile's HEAD and upper NECK feather coloration: make it subdued dirty grey / greyish-brown, noticeably less orange than the reddish-brown body, with soft mealy pale tips. Keep yellow eyes, blue-grey bill, small tufts and existing face markings, feather structure, body pose, formed barred folded wing, existing two feet support and branch-moving posture. Do not turn the whole bird grey, do not paint neonatal white, do not change wings or create flight. Guide Mikkola2013 p292 describes reddish-brown mealy fledgling with dirty-grey head/neck; original Reddy2023 p45 photo73 is only qualitative stage reference, not colour-calibrated. Preserve existing measured-age disclaimer and footer. Add subtle v9 to top title. Do not imply scientific clearance or exact age. Adults retain bluish bill with pale horn tips, yellow eyes, feathered tarsi and grey toes.",
+      "source_ids": [
+        "DEO-REDDY-RAMACHANDRAN-2023-P44-47",
+        "WHSO-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2763141,
+        "sha256": "90dd96c72d4c49a0bd7d12ea2344f968aff369988b18f505274a66a85f0a6ac1",
+        "gitblob": "8eeaa5a36fe882eeecc26e33862d5f8e4f2e734f",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-dac645b3-fb39-4ac2-83a0-7b062acd149e.png",
+      "imagegen_wait_seconds": 35.017,
+      "editing_wait_seconds": 0,
+      "review_result": "NEEDS_REVISION",
+      "review": "实际查看v9：幼鸟头/颈从暖橙变成较冷的脏灰褐，与红褐身体有区别，黄眼/蓝灰喙/小耳羽、已形成的闭合翼、两足迈枝支撑与年龄未测页脚保留。成年蓝灰喙浅角色尖/黄眼/条横纹、脚和旧枝巢、水体林田背景保留。头色局部PASS_WITH_LIMITATIONS；整张仍有幼鸟夸张卷绒/毛线圈，不称全图科学通过并列待修正。图73实际照片只能定性支持该阶段，光照没有色标，精确灰度/亚种/日龄/性别/首飞未知。经验：颜色局部修订可被实际看见，不证明结构正确；#44和#56本轮同类卷绒修订未解决，下一轮优先研究局部短散羽/更明确结构参考，不能无限重复去卷负面提示。本次头色改动不迁移给#57浅黄幼鸟。新0复用2。",
+      "reviewed_at": "2026-11-28T23:46:23.144Z",
+      "archived_at": "2026-11-28T23:46:28.525Z",
+      "archive_commit": "07e424808978487242adcc4ce2ab0008e0b0e77b",
+      "ended_at": "2026-11-28T23:46:43.257Z",
+      "verification_exit_code": 0,
+      "commit_sha": "bdc21391789fc49cbcb80fb82957473973e0f20a",
+      "credit_commit": "e70dd0f210199f1904d8ad4dc9e770a7b160f55e"
+    }
+  ],
+  "timings": [
+    {
+      "target": "44-strix-uralensis-v11",
+      "research_seconds": 29.964,
+      "generation_wait_seconds": 36.963,
+      "ready_to_image_persisted_seconds": 86.215,
+      "image_persisted_to_review_seconds": 4.847,
+      "review_to_archive_seconds": 5.734,
+      "archive_to_verified_seconds": 22.26,
+      "total_seconds": 149.02,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    },
+    {
+      "target": "54-bubo-africanus-v7",
+      "research_seconds": 35.659,
+      "generation_wait_seconds": 33.903,
+      "ready_to_image_persisted_seconds": 79.604,
+      "image_persisted_to_review_seconds": 4.386,
+      "review_to_archive_seconds": 4.315,
+      "archive_to_verified_seconds": 18.104,
+      "total_seconds": 142.068,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    },
+    {
+      "target": "55-bubo-lacteus-v8",
+      "research_seconds": 31.615,
+      "generation_wait_seconds": 38.205,
+      "ready_to_image_persisted_seconds": 91.123,
+      "image_persisted_to_review_seconds": 4.851,
+      "review_to_archive_seconds": 4.754,
+      "archive_to_verified_seconds": 23.299,
+      "total_seconds": 155.642,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    },
+    {
+      "target": "56-bubo-virginianus-v6",
+      "research_seconds": 178.751,
+      "generation_wait_seconds": 36.335,
+      "ready_to_image_persisted_seconds": 79.985,
+      "image_persisted_to_review_seconds": 4.699,
+      "review_to_archive_seconds": 5.51,
+      "archive_to_verified_seconds": 14.524,
+      "total_seconds": 283.469,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    },
+    {
+      "target": "57-bubo-nipalensis-v9",
+      "research_seconds": 37.138,
+      "generation_wait_seconds": 34.675,
+      "ready_to_image_persisted_seconds": 77.604,
+      "image_persisted_to_review_seconds": 4.489,
+      "review_to_archive_seconds": 4.736,
+      "archive_to_verified_seconds": 15.289,
+      "total_seconds": 139.256,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    },
+    {
+      "target": "58-ketupa-coromanda-v9",
+      "research_seconds": 40.28,
+      "generation_wait_seconds": 35.017,
+      "ready_to_image_persisted_seconds": 75.539,
+      "image_persisted_to_review_seconds": 5.211,
+      "review_to_archive_seconds": 5.381,
+      "archive_to_verified_seconds": 14.737,
+      "total_seconds": 141.148,
+      "edit_generation_wait_separate": 0,
+      "limitation": "生成等待由实际工具计时；RESEARCH_READY到IMAGE_GENERATED含生成、检查和原图base64上传，不能当纯上传耗时。脚本无独立上传起止遥测。全部为修订生成调用，追加二次编辑0。"
+    }
+  ]
+}

@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T18:36:57.690Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T18:38:29.018Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1725Z-cycle5-20261128T1829Z-29-glaucidium-capense-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "NEW ABOW-FISHPOOL-2023-A6: LincolnD.C.Fishpool (published2023-03-06), The distribution, specimens and status of Chestnut Owlet Glaucidium(capense)castaneum and Albertine Owlet G.(c.)albertinum, BullBOC143(1):85–110, DOI10.25226/bboc.v143i1.2023.a6, https://boc-online.org/bulletins/downloads/BBOC1431-PDFa.pdf actualoriginalprinted85/PDF87,101–102/PDF103–104 read2026-11-29; Fig5museumadultspecimenphotosp101 actuallyviewed. Shows scheffleri adultdorsalvariation/overlapcastaneum; paper proposescastaneumsubspecies/albertinumdistinct. Thisisoneanalysis notadoptedcomplete251roster; noautomaticmerge/speciescountchange, nojuvenilechronology. Sameissuecontainsotherindexedpapers; a6notexistingafterDOIsearch, indexednewarticle1notduplicatewholeissue. ReuseABOW-OWLPAGES-2020 actualDescription/Breeding https://www.owlpages.com/owls/species.php?s=2160 and ABOW-NEWMANS-WEB-2026 actualDescription/Habitat https://newmansbirds.com/birds/african-barred-owlet/; adultpattern/cavityriverinewoodland, excludedgenericfamilyjuveniletext. ReuseABOW-MIKKOLA-2013 actualprinted412–413/PDF414–415: formedmesoptilebrowner/lessbarredback/lessspottedbelow, adultbill/ceregreenishgray/yellowtint, hornclawdarktip, nofixedsexheight. CurrentGlaucidiumcapense oldTaenioglauxcapense, regionaltaxonunknown. Actualv7youngraisedformedwing notprovenage/flight; designvariantfoldwingresting, bothfeetunchanged, notclaimoldposturebiologicallywrong. New1/reused3publications, exactyoungiris/age/wingmap/flight unknown; sciencefalse.",
   "full_prompt": "Precise-object-edit #29 Glaucidium capense v7. ONLY central young's raised wing: lower and fold it naturally against its flank in a quiet resting pose. Retain the already formed juvenile flight feathers, folded outlines attached to shoulder, do not erase wings or add mature adultplumage. Keep entire young body/head/bill/provisional iris/down, shorttail and BOTH feet gripping samefork unchanged. Both adults entirely preserved including corrected hornclaws/darktips, barring/shoulderspots, scale/eyes/bills/feet, sameforest/cavity/branch. Title v8. Change younglabel to AGE-UNKNOWN JUVENILE and add small readable bottomline 'Exact age, iris, feather map and subspecies unverified', keep scientificpendingfooter. Exactly3birds same1536x1024 naturalhistory style. No flight/newborn or knownage claim.",
   "source_ids": [
@@ -26,5 +30,26 @@
     "ABOW-NEWMANS-WEB-2026",
     "ABOW-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 1,
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T18:38:08.978Z",
+      "ended_at": "2026-11-28T18:38:28.989Z",
+      "elapsed_seconds": 20.011,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "image_metadata": {
+    "bytes": 2688700,
+    "sha256": "92faa28501cdcaac1852333aa208061de618263fbaf6753bbd3f7ef8d2a538ac",
+    "gitblob": "c793a474190f8c548c7bc602cbd20d18b4a7785c",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-54cdc686-0fc9-4939-8176-61c9e452f6e7.png",
+  "imagegen_wait_seconds": 43.124,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS resting folded-wing design; scientific pending"
 }

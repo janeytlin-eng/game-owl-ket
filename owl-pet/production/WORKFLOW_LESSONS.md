@@ -1532,3 +1532,7 @@ Actual v10 view: body horizontal rows slightly interrupted but broad alternating
 
 ## 20261128T2231Z 49-strix-woodfordii-v8
 Actual v8: concentric fine darkgray-brown arcs now visible on adult discs; more graphic than source prose, density/colour not quantitative. Pink barelid/dark iris/yellowbill/dark feather eyezones preserved; no juvenile edit. Adultfeet barehorn toes/grey-brownclaws/branchgrips, supportedolderyoung formedwing/down and unknownageflight preserved. Local PASS_WITH_LIMITATIONS, sciencefalse; no sexheight rule. Source discbar hypothesis applied locally, visibility confirmed but not independently measured fidelity. v7 retained; do not propagate facebars to all Strix oryoung. Rule distinguishes discfeatherbars from eyelid/pupil, backcheck v7 plainface superseded only.
+
+
+## 20261128T2231Z 50-strix-virgata-v7
+Actualv7 adultunderpartground noticeably cream/paledullyellow rather thangold, darkbrownverticalstreaks remain, no ventralbars introduced. Eye/brow/whiskers/cere/bill/white scapularrow preserved; baretoes/palehornclaws and grip preserved. Youngpinkbill/whiteface/down/shortformedwing/cavityfloorfeetbelly supportunchanged. Selectedlightmorph colourground correction PWL, not calibratedcolour or allmorphrule. Guatemala-to-Colombia sexsize boundary remains, unknownyoungageflight/scientificfalse. New0/reuse3; problemwarmgold→sourcepaleground→adultonlydesaturate→actualeffective. Backcheckv6 supersededonlythisscope; not transfer#45blackbars or#49facearcs tothisspecies.

@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T18:41:18.461Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T18:41:40.403Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1725Z-cycle6-20261128T1829Z-30-glaucidium-cuculoides-v8.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "Reuse ASBO-HKBWS-AVIFAUNA-2024 RichardW.Lewthwaite2023v1.0 updated2024-01-09, AsianBarredOwlet https://avifauna.hkbws.org.hk/species/0190/026900 originalIdentification/Breeding/RangeSystematics freshlyread2026-11-29 aftertargetedsearch: HongKongwhiteleyi spottedjuvenileforehead/crown; undatedLock&Hui2003photosdescribed whitenataldownclosedeyes→greyerquillstageyelloworangeiris→juvenileyellowiris. ThosephotooriginalsNOTnewlyviewed, sequencesummarycannotdateartwork; textdoesnotprescribefootcolor. Naturalbanyanhollows and branchfamilycontext retained. ReuseASBO-MIKKOLA-2013 actualprinted408/PDF410: adultbaretoesgrayisholiveyellow/bristles/hornbrownclaws, yellowishgreenbill/greenishhorncere, femaleavgheaviernotfixedstandingratio; youngfinepalebuffheadspots/plainweakmantle/formedbarredwings. Actualv7adulttoesverypalepinkcream; editonlyadultbaretoehuetowarddullgrayoliveyellow, nojuveniletransfer, crownsleftspotted. CurrentGlaucidiumcuculoides oldTaenioglauxcuculoides/Athenecuculoides; sourcewhiteleyi vsguidewhitelyispellingretainedasmappingnotnewtaxon. New0/reused2; unknownexactage/iris-onsetpopulation/subspecies/feathermap/sexratio. Genericrecentfledglinglabeloverconfident withoutartindividualdate, changeageunknownjuvenile.",
   "full_prompt": "Precise localized edit #30 Glaucidium cuculoides v7. ONLY both ADULTS' bare toes: muted grayish olive-yellow scaly skin, not pink/white or bright yellow. Preserve bristles, feathered tarsal borders, toe counts/shapes and same four adult branch grips; keep claws horn-brown without inventing white tips. Preserve whole central young including its existing toe hues, fine buff headspots (do not makecrownplain), weakmantle/formedfoldedwing/shorttail/eyes/bill and twodiagonalbranchgrips unchanged. Both adults otherplumage/eyes/bills/size/forest/banyancavity unchanged. Title v8, young label AGE-UNKNOWN JUVENILE; add small line 'Exact age, iris chronology and feather map unverified', retain scientificpendingfooter. Exactly3birds same1536x1024 painterlystyle.",
   "source_ids": [
@@ -60,5 +64,8 @@
   "review_result": "PASS_WITH_LIMITATIONS adult toe hue; scientific pending",
   "review": "Fullactualimageview: bothadultbaretoessubduedgrayoliveyellowratherthanpinkcream, smallbristles/tarsalborder/clawsandfourgripsretained. Youngwhole/itsfeet/finepalebuffcrownspots/weakmantle/formedwing/eyes/shorttail/twogrips unchanged. Adultplumage/bills/eyes/near-equalheight/forest/cavity retained; v8,ageunknownlabel/uncertaintyfooterreadable. PWL adulttoehuetargetonly, exactcolourstillunmeasured/softpartboundariespartlysmall. HKBWSundatedyoungirisstage summary notactualnewphoto or individualageproof. Problemcreamadulttoes→guidegrayoliveyellow→localedit→visiblehuedirection effective, no juvenilechronologyapproval. Lesson do notuniversalizeplaincrownsfromotherGlaucidium; #30headspots kept, #28plaincrown kept; these preservationchecksactuallyapplied, no new finefeather validation.",
   "reviewed_at": "2026-11-28T18:41:12.824Z",
-  "archived_at": "2026-11-28T18:41:18.441Z"
+  "archived_at": "2026-11-28T18:41:18.441Z",
+  "archive_commit": "f06b00ac4b2ce267f64371e2c19c60a38e5c70cc",
+  "ended_at": "2026-11-28T18:41:40.381Z",
+  "verification_exit_code": 0
 }

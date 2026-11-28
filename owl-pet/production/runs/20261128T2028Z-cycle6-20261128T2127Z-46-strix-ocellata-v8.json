@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T21:42:35.540Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T21:44:55.945Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2028Z-cycle6-20261128T2127Z-46-strix-ocellata-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29Shanghai. #46 Strix ocellata, old Syrnium ocellatum/Bulaca ocellata retained. New0/reuse4; locator correction1. Fresh targeted online search, original Ela PDF actually opened/read two pages and original p1 rendered/viewed. Reuse MOWL-ELA-FACTFILE-2012, Satish Pande chief editor, April2012, Mottled Wood Owl Ela File2:1–6, Ela Foundation Pune, https://www.elafoundation.org/ela/wp-content/uploads/2017/03/FACT-FILE_02_Mottled-wood-owl.pdf . Correction: existing index 'single printed page' inaccurate; downloadable file is2 PDF pages of folded-panel factfile, recommended citation1–6. PDFp1 diagram labels feathered toes, captions top-opening natural hollow/no added nest material; p2 genus/credits. Based6years fieldresearch named onp2; no calibrated feather-boundary key. Native firstGET406, browser-UA retry succeeded and originalp1 actually viewed; screenshot webtool returned textreference only, not relied on for pixels. Do not adopt apparent wing-unit typo or historical distribution as newtaxonomy. MOWL-MIKKOLA-2013-P324-325 Mikkola2013 guide uploaded printed324/PDF326 freshlyread: adult tarsi/toes feathered palereddishbuff, yellow soles/blackishclaws; female-larger presumed; darkbrown iris/coral lids; whitercrown/finebarredmesoptile. MOWL-OWLPAGES-ID-2020 Deane Lewis updated26Oct2020 https://www.owlpages.com/owls/species.php?s=1530 fullDescription/Size/Breeding/Habitat freshlyread; skin colour not evidence alltoesbare, specialistsecondary crosscheck. MOWL-DESHPANDE-WOC-2022 primaryabstract printed1218 historicalverifiedreuse, notfreshfullbody:2nests4young34–36dwalking,wing/tailabout50%; sample notdrawnage/flightday. V7 actualview adult dorsal toe scales mostlynaked; add fineproximal/middlefeathers only, exactextent unknown. Youngfeet unchanged, stagecover unknown. Openfarmland/mango/tamarind/topcavity environment retained. Sexsize/youngage/flight unknown. Separate skin colour and dorsal feather cover checks.",
   "full_prompt": "Precise local edit #46 Mottled Wood Owl v7 to v8. BOTH ADULTS ONLY, keep all other pixels: continue existing pale reddish-buff fine tarsal feathers over the DORSAL UPPER surfaces of their toes to the proximal/middle toe sections. Current toes appear largely naked pink scales; add thin small overlapping toe feathers on tops, keeping each digit separate, distal toe skin brownish-flesh/dirty yellow-brown, exposed blackish curved claws and individual branch grips. No fused boots, no feathers on soles/claw tips. Do not change juvenile feet, half-grown folded wings/shorttail, whiter mesoptile crown, cavity-lip-to-branch stepping pose/twofoot support. Preserve adult dark-brown irises, coral eyelid edges, hornblack bills, plumage and landscape; no female height ratio. Title v8 and existing source-sample34–36days/2nests4young vsillustration AGE UNMEASURED and FLIGHT AGE UNKNOWN remain. Scientific calibration pending.",
   "source_ids": [
@@ -26,5 +30,34 @@
     "MOWL-OWLPAGES-ID-2020",
     "MOWL-DESHPANDE-WOC-2022"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "source_corrections": 1,
+  "errors": [
+    {
+      "step": "Native primaryPDF download",
+      "error": "HTTP406",
+      "recovery": "Mozilla UA retry success;2pages rendered/viewed"
+    }
+  ],
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T21:44:36.260Z",
+      "ended_at": "2026-11-28T21:44:55.923Z",
+      "elapsed_seconds": 19.663,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "image_metadata": {
+    "bytes": 2608692,
+    "sha256": "c219bbfe1be47a2362861e5aa12ae4b960e5e62dc1bd98aa5954cfaf10454fba",
+    "gitblob": "3b1a09178b8271de480cb6dfe39ee26623512cf9",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-9a3035e9-9a25-4aeb-a8b9-8594bd6265a5.png",
+  "imagegen_wait_seconds": 96.655,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

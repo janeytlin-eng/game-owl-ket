@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-28T22:40:00.107Z"
+    },
+    {
+      "stage": "REVIEWED",
+      "at": "2026-11-28T22:40:05.605Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2127Z-cycle5-20261128T2231Z-50-strix-virgata-v7.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "REVIEWED",
   "research": "2026-11-29Shanghai #50 Strixvirgata oldCiccabavirgata/Syrniumvirgatum, Colombian nominateconcept not Mexican/squamulata. Reuse MOWL-MIKKOLA-2013-P332 Mikkola2013 uploadedprinted332/PDF334 actualfreshread: lightmorph whitish/dullyellowunderparts darkbrownstreaks, darkiris/yellowishbill, tarsifeathered/baregrey-yellowtoes/palehornclaws; mesoptiledullyellow/whiteface/pinkbill differsadult. Reuse MOWL-OWLPAGES-ID-2020 existingID collision retained #50 URL1530is#46 notthisspecies: DeaneLewis updated27Oct2020 https://www.owlpages.com/owls/species.php?s=1640 actualDescription64–68/Habitat afterfreshsearch: whitish/palebuff lightmorph ground, darkmorph ochraceous; targetchosenlightmorph only, not claim allgoldinvalid. Priorv6 species/reviewandactualimage read: goldsaturation high; reduceadultground only, not alter streakgeometry. MOWL-GERHARDT-1997-P190-196 historicalreuse Guatemala20adultbiometry notfreshfullbody/currentColombianheightcalibration. New0/reuse3, no newage orflight threshold. Cavitiesnaturalwoodsupportretained, no youngfeatherchangewithoutchronology. Rule candidate lightmorph colourground must remain distinguishable fromdarkmorphwarm palette, qualitative notcolorimetry.",
   "full_prompt": "Precise-object-edit #50 Mottled Owl v6 to v7. BOTH ADULTS ONLY: desaturate currently strongly golden/orange-yellow underpart GROUND COLOUR between the dark vertical streaks to natural off-white/pale dull yellow-buff. Keep every dark-brown vertical streak and breast-side mottling, no bars added, no uniform bleached white. Warm scene light stays but cream underbody no longer gold. Preserve adult face/brow/whiskers/eyes/bill/cere and feathers above, palehorn claws/darktips/bare toes, exact supports and near-equal heights. Central juvenile entire body unchanged, especially pinkbill/whiteface/down and formedshortwing/tailhidden/twofootbellycavityfloor support; do not adultize young. Title v7 and preserve Guatemala sex-size transfer warning; add SCIENTIFIC CALIBRATION PENDING without obscuring footer.",
   "source_ids": [
@@ -42,5 +46,7 @@
   "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-495f1f88-4abf-42d7-9472-8e9f705e3e4a.png",
   "imagegen_wait_seconds": 38.497,
   "editing_wait_seconds": 0,
-  "review_result": "PASS_WITH_LIMITATIONS"
+  "review_result": "PASS_WITH_LIMITATIONS",
+  "review": "Actualv7 adultunderpartground noticeably cream/paledullyellow rather thangold, darkbrownverticalstreaks remain, no ventralbars introduced. Eye/brow/whiskers/cere/bill/white scapularrow preserved; baretoes/palehornclaws and grip preserved. Youngpinkbill/whiteface/down/shortformedwing/cavityfloorfeetbelly supportunchanged. Selectedlightmorph colourground correction PWL, not calibratedcolour or allmorphrule. Guatemala-to-Colombia sexsize boundary remains, unknownyoungageflight/scientificfalse. New0/reuse3; problemwarmgold→sourcepaleground→adultonlydesaturate→actualeffective. Backcheckv6 supersededonlythisscope; not transfer#45blackbars or#49facearcs tothisspecies.",
+  "reviewed_at": "2026-11-28T22:40:05.592Z"
 }

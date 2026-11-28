@@ -1560,3 +1560,7 @@ Actualv7 adultdisc finebrokenbrown marksvisible, blacklid/yellowiris/blackbill/d
 
 ## 20261128T2326Z 55-bubo-lacteus-v8
 Actualv8 adultdistaljoints visiblebare/scalygray-brown horn, proximalfeathersremain, blacktippeddarkclaws/separateddigits/branchgrips intact. Exposedskinwarmlylit notquantitativelygraycalibrated, coverextentunmeasured; localPWL only. Adultcreambill/bluecere/pinkupperlid/darkiris andbodyretained; youngbluegraybill/whitelegs/softfinebarredmesoptile/shortformedwing/bellyfeetsupportednest unchanged. AgeunmeasuredvsBrownstudyreference legible, nojuvenilefootruletransfer. New0/reuse2, originalBrownnotfreshread; partialadultcoveragefact vsrenderedextentdesign separate. v7 preserved; #54nearlyfulltoeplumage notgeneralizedto#55. Sciencefalse.
+
+
+## 20261128T2326Z 56-bubo-virginianus-v6
+实际查看v6：胸腹小环状毛线纹减少，改为长羽丝/波浪状羽簇，但依然过度条理、像蕨叶/长毛，未达到原始照片弥散柔绒；仍需修正，不标科学通过。两成人黄眼/灰喙/耳簇/喉白与足羽、双足抓枝保留；幼鸟形成的闭合横斑翼、短尾、黄眼、两足支撑与静止姿态保留，未凭空画新生翼/飞行。低对比腹横斑未明显实现，头及肩仍有环绒。问题—证据—修改—复查：IOC第14页显示羽丝弥散，限制胸腹局部编辑改善环纹但产生过长规律羽簇，提示纯负面去卷不保证真实结构；以后需比较短散羽片与明确局部遮罩，当前未验证。#44同类问题本轮已实际回查并失败归档，不重复计成功。性别/精确年龄/飞行/亚种及绝对体型仍未知；已归档概念修订，科学待修正。

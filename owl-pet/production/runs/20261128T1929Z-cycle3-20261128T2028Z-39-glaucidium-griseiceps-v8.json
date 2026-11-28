@@ -13,16 +13,41 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T20:30:43.097Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T20:32:06.561Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1929Z-cycle3-20261128T2028Z-39-glaucidium-griseiceps-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-28UTC/29Shanghai; #39 Glaucidium griseiceps v7→v8, new0/reuse2. CAPO-MIKKOLA-2013: Heimo Mikkola2013,Owls of the World,uploaded user-upload:Heimo-Mikkola-2013,printed387/PDF389 actually reread: adult brownish-grey crown/nape with minute whitish forecrown spots, sometimes extending backward; plain rich brown mantle/back, yellow iris/yellowish-horn slightly green bill, feathered tarsi to pale yellowish toe bases/dark-tipped horn claws. Female slightly larger/+5g is not fixed standing scale. Humid lowland forest. Mesoptile nearly plain grey crown not a timed match to wet juvenile.\nCAPO-MORENO-RODRIGUEZ-2008-REREAD: Miguel Moreno-Palacios & Elkin Rodriguez-Ortíz2008,Nuevo registro del Mochuelo Cabecigris... Ornitología Colombiana6:92–95, https://revistas.ornitologiacolombiana.com/index.php/roc/article/download/166/147/317 . Targeted external search and original publisherPDF body92–94/Fig1caption read: juvenile on wet ground after storm16March2006,ElPaujil650m, adult on7mbranch; fall only probable, not observed. Fig1 mottled head/unmarked back; exact age, iris, flight unknown. Paper uses Colombian rarum within historical minutissimum complex; guide monotypic conflicts with historical subspecies, do not change current251 scope. No new photo pixel measurements claimed.\nActual v7 adults large bright crown spots and warm crown obscure grey head contrast. Design inference: make adult head ground moderately grey-brown and reduce adult forecrown spots to minute flecks, retain source-allowed hindcrown variation/false eyes. No universal numeric spot size. Entire wet juvenile kept intact, dark iris unverified, ground support plausible not proven fall; no nest or neonate invention. Scientific false/PWL only after view. References preserve prior tarsal correction; prior33–38 feathered toe/base boundaries checked conceptually, not all images revalidated.",
   "full_prompt": "Use case precise-object-edit. Edit #39 v7 same1536x1024 warm parchment painterly pet board. BOTH ADULT crown/head ground should be slightly greyer brown than warm rich-brown mantle. Reduce currently large bright white crown spots to MINUTE sparse off-white forecrown flecks, some continuing subtly toward nape, no bold pearl dots, no long shaft stripes. Preserve white eyebrows/nape false eyes and all adult faces' yellow eyes/slim horn-yellow bills, plain rich-brown mantles, spotted wing coverts/scapulars, tailbands and tarsi feathered to toe bases with bare pale-yellow toes/darkclaws and secure branch grips. ENTIRE wet-ground juvenile at right remains unchanged: mottled wet head, unmarked brown back, waterdroplets, clumped folded wings/hidden tail, uncertain dark iris, feet/body resting on wet litter/root. Do not substitute generic plain mesoptile or infer exact age/fall/flight. Keep rainforest and all labels/footer. Title '39 · CENTRAL AMERICAN PYGMY-OWL v8 · Glaucidium griseiceps'. No other changes.",
   "source_ids": [
     "CAPO-MIKKOLA-2013",
     "CAPO-MORENO-RODRIGUEZ-2008-REREAD"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T20:31:49.710Z",
+      "ended_at": "2026-11-28T20:32:06.535Z",
+      "elapsed_seconds": 16.825,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "image_metadata": {
+    "bytes": 2466120,
+    "sha256": "431b3b4a5f6a187611a472a5eb72ce9b7f53dbe4ace2d110cc853d629dfecd55",
+    "gitblob": "05a56861e3af8a3bf0d89a57aa8618ef2cc784bb",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-826d1cd0-539a-4b37-a71b-de054b1b866a.png",
+  "imagegen_wait_seconds": 49.741,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

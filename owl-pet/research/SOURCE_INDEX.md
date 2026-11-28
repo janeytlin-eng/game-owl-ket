@@ -9871,3 +9871,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261128T2326Z 56-bubo-virginianus-v6
 访问2026-11-28 UTC。复用2来源（新增0）：GHO-IOC-AGECHART-2017，International Owl Center《Great Horned Owl Age Chart》，未注明出版年，2013/2014/2017为样本年，https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf 。本轮定向网络检索并读取原始PDF第1、14页及实际照片：指名亚种3窝圈养、理想食物，血检性别；第14页38/42/44日三鸟与48日个体，后者翼羽长而身体仍有弥散柔绒，非全身卷曲毛线。样本不能给野外图鸟定龄/定性别/证明飞行。WHSO-MIKKOLA-2013《Owls of the World》Heimo Mikkola 2013，用户上传PDF本轮实读印刷262–263/PDF264–265：雌平均较重，羽色相同，个体/地理差异强；幼鸟浅褐至暗黄绒羽、背蓬松、腹部模糊横斑；足羽密。旧名Strix virginiana 对应 Bubo virgininianus（规范Bubo virginianus；保留仓库编号56），#14同种不重复计数。设计推断：只将年轻鸟胸腹卷曲纤维换成软而不卷的细羽丝/低对比断横斑，保留形成翼羽与静止双足支撑，不宣称精确日龄/首飞。场景为开阔林缘旧枝巢概念，非原始照片复刻。前3轮发现全区重绘会改变姿态，故本次限制胸腹，验证范围仅该部位。
 [Research/prompt](species/56-bubo-virginianus-v6.md) · [Review](reviews/56-bubo-virginianus-v6-review.md)
+
+
+## 20261128T2326Z 57-bubo-nipalensis-v9
+访问2026-11-28 UTC。新增0复用2：SBEO-SRINIVASAN-2013-P106-107，Sathyanarayana Srinivasan 2013（7月26日），Spot-bellied Eagle Owl Bubo nipalensis in northern Eastern Ghats, Andhra Pradesh, India，Indian BIRDS8(4):106–107，https://indianbirds.in/pdfs/IB8.4_Srinivasan_BuboNipalensis.pdf 。本轮主动定向网络检索，读取原论文两页文字及直接渲染p107图114/115/116照片：图114救护幼鸟有薄V胸纹、短耳簇、浅黄喙/乳黄腿和明显形成的重横斑翼尾；作者推断尚未飞行并非能力实测。救护笼境不能作野巢证据，年龄/性别未知，原自然树叉支撑为设计推断。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷289/PDF291：无已知雌雄体型/羽色差异；成年无暗面盘边缘、长近水平耳羽、深棕眼、蜡黄喙；脚羽到趾基，暗黄灰趾、角质色爪有深色尖。v8成人爪全灰黑，故仅成人爪近端改角质褐、保留黑尖；不把成年趾覆羽套给幼鸟。幼鸟现有淡面盘/薄V纹/形成翼/小耳簇维持；眼色图鉴蓝黑与现图暖棕及照片光照存在不确定，保持科学待校对。Bubo nipalensis/现分类Ketupa nipalensis对应同种，保留#57不改251。
+[Research/prompt](species/57-bubo-nipalensis-v9.md) · [Review](reviews/57-bubo-nipalensis-v9-review.md)

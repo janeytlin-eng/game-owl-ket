@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T23:39:42.721Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T23:41:02.706Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2231Z-cycle6-20261128T2326Z-56-bubo-virginianus-v6.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-28 UTC。复用2来源（新增0）：GHO-IOC-AGECHART-2017，International Owl Center《Great Horned Owl Age Chart》，未注明出版年，2013/2014/2017为样本年，https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf 。本轮定向网络检索并读取原始PDF第1、14页及实际照片：指名亚种3窝圈养、理想食物，血检性别；第14页38/42/44日三鸟与48日个体，后者翼羽长而身体仍有弥散柔绒，非全身卷曲毛线。样本不能给野外图鸟定龄/定性别/证明飞行。WHSO-MIKKOLA-2013《Owls of the World》Heimo Mikkola 2013，用户上传PDF本轮实读印刷262–263/PDF264–265：雌平均较重，羽色相同，个体/地理差异强；幼鸟浅褐至暗黄绒羽、背蓬松、腹部模糊横斑；足羽密。旧名Strix virginiana 对应 Bubo virgininianus（规范Bubo virginianus；保留仓库编号56），#14同种不重复计数。设计推断：只将年轻鸟胸腹卷曲纤维换成软而不卷的细羽丝/低对比断横斑，保留形成翼羽与静止双足支撑，不宣称精确日龄/首飞。场景为开阔林缘旧枝巢概念，非原始照片复刻。前3轮发现全区重绘会改变姿态，故本次限制胸腹，验证范围仅该部位。",
   "full_prompt": "Edit this existing scientific-pet concept sheet, preserve composition, confirmed painterly-realistic cute style, all adults, feet grips, habitat and labels except version v5 to v6. Only revise the RIGHT older juvenile's breast/belly down texture: remove rope curls, knitted loops and tiny circular wool ringlets; use soft straight tapered individual feather wisps with faint irregular low contrast horizontal buff/brown juvenile mesoptile markings. Reference second image, actual International Owl Center age-chart p14, for feather texture and coexistence of residual body down with developed flight feathers; do NOT copy humans/captive background/poses. Preserve the juvenile's folded developed barred wing, short tail, head size, yellow iris, small tufts and same supported upright relaxed pose, two feet wrapped on sloping branch. It is older juvenile of unknown exact age, not neonatal. Do not reduce developed wing feathers, do not give adult breast bars, do not invent flight ability. Text footer remains science pending and flight unverified. Adults' sex is inferred; no forced size correction.",
   "source_ids": [
     "GHO-IOC-AGECHART-2017",
     "WHSO-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 3009629,
+    "sha256": "7d787b202b3379511e8078363d01f257c14c38c06a512cf2b8137c3d7c9e51ee",
+    "gitblob": "328596242fa78ccf473af224583e0de80612ffff",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-0a7e4bc5-2c6b-4f50-ae16-c9522f1838a2.png",
+  "imagegen_wait_seconds": 36.335,
+  "editing_wait_seconds": 0,
+  "review_result": "NEEDS_REVISION"
 }

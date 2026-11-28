@@ -21,11 +21,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T19:34:11.318Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T19:35:41.339Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle3-20261128T1929Z-33-taenioptynx-brodiei-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "Reuse COOW-LIN-ETAL-2014 Wen-LoungLin,Si-MinLin,Hui-YunTseng2014 Ardea102:95–99 DOI10.5253/078.102.0115. Targetedsearch found authorlabmirror https://arachsociety.tw/systevo/lib/publications_lib_pdf/glaucidium_et_al_2014.pdf but actualdirectGET503/webTimeout; no freshFig3pixelclaim. RecoveredauthoruploadedoriginalResults printed97/98text via https://www.researchgate.net/publication/264422734_Colour_Morphs_in_the_Collared_Pygmy_Owl_Glaucidium_brodiei_are_Age-Related_not_a_Polymorphism actualread2026-11-29: Taiwantrackedindividual56daysposthatchfullygrown/reduceddorsalheadpattern, latercolourstages; caption3Avsbody3B discrepancy retained. No day/flightknownforart, no genericwingdeletion or Sunda #230 transfer. Reuse COOW-MIKKOLA-2013 actualprinted370/PDF372: adultgreenish-tobluishcere distinctgreenishyellowbill/darkerbase, featheredlegs/toes/hornclaws, broadoldGlaucidiumbrodieiscope includesTaiwan/Sundathus colourchronologyprimarypreferred. Actualv7adultcereblendsyellowolivewithbill; editonlyadultcere mutedbluegreen, retainbillgreenishyellow. CurrentTaenioptynxbrodiei vsoldGlaucidiumbrodiei/Noctuabrodiei, Taiwanboundcontext; nofixedsexheight despitemassdirection. New0/reused2, youngwhole/formedwings/grips/labelstudydayspreserved; exacthue/youngiris/feathermap/nestboxgeometryunknown. Failedmirroraccessnotnewsourceoroveralltoolblock.",
   "full_prompt": "Precise localized edit #33 Taenioptynx brodiei v7. ONLY both ADULTS' small nostril-bearing cere at base of bill: muted greenish to bluish-green/gray-green skin, distinct from remaining greenish-yellow horn bill. Keep nostrils/beak outline and distalbill greenishyellow/darkerbase, no wholebluebill. Preserve ENTIRE youngbird including reducedcrown/backmarking/fullygrownformedfoldedwings/tail/eyes/feet/studyreference56days label; do not shortenwings orchangeage. Both adultgreyplumage/neckcollar/falseeyes/size/fourgrips, mossyfork/forest/nestbox and all labels/footer unchanged. Title v8. Exactly3birds same1536x1024 naturalhistory style; no sexcolourmorph or genericSundatransfer.",
   "source_ids": [
@@ -38,6 +42,12 @@
       "started_at": "2026-11-28T19:33:44.958Z",
       "ended_at": "2026-11-28T19:34:06.609Z",
       "elapsed_seconds": 21.651,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    },
+    {
+      "started_at": "2026-11-28T19:35:19.605Z",
+      "ended_at": "2026-11-28T19:35:41.318Z",
+      "elapsed_seconds": 21.713,
       "scope": "base64 preparation+blob transfer+hash validation"
     }
   ],
@@ -54,5 +64,18 @@
     },
     "review": "Fullview greenblueadultcere expanded into broad bulging mask unlike small originalbillbase; reduce area/swelling."
   },
-  "second_edit_prompt": "Only adult cere shape/extent correction. Reduce both ADULTS' green-blue nostril skin to a SMALL subtle flush patch at upper billbase, partially concealed by surrounding facial bristles. Remove the broad rounded swollen green mask. Keep two natural nostril openings only, preserve original slim hooked greenish-yellow bill outline and all face feathering/eyes. No bulbous nose, no hard plastic patch. All3birds elsewhere, juvenile, branch/forest, titlev8/allfooter and labels unchanged. Same naturalhistory painterlystyle."
+  "second_edit_prompt": "Only adult cere shape/extent correction. Reduce both ADULTS' green-blue nostril skin to a SMALL subtle flush patch at upper billbase, partially concealed by surrounding facial bristles. Remove the broad rounded swollen green mask. Keep two natural nostril openings only, preserve original slim hooked greenish-yellow bill outline and all face feathering/eyes. No bulbous nose, no hard plastic patch. All3birds elsewhere, juvenile, branch/forest, titlev8/allfooter and labels unchanged. Same naturalhistory painterlystyle.",
+  "image_metadata": {
+    "bytes": 2768251,
+    "sha256": "4e55b59dac698f91e41b3567f596af8678263fab6fec60551b047898c4bf5bd0",
+    "gitblob": "1059773ee45522d4d845be73f14826528329ccad",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-7ee1a6f3-3b82-46b5-af16-be33b095e1f4.png",
+  "imagegen_wait_seconds": 33.872,
+  "editing_wait_seconds": 38.246,
+  "review_result": "PASS_WITH_LIMITATIONS small adult cere hue and shape recovery; scientific pending"
 }

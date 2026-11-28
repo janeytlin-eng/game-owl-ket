@@ -1,0 +1,3 @@
+# Actual review
+Actualv7 adultdisc finebrokenbrown marksvisible, blacklid/yellowiris/blackbill/darkruff intact, no pinklid. Whitechin/plainlowerbelly/upperchestflankbars/scapularpatches/tufts preserved; bothadultfeatheredtoes/darkclawrockgrips and youngformedwing/body-rocktwofeet support retained. Youngageflight/wingprecision stillunknown, no stageclaimorsexheightcalibration. LocalPWL only finefacemark visibility not measuredspeciesfidelity. New0/reuse2. Separate facialfeatherbars/barelid/iris constraints appliedonce visuallyeffective; do notpropagate toallage/species. Historicalv6retained/sciencefalse.
+{"bytes":2662156,"sha256":"389163edc0d3f67eeb40835d9ece8d1e5222748ace2007e02f33541097b051de","gitblob":"8a6d0f7b68b2ca30df4747a8e37d7fc48c7a3a3e","size":[1536,1024]}

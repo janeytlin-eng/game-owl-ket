@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T19:43:40.456Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T19:43:52.003Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle5-20261128T1929Z-35-glaucidium-jardinii-v8.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "2026-11-28 UTC/29 Shanghai; revision #35 Glaucidium jardinii v7→v8. New0,reuse3,correction0. Current name retained; older broad jardinii included now-separated costaricanum; do not transfer Costa Rican juvenile/range.\nYPOW-KONIG-1991 — Claus König,1991,Zur Taxonomie und Ökologie der Sperlingskäuze (Glaucidium) der Neotropis,Ökologie der Vögel13:15–76, https://www.zobodat.at/pdf/Oekologie-Voegel_13_0015-0076.pdf . Fresh targeted external search; web reader403, direct original PDF download succeeded and printed24/PDF10 read. Primary morphological synthesis: brown morph white ventrum, irregular flank spots/indistinct longitudinal streaking, unspotted juvenile crown, tail webspots do not touch shafts. No exact juvenile age/eye-color/flight chronology.\nANPO-MIKKOLA-2013 — Heimo Mikkola,2013,Owls of the World,user-uploaded libfile_fde3_f-916e2244186c81918fe5a0716884b8c9_7a934266b8748191824cde4d0af03f29,printed395/PDF397 actually reread. Central belly plain whitish, flank mottling/indistinct streaks; bill/cere yellowish-horn, yellow eyes, bristled yellow toes/dark horn claws; female average mass >10g heavier is not a fixed height ratio. Mesoptile unspotted crown/weaker marks. Humid mountain/cloudforest. Secondary synthesis.\nANPO-BANREP-CERVANTES-2016 — Daniel Uribe Restrepo/Banco de la República,2016,Glaucidium jardinii, https://www.cervantesvirtual.com/obra/glaucidium-jardinii-852836/ ,GeneralNote/juvenile footnote actually reopened/read. Juvenile means late nest life, not timed age. Older broad regional metadata includes Costa Rica and Bolivia, not adopted as current range. Four visible tail bands not forced against primary five webspot rows.\nActual v7: prior female abdominal correction is intact, but exposed left adult flank retains very sharp long black streaks. Design inference: soften left flank to irregular dark-brown mottling and faint interrupted streaks, retain plain light ventrum where visible; no wholesale body change or generalize this species to bolivianum with stronger flanks. Existing juvenile muted iris/exact age/flight not verified; retained as provisional, add explicit footer. Natural two-foot rim grip is design inference not a photographed nest fact. No species-specific nest architecture claim; lining absent. Three roles illustrative, no sex-linked plumage. Scientific calibration pending.",
   "full_prompt": "Localized edit #35 Andean Pygmy Owl v7, same1536x1024 warm gouache natural-history board. Change ONLY exposed underpart/flank pattern of LEFT adult male: replace the very sharp long dark-black streaks on its visible white lower flank with softer irregular dark-brown mottling and faint, interrupted longitudinal streaks. Retain off-white visible center belly, narrow throat band and the dark mottled upper-breast side; do not blank all plumage. Preserve left adult pose/wing/head/nape false eyes/yellow iris/bill/toe grip/tail webspots, entire right female including already-correct plain white central belly and mild flank mottling, and ENTIRE middle late-nest juvenile including unspotted crown/current muted iris/formed folded wings/two feet gripping cavity rim. No new chick stage or flight claim. Keep cloudforest/cavity/lichen/support branches and role labels. Title v8. Footer: CONCEPT — SCIENTIFIC CALIBRATION PENDING · JUVENILE AGE AND IRIS UNVERIFIED. Adult proportions unchanged; no sex-linked pattern or fixed height rule.",
   "source_ids": [
@@ -61,5 +65,8 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "Actual image visually viewed. Left exposed flank's black parallel streaks softened into brown irregular mottling/interrupted marks; white underlying abdomen retained. Right female's prior plain central belly/mild flank preserved. Both yellow adult irises, horn-yellow bills, bristled toes/dark claws, nape eyes and separated pale tail webspots retained. Juvenile plain crown/muted iris/formed folded wings/two-foot rim support remain; exact age/iris/flight and depicted nest geometry not verified, footer now explicit. No sex-linked pattern inference. Local pattern edit PASS_WITH_LIMITATIONS, scientific false. Problem→primary printed24 plus guide395→left-only edit→actual comparison improved. Lesson: previous unilateral female fix left corresponding male issue; check both adults independently rather than assume role differences. Applied #35 only; #36 primary diagnosis explicitly stronger flank streaking, so do not propagate blanket flank-softening. Fresh externalPDF web403 recovered with direct download. Reused3,new0,corrected0.",
   "reviewed_at": "2026-11-28T19:43:35.580Z",
-  "archived_at": "2026-11-28T19:43:40.440Z"
+  "archived_at": "2026-11-28T19:43:40.440Z",
+  "archive_commit": "c1f179a549dfa44c41cfc09451055b246fa91eee",
+  "ended_at": "2026-11-28T19:43:51.985Z",
+  "verification_exit_code": 0
 }

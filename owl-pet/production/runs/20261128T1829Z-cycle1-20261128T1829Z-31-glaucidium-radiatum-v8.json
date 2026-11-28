@@ -21,11 +21,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T18:45:00.594Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T18:46:24.952Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle1-20261128T1829Z-31-glaucidium-radiatum-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "Reuse JUOW-OISEAUXNET-LEBOFF-2026 Anne&GabrielLeboff, JungleOwlet gale387974, Jan2026/PilibhitUttarPradeshIndia, https://www.oiseaux.net/en/photos/gabriel.leboff/jungle.owlet.7.html?ctx=espece actualmetadataAND1024x682photo pixelsread2026-11-29 aftertwoengine-targetedsearch; https://www.oiseaux.net/photos/gabriel.leboff/images/chevechette.de.jungle.gale.7g.jpg . Existingindexalreadyphotoaccess2026-11-08, renewalnotnewsource. Shows fullyfeathered yelloweyed immaturetaggedbird bodypartlyaway/headback, closedwings/tail/branchsupport; no knownage, flight, juvenileeyeonset or sex. Supports analogousquietbodyorientation notspecificmotionsequence. ReuseJUOW-MIKKOLA-2013 actualprinted403/PDF405: fluffiermesoptile/lessdistinctlowerbars, adultcerebluish preserved, nosexsizedata. ReuseJUOW-OWLPAGES-2110 DeaneLewis2020 https://www.owlpages.com/owls/species.php?s=2110 actualDescription/Breeding read: cavitywoodpeckerbarbet/forestcontext, barepartdescriptionsadultonly, sharesbookreferencesnotindependentprimaryyoung. CurrentGlaucidiumradiatum oldTaenioglauxradiata/Strixradiata. New0/reused3, primaryMehta2013–17nestrecordhistoricalnotfreshlyreadthiscycle. Designvariant youngbodythreequarteraway/headtowardviewer, preserveformedfeathers/twogrips; notnewborn/noairborne. Unknownexactstage/feathermap/iris/sexratio/cavitygeometry; sciencefalse. Photoauthorcopyrightnooriginalphotoarchived/reproduced, links/smallfacts only.",
   "full_prompt": "Edit target Image1 #31 Glaucidium radiatum v7. Research reference Image2 is a single immature-tagged wildbird for GENERAL supported resting orientation/formedfeathers only, do not copy its watermark/background/composition or exactindividual. Change ONLY central younger bird into a modest three-quarter body turned away, head turned naturally back toward viewer, closed folded wings with formedflightfeathers and shortbarredtail, BOTH feet securely gripping SAME mossy fork. Keep age-unknown older-immature stage; no flight/newborn. Retain warmbrown lighter youngpalette, lessdistinctunderpartsbarred wherevisible, yelloweyes/yellowgreenbill. Preserve BOTH ENTIRE ADULTS including blue-gray cere/greenbill/whitecentralbelly/barredflanks/scale/feet, cavity/forest/allfooter. Title v8, central label AGE-UNKNOWN OLDER IMMATURE; small bottomline 'Exact age, iris chronology and flight ability unverified'. Exactly3birds same1536x1024 warm naturalhistory style; no printedresearchinstructions.",
   "source_ids": [
@@ -39,6 +43,12 @@
       "started_at": "2026-11-28T18:44:33.948Z",
       "ended_at": "2026-11-28T18:44:55.603Z",
       "elapsed_seconds": 21.655,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    },
+    {
+      "started_at": "2026-11-28T18:46:04.915Z",
+      "ended_at": "2026-11-28T18:46:24.920Z",
+      "elapsed_seconds": 20.005,
       "scope": "base64 preparation+blob transfer+hash validation"
     }
   ],
@@ -55,5 +65,18 @@
     },
     "review": "Youngturnedbody/headbackwithformedwings,tailsupportvisible; onefootclearotheroccluded, nofloat. Titlewrongv7 and scientificpendingfooter omitted; secondtextedit required."
   },
-  "second_edit_prompt": "Text localization ONLY: top title change '31 JUNGLE OWLET v7' to '31 JUNGLE OWLET v8'. Add slim readable bottom band with two lines: 'CONCEPT — SCIENTIFIC CALIBRATION PENDING' and 'Exact age, iris chronology and flight ability unverified'. Keep central label AGE-UNKNOWN OLDER IMMATURE, scientificname, adultlabels, all3birds/youngturnedpose/feathers/feet/branch/forest exactly as currentimage. Do not replace uncertaintylinewithconfidenceclaim. No other changes."
+  "second_edit_prompt": "Text localization ONLY: top title change '31 JUNGLE OWLET v7' to '31 JUNGLE OWLET v8'. Add slim readable bottom band with two lines: 'CONCEPT — SCIENTIFIC CALIBRATION PENDING' and 'Exact age, iris chronology and flight ability unverified'. Keep central label AGE-UNKNOWN OLDER IMMATURE, scientificname, adultlabels, all3birds/youngturnedpose/feathers/feet/branch/forest exactly as currentimage. Do not replace uncertaintylinewithconfidenceclaim. No other changes.",
+  "image_metadata": {
+    "bytes": 2754944,
+    "sha256": "fd1647cc3e1856bed59153ab363acf0fe145b7a2ad2e67f38d5abbd4c2109bf0",
+    "gitblob": "dc54fcc3f197053e9e92b0a1e6c2c673f60c031e",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-7d827c11-7861-4d11-9c81-74d5f1802621.png",
+  "imagegen_wait_seconds": 40.496,
+  "editing_wait_seconds": 34.621,
+  "review_result": "PASS_WITH_LIMITATIONS supported body-turn design and corrected labels; science pending"
 }

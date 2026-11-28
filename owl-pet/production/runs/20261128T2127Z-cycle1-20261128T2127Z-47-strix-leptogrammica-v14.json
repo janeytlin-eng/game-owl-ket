@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T21:48:44.919Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T21:49:03.650Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2127Z-cycle1-20261128T2127Z-47-strix-leptogrammica-v14.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "2026-11-29Shanghai. #47 Strix leptogrammica, old Syrnium leptogrammicum/indranee/Ciccaba leptogrammica mappings retained, regional exactmatch unresolved. New1/reused2. BROW-MIKKOLA-2013-P326-327 Mikkola2013 uploadedguide printed326/PDF328 freshlyread: darkbrown adult eyes/greenishhornbill/bluegreycere, thin dark adult underbars, basal toe feathers/distal2phalangesbare; female massdifference not standingheightfactor. V13 actualview irisrings ambergold; bounded adultiris darkchocolate correction only, no another toe retry. BROW-BSS-IDENTIFICATION-2026 Bird Society Singapore undated https://singaporebirds.com/species/brown-wood-owl actualIdentification/Habitat read after targeted external search: buffy young broadly, not individual age nor SriLankan photo proof.\nNEW stableID BROW-KFBG-BREED-2026: Kadoorie Farm and Botanic Garden, Brown Wood Owls Successfully Breed Again at KFBG, published29May2026 (actual page date), https://www.kfbg.org/en/KFBG-blog/post/Brown-Wood-Owls-Successfully-Breed-Again-at-KFBG, accessed29Nov2026Shanghai, institutional original field observation/photos. Actual body Unexpected Discovery/Profile and image captions read, linked originals /upload/Images/kcc/owl/Chick_2026-04-10.jpg and Adult_2026-04-28_2.jpg actually downloaded/viewed; no photos copied into repo. Applies HK S.l.ticehursti, two white downy chicks in birdnestfern on camphortree; estimated ~3weeks at discovery, observer day14 != bird age. Later branch movement does not fix firstflight day. Adult photo dark eyes corroborates categorical dark adulteyes, not measured colour transfer. Youngstage/nest differ from SriLankan jackfruitcavity, so do NOT repaint currentyoung/nest from HK. Photographer not individually named; institution credited. High primary regional confidence, limited transfer/estimatedage; departingbirds inferred not tracked. Supports rejecting uniform cavity/hatchday templates and later regional young design. KFBG2011PDF freshopen timeout, not newly read thisrun. Facts vs design: iriscontrast qualitative stylecorrection not colorimetry; youngage/flight/region/toeextent stillunverified. Actual priorv13/species/review read; no overwrite.",
   "full_prompt": "Edit only BOTH ADULT IRIS COLORS in the provided #47 Brown Wood Owl v13 plate. Existing visible amber/gold iris rings are too bright. Repaint iris tissue a very dark chocolate-brown, almost black in shadow, while preserving separate pure black round pupils, tiny natural catchlights, eye size and eyelids. Do not paint facial feather zones black; only iris rings. Keep juvenile irises, all feathering, blue-grey ceres/greenish-horn bills, toes/supports, adult scale, cavity and warm style unchanged. Title becomes v14. Keep age/regional-transfer/toe-extent unverified footer and scientific calibration pending. No new age or sex-ratio assertion. Dark-brown adult irises remain neutral even in warm lighting.",
   "source_ids": [
@@ -69,5 +73,8 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "Actual v14 view: adult visible iris rings now deep darkbrown/nearblack in shadow rather than ambergold, black pupils and smallcatchlights remain; local adult iris-tone correction PASS_WITH_LIMITATIONS, not spectral proof. Juvenile face/iris left untouched because age/region unverified; no transferHK whitechick/nestfern into existing SriLankan cavity scene. Greenishhornbills/bluegreycere, upperbarredwings/throatband, toe-base feathers/distalbarejoint/claws and naturalperches/cavityfloor support retained. Male/female sizes on differingperches not measured ratio; all age/regionaltransfer/toeextent warnings remain. New institutional fieldsource BROW-KFBG-BREED-2026 actualbody/photos provides specific ticehursti estimatedage/fern-nest evidence; published29May2026, not guessed2025. Existingv13 iris tonewasoverwarm vs guide darkbrown; scopediris edit effectiveonce without editing face feather mask. General lesson warm scene can leave diagnostic irisneutral; do not extendcolourruleto#41yellowiris or youngunknown. Priorv13 issue supersededlocally only. Source new1/reused2, rawphotoscopyright retained atoriginalURLs, nofullarticlecopied. Scientificfalse, juvenile/hatch/flight/populations not fullycalibrated.",
   "reviewed_at": "2026-11-28T21:48:40.821Z",
-  "archived_at": "2026-11-28T21:48:44.901Z"
+  "archived_at": "2026-11-28T21:48:44.901Z",
+  "archive_commit": "b60b4be20d2eb9d5f37bf4f1a08f90daafef952e",
+  "ended_at": "2026-11-28T21:49:03.627Z",
+  "verification_exit_code": 0
 }

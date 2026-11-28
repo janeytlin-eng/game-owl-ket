@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T23:45:02.407Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T23:46:17.946Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2326Z-cycle2-20261128T2326Z-58-ketupa-coromanda-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-28 UTC。新增0复用2：DEO-REDDY-RAMACHANDRAN-2023-P44-47，Sriram Reddy & Gopalakrishna Ramachandran，2023-08-14，Breeding of the Dusky Eagle Owl Ketupa coromanda in Telangana, and its status in southern India，Indian BIRDS19(2):44–47，https://indianbirds.in/pdfs/IB_19_2_Reddy_Ramachandran_DuskyEagleOwl.pdf 。本轮定向网络检索并原PDF44–45实读、照片73实际渲染查看：2021-03-13幼鸟邻树枝活动，8–10周仅外观行为估计；干枝大巢Dalbergia约20m、建造者未知、附近水体林地稻田。一次交配确认的雌鸟略大不是普遍定量高度比。照片日光暖、部分遮挡，仅支持该阶段概貌/支撑，不提供定量颜色校准。WHSO-MIKKOLA-2013，Heimo Mikkola2013用户上传图鉴，本轮实读印刷292/PDF294：幼鸟红褐、长绒尖粉状感，头颈脏灰；成年亮黄眼、蓝灰蜡膜、蓝角质喙浅黄角色尖、羽跗到蓝灰趾基/黑褐爪。当前v8幼鸟头颈几乎同体暖橙，设计局部头颈改柔和灰褐/污灰，保留暖红褐身体、已形成翼羽/短耳簇/落脚支撑；不将图鉴新生纯白绒套给该阶段。Bubo coromandus旧名对应本仓Ketupa coromanda，论文44脚注解释属阴性词尾；不计新种、不更改251。限制：照片无色标、日龄/性别/飞行未知；当前全身卷绒问题仍在待修，不因仅头色改善算科学完成。",
   "full_prompt": "Edit the existing #58 Dusky Eagle-Owl Ketupa coromanda v8 concept sheet, retaining its warm painterly-realistic style, all layout and every adult detail. Only change the CENTER juvenile's HEAD and upper NECK feather coloration: make it subdued dirty grey / greyish-brown, noticeably less orange than the reddish-brown body, with soft mealy pale tips. Keep yellow eyes, blue-grey bill, small tufts and existing face markings, feather structure, body pose, formed barred folded wing, existing two feet support and branch-moving posture. Do not turn the whole bird grey, do not paint neonatal white, do not change wings or create flight. Guide Mikkola2013 p292 describes reddish-brown mealy fledgling with dirty-grey head/neck; original Reddy2023 p45 photo73 is only qualitative stage reference, not colour-calibrated. Preserve existing measured-age disclaimer and footer. Add subtle v9 to top title. Do not imply scientific clearance or exact age. Adults retain bluish bill with pale horn tips, yellow eyes, feathered tarsi and grey toes.",
   "source_ids": [
     "DEO-REDDY-RAMACHANDRAN-2023-P44-47",
     "WHSO-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2763141,
+    "sha256": "90dd96c72d4c49a0bd7d12ea2344f968aff369988b18f505274a66a85f0a6ac1",
+    "gitblob": "8eeaa5a36fe882eeecc26e33862d5f8e4f2e734f",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-dac645b3-fb39-4ac2-83a0-7b062acd149e.png",
+  "imagegen_wait_seconds": 35.017,
+  "editing_wait_seconds": 0,
+  "review_result": "NEEDS_REVISION"
 }

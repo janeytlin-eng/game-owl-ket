@@ -59053,7 +59053,7 @@
     "2026-11-06T06:49:00+08:00: cycle4 #87 Bubo ascalaphus v5 VERIFIED after one evidence-led edit; manifests 709/708/699; unique176/251; science false; batch4/6 next5; lease released.",
     "2026-11-07T01:44:35+08:00: cycle 1 revised and verified #138 Otus mentawi v4 after two juvenile wing-tail edits; archive commit 4b15e2924d3bbc7a6e7adf148ee7fcecd2ed6221, verification commit 928734acfc4c105e942605761b75e6b84213e5da; unique species remains 176/251; batch advances to 1/6, next_cycle 2; science false; lease released."
   ],
-  "updated_at": "2026-11-28T20:55:20.081Z",
+  "updated_at": "2026-11-28T21:54:49.633Z",
   "recovery_notes": [
     "2026-10-24 21:56 +0800: batch cycle 1 revised and verified #98 Strix chacoensis v4; yellowish bill/cere and feathering over tarsi plus basal half of toes were applied, with an older fluffy juvenile kept age-uncertain. Historical v3 was restored after collision detection. Archive commit 336aaf1970f09c84e9c9b18147a93809f0213765, new v4 Git blob ed6b0b56834b11908dbef0e32420634fae3c43cf; unique species remains 157/251.",
     "2026-10-25 02:45 +0800: batch cycle 5 revised and verified #128 Megascops marshalli v7; broad pale forehead arc removed through evidence-bounded full rebuild while dark irises, adult identity, age-unknown older immature and natural support were retained. Archive commit 504f92d317afc040f5a12172e75638abe65b7712, Git blob a3317737c2a42efe57af302fad2ebd224f3839c4. Unique species remains 157/251; batch advances to 5/6, next_cycle 6.",
@@ -59085,7 +59085,7 @@
     }
   ],
   "active_lease": null,
-  "last_updated_at": "2026-11-28T20:53:41.207Z",
+  "last_updated_at": "2026-11-28T21:54:49.633Z",
   "audit_notes": [
     "2026-10-26 21:02 +0800: batch cycle 4 revised and verified #52 Strix hylophila v2 after one juvenile-wing edit. The first 3,103,170-byte binary transfer was detected truncated and superseded before credit by complete 722,261-byte blob 3cbc698bd929dd05fb41b73aed038f0445d334d0 in correction commit e1af257bff72a89176c4990b77e3ca517377a4ff; verification commit 0515cf857249647b1dc441dff99352ccb4b9a239. Unique species remains 159/251; batch advances to 4/6, next_cycle 5.",
     "2026-10-26 23:49 +0800: batch cycle 5 revised and verified #61 Ketupa ketupu v2; first render passed original-resolution review. A detected binary-transfer mismatch in initial commit 290ff699 was superseded before credit by complete 779,205-byte blob 3dc82943f74da20e5cb493988a08ba014e35a8a0 in archive commit c22d9a5b1040bdb45047083d37fbadad01a67bd8; verification commit b6657bbf97d525c170e75f5252677283547c5022. Unique species remains unchanged; batch advances to 5/6, next_cycle 6.",
@@ -61252,7 +61252,7 @@
       "lease_expires_at": "2026-11-07T21:08:00+08:00"
     }
   ],
-  "last_updated": "2026-11-27T23:55:29.939Z",
+  "last_updated": "2026-11-28T21:54:49.633Z",
   "audit_log": [
     {
       "at": "2026-10-31T18:36:48+08:00",
@@ -66535,7 +66535,7 @@
       }
     }
   ],
-  "active_batch_id": "20261128T2028Z",
+  "active_batch_id": "20261128T2127Z",
   "active_cycle": 3,
   "current_stage": "IDLE",
   "next_cycle": 3,
@@ -77203,8 +77203,8 @@
       "evidence": "OriginalPNG 2484838bytes SHA256fb50c11a2a2157124b52c7276330726e69a8c7b80e13c6e8b7068b7374027c7e; generation 2026-11-23T16:53:18.078Z → 2026-11-23T16:53:54.400Z; edits1; conceptpass limited. Immutable readback pending."
     }
   ],
-  "last_completed_batch_id": "20261128T1929Z",
-  "active_batch": "20261128T2028Z",
+  "last_completed_batch_id": "20261128T2028Z",
+  "active_batch": "20261128T2127Z",
   "events": [
     {
       "batch_id": "20261105T183434+0800",
@@ -86620,30 +86620,30 @@
     }
   ],
   "ledger_credit_pending": false,
-  "last_verified_commit": "6dd5822c6bbc61208b237a64a30f755464ee2cb6",
+  "last_verified_commit": "18897d14b2628b28c9b2036f03cdcb3051759b6d",
   "completed_cycles": [
     {
       "cycle": 1,
-      "species": "43-athene-blewitti-v8",
-      "commit_sha": "2f7c42d43b871c844b00ebc7f626b2199524fb87",
-      "archive_commit": "6a020bc6f6d92325b3caa32630e1ab282fe6a8f7",
-      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle1-20261128T2028Z-43-athene-blewitti-v8.json"
+      "species": "47-strix-leptogrammica-v14",
+      "commit_sha": "47060681a198e3c3e6742d8b445cf256115383ac",
+      "archive_commit": "b60b4be20d2eb9d5f37bf4f1a08f90daafef952e",
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle1-20261128T2127Z-47-strix-leptogrammica-v14.json"
     },
     {
       "cycle": 2,
-      "species": "44-strix-uralensis-v8",
-      "commit_sha": "6dd5822c6bbc61208b237a64a30f755464ee2cb6",
-      "archive_commit": "a5e5dc7df30836f833b1d017484c565624c21d19",
-      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json"
+      "species": "48-strix-nivicolum-v8",
+      "commit_sha": "18897d14b2628b28c9b2036f03cdcb3051759b6d",
+      "archive_commit": "1579fb09a4e737ca6362ac884fbcff4ed038be6d",
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle2-20261128T2127Z-48-strix-nivicolum-v8.json"
     }
   ],
-  "updated": "2026-11-27T23:55:29.939Z",
+  "updated": "2026-11-28T21:54:49.633Z",
   "stage": "IDLE",
   "stage_evidence": {
-    "invocation": "20261128T2028Z",
-    "run_record": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
+    "invocation": "20261128T2127Z",
+    "run_record": "owl-pet/production/batches/20261128T2127Z-six-cycle-review.md",
     "completed_cycles_this_invocation": 6,
-    "current_batch": "20261128T2028Z",
+    "current_batch": "20261128T2127Z",
     "current_completed": 2,
     "next_cycle": 3,
     "unique_species": 207,
@@ -86652,7 +86652,7 @@
     "revised_species_count": 6,
     "scientifically_verified": false
   },
-  "last_verification_commit": "6dd5822c6bbc61208b237a64a30f755464ee2cb6",
+  "last_verification_commit": "18897d14b2628b28c9b2036f03cdcb3051759b6d",
   "timestamps": {
     "RESEARCH_READY": "2026-11-08T03:43:01+08:00",
     "IMAGE_GENERATED": "2026-11-08T03:44:43+08:00",
@@ -87826,7 +87826,7 @@
       }
     }
   ],
-  "last_archive_commit": "ffd3e6def6dac474a7ea1526b461db51d8ae8881",
+  "last_archive_commit": "1579fb09a4e737ca6362ac884fbcff4ed038be6d",
   "active": false,
   "phase_events": [
     {
@@ -88740,8 +88740,8 @@
     }
   ],
   "unique_species": 207,
-  "last_verified_species_id": "44",
-  "last_verified_species": "44-strix-uralensis-v8",
+  "last_verified_species_id": 48,
+  "last_verified_species": "48-strix-nivicolum-v8",
   "active_species": null,
   "last_completed_cycle": 2,
   "last_verified": {
@@ -88761,46 +88761,52 @@
     },
     "rule": "first two scientific name fields; revisions/duplicateIDs/subspecies not new species"
   },
-  "next_action": "Resume 20261128T2028Z cycle3/6; prioritize44 failed curled-down texture using primary stage evidence,40 provisional juvenile,41 adult rufous wing pattern, and reconcile44 missing taxa. Read latest main/lease first. No automatic redraw of same failed generic softening.",
+  "next_action": "Continue 20261128T2127Z cycle3/6. Priority #44v9 irregular mesoptile mottling after repeated ringlet-removal failure; #40 unknown young remains unresolved. Recheck latestmain/lease and primary staged evidence; no generic curlysoftening retry or unsupported earlyyoung details.",
   "last_invocation": {
-    "owner": "20261128T2028Z",
+    "owner": "20261128T2127Z",
+    "started_at": "2026-11-28T21:27:00Z",
+    "ended_at": "2026-11-28T21:54:49.633Z",
     "completed_cycles": 6,
     "new_species": 0,
     "revised_species": 6,
-    "versions": 1566,
+    "unique_species": 207,
+    "versions": 1572,
     "scientifically_verified": 0,
     "new_sources": 1,
-    "reused_locator_references": 15,
-    "reused_distinct_source_ids": 15,
-    "source_corrections": 3,
-    "ended_at": "2026-11-28T20:55:20.081Z",
+    "reused_distinct_source_ids": 17,
+    "reused_distinct_publications": 12,
+    "source_corrections": 1,
     "run_records": [
-      "owl-pet/production/runs/20261128T1929Z-cycle3-20261128T2028Z-39-glaucidium-griseiceps-v8.json",
-      "owl-pet/production/runs/20261128T1929Z-cycle4-20261128T2028Z-40-glaucidium-nubicola-v8.json",
-      "owl-pet/production/runs/20261128T1929Z-cycle5-20261128T2028Z-41-glaucidium-cobanense-v8.json",
-      "owl-pet/production/runs/20261128T1929Z-cycle6-20261128T2028Z-42-athene-brama-v8.json",
-      "owl-pet/production/runs/20261128T2028Z-cycle1-20261128T2028Z-43-athene-blewitti-v8.json",
-      "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json"
-    ]
+      "owl-pet/production/runs/20261128T2028Z-cycle3-20261128T2127Z-44-strix-uralensis-v9.json",
+      "owl-pet/production/runs/20261128T2028Z-cycle4-20261128T2127Z-41-glaucidium-cobanense-v9.json",
+      "owl-pet/production/runs/20261128T2028Z-cycle5-20261128T2127Z-45-strix-seloputo-v8.json",
+      "owl-pet/production/runs/20261128T2028Z-cycle6-20261128T2127Z-46-strix-ocellata-v8.json",
+      "owl-pet/production/runs/20261128T2127Z-cycle1-20261128T2127Z-47-strix-leptogrammica-v14.json",
+      "owl-pet/production/runs/20261128T2127Z-cycle2-20261128T2127Z-48-strix-nivicolum-v8.json"
+    ],
+    "local_pass_with_limitations": 5,
+    "needs_revision": [
+      "44-strix-uralensis-v9"
+    ],
+    "imagegen_outputs": 7,
+    "report": "owl-pet/production/batches/20261128T2127Z-six-cycle-review.md"
   },
-  "latest_delivery": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
-  "final_readback_at": "2026-11-28T20:53:54Z",
+  "latest_delivery": "owl-pet/production/batches/20261128T2127Z-six-cycle-review.md",
+  "final_readback_at": "2026-11-28T21:53:09Z",
   "last_delivery": {
-    "run_id": "20261128T2028Z",
-    "status": "PARTIAL",
+    "run_id": "20261128T2127Z",
+    "status": "PARTIAL_SCIENTIFIC",
     "production_cycles": 6,
     "scientific_status": "PARTIAL",
-    "evidence_head": "c827ff24004c5a48dc81b728a67382657eedbd1e",
-    "checked_files": 36,
-    "png_paths": 14,
-    "local_pass": 3,
+    "evidence_head": "480df879d45c4b482b4fc4db4561f8b907036fc7",
+    "checked_files": 35,
+    "png_paths": 13,
+    "local_pass": 5,
     "needs_revision": [
-      "40-glaucidium-nubicola-v8",
-      "41-glaucidium-cobanense-v8",
-      "44-strix-uralensis-v8"
+      "44-strix-uralensis-v9"
     ],
-    "report": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
-    "next_batch": "20261128T2028Z",
+    "report": "owl-pet/production/batches/20261128T2127Z-six-cycle-review.md",
+    "next_batch": "20261128T2127Z",
     "next_cycle": 3
   },
   "legacy_top_level_completed_cycles_before_20261128T1929Z": [
@@ -88848,5 +88854,81 @@
       "archive_commit": "70504e5c2d8a50048a1b099ba60eeba81a119ed7",
       "run_record": "owl-pet/production/runs/20261128T1929Z-cycle2-20261128T1929Z-38-glaucidium-nana-v8.json"
     }
-  ]
+  ],
+  "legacy_top_level_checkpoint_before_20261128T2127Z": {
+    "active_batch_id": "20261128T2028Z",
+    "active_batch": "20261128T2028Z",
+    "active_cycle": 3,
+    "current_stage": "IDLE",
+    "next_cycle": 3,
+    "completed_cycles": [
+      {
+        "cycle": 1,
+        "species": "43-athene-blewitti-v8",
+        "commit_sha": "2f7c42d43b871c844b00ebc7f626b2199524fb87",
+        "archive_commit": "6a020bc6f6d92325b3caa32630e1ab282fe6a8f7",
+        "run_record": "owl-pet/production/runs/20261128T2028Z-cycle1-20261128T2028Z-43-athene-blewitti-v8.json"
+      },
+      {
+        "cycle": 2,
+        "species": "44-strix-uralensis-v8",
+        "commit_sha": "6dd5822c6bbc61208b237a64a30f755464ee2cb6",
+        "archive_commit": "a5e5dc7df30836f833b1d017484c565624c21d19",
+        "run_record": "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json"
+      }
+    ],
+    "last_invocation": {
+      "owner": "20261128T2028Z",
+      "completed_cycles": 6,
+      "new_species": 0,
+      "revised_species": 6,
+      "versions": 1566,
+      "scientifically_verified": 0,
+      "new_sources": 1,
+      "reused_locator_references": 15,
+      "reused_distinct_source_ids": 15,
+      "source_corrections": 3,
+      "ended_at": "2026-11-28T20:55:20.081Z",
+      "run_records": [
+        "owl-pet/production/runs/20261128T1929Z-cycle3-20261128T2028Z-39-glaucidium-griseiceps-v8.json",
+        "owl-pet/production/runs/20261128T1929Z-cycle4-20261128T2028Z-40-glaucidium-nubicola-v8.json",
+        "owl-pet/production/runs/20261128T1929Z-cycle5-20261128T2028Z-41-glaucidium-cobanense-v8.json",
+        "owl-pet/production/runs/20261128T1929Z-cycle6-20261128T2028Z-42-athene-brama-v8.json",
+        "owl-pet/production/runs/20261128T2028Z-cycle1-20261128T2028Z-43-athene-blewitti-v8.json",
+        "owl-pet/production/runs/20261128T2028Z-cycle2-20261128T2028Z-44-strix-uralensis-v8.json"
+      ]
+    },
+    "latest_delivery": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
+    "stage_evidence": {
+      "invocation": "20261128T2028Z",
+      "run_record": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
+      "completed_cycles_this_invocation": 6,
+      "current_batch": "20261128T2028Z",
+      "current_completed": 2,
+      "next_cycle": 3,
+      "unique_species": 207,
+      "total_species": 251,
+      "new_species_count": 0,
+      "revised_species_count": 6,
+      "scientifically_verified": false
+    },
+    "last_delivery": {
+      "run_id": "20261128T2028Z",
+      "status": "PARTIAL",
+      "production_cycles": 6,
+      "scientific_status": "PARTIAL",
+      "evidence_head": "c827ff24004c5a48dc81b728a67382657eedbd1e",
+      "checked_files": 36,
+      "png_paths": 14,
+      "local_pass": 3,
+      "needs_revision": [
+        "40-glaucidium-nubicola-v8",
+        "41-glaucidium-cobanense-v8",
+        "44-strix-uralensis-v8"
+      ],
+      "report": "owl-pet/production/batches/20261128T2028Z-six-cycle-review.md",
+      "next_batch": "20261128T2028Z",
+      "next_cycle": 3
+    }
+  }
 }

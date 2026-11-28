@@ -1,0 +1,510 @@
+{
+  "owner": "20261128T2127Z",
+  "baseline": "2cf9d6f9c0fd63b7d50f65ed61f13aba5df562e8",
+  "evidence_head": "480df879d45c4b482b4fc4db4561f8b907036fc7",
+  "results": [
+    {
+      "run_id": "20261128T2127Z-44-strix-uralensis-v9",
+      "batch_id": "20261128T2028Z",
+      "cycle": 3,
+      "target": "44-strix-uralensis-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:29:58.475Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:29:58.526Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:32:39.032Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:33:56.004Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:34:00.937Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:35:17.693Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:35:21.988Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:35:27.895Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:35:46.919Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle3-20261128T2127Z-44-strix-uralensis-v9.json",
+      "stage": "VERIFIED",
+      "research": "Accessed 2026-11-29 Shanghai (2026-11-28 UTC). Reuse UROW-BEKMANSUROV-2014-RC29, Rinur H. Bekmansurov (2014), Results of the Action for Attracting Ural Owl into Nestboxes in the North-East of the Republic of Tatarstan in 2014, Russia, Raptors Conservation 29:52–57, DOI 10.19074/1814-8654-2014-29-52-57, https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf . Original local PDF re-read and printed55 Fig3 actually viewed this run: bottom E older mesoptile young at box entrance shows compact grey-brown mottled surface, not decorative wool rings. Photograph is low resolution; age, flight capability, sex, subspecies unknown; regional photo is not a universal feather-texture experiment. Design inference: reference-guided regional rebuild may avoid repeated curly-generation artifact; must test actual image. No copying full journal into repository.\nReuse UROW-KAZAMA-JBBA-2005-P28-32: Tatsuo Kazama2005, JBBA18(2):28–32, DOI10.14491/jbba.AR135, https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en . Fresh external search and full abstract actually read: Niigata black-pine nest boxes; young perch within30m during first2weeks after exiting. Supports supported nearby branch pose, not exact age/first-flight or European subspecies morphology. Reuse UROW-MIKKOLA-2013, uploaded Mikkola2013 guide printed350–351/PDF352–353: adults dark eyes, yellow-horn bill, long barred tails, feathered feet; female mass trend is not fixed height ratio. Strix uralensis, old Syrnium uralense. Adult/sex presentation preserved, not newly scientifically approved. v8 actual view still shows curly rings despite two previous edits; v9 full juvenile-region rebuild tests new reference-guided approach. No exact age or hatchling details invented. Source metadata/limits retained under stable IDs. Research stage began21:29:58UTC, ready timestamp in run; new sources0/reused3/corrected0.",
+      "full_prompt": "Edit the first image, preserving its established warm natural-history gouache/pet concept style, layout, two adult Ural Owls, woodland, text and branch support. Reference image 2 is a scientific journal page: use ONLY the older Ural Owl juvenile in bottom panel E as a developmental appearance reference; do not reproduce the page, photos, box or text. Rebuild the ENTIRE right juvenile from new strokes, replacing its existing curly tubular sheep-wool surface and all looping fibers with compact grey-brown softly mottled short feather/down masses like panel E. NO ringlets, curls, ropes or filigree outlines on head, neck, shoulder or belly. Give juvenile a natural slight head turn toward the adults, compact folded partly feathered wings appropriate to this older mesoptile stage; keep both feet gripping its broad supporting branch, body safely supported. Dark eyes and yellow bill; avoid adult streaked breast or mature long adult tail. Exact age and flight unknown. Do not change adult plumage, feet, tails or relative size, do not invent sexual markings. Keep juvenile older mesoptile brancher, unsexed. Change title v8 to v9, retain footer AGE UNMEASURED / FLIGHT ABILITY UNKNOWN / SCIENTIFIC CALIBRATION PENDING. Natural flattened soft grey-brown mottling rather than decorative wool.",
+      "source_ids": [
+        "UROW-BEKMANSUROV-2014-RC29",
+        "UROW-KAZAMA-JBBA-2005-P28-32",
+        "UROW-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:33:37.652Z",
+          "ended_at": "2026-11-28T21:33:55.983Z",
+          "elapsed_seconds": 18.331,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        },
+        {
+          "started_at": "2026-11-28T21:35:00.168Z",
+          "ended_at": "2026-11-28T21:35:17.668Z",
+          "elapsed_seconds": 17.5,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "attempt1": {
+        "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-6478ae08-0d8a-45bd-9c60-9a26349432ff.png",
+        "metadata": {
+          "bytes": 2547172,
+          "sha256": "15a7c4dbcc035fe8448745f85aa246ffb458d21b4f3880c3536daa317a757dd8",
+          "gitblob": "6a6591bf1263bdaf25ddfb5a56f43dd46464a070",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "review": "Actual view: head turn changed but curly down rings remain across shoulder and breast. Reference-assisted prompt alone not effective. Needs second regional repaint."
+      },
+      "imagegen_wait_seconds": 37.528,
+      "second_edit_prompt": "Edit only the right juvenile of this image. Entirely erase and repaint every feather mark on juvenile head, back, breast and belly as BROAD FLAT MATTE GOUACHE colour patches: grey-brown mottled soft down, short horizontal fuzzy edges, smooth compact contour. Each patch should be brush-sized and FLAT with NO outlined individual curls, no loops, no strands, no rings, no noodle outlines anywhere. This is a simpler painted surface, not detailed furry rendering. Keep eyes, bill, compact folded partly feathered wing, supported feet, pose, body silhouette and all other content. Adult owls and environment absolutely unchanged. Juvenile feather texture should match an older Ural Owl mesoptile in a field photo, painted at low spatial detail; not sheep wool. Keep all v9 text and scientific uncertainty footer.",
+      "image_metadata": {
+        "bytes": 2473570,
+        "sha256": "18d8df15d54e58783662ce409d199bf02988094709c042f4311527b140b1ffe8",
+        "gitblob": "3a017a7757a74665ab75af39b3c93d8041bfd919",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-92c4016c-3044-4ac3-a83f-5d0aa1f8fcf6.png",
+      "editing_wait_seconds": 35.778,
+      "review_result": "NEEDS_REVISION",
+      "review": "Actual v9 final view after second imagegen edit: decorative curly ringlets strongly reduced; broad grey/taupe painted horizontal masses now dominate head/breast/wing. This is NOT a demonstrated scientific match: the broad regular body banding is stronger than low-resolution Fig3E can substantiate and surface is stylistically flatter. Status NEEDS_REVISION, not science approved. Adult eyes/bills/discs/long barred tails and feathered feet visually retained; illustrative female height is not a proven sex ratio. Juvenile dark eyes/yellow bill, compact folded wing, two supported feet and body placement retained; young age/subspecies/flight unknown. Nest cavity/birch forest illustrative, primary box photo not copied into scene; box-provided sawdust not generalized. Problem–evidence–change–recheck: prior generic prompts failed; first reference-guided edit also left loops; second low-detail regional repaint removed loops but introduced over-regular banding. Rule candidate: explicitly constrain spatial frequency and irregular low-contrast mottling together, not texture removal alone; tested negative for full fidelity. Carry #44v9 irregular mottling correction forward; no automatic back-approval of earlier versions. Source reuse3/new0; all original variants preserved. Full prompts and attempt1 original saved in run.",
+      "reviewed_at": "2026-11-28T21:35:21.973Z",
+      "archived_at": "2026-11-28T21:35:27.879Z",
+      "archive_commit": "84c75fda4bc87fc0baca873ae84628a8910dea49",
+      "ended_at": "2026-11-28T21:35:46.900Z",
+      "verification_exit_code": 0,
+      "commit_sha": "2a42ac78ec2447ba2c58b0ed789e2934b753e84e",
+      "credit_commit": "781824002e7efd4ea78142a5a47e1297fdbe342f"
+    },
+    {
+      "run_id": "20261128T2127Z-41-glaucidium-cobanense-v9",
+      "batch_id": "20261128T2028Z",
+      "cycle": 4,
+      "target": "41-glaucidium-cobanense-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:35:55.943Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:35:55.997Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:36:29.008Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:37:51.627Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:37:57.262Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:38:01.839Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:38:22.378Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle4-20261128T2127Z-41-glaucidium-cobanense-v9.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai /28UTC. #41 Glaucidium cobanense, old G.gnoma cobanense; reuse2,new0. MIKKOLA-2013 Heimo Mikkola2013 Owls of the World uploaded guide printed380/PDF382 body+photo actually re-read/viewed: no sexual size-difference data; rufous morph upperparts subdued, bright reddish-brown wings have narrow paler dark-edged bars, scapular edges slightly paler rufous; brown morph markings whiter. Juvenile grey largely unmarked crown, mottled forehead, formed wing is stage-dependent. GUPO-BSG-NATURAL-HISTORY-2026 Knut Eisermann & Claudia Avendaño/Bird Studies Guatemala, undated Natural history of Guatemalan Pygmy-Owl, https://bird-studies-guatemala.info/Guatemalan-Pygmy-Owl.htm, morphology/young photo captions. Targeted external search performed; web open internal error, original HTML fetched via native network and read, original rufous adult photo actually viewed: subdued rufous upperparts/pale central belly. Wing partly concealed in frontal photo, narrow-wing-bar inference comes from guide text, not measured from photo. Juvenile original previously read and selected older stage retained; age/flight/sex unknown. Currentv8 center rufous adult overbright white spots conflict with guide, targeted edit crown/wing/scapular only; left brown and young must retain separate stage/morph pattern. Cavity/nest substrate generalized design, not a photographed family. No global scientific approval and no fixed female-larger claim. New external paper search hits are unverified leads, not new source entries.",
+      "full_prompt": "Edit this established warm painterly #41 Guatemalan Pygmy-Owl concept board. Preserve three birds, natural supports, labels/footer and forest. ONLY CENTER ADULT RUFOUS MORPH: replace all bright white flecks/ovals on crown, upperback, shoulder, scapulars and folded wing with subdued chestnut/rust ground color. Rufous crown and shoulder should be nearly plain chestnut, a few small muted pale-buff marks at most. On visible folded flight feathers use NARROW muted pale-rufous horizontal bars edged slightly darker, not white spots. Scapular edges only slightly paler rufous, not white patches. Retain existing pale central belly and reddish-brown vertical breast/flank streaks, yellow eyes/yellowish horn bill and foot anatomy. LEFT brown morph is unchanged; RIGHT young with yellow iris and mostly plain grey crown is unchanged. Do not transfer rufous rules to juvenile, do not remove its compact formed wing/tail. Adult morph color is NOT sex-linked and no sex size measurements are available: preserve footer. Title changes v8 to v9. Keep AGE/FLIGHT UNKNOWN and GENERALIZED CAVITY.",
+      "source_ids": [
+        "MIKKOLA-2013",
+        "GUPO-BSG-NATURAL-HISTORY-2026"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:37:32.186Z",
+          "ended_at": "2026-11-28T21:37:51.604Z",
+          "elapsed_seconds": 19.418,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2766978,
+        "sha256": "d6552b76162e9578e6b2cf829d251a89275afe610957bd3b044412af059d02ea",
+        "gitblob": "fe4d52c24ebd29a9b3cabf9c1e71a20374ccdd9e",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-0176bdf6-1d99-4d4f-9ba3-9f8013d472b0.png",
+      "imagegen_wait_seconds": 42.13,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v9 inspection: centre rufous adult crown/upperwing now near-plain chestnut; large bright white wing ovals removed, narrow subdued pale-rufous/dark-edged flight-feather bars visible. Local adult morph correction PASS_WITH_LIMITATIONS, no further visible targeted error requiring second edit. Left brown morph and right older young retain their separate markings, yellow irises, compact formed wing/tail; juvenile grey mostly plain crown/forehead mottling preserved. Adults yellow eyes/yellowish-horn bills, feathered tarsi to bare yellow toes/dark claws and branch grips retained; centre pale central underparts retained. Cavity-floor support stays natural; environment highland pine/oak/bromeliad design, precise nest undocumented. Adult morphs not sex-linked; size no measurements; young age/sex/flight unknown. Problem–evidence–change–recheck: blanket bright-spot plumage on rufous morph contradicted printed380 and frontal source photo; targeted adult-only recoloring removed it while retaining brown morph/young boundaries. Rule applied and locally effective once: scope pale-mark edits to adult morph and feather tract, never apply to every age or morph. Backcheck v8 remains superseded on this issue, no automatic historical scientific approval. Source new0/reuse2, one evidence-boundary application, scientific_verified false.",
+      "reviewed_at": "2026-11-28T21:37:57.243Z",
+      "archived_at": "2026-11-28T21:38:01.823Z",
+      "archive_commit": "e7a8911f8880ce10cee403716841ff46d56da785",
+      "ended_at": "2026-11-28T21:38:22.353Z",
+      "verification_exit_code": 0,
+      "commit_sha": "9030b633f388213f38e82283dc7e41f07763afa3",
+      "credit_commit": "4fb4242b37760a37f901d173dd505b0abec236db"
+    },
+    {
+      "run_id": "20261128T2127Z-45-strix-seloputo-v8",
+      "batch_id": "20261128T2028Z",
+      "cycle": 5,
+      "target": "45-strix-seloputo-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:38:32.487Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:38:32.535Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:39:19.158Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:40:36.055Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:40:40.633Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:40:45.106Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:41:03.762Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle5-20261128T2127Z-45-strix-seloputo-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #45 Strix seloputo Horsfield1821, name retained, no verified list change. New0,reuse3. SOWL-NPARKS-FFW-2019: NParks Flora&Fauna Web, Strix seloputo, record updated21Aug2019, https://www.nparks.gov.sg/florafaunaweb/fauna/2/6/269, Description/Ecology actually opened/read after fresh targeted search: adult bold black-barred buffy underparts, coffee/dark-brown white-spotted upperparts, dark-brown eyes, grey bill, feathered tarsi, forest/woodland. Institutional account no young chronology or sex ratio. SOWL-MIKKOLA-2013-P322-323: Mikkola2013 uploaded guide printed322–323/PDF324–325 actually reread: dull-yellow ground barred black/white, white bands broader; orange-buff disc, darkbrown eyes, greenish-black bill/cere; feathered toes/darkolive exposedskin. Only one weighed male, no sexual-size result. V7 retained darkgrey/olive bill boundary versus NParks grey. Juvenile whitish nataldown, white/darkbrown mesoptile; photographcaption fledgling primaries can resemble adult, so never remove all wingfeathers by rule. SOWL-BESG-2022-P2: Teo Lee Wei/LWTeo,1Apr2022, Wong Kais photographs/video captions, https://besgroup.org/2022/04/01/spotted-wood-owl-strix-seloputo-family-at-pasir-ris-park-singapore-part-2/, body/captions18–24,29–47,88 actually read. 23Feb support/balance-wing action,25Feb short-flight caption, by11March branchflight NOT firstflight date. Date discrepancies with earlier reports retained in priorindex; do not convert selected stage to measured illustration age. Videos not played thisrun. V7 image actually viewed: adult ventral darkbars warm cinnamon/ochre rather than neutralblack; targeted adult colour edit justified, exact spectral colour unmeasured. Near-equal adults, darkolive exposedtoes and juvenile support preserved. No exact young age/flight claim, generalized park branch environment. Rule candidate warm light must not erase diagnostic black-bar contrast; apply adult ventral tract only and inspect actual pixels.",
+      "full_prompt": "Edit #45 Spotted Wood Owl v7 preserving established warm gouache composition, three birds, all anatomy and habitat. BOTH ADULTS ONLY: correct the underpart pattern COLOURS. Existing narrow dark horizontal breast and belly bars should be deep sooty BLACK / neutral black-brown, not cinnamon-orange. Pale alternating bands should be pale cream-white, broader than the narrow black bars, on a dull yellow/buff ground. Preserve existing bar geometry across breast and belly, no heavy solid black bib, retain orange-buff face and coffee-brown white-spotted upperparts. Do not recolor wings or tail, foot/eye/bill, no new sex size ratio. RIGHT JUVENILE unchanged, including two-foot supported balance flap and developing wing/body down; do not transfer adult bars to young. Title v8, retain observed23FEB2022 selected stage and HATCH AGE UNKNOWN / SCIENTIFIC CALIBRATION PENDING. Natural painterly warm light overall but adult ventral dark bars must remain neutral sooty black.",
+      "source_ids": [
+        "SOWL-NPARKS-FFW-2019",
+        "SOWL-MIKKOLA-2013-P322-323",
+        "SOWL-BESG-2022-P2"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:40:17.990Z",
+          "ended_at": "2026-11-28T21:40:36.031Z",
+          "elapsed_seconds": 18.041,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2414107,
+        "sha256": "3f27a05ebc46a9b1183c7d761b4f4930fea5fdb253a2772a572aa447243cab1a",
+        "gitblob": "f1a1c98c0ccd44ec4ae0b18eab6e1026c5fcdeba",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-096fcd61-8caa-499b-99ce-169c52c98dad.png",
+      "imagegen_wait_seconds": 38.668,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v8 whole-image review: both adult ventral narrow bars visibly changed from cinnamon to sooty black/black-brown, cream bands broader; orangebuff faces, coffee-brown white-spotted upperparts retained. Local diagnostic-colour correction PASS_WITH_LIMITATIONS; not spectrally calibrated or full scientific approval. Darkbrown eyes/dark bills, feathered legs/toe backs and exposed olive-grey toes/claws/branch grips retained. Right juvenile unchanged: downy body, emerging feathers, compact supported balance-wing pose, both feet contact broad branch, no floating flight. Source23Feb observed stage is reference date not measured drawing hatchage;25Feb shortflight caption not erased, flight onset exactunknown. Adult near-equal scale remains design without sex ratio. Park habitat and branch illustration not exactnest. Problem–evidence–change–recheck: warm palette washed blackbars into orange; adult-ventral-tract-only neutraldark recoloring restored contrast without recolouring young. Candidate rule applied once and locally effective, not a cross-species validated law. Backcheck priorv7 colourissue now superseded; #44 broad juvenile banding not blessed by this adult rule. New0/reused3 stable sources. Scientific_verified false.",
+      "reviewed_at": "2026-11-28T21:40:40.616Z",
+      "archived_at": "2026-11-28T21:40:45.075Z",
+      "archive_commit": "8e70244f16880d7eabc9dd5318502c3b0038803c",
+      "ended_at": "2026-11-28T21:41:03.739Z",
+      "verification_exit_code": 0,
+      "commit_sha": "e26e9bb205024c2bf253a3c48ce25b0ba5a244f9",
+      "credit_commit": "67b012e98e2d794927edd9f63a40536f5ef9632c"
+    },
+    {
+      "run_id": "20261128T2127Z-46-strix-ocellata-v8",
+      "batch_id": "20261128T2028Z",
+      "cycle": 6,
+      "target": "46-strix-ocellata-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:41:13.217Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:41:13.277Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:42:35.540Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:44:55.945Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:45:00.591Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:45:04.851Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:45:21.832Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2028Z-cycle6-20261128T2127Z-46-strix-ocellata-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #46 Strix ocellata, old Syrnium ocellatum/Bulaca ocellata retained. New0/reuse4; locator correction1. Fresh targeted online search, original Ela PDF actually opened/read two pages and original p1 rendered/viewed. Reuse MOWL-ELA-FACTFILE-2012, Satish Pande chief editor, April2012, Mottled Wood Owl Ela File2:1–6, Ela Foundation Pune, https://www.elafoundation.org/ela/wp-content/uploads/2017/03/FACT-FILE_02_Mottled-wood-owl.pdf . Correction: existing index 'single printed page' inaccurate; downloadable file is2 PDF pages of folded-panel factfile, recommended citation1–6. PDFp1 diagram labels feathered toes, captions top-opening natural hollow/no added nest material; p2 genus/credits. Based6years fieldresearch named onp2; no calibrated feather-boundary key. Native firstGET406, browser-UA retry succeeded and originalp1 actually viewed; screenshot webtool returned textreference only, not relied on for pixels. Do not adopt apparent wing-unit typo or historical distribution as newtaxonomy. MOWL-MIKKOLA-2013-P324-325 Mikkola2013 guide uploaded printed324/PDF326 freshlyread: adult tarsi/toes feathered palereddishbuff, yellow soles/blackishclaws; female-larger presumed; darkbrown iris/coral lids; whitercrown/finebarredmesoptile. MOWL-OWLPAGES-ID-2020 Deane Lewis updated26Oct2020 https://www.owlpages.com/owls/species.php?s=1530 fullDescription/Size/Breeding/Habitat freshlyread; skin colour not evidence alltoesbare, specialistsecondary crosscheck. MOWL-DESHPANDE-WOC-2022 primaryabstract printed1218 historicalverifiedreuse, notfreshfullbody:2nests4young34–36dwalking,wing/tailabout50%; sample notdrawnage/flightday. V7 actualview adult dorsal toe scales mostlynaked; add fineproximal/middlefeathers only, exactextent unknown. Youngfeet unchanged, stagecover unknown. Openfarmland/mango/tamarind/topcavity environment retained. Sexsize/youngage/flight unknown. Separate skin colour and dorsal feather cover checks.",
+      "full_prompt": "Precise local edit #46 Mottled Wood Owl v7 to v8. BOTH ADULTS ONLY, keep all other pixels: continue existing pale reddish-buff fine tarsal feathers over the DORSAL UPPER surfaces of their toes to the proximal/middle toe sections. Current toes appear largely naked pink scales; add thin small overlapping toe feathers on tops, keeping each digit separate, distal toe skin brownish-flesh/dirty yellow-brown, exposed blackish curved claws and individual branch grips. No fused boots, no feathers on soles/claw tips. Do not change juvenile feet, half-grown folded wings/shorttail, whiter mesoptile crown, cavity-lip-to-branch stepping pose/twofoot support. Preserve adult dark-brown irises, coral eyelid edges, hornblack bills, plumage and landscape; no female height ratio. Title v8 and existing source-sample34–36days/2nests4young vsillustration AGE UNMEASURED and FLIGHT AGE UNKNOWN remain. Scientific calibration pending.",
+      "source_ids": [
+        "MOWL-ELA-FACTFILE-2012",
+        "MOWL-MIKKOLA-2013-P324-325",
+        "MOWL-OWLPAGES-ID-2020",
+        "MOWL-DESHPANDE-WOC-2022"
+      ],
+      "new_sources": 0,
+      "source_corrections": 1,
+      "errors": [
+        {
+          "step": "Native primaryPDF download",
+          "error": "HTTP406",
+          "recovery": "Mozilla UA retry success;2pages rendered/viewed"
+        }
+      ],
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:44:36.260Z",
+          "ended_at": "2026-11-28T21:44:55.923Z",
+          "elapsed_seconds": 19.663,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2608692,
+        "sha256": "c219bbfe1be47a2362861e5aa12ae4b960e5e62dc1bd98aa5954cfaf10454fba",
+        "gitblob": "3b1a09178b8271de480cb6dfe39ee26623512cf9",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-9a3035e9-9a25-4aeb-a8b9-8594bd6265a5.png",
+      "imagegen_wait_seconds": 96.655,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v8 view: adult pale reddishbuff toe-back feathers extend farther over proximal/middle digits; distal brownish-flesh sections and blackish claws remain separate, branch grips intact, no fusedboot. Exact feather extent not quantitatively calibrated, local PASS_WITH_LIMITATIONS only. Darkbrown irises/coral lids/hornblack bill and mottled body remain; near-equal design no sexsize measured. Young unchanged: fine-barred whiter crown/mesoptile, short formed foldedwing/tail, foot on cavitylip and foot onbranch naturally support step, ageunmeasured/sample34–36days separate, flightageunknown. Openfarmland/mango-tamarind topcavity/no addedstickbed retained. Primary Ela factfile supplies adult toe-cover statement; skin-colour specialist passage not misread as nakedtoes. New0/reuse4; PDF locator corrected singlepage→2PDFpages of six citationpanels. FirstnativePDFGET406 recovered withUA; actualpixels viewed thereafter. Rule skincolour versus toe-feather-cover checked independently applied once locally effective; no transfertoyoung or#41bare-toe species. Historical #46v7 now superseded for adult dorsalcover, no automatic scientific approval.",
+      "reviewed_at": "2026-11-28T21:45:00.576Z",
+      "archived_at": "2026-11-28T21:45:04.835Z",
+      "archive_commit": "3d0fbecdc7980d73ecc93df4d28ac33b9e18941b",
+      "ended_at": "2026-11-28T21:45:21.810Z",
+      "verification_exit_code": 0,
+      "commit_sha": "eb6603845fca74ac2f8aa197eb4f3651e7a18d1e",
+      "credit_commit": "a76442ad49ef62ce727ccc47294b4829e160f73d"
+    },
+    {
+      "run_id": "20261128T2127Z-47-strix-leptogrammica-v14",
+      "batch_id": "20261128T2127Z",
+      "cycle": 1,
+      "target": "47-strix-leptogrammica-v14",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:45:31.115Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:45:31.170Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:47:23.746Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:48:36.744Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:48:40.832Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:48:44.919Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:49:03.650Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle1-20261128T2127Z-47-strix-leptogrammica-v14.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #47 Strix leptogrammica, old Syrnium leptogrammicum/indranee/Ciccaba leptogrammica mappings retained, regional exactmatch unresolved. New1/reused2. BROW-MIKKOLA-2013-P326-327 Mikkola2013 uploadedguide printed326/PDF328 freshlyread: darkbrown adult eyes/greenishhornbill/bluegreycere, thin dark adult underbars, basal toe feathers/distal2phalangesbare; female massdifference not standingheightfactor. V13 actualview irisrings ambergold; bounded adultiris darkchocolate correction only, no another toe retry. BROW-BSS-IDENTIFICATION-2026 Bird Society Singapore undated https://singaporebirds.com/species/brown-wood-owl actualIdentification/Habitat read after targeted external search: buffy young broadly, not individual age nor SriLankan photo proof.\nNEW stableID BROW-KFBG-BREED-2026: Kadoorie Farm and Botanic Garden, Brown Wood Owls Successfully Breed Again at KFBG, published29May2026 (actual page date), https://www.kfbg.org/en/KFBG-blog/post/Brown-Wood-Owls-Successfully-Breed-Again-at-KFBG, accessed29Nov2026Shanghai, institutional original field observation/photos. Actual body Unexpected Discovery/Profile and image captions read, linked originals /upload/Images/kcc/owl/Chick_2026-04-10.jpg and Adult_2026-04-28_2.jpg actually downloaded/viewed; no photos copied into repo. Applies HK S.l.ticehursti, two white downy chicks in birdnestfern on camphortree; estimated ~3weeks at discovery, observer day14 != bird age. Later branch movement does not fix firstflight day. Adult photo dark eyes corroborates categorical dark adulteyes, not measured colour transfer. Youngstage/nest differ from SriLankan jackfruitcavity, so do NOT repaint currentyoung/nest from HK. Photographer not individually named; institution credited. High primary regional confidence, limited transfer/estimatedage; departingbirds inferred not tracked. Supports rejecting uniform cavity/hatchday templates and later regional young design. KFBG2011PDF freshopen timeout, not newly read thisrun. Facts vs design: iriscontrast qualitative stylecorrection not colorimetry; youngage/flight/region/toeextent stillunverified. Actual priorv13/species/review read; no overwrite.",
+      "full_prompt": "Edit only BOTH ADULT IRIS COLORS in the provided #47 Brown Wood Owl v13 plate. Existing visible amber/gold iris rings are too bright. Repaint iris tissue a very dark chocolate-brown, almost black in shadow, while preserving separate pure black round pupils, tiny natural catchlights, eye size and eyelids. Do not paint facial feather zones black; only iris rings. Keep juvenile irises, all feathering, blue-grey ceres/greenish-horn bills, toes/supports, adult scale, cavity and warm style unchanged. Title becomes v14. Keep age/regional-transfer/toe-extent unverified footer and scientific calibration pending. No new age or sex-ratio assertion. Dark-brown adult irises remain neutral even in warm lighting.",
+      "source_ids": [
+        "BROW-KFBG-BREED-2026",
+        "BROW-MIKKOLA-2013-P326-327",
+        "BROW-BSS-IDENTIFICATION-2026"
+      ],
+      "new_sources": 1,
+      "reused_sources": 2,
+      "errors": [
+        {
+          "step": "KFBG2011 PDF webfetch",
+          "error": "TimeoutError",
+          "recovery": "2026institution fieldaccount+photos read; no2011freshread claimed"
+        }
+      ],
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:48:20.005Z",
+          "ended_at": "2026-11-28T21:48:36.724Z",
+          "elapsed_seconds": 16.719,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2363878,
+        "sha256": "a4525efd4b3c7ebc61f27859f99d3b85da94a4f01f936ea56245101bfbf21ae5",
+        "gitblob": "9c2f62eaddeccd5dfe440800c3f6c512d3933709",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-2b3e0cd9-3303-4fa1-85e4-ad810486bebb.png",
+      "imagegen_wait_seconds": 35.889,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v14 view: adult visible iris rings now deep darkbrown/nearblack in shadow rather than ambergold, black pupils and smallcatchlights remain; local adult iris-tone correction PASS_WITH_LIMITATIONS, not spectral proof. Juvenile face/iris left untouched because age/region unverified; no transferHK whitechick/nestfern into existing SriLankan cavity scene. Greenishhornbills/bluegreycere, upperbarredwings/throatband, toe-base feathers/distalbarejoint/claws and naturalperches/cavityfloor support retained. Male/female sizes on differingperches not measured ratio; all age/regionaltransfer/toeextent warnings remain. New institutional fieldsource BROW-KFBG-BREED-2026 actualbody/photos provides specific ticehursti estimatedage/fern-nest evidence; published29May2026, not guessed2025. Existingv13 iris tonewasoverwarm vs guide darkbrown; scopediris edit effectiveonce without editing face feather mask. General lesson warm scene can leave diagnostic irisneutral; do not extendcolourruleto#41yellowiris or youngunknown. Priorv13 issue supersededlocally only. Source new1/reused2, rawphotoscopyright retained atoriginalURLs, nofullarticlecopied. Scientificfalse, juvenile/hatch/flight/populations not fullycalibrated.",
+      "reviewed_at": "2026-11-28T21:48:40.821Z",
+      "archived_at": "2026-11-28T21:48:44.901Z",
+      "archive_commit": "b60b4be20d2eb9d5f37bf4f1a08f90daafef952e",
+      "ended_at": "2026-11-28T21:49:03.627Z",
+      "verification_exit_code": 0,
+      "commit_sha": "47060681a198e3c3e6742d8b445cf256115383ac",
+      "credit_commit": "a51adb9ac164dc8d8bca4fbee44fc52c2e173c72"
+    },
+    {
+      "run_id": "20261128T2127Z-48-strix-nivicolum-v8",
+      "batch_id": "20261128T2127Z",
+      "cycle": 2,
+      "target": "48-strix-nivicolum-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T21:49:12.730Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T21:49:12.776Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T21:49:46.034Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T21:51:06.124Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T21:51:10.390Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T21:51:14.881Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T21:51:32.023Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2127Z-cycle2-20261128T2127Z-48-strix-nivicolum-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29Shanghai. #48 Strix nivicolum yamadae, old Strix nivicola/Strix aluco yamadae mapping retained, total251 unchanged. New0/reuse3; actual adult eyelid correction, not another bill/ageannotation-only iteration. HIML-TAIEOL-2013-YAMADAE TaiwanEncyclopediaofLife, authors林文宏/劉小如, supplied臺灣鳥類誌, updated10May2013, https://taieol.tw/pages/75471, actual綜合描述/authorline70–74 read after targeted external search: adult darkbrown eyes/fine pink eyering, feathered tarsitoes; no younglid ontogeny. Institutional originalregionalaccount high for categorical adult diagnosis, no measuredlidwidth/spectralcolour or sexratio. NationalPark mirror https://www.taiwan.nps.gov.tw/home/zh-tw/eco-gallery/21561.html actually read; explicitly creditsTaiEOL/Yushan, not independentnewsource nor counted twice.\nHIML-NTM-YAMADAE NationalTaiwanMuseum undated TMAV0249, https://collections.culture.tw/ntm_collectionsweb/Collection?GID=0WMRM60WMB actualclassification/description73–108 read: currentname/adultyellowgreenbill/featheredtoes/darkclaws; verypaleyoung/sparsedown/blurredmarks. Damaged specimen upperbill/wing/tail, prose notknown-age photo chronology; no sourceimagecopy. HIML-MIKKOLA-2013 Mikkola2013 guide printed329/PDF331 actualuploadedtextread: blackbrown adult eyes/pinkeyelids/yellowgrey bill, broadlyfeatheredtoes/darkclaws; broad2013 juvenileheavybar conflictswithNTMpaleyoung, retainregional/stagelimits. Not adjacent331newarensis. Existingv7 actualview adultlidrim indistinctbrown, bounded fine dusty-pink adult-only edit; keep irisesdark andyellowgreenhornbill, noyounglidclaim. Adultslightlylargerfemale broadbookclaim not standingratio, existingnear-equalperchesretained. Cavity/mountainmixedwoodland illustration not documentedfamily. Youngage/stage/flight unresolved, no automaticapproval. Lesson candidate differentiate thin bareeyelid hue from iris/feathers and scopeadultonly; imageinspect needed.",
+      "full_prompt": "Precisely edit the existing #48 Taiwan yamadae Himalayan Owl concept, retaining warm painterly style and three birds. BOTH ADULTS ONLY: make the very narrow bare eyelid edge immediately bordering each dark-brown iris visibly muted PALE PINK / dusty flesh-pink, currently indistinct brown. Only a hairline-thin natural eyelid rim, not a broad ring, no coral-orange spectacle, no pink feathers, no change to iris, pupil, eye geometry or surrounding facial-disc feathers. Preserve already-corrected muted yellow-green/grey horn adult bills. Juvenile eyes/lids/bill/feather stage remain unchanged and unknown, no adult pink-lid rule transferred. Keep feathered toes/dark claws, all supported perches/cavityfloor, adult sizes, plumage and environment. Add v8 after HIMALAYAN OWL in title, preserve species name/labels and Taiwan yamadae / feather stage and flight unverified footer. Add small CONCEPT · SCIENTIFIC CALIBRATION PENDING in bottom margin without obscuring existing footer.",
+      "source_ids": [
+        "HIML-TAIEOL-2013-YAMADAE",
+        "HIML-NTM-YAMADAE",
+        "HIML-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T21:50:46.297Z",
+          "ended_at": "2026-11-28T21:51:06.095Z",
+          "elapsed_seconds": 19.798,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2744821,
+        "sha256": "424c5656e9f0d57f7b67f628d7b21678a1dda5ed791a85010aea26f1fba1a754",
+        "gitblob": "9594ea3f193d40d47d4c4df18c6cfa2532917dd3",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-ce3cacc0-9778-4972-8be5-3420435376a3.png",
+      "imagegen_wait_seconds": 36.951,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "Actual v8 view: narrow muted pink adult upper/lower eyelid rims now distinct immediately beside darkbrown iris; no broad coral spectacles, no pinkfeathers. Juvenile lids/iris/bill retained; pinkrule not extended to young. Adult muted yellowgreenhornbills, face/ventralcrossmarks/featheredtoes/darkclaws and all3 natural supports maintained. Local adult eyelid correction PASS_WITH_LIMITATIONS; width/hue stylized not measured. Adult sexsize notcalibrated; juvenile curly down/stage/age and flight remain unverified, museum palejuvenile vs broadguideheavybar conflicts stillopen. Taiwan concept label and pendingfooter legible; no fullscientificapproval. Problem–evidence–change–recheck: v7 brown indistinctlid vs TaiwanBirds/TaiEOL2013 finepink account +guide329; adult-only thinpink edit effectiveonce. NationalParkpage derives fromTaiEOL—not independentnew source. New0/reuse3 stable records; existingbillcorrection not re-counted. Backcheckv7 supersededforlid only, earlierclaims not automaticallyvalidated. Scientific_verified false.",
+      "reviewed_at": "2026-11-28T21:51:10.374Z",
+      "archived_at": "2026-11-28T21:51:14.865Z",
+      "archive_commit": "1579fb09a4e737ca6362ac884fbcff4ed038be6d",
+      "ended_at": "2026-11-28T21:51:32.000Z",
+      "verification_exit_code": 0,
+      "commit_sha": "18897d14b2628b28c9b2036f03cdcb3051759b6d",
+      "credit_commit": "480df879d45c4b482b4fc4db4561f8b907036fc7"
+    }
+  ],
+  "counts": {
+    "concepts": 1572,
+    "unique": 207,
+    "old_concepts": 1566,
+    "old_changed": 0
+  },
+  "current_batch": "20261128T2127Z",
+  "completed_in_current_batch": 2,
+  "next_cycle": 3,
+  "other_partial_batches": 0,
+  "scientifically_verified": 0,
+  "local_pass": 5,
+  "needs_revision": [
+    "44-strix-uralensis-v9"
+  ]
+}

@@ -1540,3 +1540,7 @@ Actualv7 adultunderpartground noticeably cream/paledullyellow rather thangold, d
 
 ## 20261128T2231Z 51-strix-rufipes-v9
 Actualv9 labelAGEUNMEASURED andsourceinferencefooter legible; <=oneweek withdrawnfromdrawnindividual. Threebirds anatomy/plumage, rufousfeatheredfeet/darkeyes/yellowbill/adultmorphs, white-downyoung/peckwallpose/noadultflightfeathers/twofeetbellysupport/cupwooddebris visuallyretained. This is evidenceannotation PWL only, not biologicaltexturefix; exactyoungage/actions/featherfaithfulness/flight stillunknown. Primary173explicitcrossStrixinference preservedas sourcefact, not universalage. New0/reuse2, sourceboundarycorrection1. Rule sourceagevsillustrationage separate appliedandreadable, notfullscienceapproval orcolour-sexdiagnosis. v8 preserved.
+
+
+## 20261128T2231Z 52-strix-hylophila-v9
+Actualv9 juvenile innerfacialring stripes reduced to broken speckles/mottling, paleouteredge/darkeyes/bill/crown retained. Bodyfinebars and formedfoldedwing, foot/bellyshelterfloor contact retained; bothadultdiscpatterns/narrowtailbars/whitebelly/baretoes-grips unchanged. Local PWL, exactstage/facialdensity/ageflight andnestarchitecture unverified; noall-faceedge removal. Guide337lackconcentriclines interpretedwithrealVeríssimo2015youngphoto softinterior pluspaleouteredge. Same sourcephotopixels reread notnewpublication. Rule anatomicaltract-specific negativepattern appliedlocally effective, #49adultconcentriclines do nottransfer here. v8 historical preserved, sciencefalse.

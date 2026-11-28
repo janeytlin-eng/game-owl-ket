@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-28T20:37:58.750Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-28T20:38:04.099Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1929Z-cycle5-20261128T2028Z-41-glaucidium-cobanense-v8.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "RESEARCH_READY",
   "research": "2026-11-28UTC/29Shanghai,#41 Glaucidium cobanense (historical G.gnoma cobanense),v7→v8,new0/reuse2/evidence-boundary update1.\nMIKKOLA-2013: Heimo Mikkola2013,Owls of the World,user-upload:Heimo-Mikkola-2013,printed380/PDF382 body AND rendered rufous adult photo actually read/viewed. Rufous adult subdued markings/narrow pale darkedge wingbars; mesoptile grey unmarked crown with mottledforehead; featheredtarsi/bare dirtyyellow toes,darkclaws; sexsize no data. Generalized cavity not exactnest.\nGUPO-BSG-NATURAL-HISTORY-2026: Knut Eisermann & Claudia Avendaño/Bird Studies Guatemala,Natural history of Guatemalan Pygmy-Owl,publication date unstated (2026 is existing ID/access year),https://bird-studies-guatemala.info/Guatemalan-Pygmy-Owl.htm . Fresh targeted search; webdirect failed, original nonwww HTML directly downloaded/read successfully; captions male brownmorph, rufousmorph, brownjuvenile, female+juvenile. Actual original images Guatemalan-Pygmy-Owl.jpg and juvenile_Guatemalan-Pygmy-Owl.jpg downloaded/viewed now. Juvenile source pixels show yellow visible irises, grey largely plain crown, formed marked folded wing/tail, residual down; exact age/sex/flight unknown. One photo supports this selected older-young individual, not alljuveniles. Adult rufous photo shows much subdued markings; current female brightwing spots remain separate pending issue, not silently fixed.\nActualv7 young darkbrowniris/overmarkedcrown retained from earlier uncertainty. Fresh actualphoto allows selecting photo-referenced older young with yellow irises and largely plain grey crown retaining mottledforehead. Formed wing/tail supported by photo, do not make newborn or erase existing emerging wing. Existing cavity-floor support remains design inference, no claim photographedbird fromthiscavity or family. Correct prior unverified iris boundary ONLY for selected photoreferenced concept, no population age sequence. Adultmorphs notsexlinked; no female-largerlaw. Scientific false/PWLlocalyoungcorrection; adult wingmark issue remains NEEDS_REVISION. Thirdparty photos not archived.",
   "full_prompt": "Use case precise-object-edit. Edit #41 Guatemalan Pygmy Owl v7, same1536x1024 warm natural painterly pet board. RIGHT JUVENILE ONLY: use photo-referenced age-unknown older young stage. Change visible darkbrown iris rings to natural golden YELLOW, keeping round black pupils/eye geometry. Crown top becomes predominantly PLAIN grey-brown without bright adult white dots or longwhite stripes; retain modest forehead mottling and soft residual down. Keep formed compact folded wings/tail outline, current softer body plumage and two-foot/belly cavity-floor support; do not make newborn, add long adult wing or infer flight. Leave BOTH ADULTS completely unchanged including rufous female wing markings (separate pending issue), adult yelloweyes/morphcolors/featheredtarsi/baretoes/grips. Keep generalized cavity/forest. Title '41 · GUATEMALAN PYGMY-OWL v8 · Glaucidium cobanense'. Right label 'PHOTO-REFERENCED YOUNG · AGE / FLIGHT UNKNOWN'. Footer retain 'BROWN / RUFOUS MORPHS ARE NOT SEX-LINKED · GENERALIZED CAVITY'. Not a documented family, not full scientific approval.",
   "source_ids": [
@@ -50,5 +54,6 @@
       ]
     },
     "review": "Actual view yellow iris corrected but bright crown flecks persist beyond forehead; second edit required."
-  }
+  },
+  "second_edit_prompt": "Correct ONLY RIGHT YOUNG CROWN TOP in this #41 v8 candidate. From directly above eyes back over top of head, remove all discrete bright white speckles/dots/shafts, replace with a largely PLAIN cool grey-brown crown with delicate darker feather texture. Keep mottled lighter FOREHEAD right above eyebrows, face/white brows unchanged. Do not erase all fluffy feather texture or flatten head; no bright spots on upper crown. Preserve newly corrected YELLOW irises/black pupils, soft formed foldedwing/body/support and all labels, bothadult birds and entireenvironment. Same v8 title. Photo-bounded ageunknown young, no age/flight inference."
 }

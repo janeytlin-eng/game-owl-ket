@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-28T23:30:46.116Z"
+    },
+    {
+      "stage": "REVIEWED",
+      "at": "2026-11-28T23:30:50.963Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2231Z-cycle3-20261128T2326Z-44-strix-uralensis-v11.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "REVIEWED",
   "research": "2026-11-29Shanghai. #44 Strixuralensis oldSyrniumuralense. New0/reuse3. UROW-BEKMANSUROV-2014-RC29 RinurH.Bekmansurov2014 RaptorsConservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57 https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf cachedoriginalprinted55Fig3E actualviewed plusfreshtargetedexternaldiscovery: older mesoptile upright atboxentrance supports verticalstandingpose andcompactgrey-brownmottling only; sourceexactage/sex/subspecies/flight unknown. UROW-KAZAMA-JBBA-2005-P28-32 TatsuoKazama2005 JBBA18:28–32 DOI10.14491/jbba.AR135 https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en actualfreshabstract bodyread: nearbybranchperchesfirsttwoweeks afterexit inNiigata; notglobalfirstflight orposegeometry calibration. UROW-MIKKOLA-2013 printed350–351/PDF352–353 historicalreuse adultfeatures, notfreshguidebodyclaim. V10/review actualread: patchonlyeditsretainorreturnwoolloops/regularrows. Newdesignhypothesis regeneratewholejuvenile withsource-supporteduprightpose maybreaksourcepixeltexturecopy; not universalbiologicalrule. Twofeet broadbranchandtree support designinference, originalboxnotcopied. Preserveadultsize/sexdisplay notnewratio. Exactyoungage/stagefinefeatherkey uncertain. Alloldversionsretained; fullrebuildtestnotyetpassed.",
   "full_prompt": "Precise-object-edit #44 Ural Owl v10->v11. Preserve both adults, entireforest/cavity/branch and all labels. Completely DELETE and REBUILD the right juvenile as a NEW upright older mesoptile owl, using the vertical relaxed standing torso/small head of panelE bottom photograph in reference2 as pose/stage inspiration. Its two feet must grip same broad branch firmly, slight upright lean against tree, compact wings folded. Do NOT retain or trace any current juvenile torso feather pixels, wool loops or alternating horizontal strips. Paint grey-brown fine grain-like mottled down in tiny irregular short brush marks, lowcontrast, with soft uneven patches; NO curly strands, no outline rings, no rows, no broad lightbands. Keep dark eyes, small yellow bill, short developing foldedwing featherededge, no adulttail or adultbreaststreaks. Different upright silhouette from current hunched round young is required to avoid copying old texture. Same warm detailed naturalhistory painting asadults, no photo pasted/copybox. Change title v11; preserve AGE UNMEASURED, FLIGHT ABILITY UNKNOWN, CONCEPT SCIENTIFIC CALIBRATION PENDING. This is an older ageunknown young, not newborn or flight demonstration.",
   "source_ids": [
@@ -42,5 +46,7 @@
   "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-4e76c0b9-08cb-4e21-a279-6aaafafd5516.png",
   "imagegen_wait_seconds": 36.963,
   "editing_wait_seconds": 0,
-  "review_result": "NEEDS_REVISION"
+  "review_result": "NEEDS_REVISION",
+  "review": "Actualv11 wholejuvenile reconstruction changed posture to upright, broad bodyzebrabands removed; fine outlinedwool/ringlets persist throughout torso, silhouette renderedveryelongated vsreference, so NEEDS_REVISION notscientificallyfaithful. Bothfeet broadbranchgrips andcompactformedfoldedwing/darkeyes/yellowbill supported, noflight; adults unchanged categoricaleyes/disc/bill/tail/footfeatures. Exactage/sex/subspecies/poseproportionsunknown; do nottreatheight asdevelopmentmeasure. New0/reuse3. Problempriorpixeltexturecopy→referenceguidednewuprighttorso→actualposechanged butloopprior persists. Hypothesis failed forfullfidelity; no claim full-region regeneration solvedtexture. Preservev10; postponeidenticalrecipe, seekreference/representation evidence beforefurtherattempt. Sciencefalse.",
+  "reviewed_at": "2026-11-28T23:30:50.950Z"
 }

@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T20:34:47.632Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T20:35:07.833Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1929Z-cycle4-20261128T2028Z-40-glaucidium-nubicola-v8.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "2026-11-28UTC/29Shanghai,#40 Glaucidium nubicola v7→v8,new0/reuse3. Current name retained; historical G.gnoma nubicola/search and misidentified jardinii skins not251list changes.\nCFPO-ROBBINS-STILES-1999-REREAD: Mark B.Robbins & F.Gary Stiles1999,A New Species of Pygmy-Owl...Auk116:305–315,DOI10.2307/4089365, https://www.biologicaldiversity.org/campaigns/global_owl_project/descriptions/Glaucidium/Glaucidium%20nubicola%20%28Robbins%20%26%20Stiles%29%201999%2C%20Auk%2C%20116%2C%20pages%20305-315%20%28front%20cover%29..pdf . Fresh external query/open actual description307/PDF3 and variation309/PDF5,diagnosis306. Centre/lower throat dark brown, chin/sides upperthroat/central chest white; abdominal dark streaks valid. Fig1 lack of PALE flank spots is NOT lack of dark streaking: reject that tempting wrong edit. Small sample7/onefemale no fixed sex-size rule; adult only.\nMIKKOLA-2013-CFPO-P378: Heimo Mikkola2013,Owls of the World,user-upload:Heimo-Mikkola-2013,printed378/PDF380 actually reread. Feathered tarsi, bare bristled yellow toes/horn darktip claws; large yellow eyes, greenyellowbill/swollen cere; practically plain back vs bold wing/scapular spots; female slightly longerwing notheavier. Juvenile undescribed2013, not proof no later evidence.\nCFPO-CADENA-ORTIZ-2022-REREAD: Cadena-Ortiz,Brito,Ríos,Piedrahita,Pozo-Zamora,Wagner,Freile2022,What Do We Know about the Diet of Ecuadorian Owls?,https://www.intechopen.com/chapters/84796 DOI10.5772/intechopen.108594,section2.19/ref37 retained secondary diet/feeding evidence only. Greeney & Nunnery2006 original BHL76531 freshly retried403, searchhit remains UNVERIFIED_BODY, not a new source or perch/iris/age/flight proof.\nActual v7 middle adult lower-throat centre looks almost uninterrupted white; restore SMALL darkbrown central lower-throat zone per holotype, without full collar or erasing whitechin/chestsides. Juvenile entire image remains PROVISIONAL DESIGN, undescribed-specific appearance/age/iris/flight unverified. Adult correction cannot validate young; provisional juvenile still needs specialist photo evidence. Natural cloudforest support retained/no nest. Scientific false.\n2022 section2.19 actually reopened/read this cycle, not just prior summary. Feeding≠perch rule retained.",
   "full_prompt": "Use case precise-object-edit. #40 Cloud-forest Pygmy Owl v7, same1536x1024 painterly parchment board. Correct ONLY visible central LOWER THROAT on middle ADULT FEMALE: add a small dark warm-brown central lower-throat feather patch separating white chin/upperthroat from white centre chest, matching species holotype description. Keep white sides of upperthroat and large white central breast/belly; do NOT create a broad continuous necklace/full dark collar, no new pale flank spots, no removal of valid dark abdominal streaks. Left adult mostly rear/side-facing: only if corresponding lowerthroat actually visible, no painting hidden anatomy. Preserve all head/crown spots, yellow adult eyes, greenyellowbills/cere, plain back/bold white wing patches/five broken tail levels/feathered tarsi and bare yellow toegrips. ENTIRE right juvenile remains unchanged and explicitly labelled 'JUVENILE · PROVISIONAL DESIGN', no new feathers/age/flight claims. Keep footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING · JUVENILE PLUMAGE / AGE / IRIS / FLIGHT UNVERIFIED'. Title '40 · CLOUD-FOREST PYGMY-OWL v8 · Glaucidium nubicola'.",
   "source_ids": [
@@ -61,5 +65,8 @@
   "review_result": "NEEDS_REVISION",
   "review": "Actual output viewed: middle adult small darkbrown central lowerthroat patch now separates whitechin/white centralchest without full collar. White sides, dark valid abdominal streaks/plainback/boldwingmarks/napeeyes/largeyelloweyes/greenyellowbill/featheredtarsi/baretoegrips retained; left hidden throat not certified. Juvenile unchanged explicitly provisional, age/iris/flight/plumage not verified. Adult local correction PWL but full trio NEEDS_REVISION pending young evidence, scientific false. Primary307/variation309 differentiated PALE flankspot absence from dark abdominal streaks; avoided false blanket erasure. BHL2006 retry403; feeding2022 secondary does not prove perch. Lesson: negative pattern statements must preserve color/region qualifier. No scientific approval or new species. Reused3/new0.",
   "reviewed_at": "2026-11-28T20:34:43.168Z",
-  "archived_at": "2026-11-28T20:34:47.612Z"
+  "archived_at": "2026-11-28T20:34:47.612Z",
+  "archive_commit": "5c5608e23837168f3d233b8f1f5531b33d198e82",
+  "ended_at": "2026-11-28T20:35:07.811Z",
+  "verification_exit_code": 0
 }

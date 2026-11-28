@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T22:36:12.201Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T22:37:29.543Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2127Z-cycle4-20261128T2231Z-49-strix-woodfordii-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29Shanghai. #49 Strixwoodfordii /oldCiccabawoodfordii, Tanzanian nigricantior concept preserved. Reuse AWOO-MIKKOLA-2013-P320-321 HeimoMikkola2013 printed320/PDF322 actualuploadedtextfreshread: pale yellowbrown adultdisc darker concentric lines, darkiris/pinklid/yellowcere/bill, bareyellowhorntoes/greybrownclaws, femalesmassheavier notheightmultiplier. AWOO-SANBI-2018 SANBI AfricanWoodOwl 7Nov2018/update2Feb2021 https://www.sanbi.org/animal-of-the-week/african-wood-owl/ actualDescription30–32,habitat40,life46 read aftertargetedsearch: pale rufousdisc finegreybarring, sexplumagealike, palejuveniledownpersists; treeholenest. Regionalaccountnotnigricantiorbiometry;30–37dnestperiod conflictsothercompilation23–27d, nofixedage. V7actualview adultdiscsplainorange vsfinegraybars; bounded adultface-only finearcs, do notapplytoyoung. Juvenile laterdependent/age/flight unknown; no anatomy correction from unsupportedhatchage. New0/reuse2, rulehypothesis facialbarspatialfinenessmustmatchsource andnotalterpinklid oriris. Existing source metadata/limits retained.",
   "full_prompt": "Precise-object-edit #49 African Wood Owl v7 to v8. ONLY both ADULT facial discs: add subtle fine grey-brown concentric curved feather bars within pale rufous/yellow-brown discs, currently almost plain orange. Very fine broken soft arcs following face contour, not thick black rings or zebra stripes; keep dark eye-surround, fleshy-pink eyelid edges, darkbrown iris/pupils, yellow bill/cere and pale brows unchanged. Juvenile untouched, including down/formedwing/feet/ageunknown. Preserve adults feathering/size/footbaretoes, every support, forest and warm style. Add v8 in title and small CONCEPT · SCIENTIFIC CALIBRATION PENDING while preserving Tanzanian nigricantior and featherage/flight unverified footer.",
   "source_ids": [
     "AWOO-MIKKOLA-2013-P320-321",
     "AWOO-SANBI-2018"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2456101,
+    "sha256": "824c01adee23f1156787aa8e87399959125bb1d6d5c71812a8b6a4c008f7df6b",
+    "gitblob": "50cebf0a8cc1aff98ab7e3cb3e7c5ecdfc0f0025",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-4b7886ad-5e65-444e-bfb1-31f054f88caf.png",
+  "imagegen_wait_seconds": 34.84,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

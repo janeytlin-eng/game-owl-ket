@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T20:42:47.982Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T20:43:03.771Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1929Z-cycle6-20261128T2028Z-42-athene-brama-v8.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "2026-11-28UTC/29Shanghai,#42 Athene brama v7→v8,historical Carine brama/Noctua indica,nominate India concept not251change,new0/reuse3/access correction1.\nSPOT-MIKKOLA-2013: Heimo Mikkola2013,Owls of the World,user-upload:Heimo-Mikkola-2013,printed436/PDF438 actually read. Adult shorttail NARROW whitebars/conspicuouswhitetip, banded/spottedwings, barred/scalyunderparts, yelloweyes/greenhornbill/duskycere/featheredtarsi/bristledyellowgreentoes/darkclaws; no sexsize data. Mesoptile virtually unspotted crown/mantle, uniformduskybelow withindistinctstreaks; exact iris/age/flight unknown. Currentyoung v7stageboundary retained.\nSPOT-PANDE-2011: Satish Pande,Amit Pawashe,Mahadeo N.Mahajan,Anil Mahabal,Reuven Yosef,Neelesh Dahanukar2011,Biometry based ageing of nestling Indian Spotted Owlets (Athene brama brama),ZooKeys132:75–88,DOI10.3897/zookeys.132.1346,https://pmc.ncbi.nlm.nih.gov/articles/PMC3208435/ . PMCfreshcaptcha, actual original article fulltext recovered/read via https://pdfs.semanticscholar.org/7ffe/ae38ff34598cdd5cefce434d96d4e67802ed.pdf ,printed77–78 methods/results. Eight individuallyfollowed young withknownhatchdates, measurement-driven growth/flight prediction; plumage illustration cannot supply same metrics. Preserveexact-ageunknown and noflightclaim; do not turn latewinggrowth into rule eraseallformed feathers.\nSPOT-LUMS-2026: Biodiversity at LUMS,undated,Spotted Owlet,https://biodiversity.lums.edu.pk/lums-biodiversity/birds/spotted-owlet ,fresh targetedsearch/open Description actuallyread: adult sexes similar, yellowiris,whitetailbars/bristleddirtyyellowtoes/darkclaws. Institutional secondary, notyoungiris evidence.\nActualv7 adults broadwhite tailstripes closer equal dark/pale widths, guide says narrowwhitebars. Design inference locally narrow bothadultwhitebars preserveconspicuouswhitetip andtaillength, no exactwidthratio imposed. Juvenileplainhead/duskybody/browniris/currentformedwing/twofeet+belly floor support unchanged, iris remainsunverified. Groundedgeneralizedtreecavity/Indiaagriculturalcontext plausible not exactnestlining reconstruction. Scientificallyfalse.",
   "full_prompt": "Use case precise-object-edit. #42 Spotted Owlet v7 same1536x1024 warm painterly board. ONLY BOTH ADULT TAIL WHITE BARS: narrow each existing pale white transverse bar so white bars are distinctly thinner than intervening dark brown bands, preserving tail length/shape/number of visible levels and a conspicuous broad WHITE TERMINAL TIP. These are actual continuous tailbars of Athene brama, not disconnected pygmy-owl webspots. Preserve wing spots/bars and all adult crown/underparts/eyes/greenhornbill/duskycere/featheredtarsi/baretoegrips/near-equalproportions. Entire RIGHT MESOPTILE JUVENILE remains unchanged: plain grey-brown crown/mantle, dusky soft weakly streaked body, uncertainbrowniris, compact foldedwings/hidden shorttail, twofeet+belly supported on cavityfloor. Keep village/agricultural/banyan/cavity and labels. Title '42 · SPOTTED OWLET v8 · Athene brama'. Footer CONCEPT · SCIENTIFIC CALIBRATION PENDING; young label AGE / IRIS / FLIGHT UNVERIFIED retained. Noage/flight inference.",
   "source_ids": [
@@ -62,5 +66,8 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "Actual full output viewed: both adult white tailbars distinctly narrowed, darkbars wider, conspicuouswhitetip retained; no spot-row substitution or taillength change. Crownwhite spots/scalybarredunderparts/goldenadultirises/greenhornbill/duskycere/featheredtarsi/bristledtoes/darkclaws and branchgrips retained. Mesoptile plaincrown/duskysoftbody/brownunverifiediris/compactformedwings/twofoot+belly cavityfloor support remain; exactage/iris/flight unknown. Titlev8 accurate, no fixed sexratio. Guide436 narrowbar diagnosis applied onlyadulttail, photo/measurement chronology not inferred. Fresh original Pande2011 body77–78 recovered via samearticlemirror afterPMCchallenge; samepublicationnotnewsource. Lesson maintain narrow subterminal bars separately from broader terminal tip, and do not merge mature flight growth with exact mesoptileplumage. New0/reuse3/access record correction1. Local PWL/scientificfalse.",
   "reviewed_at": "2026-11-28T20:42:43.364Z",
-  "archived_at": "2026-11-28T20:42:47.964Z"
+  "archived_at": "2026-11-28T20:42:47.964Z",
+  "archive_commit": "daa892c0b2e3917c732f80a68e3f6edadf6a1a69",
+  "ended_at": "2026-11-28T20:43:03.750Z",
+  "verification_exit_code": 0
 }

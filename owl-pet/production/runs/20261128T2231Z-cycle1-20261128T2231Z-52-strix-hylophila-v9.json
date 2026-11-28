@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T22:44:15.044Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T22:45:40.226Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2231Z-cycle1-20261128T2231Z-52-strix-hylophila-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29Shanghai #52 Strixhylophila oldCiccabahylophila unchanged. New0/reuse3, existingphotopixels reread1 notnewsource. RBO-MIKKOLA-2013-P337 HeimoMikkola2013 uploaded337/PDF339 actualfreshread: adultdisc duskyconcentriclines; mesoptile lacksfaceconcentriclines, distinctfromadult. Yellowhornbaretoes, nearwhitebelly/chestflankbars/narrowtailbars; nofixedheightsexratio. RBO-AVESRAPINA-2018 WillianMenq Apr2018 https://www.avesderapinabrasil.com/strix_hylophila.htm fullDescription21–29 actualread aftertargetedsearch: olderyoung darkback/barredcream-brownbelly; youngface no darkadultdisccontour. RBO-VERISSIMO-2015-JUV LuizVeríssimo Jan2015 RibeirãoGrandeSP, sourcephoto linkedsamepage https://www.avesderapinabrasil.com/images/especies/c_listrada/strix_hyphila2.JPG actual880x628pixels downloaded/viewed: soft mottled innerface, paleouteredge and darkeyes, formedwing visible; age/sex/flight unknown. Do not mistakepaleouteredge for adultmultipleinnerconcentricrings; bookstatement andphoto coexist atthisqualitativeboundary, not universalstagechronology. V8actualface multiplegraphicnestedinnerloops; targetinteriormottling only, keepouteredge andselectedolderstage. Shelter remainsunconfirmednestarchitecture, noexactage label. Sourcecaptionbodyandpixels distinct; fullphotocopyrightnotarchived. Rule diagnosticnegativepattern appliesinnertract not allfaceedges, actualeditneedsrecheck.",
   "full_prompt": "Precise-object-edit #52 Rusty-barred Owl v8 to v9. RIGHT/centre juvenile face ONLY: reduce the multiple sharply painted nested concentric rings INSIDE each facial disc to fine soft grey-brown/buff mottling and short irregular feather speckles, with no adult-like internal concentric stripes. Retain a subtle pale outer disc edge as in reference2 juvenile photo; do not erase eye-surround darkness, dark irises/pupils, yellowhornbill, crownfinebars, overall headshape. All young bodyfinebars and formed foldedwing, supportedfeet/belly remain unchanged. Adults completely unchanged including adultdisc patterns and narrowtailbars. Keep 3birds/forest/shelter and uncertaintyfooter. Title v9 and small SCIENTIFIC CALIBRATION PENDING. Reference2 real photo is a developmental facial-pattern guide, not a copied pose or exactday; don't move photographedbranch into scene.",
   "source_ids": [
@@ -25,5 +29,18 @@
     "RBO-AVESRAPINA-2018",
     "RBO-VERISSIMO-2015-JUV"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2486581,
+    "sha256": "8189140910cbd93fda47162218f41bc4053cfd7e740035cb57bfa5a4e53a0525",
+    "gitblob": "1ead65c08ecfc07fad18c0ca7a161d68ea92fe84",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-da34cc82-415c-4e93-8064-9edcbecf0f41.png",
+  "imagegen_wait_seconds": 36.189,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

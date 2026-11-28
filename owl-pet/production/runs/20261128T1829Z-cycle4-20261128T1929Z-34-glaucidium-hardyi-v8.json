@@ -13,16 +13,41 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T19:39:05.282Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T19:40:21.542Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle4-20261128T1929Z-34-glaucidium-hardyi-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "Access 2026-11-28 UTC / 2026-11-29 Shanghai. REVISION of #34 Glaucidium hardyi v7; not a new species. Current name retained; formerly confused within the broad G. minutissimum complex, not a blanket modern synonym. New sources0; reused2.\n- APOW-MIKKOLA-2013: Heimo Mikkola, Owls of the World,2013,user-uploaded guide libfile_fde3_f-916e2244186c81918fe5a0716884b8c9_7a934266b8748191824cde4d0af03f29; printed390/PDF392 actual text reread. Adult brown morph grey spotted head contrasts slightly reddish- to earth-brown upperparts; bill yellowish-horn; bristled golden-yellow toes, horn claws darker tips. No data on sexual size difference. Juvenile unspotted crown and less clear streaking. Synthesis, not measured color or sex identification.\n- APOW-DEVILLE-2012: Tanguy Deville & Johan Ingels,2012,Observations at a nest of Amazonian Pygmy Owl Glaucidium hardyi in French Guiana,Neotropical Birding11:23–26. https://tanguydevillenet.wordpress.com/wp-content/uploads/2019/05/2012-02-observations-at-a-nest-of-amazonian-pygmy-owl-glaucidium-hardyi-in-french-guiana-neotropical-birding-nc2b011.pdf . Primary paper freshly externally searched/opened/read; local PDF2 printed24 actual photograph pixels viewed (Figs1,2,4,5), printed23,26 read. Brown adult upperparts in Figs1/5 much less orange than v7 painting; outdoor lighting prevents calibrated hue comparison. Fig4 nestling at entrance; 2011 French Guiana old woodpecker cavity high on vertical dead trunk, almost-full-grown young. Exact age, sex, concealed feet/wing geometry, flight ability unknown. Fig4 caption rather than body Fig3 miscitation identifies nestling photo.\nDesign inference: v7 adults' saturated orange mantles obscure grey-head/earth-brown-back contrast. Locally reduce orange saturation toward modest warm earth-brown; no morph change, no fixed hue target. Keep broken tail spots, adult bristled toes/horn claws and independent branch grips. Preserve juvenile entirely within entrance and its plain crown; label footer as unsexed young, exact age unknown. Adult role labels illustrative; equal visual scale retained, no invented female-larger rule. Concept remains scientifically unverified. No third-party photographs archived.",
   "full_prompt": "Edit the supplied #34 Amazonian Pygmy Owl v7 natural-history pet concept board, retaining its warm painterly style and 1536x1024 composition. Local scientific correction: BOTH ADULTS currently have very orange mantle/scapular/upperwing plumage; reduce that orange saturation to warm EARTH BROWN with only a restrained reddish undertone, as in brown-morph Glaucidium hardyi, while keeping a visibly greyer finely spotted head. Do not make birds grey all over or switch to uniform rufous morph. Keep feather shapes and existing spots; preserve white belly with reddish-brown streaks, nape false eyes, yellow irises, yellowish-horn bills, golden bristled toes with dark-tipped horn claws, broken separated off-white tail spot rows, and all natural branch grips. Preserve EXACTLY the center unspotted-crown almost-full-grown yellow-eyed juvenile peeking INSIDE vertical dead-tree woodpecker cavity; do not expose feet, wings, nest lining, or invent flight/age. Keep adult male/female labels and equal visual scale, no sex-color distinction. Title version v8. Footer change to: CONCEPT — SCIENTIFIC CALIBRATION PENDING · YOUNG UNSEXED, EXACT AGE UNKNOWN. No other objects or birds.",
   "source_ids": [
     "APOW-MIKKOLA-2013",
     "APOW-DEVILLE-2012"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T19:40:00.610Z",
+      "ended_at": "2026-11-28T19:40:21.522Z",
+      "elapsed_seconds": 20.912,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "image_metadata": {
+    "bytes": 2602746,
+    "sha256": "8b1d5a14adf8f8cedf8fb9248c11386dcf35e259214bd8b8e9fe9356e2522d40",
+    "gitblob": "a6eda06a86a90c71aef78424b1a89e2039c694eb",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-839448a4-c6e3-41b5-9eeb-7735d10ff6d0.png",
+  "imagegen_wait_seconds": 39.931,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

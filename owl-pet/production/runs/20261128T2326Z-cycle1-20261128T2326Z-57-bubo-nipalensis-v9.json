@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T23:42:22.518Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T23:43:40.122Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2326Z-cycle1-20261128T2326Z-57-bubo-nipalensis-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-28 UTC。新增0复用2：SBEO-SRINIVASAN-2013-P106-107，Sathyanarayana Srinivasan 2013（7月26日），Spot-bellied Eagle Owl Bubo nipalensis in northern Eastern Ghats, Andhra Pradesh, India，Indian BIRDS8(4):106–107，https://indianbirds.in/pdfs/IB8.4_Srinivasan_BuboNipalensis.pdf 。本轮主动定向网络检索，读取原论文两页文字及直接渲染p107图114/115/116照片：图114救护幼鸟有薄V胸纹、短耳簇、浅黄喙/乳黄腿和明显形成的重横斑翼尾；作者推断尚未飞行并非能力实测。救护笼境不能作野巢证据，年龄/性别未知，原自然树叉支撑为设计推断。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷289/PDF291：无已知雌雄体型/羽色差异；成年无暗面盘边缘、长近水平耳羽、深棕眼、蜡黄喙；脚羽到趾基，暗黄灰趾、角质色爪有深色尖。v8成人爪全灰黑，故仅成人爪近端改角质褐、保留黑尖；不把成年趾覆羽套给幼鸟。幼鸟现有淡面盘/薄V纹/形成翼/小耳簇维持；眼色图鉴蓝黑与现图暖棕及照片光照存在不确定，保持科学待校对。Bubo nipalensis/现分类Ketupa nipalensis对应同种，保留#57不改251。",
   "full_prompt": "Edit this existing #57 Spot-bellied Eagle-Owl concept sheet in exactly the same style. One small anatomical correction only: the ADULT male left and ADULT female right currently have uniformly charcoal-gray talons. Change the proximal shafts of their curved claws to muted translucent brownish horn colour, retaining distinct dark charcoal terminal tips, naturally shaded, not bright yellow. Keep dusky yellowish-grey bare adult toes, feathered tarsi ending at toe bases, digit number and secure branch grip. Do NOT alter the middle juvenile or any body plumage, facial features, bill, eyes, tufts, proportions, pose, habitat or layout. Source Mikkola 2013 printed289 describes horn-coloured claws with dark tips in adults. Preserve unknown sex-size differences rather than invent dimorphism. Bottom footer should read CONCEPT · SCIENTIFIC CALIBRATION PENDING · ADULT CLAW COLOUR v9. Preserve middle rescued-stage/age unknown text. No claims of scientific approval.",
   "source_ids": [
     "SBEO-SRINIVASAN-2013-P106-107",
     "WHSO-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2451618,
+    "sha256": "b05b0c36c86eaafeeef94bee6f722733cb447983851784a44a19fb449181524d",
+    "gitblob": "96590494e1f814a792ce9d4919c534f1f505722b",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-fe22f450-5dea-4a21-9ab9-41eef2b84fa9.png",
+  "imagegen_wait_seconds": 34.675,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

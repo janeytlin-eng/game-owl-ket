@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T23:34:31.168Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T23:36:02.291Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2231Z-cycle5-20261128T2326Z-55-bubo-lacteus-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29Shanghai #55 Bubolacteus (currentrepo name; Ketupalactea synonym mapping historical notscopechange). New0/reuse2. WHSO-MIKKOLA-2013 HeimoMikkola2013 uploadedprinted286/PDF288 actualfreshread: tarsifeathered/toesPARTLYfeathered, exposedskin greyishhorn, darkbrownclawsblacktips; adultcreamhornbill/upperpinkbarelid/brownmargin/darkiris, finebodyvermiculations notjuvenilebars. VEO-PEREGRINE-FUND-CURRENT PeregrineFund undated VerreauxEagleOwl https://peregrinefund.org/explore-raptors-species/owls/verreauxs-eagle-owl freshWhatTheyDo48–49/Habitat45read aftertargetedexternalresearch: adultpartlyfeatheredtoes/bluecere/creambill/pinklids, drysavanna notrainforest. Institutionalobservations/synthesis not dailyyoungatlas or toeextentmeasurement; oneweekpinklidclaim NOT used toageyoung. V7 actualfootviewfurcovermosttoes toclaws; exposeadultdistaljointsqualitatively, nofractiondeclaredanatomicalmeasure, noyoungfoottransfer. Brown1965 referenceandyoungc6weekstudylabelhistoricalrecord retainednotfreshprimarybodyclaimthiscycle. Exactyoungageflight/feetontogeny/sexheightunknown. Rule feetmustcheckcoverANDskincolourandgrip, #54near-tipfeathersdifferentfrom#55partialcover, notuniformallBubo.",
   "full_prompt": "Precise-object-edit #55 Verreaux Eagle-Owl v7->v8. BOTH ADULT FEET ONLY: feathers cover tarsi and proximal toe backs but distal toe portions must be visibly bare muted greyish-horn/grey-brown scaly skin before the claws. Current toes look fully enveloped in featherfur toclaws; reveal distinct distal joints on individual gripping digits without shortening digits or changing grasp. Keep proximal feathers/black-tipped darkbrownclaws and separation of toes, no boot or fusedfoot, no white baretoe skin, no yelloworange toes. EXACT extent is illustrative not measured. Entire juvenile feet/legs/anatomy/featherstage unchanged; do NOT apply adult rule toyoung. Preserve adultcreamhornbill/bluegreycere/pinkupperlid/brownlidedges/darkiris, bodyplumage/relative sizes/sticknest/savanna/style. Title v8, retain AGE UNMEASURED/BROWN1965studyreference/ageflightunverified, small SCIENTIFIC CALIBRATION PENDING.",
   "source_ids": [
     "WHSO-MIKKOLA-2013",
     "VEO-PEREGRINE-FUND-CURRENT"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2802036,
+    "sha256": "d5d4046c9cdc2f04144471ad03dc329647bb00475bc8744a684cbf521d764a87",
+    "gitblob": "1b2ea4733d87e57d60c4fd2d06bef969b7110bf9",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-ed79379d-c80c-4f66-a6f5-9999dad1356d.png",
+  "imagegen_wait_seconds": 38.205,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

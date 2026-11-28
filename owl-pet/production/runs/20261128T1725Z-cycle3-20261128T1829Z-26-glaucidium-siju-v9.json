@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T18:31:31.185Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T18:32:57.672Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1725Z-cycle3-20261128T1829Z-26-glaucidium-siju-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "CORRECTION preservedv8review notdeleted: MIKKOLA-2013 sameCUPO-MIKKOLA-2013 book actualprinted382–383/PDF384–385 read2026-11-29, p383AdamRileyZapataNovemberadultphoto pixelsviewed. P382 text centralunmarkedthroat-to-lowerbreast but p383caption explicitlythroat-to-belly and photo broadwhitecentreextendinglow. Thus priorv8claimlongcentralwhiteextentnecessarilywrong withdrawn; exactwidth/boundarynotsettled. New CUPO-OWLPAGES-2020-1031, DeaneLewis, CubanPygmyOwl, updated2020-10-31, https://www.owlpages.com/owls/species.php?s=1950 actualInformation/Description/Breeding/Habitat read2026-11-29, secondarysynthesis citesMikkola/otherbooks NOTindependentreplication. Describes lateralupperbreastbrownishochrebars with plaincentre, featheredtarsi/bristledyellowishtoes/darkhornclaws, cavity/semiopenwoodland. Supports preservingwhitecentre and localupperbreastSIDEbars, not juvenileeye/age. ReuseCUPO-PYLE-ETAL-2004-JFO actualcachedprimaryp138/PDF3 reread: youngunmarkedback/streakedunderparts/indistinctcrownspots, dullerHYeyes tentativequestionmark. CurrentGlaucidiumsiju, no Taenioglauxattribution; subspecies notassigned, no newcount. New1indexedsecondary/reused2publications; sourcefactsvsdesignerbarplacementdistinct. Editonlybothadultlateralupperbreastbars notcentralbelly, keepyoungwhole/size/support. Unknownmicrofeathers/juvenileiris/sexheight remain; sciencefalse.",
   "full_prompt": "Precise localized edit #26 Glaucidium siju v8. Change ONLY narrow SIDE regions of BOTH ADULTS' upper breast: make a few soft brownish-ochre horizontal crossbars on the lateral upper-breast feathers, instead of long vertical streaks there. Keep unmarked offwhite longitudinal CENTRAL throat/chest area, including its existing extension toward belly, since source photo supports that possibility. Preserve lower belly/flank streaks, adult plumage elsewhere/eyes/bills/feet/size, ENTIRE central juvenile unchanged, branch and forest. Title v9. Replace small footer sentence with 'Central white-area extent varies by source; juvenile iris and exact age unverified'. Retain scientific-pending footer and all rolelabels. Exactly3owls same1536x1024 warm naturalhistory style. No precisebarcount/sexcolourkey/newyoungstage.",
   "source_ids": [
@@ -25,5 +29,27 @@
     "CUPO-MIKKOLA-2013",
     "CUPO-PYLE-ETAL-2004-JFO"
   ],
-  "new_sources": 0
+  "new_sources": 1,
+  "source_corrections": 1,
+  "archive_transfers": [
+    {
+      "started_at": "2026-11-28T18:32:40.771Z",
+      "ended_at": "2026-11-28T18:32:57.644Z",
+      "elapsed_seconds": 16.873,
+      "scope": "base64 preparation+blob transfer+hash validation"
+    }
+  ],
+  "image_metadata": {
+    "bytes": 2302524,
+    "sha256": "39aae1b0dfcc4a861ad8b3f90ae03213a814cdc294a85887cc9bc4c8b4d26109",
+    "gitblob": "094740aba22ce2d8fa2864972474fb9a618b56bf",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-94a038df-7c46-40cd-889b-250d5b3e3425.png",
+  "imagegen_wait_seconds": 40.533,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS adult lateral bars and corrected evidence boundary; scientific pending"
 }

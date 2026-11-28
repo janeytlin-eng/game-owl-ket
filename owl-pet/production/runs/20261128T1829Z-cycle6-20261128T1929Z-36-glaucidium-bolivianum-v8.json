@@ -33,11 +33,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-28T19:47:20.451Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-28T19:47:33.717Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle6-20261128T1929Z-36-glaucidium-bolivianum-v8.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "Access2026-11-28UTC/29Shanghai. #36 Glaucidium bolivianum v7→v8. New0/reuse3/correction0. Species described as G.bolivianum in1991; historically confused with jardinii, not that species' blanket synonym.\nYPOW-KONIG-1991: Claus König1991,Zur Taxonomie und Ökologie der Sperlingskäuze (Glaucidium) der Neotropis,Ökol.Vögel13:15–76, https://www.zobodat.at/pdf/Oekologie-Voegel_13_0015-0076.pdf . Fresh targeted external query; original direct PDF freshly read printed36–37/PDF22–23 (webreader403, direct succeeded). Original types/description: greenish-yellow bill and cere, golden-yellow iris, bristled dirty-yellow toes; grey/brown versus rufous tail differences; stronger flank streaks than jardinii. Tiny sexed specimen sample not universal sex/size/morph rule. No young chronology.\nYPOW-MIKKOLA-2013-P396: Heimo Mikkola2013,Owls of the World,user-uploaded libfile_fde3_f-916e2244186c81918fe5a0716884b8c9_7a934266b8748191824cde4d0af03f29;printed396/PDF398 actually reread. Adult bill/cere greenish-yellow; feathered tarsi, bristled toes dark horn claws; average female mass +10g not fixed height. Mesoptile crown unspotted/slightly greyer and underparts less streaked; downy chick unknown, no hatch-age/iris/flight chronology. Epiphyte-rich humid mountain/cloudforest.\nYPOW-PERUAVES-2026: Peru Aves,undated,Yungas Pygmy-Owl, https://www.peruaves.org/strigidae/yungas-pygmy-owl-glaucidium-bolivianum/ ,freshly externally searched/opened and Identification/Behavior and adult captions actually read. Adult images sex unknown; voice/elevation/range needed for ID; brown/rufous morphs not sexes. Only text/captions examined this cycle, no claim new photo-pixel examination or hatch evidence.\nActual v7 adult bill/cere read saturated orange-yellow; correct both adults only to modest greenish-yellow, preserving small narrow anatomical footprint and horn shading. Young bill unchanged because age-specific colors unverified. Preserve left brown tail5 webspots/right rufous7, strong adult flank streaking (do not apply #35 faint-flank rule), older young plain grey crown/formed wings/two-foot fork grip. Pose and natural support are design inference, not dated developmental validation. Existing morph-not-sex footer retained; scientific false.",
   "full_prompt": "Precise local edit #36 Yungas Pygmy Owl v7 warm gouache board1536x1024. Change ONLY exposed bill and cere hues of BOTH ADULTS from saturated orange-yellow to restrained GREENISH-YELLOW with natural horn shading. Keep exact slender bill/cere size, outline and feather boundaries; no swollen colored eye-mask, no large bare-skin bulge, no green face feathers. Leave golden adult irises unchanged. Middle juvenile's bill and iris remain unchanged, age-specific color not established. Preserve entirely the juvenile plain greyish unspotted crown, weaker underside marks, formed folded wings and natural two-foot fork grip. Preserve left brown-morph tail five separate pale webspot rows and right rufous-morph seven pale orange oval tail marks, both nape eyes, adult strong flank streaks and all supports/forest. Do not infer rufous=female. Title v8. Keep labels and footer 'CONCEPT — SCIENTIFIC CALIBRATION PENDING' and 'Morph choices are not sex-linked; exact juvenile age unverified'. No other changes.",
   "source_ids": [
@@ -89,5 +93,8 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "Actual first and second imagegen outputs viewed. Candidate1 incorrectly kept v7 and rendered exposed female bill overly dark olive, so persisted as attempt1 and edited again. Final title v8; bill/cere lighter yellow-green and confined more closely to slim bill base, no broad green facial mask. Residual stylized green saturation is not calibrated to a living individual; PWL rather than scientific pass. Left adult bill largely occluded by pose, no verification of hidden surface. All three golden/muted current irises and juvenile orange-yellow bill preserved; no unverified age-color extrapolation. Juvenile plain grey crown/formed wings/two-foot fork grip, adult stronger flank streaks and morph-specific tail patches retained visually, no new exact spot-count/flight certification. Morph choices not sex-linked footer intact. Primary36–37 and guide396 agree greenish-yellow adult bill/cere. Reused3/new0/corrected0. Lesson: color-only edit can alter perceived cere footprint and miss version text; inspect geometry and title separately. #33 earlier cere failure reviewed this invocation and repaired, #36 now applies same narrow-boundary rule; not demonstrated universal prevention because first attempt still failed. Scientific false; expert calibration remains.",
   "reviewed_at": "2026-11-28T19:47:15.193Z",
-  "archived_at": "2026-11-28T19:47:20.435Z"
+  "archived_at": "2026-11-28T19:47:20.435Z",
+  "archive_commit": "82fc72406c92608f485533eb37ab49c341a59c45",
+  "ended_at": "2026-11-28T19:47:33.700Z",
+  "verification_exit_code": 0
 }

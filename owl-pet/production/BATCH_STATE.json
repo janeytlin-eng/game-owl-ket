@@ -58819,17 +58819,19 @@
           "commit_sha": "588a33df3d6b337a0aa9bd95c194f1475ac6e9ce",
           "archive_commit": "7b920747f7cd4ae1c500826bdb514f42b8d35f39",
           "run_record": "owl-pet/production/runs/20261128T1929Z-cycle3-20261128T2028Z-39-glaucidium-griseiceps-v8.json"
+        },
+        {
+          "cycle": 4,
+          "species": "40-glaucidium-nubicola-v8",
+          "commit_sha": "7d40cddd7a23c4d39c8e722cdc80b94c45670aa3",
+          "archive_commit": "5c5608e23837168f3d233b8f1f5531b33d198e82",
+          "run_record": "owl-pet/production/runs/20261128T1929Z-cycle4-20261128T2028Z-40-glaucidium-nubicola-v8.json"
         }
       ],
-      "next_cycle": 4
+      "next_cycle": 5
     }
   ],
-  "lease": {
-    "owner": "20261128T2028Z",
-    "run_id": "20261128T2028Z-40-glaucidium-nubicola-v8",
-    "heartbeat_at": "2026-11-28T20:35:07.833Z",
-    "expires_at": "2026-11-28T20:50:07.833Z"
-  },
+  "lease": null,
   "notes": [
     "Initial recovery includes two directly verified recent incomplete batches; audit earlier run records and append any other incomplete batches without duplicate credit.",
     "Runtime budget cause is reported by run records, not independently confirmed by platform timeout telemetry.",
@@ -58994,12 +58996,7 @@
       "verification_commit": "7ce90fc5a92951b9ff9295bff361e1623c6f9a0a"
     }
   ],
-  "active_lease": {
-    "owner": "20261128T2028Z",
-    "run_id": "20261128T2028Z-40-glaucidium-nubicola-v8",
-    "heartbeat_at": "2026-11-28T20:35:07.833Z",
-    "expires_at": "2026-11-28T20:50:07.833Z"
-  },
+  "active_lease": null,
   "last_updated_at": "2026-11-28T19:54:55.687Z",
   "audit_notes": [
     "2026-10-26 21:02 +0800: batch cycle 4 revised and verified #52 Strix hylophila v2 after one juvenile-wing edit. The first 3,103,170-byte binary transfer was detected truncated and superseded before credit by complete 722,261-byte blob 3cbc698bd929dd05fb41b73aed038f0445d334d0 in correction commit e1af257bff72a89176c4990b77e3ca517377a4ff; verification commit 0515cf857249647b1dc441dff99352ccb4b9a239. Unique species remains 159/251; batch advances to 4/6, next_cycle 5.",
@@ -59844,7 +59841,7 @@
       ]
     }
   ],
-  "in_progress": true,
+  "in_progress": false,
   "previous_checkpoint": {
     "run_id": "20261128T0000Z",
     "at": "2026-11-28T00:17:56.236Z",

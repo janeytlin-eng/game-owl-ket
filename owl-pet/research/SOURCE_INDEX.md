@@ -9876,3 +9876,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261128T2326Z 57-bubo-nipalensis-v9
 访问2026-11-28 UTC。新增0复用2：SBEO-SRINIVASAN-2013-P106-107，Sathyanarayana Srinivasan 2013（7月26日），Spot-bellied Eagle Owl Bubo nipalensis in northern Eastern Ghats, Andhra Pradesh, India，Indian BIRDS8(4):106–107，https://indianbirds.in/pdfs/IB8.4_Srinivasan_BuboNipalensis.pdf 。本轮主动定向网络检索，读取原论文两页文字及直接渲染p107图114/115/116照片：图114救护幼鸟有薄V胸纹、短耳簇、浅黄喙/乳黄腿和明显形成的重横斑翼尾；作者推断尚未飞行并非能力实测。救护笼境不能作野巢证据，年龄/性别未知，原自然树叉支撑为设计推断。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷289/PDF291：无已知雌雄体型/羽色差异；成年无暗面盘边缘、长近水平耳羽、深棕眼、蜡黄喙；脚羽到趾基，暗黄灰趾、角质色爪有深色尖。v8成人爪全灰黑，故仅成人爪近端改角质褐、保留黑尖；不把成年趾覆羽套给幼鸟。幼鸟现有淡面盘/薄V纹/形成翼/小耳簇维持；眼色图鉴蓝黑与现图暖棕及照片光照存在不确定，保持科学待校对。Bubo nipalensis/现分类Ketupa nipalensis对应同种，保留#57不改251。
 [Research/prompt](species/57-bubo-nipalensis-v9.md) · [Review](reviews/57-bubo-nipalensis-v9-review.md)
+
+
+## 20261128T2326Z 58-ketupa-coromanda-v9
+访问2026-11-28 UTC。新增0复用2：DEO-REDDY-RAMACHANDRAN-2023-P44-47，Sriram Reddy & Gopalakrishna Ramachandran，2023-08-14，Breeding of the Dusky Eagle Owl Ketupa coromanda in Telangana, and its status in southern India，Indian BIRDS19(2):44–47，https://indianbirds.in/pdfs/IB_19_2_Reddy_Ramachandran_DuskyEagleOwl.pdf 。本轮定向网络检索并原PDF44–45实读、照片73实际渲染查看：2021-03-13幼鸟邻树枝活动，8–10周仅外观行为估计；干枝大巢Dalbergia约20m、建造者未知、附近水体林地稻田。一次交配确认的雌鸟略大不是普遍定量高度比。照片日光暖、部分遮挡，仅支持该阶段概貌/支撑，不提供定量颜色校准。WHSO-MIKKOLA-2013，Heimo Mikkola2013用户上传图鉴，本轮实读印刷292/PDF294：幼鸟红褐、长绒尖粉状感，头颈脏灰；成年亮黄眼、蓝灰蜡膜、蓝角质喙浅黄角色尖、羽跗到蓝灰趾基/黑褐爪。当前v8幼鸟头颈几乎同体暖橙，设计局部头颈改柔和灰褐/污灰，保留暖红褐身体、已形成翼羽/短耳簇/落脚支撑；不将图鉴新生纯白绒套给该阶段。Bubo coromandus旧名对应本仓Ketupa coromanda，论文44脚注解释属阴性词尾；不计新种、不更改251。限制：照片无色标、日龄/性别/飞行未知；当前全身卷绒问题仍在待修，不因仅头色改善算科学完成。
+[Research/prompt](species/58-ketupa-coromanda-v9.md) · [Review](reviews/58-ketupa-coromanda-v9-review.md)

@@ -1,0 +1,170 @@
+{
+  "owner": "20261128T1929Z",
+  "counts": {
+    "baseline_versions": 1554,
+    "versions": 1560,
+    "species": 207,
+    "total": 251,
+    "old_blobs_unchanged": 1554,
+    "lost": [],
+    "manifest": 1515
+  },
+  "cycles": [
+    {
+      "target": "33-taenioptynx-brodiei-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 3,
+      "verified": "8947899cd28466ab64ea8c50e4c13e4b46c6c7f7",
+      "credit": "68569aa373372378b93995b66d8f1653145cc266",
+      "run": "owl-pet/production/runs/20261128T1829Z-cycle3-20261128T1929Z-33-taenioptynx-brodiei-v8.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    },
+    {
+      "target": "34-glaucidium-hardyi-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 4,
+      "verified": "90a5e30db8c8e2349ba1782ccc43e7402a7983a9",
+      "credit": "58e9697e0f1a967da3650bfab08b39ba65da4486",
+      "run": "owl-pet/production/runs/20261128T1829Z-cycle4-20261128T1929Z-34-glaucidium-hardyi-v8.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    },
+    {
+      "target": "35-glaucidium-jardinii-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 5,
+      "verified": "db5a7d7def5e0cefb8444f0b0bfa30a6f0d83152",
+      "credit": "13911d1f1f604a7457928026cb1f0f0fd05fc2d5",
+      "run": "owl-pet/production/runs/20261128T1829Z-cycle5-20261128T1929Z-35-glaucidium-jardinii-v8.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    },
+    {
+      "target": "36-glaucidium-bolivianum-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 6,
+      "verified": "221768dd488523079e9a2fd4518f4246f1e09e11",
+      "credit": "5f0a1d262d88934971ccb5153c461236d56597ce",
+      "run": "owl-pet/production/runs/20261128T1829Z-cycle6-20261128T1929Z-36-glaucidium-bolivianum-v8.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    },
+    {
+      "target": "37-glaucidium-peruanum-v9",
+      "batch_id": "20261128T1929Z",
+      "cycle": 1,
+      "verified": "912aa59e508ce84bbc7d4e3a2f618772f2ceca1b",
+      "credit": "88770053b7c9a630e0550a0642d8068246d28c1b",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle1-20261128T1929Z-37-glaucidium-peruanum-v9.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    },
+    {
+      "target": "38-glaucidium-nana-v8",
+      "batch_id": "20261128T1929Z",
+      "cycle": 2,
+      "verified": "7ab7ec1dfd614b5d95b181f4aab4bf125f866bb3",
+      "credit": "04b8302c430e12b12db57b5e6784fa714db63f3d",
+      "run": "owl-pet/production/runs/20261128T1929Z-cycle2-20261128T1929Z-38-glaucidium-nana-v8.json",
+      "stage": "VERIFIED",
+      "scientifically_verified": false
+    }
+  ],
+  "timing": [
+    {
+      "target": "33-taenioptynx-brodiei-v8",
+      "research_elapsed_seconds": 90.949,
+      "generation_wait_seconds": 33.872,
+      "editing_wait_seconds": 38.246,
+      "blob_transfer_including_prepare_validation_seconds": 43.364000000000004,
+      "archive_review_window_seconds": 104.697,
+      "verified_at": "2026-11-28T19:36:12.721Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    },
+    {
+      "target": "34-glaucidium-hardyi-v8",
+      "research_elapsed_seconds": 161.925,
+      "generation_wait_seconds": 39.931,
+      "editing_wait_seconds": 0,
+      "blob_transfer_including_prepare_validation_seconds": 20.912,
+      "archive_review_window_seconds": 9.18,
+      "verified_at": "2026-11-28T19:40:46.332Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    },
+    {
+      "target": "35-glaucidium-jardinii-v8",
+      "research_elapsed_seconds": 65.649,
+      "generation_wait_seconds": 39.581,
+      "editing_wait_seconds": 0,
+      "blob_transfer_including_prepare_validation_seconds": 20.507,
+      "archive_review_window_seconds": 9.088,
+      "verified_at": "2026-11-28T19:43:52.003Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    },
+    {
+      "target": "36-glaucidium-bolivianum-v8",
+      "research_elapsed_seconds": 26.376,
+      "generation_wait_seconds": 35.534,
+      "editing_wait_seconds": 43.332,
+      "blob_transfer_including_prepare_validation_seconds": 39.998000000000005,
+      "archive_review_window_seconds": 97.31,
+      "verified_at": "2026-11-28T19:47:33.717Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    },
+    {
+      "target": "37-glaucidium-peruanum-v9",
+      "research_elapsed_seconds": 70.337,
+      "generation_wait_seconds": 38.416,
+      "editing_wait_seconds": 0,
+      "blob_transfer_including_prepare_validation_seconds": 21.252,
+      "archive_review_window_seconds": 9.445,
+      "verified_at": "2026-11-28T19:50:45.263Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    },
+    {
+      "target": "38-glaucidium-nana-v8",
+      "research_elapsed_seconds": 39.907,
+      "generation_wait_seconds": 38.841,
+      "editing_wait_seconds": 0,
+      "blob_transfer_including_prepare_validation_seconds": 20.636,
+      "archive_review_window_seconds": 9.854,
+      "verified_at": "2026-11-28T19:53:14.215Z",
+      "limit": "stage wall-time includes orchestration; blob timing includes base64 preparation and hash validation, not pure upload latency"
+    }
+  ],
+  "source_counts": {
+    "new": 0,
+    "reused_distinct_publications_or_pages": 9,
+    "reused_existing_ids": 15,
+    "cycle_references": 16,
+    "corrected": 0
+  },
+  "errors": [
+    "Lin mirror503/Timeout",
+    "Zobodat web403/directPDF recovered",
+    "Oiseaux webimage error/direct download recovered",
+    "local STATUS wrong path recovered",
+    "oversized status-summary output"
+  ],
+  "fd9d70d": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 422: {\"message\":\"No commit found for SHA: fd9d70d\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 422: {\"message\":\"No commit found for SHA: fd9d70d\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "message": "No commit found for SHA: fd9d70d",
+        "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+        "status": "422"
+      }
+    },
+    "isError": true
+  },
+  "all_old_images_unchanged": true,
+  "unrelated_files_changed": 0
+}

@@ -58951,7 +58951,7 @@
     "2026-11-06T06:49:00+08:00: cycle4 #87 Bubo ascalaphus v5 VERIFIED after one evidence-led edit; manifests 709/708/699; unique176/251; science false; batch4/6 next5; lease released.",
     "2026-11-07T01:44:35+08:00: cycle 1 revised and verified #138 Otus mentawi v4 after two juvenile wing-tail edits; archive commit 4b15e2924d3bbc7a6e7adf148ee7fcecd2ed6221, verification commit 928734acfc4c105e942605761b75e6b84213e5da; unique species remains 176/251; batch advances to 1/6, next_cycle 2; science false; lease released."
   ],
-  "updated_at": "2026-11-28T18:52:33.088Z",
+  "updated_at": "2026-11-28T19:56:19.789Z",
   "recovery_notes": [
     "2026-10-24 21:56 +0800: batch cycle 1 revised and verified #98 Strix chacoensis v4; yellowish bill/cere and feathering over tarsi plus basal half of toes were applied, with an older fluffy juvenile kept age-uncertain. Historical v3 was restored after collision detection. Archive commit 336aaf1970f09c84e9c9b18147a93809f0213765, new v4 Git blob ed6b0b56834b11908dbef0e32420634fae3c43cf; unique species remains 157/251.",
     "2026-10-25 02:45 +0800: batch cycle 5 revised and verified #128 Megascops marshalli v7; broad pale forehead arc removed through evidence-bounded full rebuild while dark irises, adult identity, age-unknown older immature and natural support were retained. Archive commit 504f92d317afc040f5a12172e75638abe65b7712, Git blob a3317737c2a42efe57af302fad2ebd224f3839c4. Unique species remains 157/251; batch advances to 5/6, next_cycle 6.",
@@ -58983,7 +58983,7 @@
     }
   ],
   "active_lease": null,
-  "last_updated_at": "2026-11-28T09:51:18.917Z",
+  "last_updated_at": "2026-11-28T19:54:55.687Z",
   "audit_notes": [
     "2026-10-26 21:02 +0800: batch cycle 4 revised and verified #52 Strix hylophila v2 after one juvenile-wing edit. The first 3,103,170-byte binary transfer was detected truncated and superseded before credit by complete 722,261-byte blob 3cbc698bd929dd05fb41b73aed038f0445d334d0 in correction commit e1af257bff72a89176c4990b77e3ca517377a4ff; verification commit 0515cf857249647b1dc441dff99352ccb4b9a239. Unique species remains 159/251; batch advances to 4/6, next_cycle 5.",
     "2026-10-26 23:49 +0800: batch cycle 5 revised and verified #61 Ketupa ketupu v2; first render passed original-resolution review. A detected binary-transfer mismatch in initial commit 290ff699 was superseded before credit by complete 779,205-byte blob 3dc82943f74da20e5cb493988a08ba014e35a8a0 in archive commit c22d9a5b1040bdb45047083d37fbadad01a67bd8; verification commit b6657bbf97d525c170e75f5252677283547c5022. Unique species remains unchanged; batch advances to 5/6, next_cycle 6.",
@@ -66433,9 +66433,9 @@
       }
     }
   ],
-  "active_batch_id": "20261128T1829Z",
+  "active_batch_id": "20261128T1929Z",
   "active_cycle": 3,
-  "current_stage": "VERIFIED",
+  "current_stage": "IDLE",
   "next_cycle": 3,
   "unique_species_count": 207,
   "total_species": 251,
@@ -77101,8 +77101,8 @@
       "evidence": "OriginalPNG 2484838bytes SHA256fb50c11a2a2157124b52c7276330726e69a8c7b80e13c6e8b7068b7374027c7e; generation 2026-11-23T16:53:18.078Z → 2026-11-23T16:53:54.400Z; edits1; conceptpass limited. Immutable readback pending."
     }
   ],
-  "last_completed_batch_id": "20261128T1725Z",
-  "active_batch": "20261128T1829Z",
+  "last_completed_batch_id": "20261128T1829Z",
+  "active_batch": "20261128T1929Z",
   "events": [
     {
       "batch_id": "20261105T183434+0800",
@@ -86518,45 +86518,30 @@
     }
   ],
   "ledger_credit_pending": false,
-  "last_verified_commit": "942d28f887101e811d0bb187316830c248e3e049",
+  "last_verified_commit": "7ab7ec1dfd614b5d95b181f4aab4bf125f866bb3",
   "completed_cycles": [
     {
       "cycle": 1,
-      "species": "233-bubo-milesi-v3",
-      "commit_sha": "91d4f2a48a3e910bb5dffbe386b93320f631434b",
-      "archive_commit": "de985f37188505175208fbfc9bfe918771f351a8",
-      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle1-20261128T0030Z-233-bubo-milesi-v3.json"
+      "species": "37-glaucidium-peruanum-v9",
+      "commit_sha": "912aa59e508ce84bbc7d4e3a2f618772f2ceca1b",
+      "archive_commit": "2adcf0df63ddc74668c2574f9cfc85402742f914",
+      "run_record": "owl-pet/production/runs/20261128T1929Z-cycle1-20261128T1929Z-37-glaucidium-peruanum-v9.json"
     },
     {
       "cycle": 2,
-      "species": "235-otus-pamelae-v3",
-      "commit_sha": "da6852446db685ccd58557071427a32cd45e8795",
-      "archive_commit": "37906367bc60fa4242de397fc32416bad449d001",
-      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle2-20261128T0030Z-235-otus-pamelae-v3.json"
-    },
-    {
-      "cycle": 3,
-      "species": "230-taenioptynx-sylvaticus-v3",
-      "commit_sha": "40d84bab0474157220713b8a33a5e3018fbec2ea",
-      "archive_commit": "ce9e45d80506c186c773b3e92d7dce71ccde063b",
-      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle3-20261128T0030Z-230-taenioptynx-sylvaticus-v3.json"
-    },
-    {
-      "cycle": 4,
-      "species": "237-otus-everetti-v3",
-      "commit_sha": "94a02bef224b98ed769f546e1a0df36c3fca8251",
-      "archive_commit": "b6aafe7bf42f1a87e30f84dea871dca468108d84",
-      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle4-20261128T0030Z-237-otus-everetti-v3.json"
+      "species": "38-glaucidium-nana-v8",
+      "commit_sha": "7ab7ec1dfd614b5d95b181f4aab4bf125f866bb3",
+      "archive_commit": "70504e5c2d8a50048a1b099ba60eeba81a119ed7",
+      "run_record": "owl-pet/production/runs/20261128T1929Z-cycle2-20261128T1929Z-38-glaucidium-nana-v8.json"
     }
   ],
   "updated": "2026-11-27T23:55:29.939Z",
   "stage": "IDLE",
   "stage_evidence": {
-    "invocation": "20261126T1225Z",
-    "summary_commit": "15c53947e9616718b30850960567f5177ed02769",
-    "run_record": "owl-pet/production/batches/20261126T1225Z-six-cycle-review.md",
+    "invocation": "20261128T1929Z",
+    "run_record": "owl-pet/production/batches/20261128T1929Z-six-cycle-review.md",
     "completed_cycles_this_invocation": 6,
-    "current_batch": "20261126T1240Z",
+    "current_batch": "20261128T1929Z",
     "current_completed": 2,
     "next_cycle": 3,
     "unique_species": 207,
@@ -86565,7 +86550,7 @@
     "revised_species_count": 6,
     "scientifically_verified": false
   },
-  "last_verification_commit": "2178f3f4b7b4f29ee0a5c38a4cc07fc32a536a86",
+  "last_verification_commit": "7ab7ec1dfd614b5d95b181f4aab4bf125f866bb3",
   "timestamps": {
     "RESEARCH_READY": "2026-11-08T03:43:01+08:00",
     "IMAGE_GENERATED": "2026-11-08T03:44:43+08:00",
@@ -88653,61 +88638,92 @@
     }
   ],
   "unique_species": 207,
-  "last_verified_species_id": "237",
-  "last_verified_species": "237-otus-everetti-v3",
+  "last_verified_species_id": "38",
+  "last_verified_species": "38-glaucidium-nana-v8",
   "active_species": null,
   "last_completed_cycle": 2,
   "last_verified": {
-    "target": "201-otus-mantananensis-v14",
-    "commit_sha": "8a7ec21c43b185eb6b2269aa056a2a90aba712fc",
-    "run_record": "owl-pet/production/runs/20261128T0130Z-cycle4-20261128T0130Z-201-otus-mantananensis-v14.json"
+    "target": "38-glaucidium-nana-v8",
+    "commit_sha": "7ab7ec1dfd614b5d95b181f4aab4bf125f866bb3",
+    "run_record": "owl-pet/production/runs/20261128T1929Z-cycle2-20261128T1929Z-38-glaucidium-nana-v8.json"
   },
   "unique_species_count_recomputed": 207,
   "unique_species_count_recomputed_basis": {
-    "head": "8c78e2ca9cd12f7c449b7ce390e9ecfde38860e5",
+    "head": "04b8302c430e12b12db57b5e6784fa714db63f3d",
     "truncated": false,
-    "numbered_png_jpg_versions": 1508,
+    "numbered_png_jpg_versions": 1560,
     "unique": 207,
     "total": 251,
     "aliases": {
       "pseudoscops-grammicus": "asio-grammicus"
     },
-    "rule": "first two scientificnamefields; versions/duplicateIDs/subspecies not new species"
+    "rule": "first two scientific-name fields; revisions, duplicate IDs, subspecies not new species"
   },
-  "next_action": "Resume 20261128T1829Z cycle3; maintain unresolved23down/18texture/02/04 etc; 26priorcentral-white-to-belly error premise withdrawn after photo-caption conflict, exact feather/boundary still uncalibrated.",
+  "next_action": "Resume 20261128T1929Z cycle3/6 from latest repository. Prioritize unresolved evidence-backed issues and reconcile 44 missing species; no fixed species chosen without fresh checks.",
   "last_invocation": {
-    "owner": "20261128T1829Z",
+    "owner": "20261128T1929Z",
     "completed_cycles": 6,
     "new_species": 0,
     "revised_species": 6,
-    "versions": 1554,
+    "versions": 1560,
     "scientifically_verified": 0,
-    "new_sources": 2,
-    "reused_locator_references": 15,
-    "source_corrections": 1,
-    "ended_at": "2026-11-28T18:52:33.088Z",
+    "new_sources": 0,
+    "reused_locator_references": 16,
+    "reused_distinct_source_ids": 15,
+    "source_corrections": 0,
+    "ended_at": "2026-11-28T19:56:19.789Z",
     "run_records": [
-      "owl-pet/production/runs/20261128T1725Z-cycle3-20261128T1829Z-26-glaucidium-siju-v9.json",
-      "owl-pet/production/runs/20261128T1725Z-cycle4-20261128T1829Z-28-glaucidium-perlatum-v9.json",
-      "owl-pet/production/runs/20261128T1725Z-cycle5-20261128T1829Z-29-glaucidium-capense-v8.json",
-      "owl-pet/production/runs/20261128T1725Z-cycle6-20261128T1829Z-30-glaucidium-cuculoides-v8.json",
-      "owl-pet/production/runs/20261128T1829Z-cycle1-20261128T1829Z-31-glaucidium-radiatum-v8.json",
-      "owl-pet/production/runs/20261128T1829Z-cycle2-20261128T1829Z-32-glaucidium-castanotum-v8.json"
+      "owl-pet/production/runs/20261128T1829Z-cycle3-20261128T1929Z-33-taenioptynx-brodiei-v8.json",
+      "owl-pet/production/runs/20261128T1829Z-cycle4-20261128T1929Z-34-glaucidium-hardyi-v8.json",
+      "owl-pet/production/runs/20261128T1829Z-cycle5-20261128T1929Z-35-glaucidium-jardinii-v8.json",
+      "owl-pet/production/runs/20261128T1829Z-cycle6-20261128T1929Z-36-glaucidium-bolivianum-v8.json",
+      "owl-pet/production/runs/20261128T1929Z-cycle1-20261128T1929Z-37-glaucidium-peruanum-v9.json",
+      "owl-pet/production/runs/20261128T1929Z-cycle2-20261128T1929Z-38-glaucidium-nana-v8.json"
     ]
   },
-  "latest_delivery": "owl-pet/production/batches/20261128T1829Z-six-cycle-review.md",
-  "final_readback_at": "2026-11-28T13:52:24.530Z",
+  "latest_delivery": "owl-pet/production/batches/20261128T1929Z-six-cycle-review.md",
+  "final_readback_at": "2026-11-28T19:54:55Z",
   "last_delivery": {
-    "run_id": "20261128T1028Z",
-    "status": "PASS",
+    "run_id": "20261128T1929Z",
+    "status": "PASS_WITH_LIMITATIONS",
     "scientific_status": "PARTIAL",
-    "evidence_head": "8c78e2ca9cd12f7c449b7ce390e9ecfde38860e5",
-    "checked_files": 45,
+    "evidence_head": "04b8302c430e12b12db57b5e6784fa714db63f3d",
+    "checked_files": 36,
     "png_paths": 14,
     "production_cycles": 6,
-    "needs_revision": [
-      "75-ninox-scutulata-v10",
-      "108-otus-rutilus-v21"
-    ]
-  }
+    "report": "owl-pet/production/batches/20261128T1929Z-six-cycle-review.md",
+    "next_batch": "20261128T1929Z",
+    "next_cycle": 3,
+    "notes": "207/251, no new species; unresolved previous corrections retained; full receipt and all historical credits checked"
+  },
+  "legacy_top_level_completed_cycles_before_20261128T1929Z": [
+    {
+      "cycle": 1,
+      "species": "233-bubo-milesi-v3",
+      "commit_sha": "91d4f2a48a3e910bb5dffbe386b93320f631434b",
+      "archive_commit": "de985f37188505175208fbfc9bfe918771f351a8",
+      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle1-20261128T0030Z-233-bubo-milesi-v3.json"
+    },
+    {
+      "cycle": 2,
+      "species": "235-otus-pamelae-v3",
+      "commit_sha": "da6852446db685ccd58557071427a32cd45e8795",
+      "archive_commit": "37906367bc60fa4242de397fc32416bad449d001",
+      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle2-20261128T0030Z-235-otus-pamelae-v3.json"
+    },
+    {
+      "cycle": 3,
+      "species": "230-taenioptynx-sylvaticus-v3",
+      "commit_sha": "40d84bab0474157220713b8a33a5e3018fbec2ea",
+      "archive_commit": "ce9e45d80506c186c773b3e92d7dce71ccde063b",
+      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle3-20261128T0030Z-230-taenioptynx-sylvaticus-v3.json"
+    },
+    {
+      "cycle": 4,
+      "species": "237-otus-everetti-v3",
+      "commit_sha": "94a02bef224b98ed769f546e1a0df36c3fca8251",
+      "archive_commit": "b6aafe7bf42f1a87e30f84dea871dca468108d84",
+      "run_record": "owl-pet/production/runs/20261128T0030Z-cycle4-20261128T0030Z-237-otus-everetti-v3.json"
+    }
+  ]
 }

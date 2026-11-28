@@ -1544,3 +1544,7 @@ Actualv9 labelAGEUNMEASURED andsourceinferencefooter legible; <=oneweek withdraw
 
 ## 20261128T2231Z 52-strix-hylophila-v9
 Actualv9 juvenile innerfacialring stripes reduced to broken speckles/mottling, paleouteredge/darkeyes/bill/crown retained. Bodyfinebars and formedfoldedwing, foot/bellyshelterfloor contact retained; bothadultdiscpatterns/narrowtailbars/whitebelly/baretoes-grips unchanged. Local PWL, exactstage/facialdensity/ageflight andnestarchitecture unverified; noall-faceedge removal. Guide337lackconcentriclines interpretedwithrealVeríssimo2015youngphoto softinterior pluspaleouteredge. Same sourcephotopixels reread notnewpublication. Rule anatomicaltract-specific negativepattern appliedlocally effective, #49adultconcentriclines do nottransfer here. v8 historical preserved, sciencefalse.
+
+
+## 20261128T2231Z 53-strix-nebulosa-v6
+Actualv6 bothadultchinpatches nowblackishclear betweenwhitejowls, remain small notlargeblackbib. Yelloweyes/ivorybill/faceconcentricrings/whitecommas, grayfeatheredfeet/shortweakclaws/support retained. Youngbill/claw/wing leaningbranchsupport unchanged, unknownageirisflight/sexsizewarning and inferredsexroles readable; overallcurlyarttexture NOTsciencepassed. Localchincontrast PWL, no quantitativepatcharea/colour. NewGGO-BECK-WINTER-2000-SURVEY actualPDFprinted6 identification corroborates narrowblackpatch; source regionalnotglobalagekey. New1/reuse2, same#08 speciesnotnewcount. Hypothesisboundedcontrastpatch visuallyeffectiveonce; do not blackenallowlchins or transferadultpatchtoyoung. Oldv5 preserved.

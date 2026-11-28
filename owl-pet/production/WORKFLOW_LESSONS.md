@@ -1528,3 +1528,7 @@ Actual v8 view: narrow muted pink adult upper/lower eyelid rims now distinct imm
 
 ## 20261128T2231Z 44-strix-uralensis-v10
 Actual v10 view: body horizontal rows slightly interrupted but broad alternating pattern remains; fine looping outlines have reappeared. NOT a validated mesoptile match. Adults darkeyes/yellowhornbill/longbarredtails and feathered feet preserved; rightyoung foldedwing, darkeyes, yellowbill, twofeet branch support retained, age/flight/region unknown. Reference-guided lowcontrast interruption failed to remove both pattern regularity and loops simultaneously. NEEDS_REVISION, sciencefalse. v9 preserved; rule hypothesis tested ineffective, do not claim local improvement scientifically. Carry forward and avoid another identical softening recipe. New0/reuse3; primary lowresolution limitation retained.
+
+
+## 20261128T2231Z 49-strix-woodfordii-v8
+Actual v8: concentric fine darkgray-brown arcs now visible on adult discs; more graphic than source prose, density/colour not quantitative. Pink barelid/dark iris/yellowbill/dark feather eyezones preserved; no juvenile edit. Adultfeet barehorn toes/grey-brownclaws/branchgrips, supportedolderyoung formedwing/down and unknownageflight preserved. Local PASS_WITH_LIMITATIONS, sciencefalse; no sexheight rule. Source discbar hypothesis applied locally, visibility confirmed but not independently measured fidelity. v7 retained; do not propagate facebars to all Strix oryoung. Rule distinguishes discfeatherbars from eyelid/pupil, backcheck v7 plainface superseded only.

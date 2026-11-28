@@ -1556,3 +1556,7 @@ Actualv11 wholejuvenile reconstruction changed posture to upright, broad bodyzeb
 
 ## 20261128T2326Z 54-bubo-africanus-v7
 Actualv7 adultdisc finebrokenbrown marksvisible, blacklid/yellowiris/blackbill/darkruff intact, no pinklid. Whitechin/plainlowerbelly/upperchestflankbars/scapularpatches/tufts preserved; bothadultfeatheredtoes/darkclawrockgrips and youngformedwing/body-rocktwofeet support retained. Youngageflight/wingprecision stillunknown, no stageclaimorsexheightcalibration. LocalPWL only finefacemark visibility not measuredspeciesfidelity. New0/reuse2. Separate facialfeatherbars/barelid/iris constraints appliedonce visuallyeffective; do notpropagate toallage/species. Historicalv6retained/sciencefalse.
+
+
+## 20261128T2326Z 55-bubo-lacteus-v8
+Actualv8 adultdistaljoints visiblebare/scalygray-brown horn, proximalfeathersremain, blacktippeddarkclaws/separateddigits/branchgrips intact. Exposedskinwarmlylit notquantitativelygraycalibrated, coverextentunmeasured; localPWL only. Adultcreambill/bluecere/pinkupperlid/darkiris andbodyretained; youngbluegraybill/whitelegs/softfinebarredmesoptile/shortformedwing/bellyfeetsupportednest unchanged. AgeunmeasuredvsBrownstudyreference legible, nojuvenilefootruletransfer. New0/reuse2, originalBrownnotfreshread; partialadultcoveragefact vsrenderedextentdesign separate. v7 preserved; #54nearlyfulltoeplumage notgeneralizedto#55. Sciencefalse.

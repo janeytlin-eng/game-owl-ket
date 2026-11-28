@@ -13,16 +13,34 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-28T22:41:16.591Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-28T22:42:35.550Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2127Z-cycle6-20261128T2231Z-51-strix-rufipes-v9.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29Shanghai #51 Strixrufipes oldSyrniumrufipes/Ulularufipes. New0/reuse2/correctedboundary1. RLO-VUKASOVIC-2006-P172-174 M.AngélicaVukasovic,MartínA.H.Escobar,JorgeA.Tomasevic,CristiánF.Estades2006 J.RaptorRes40(2)172–174 DOI10.3356/0892-1016(2006)40[172:NROROS]2.0.CO;2 https://levs.cl/wp-content/uploads/2023/07/25.-Vukasovic-M.-A.-M.-A.-H.-Escobar-J.-A.-Tomasevic-C.F.-Estades.-2006.-Nesting-Record-of-Rufous-legged-Owl-Strix-rufipes-King-in-central-Chile.pdf actualprimaryMethods172/Results173read aftertargetedsearch. Original chick <=oneweek only inferredfromotherStrix growth, not knownhatch. Brokenhualocup/onechick/peckedwoodsource supports boundedscene, not currentpicture age. RLO-MIKKOLA-2013-P333 Mikkola2013 actualuploaded333/PDF335textread: whitishdownchick vswarmbuffmesoptile, darkeyes/yellowbill/featheredtoes; palemalemorphcaption preventssexcolourdiagnosis. Latestv8 actualviewestimated<=oneweeklabel gives illustration falseprecision despitefooter; withdrawagefromimage, preservehistoricalfieldsourceinference. Annotation correction only, no morphologyimprovement claim. Chickaction/support remainconcept not measured motor series, precisefeathertexture/flightunknown. Rule observedbird/sourceestimatedage/drawnindividual must be separate; actual application toimage pendingview.",
   "full_prompt": "Annotation-only precise edit #51 Rufous-legged Owl suppliedv8 to v9. Preserve all 3 birds/feathers/eyes/bills/toes/poses/support/nest/forest/sex morph colors unchanged. Replace central label 'CHICK · ESTIMATED ≤1 WEEK' with 'DOWNY CHICK CONCEPT · AGE UNMEASURED'. Replace bottomwarning with 'MORPHS NOT SEX-DIAGNOSTIC · SOURCE CHICK AGE INFERRED FROM OTHER STRIX'. Add small 'CONCEPT · SCIENTIFIC CALIBRATION PENDING' and '51 · v9' near title. Primarypaper age is an interspecies inference for its fieldchick, not measured age of our drawn bird. Do not invent a different youngstage or flightcapability.",
   "source_ids": [
     "RLO-VUKASOVIC-2006-P172-174",
     "RLO-MIKKOLA-2013-P333"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "source_corrections": 1,
+  "image_metadata": {
+    "bytes": 2488718,
+    "sha256": "1a439a723eb68794187874f8f592bda707e4581c502daa7920ac39af4008bd72",
+    "gitblob": "6fc169d2e870b51278766655bd823145463e62a5",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-f76ff0dc-eb2f-4d60-9b55-f139f3d2850a.png",
+  "imagegen_wait_seconds": 36.307,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-28T19:45:43.141Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-28T19:45:47.806Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle6-20261128T1929Z-36-glaucidium-bolivianum-v8.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "RESEARCH_READY",
   "research": "Access2026-11-28UTC/29Shanghai. #36 Glaucidium bolivianum v7→v8. New0/reuse3/correction0. Species described as G.bolivianum in1991; historically confused with jardinii, not that species' blanket synonym.\nYPOW-KONIG-1991: Claus König1991,Zur Taxonomie und Ökologie der Sperlingskäuze (Glaucidium) der Neotropis,Ökol.Vögel13:15–76, https://www.zobodat.at/pdf/Oekologie-Voegel_13_0015-0076.pdf . Fresh targeted external query; original direct PDF freshly read printed36–37/PDF22–23 (webreader403, direct succeeded). Original types/description: greenish-yellow bill and cere, golden-yellow iris, bristled dirty-yellow toes; grey/brown versus rufous tail differences; stronger flank streaks than jardinii. Tiny sexed specimen sample not universal sex/size/morph rule. No young chronology.\nYPOW-MIKKOLA-2013-P396: Heimo Mikkola2013,Owls of the World,user-uploaded libfile_fde3_f-916e2244186c81918fe5a0716884b8c9_7a934266b8748191824cde4d0af03f29;printed396/PDF398 actually reread. Adult bill/cere greenish-yellow; feathered tarsi, bristled toes dark horn claws; average female mass +10g not fixed height. Mesoptile crown unspotted/slightly greyer and underparts less streaked; downy chick unknown, no hatch-age/iris/flight chronology. Epiphyte-rich humid mountain/cloudforest.\nYPOW-PERUAVES-2026: Peru Aves,undated,Yungas Pygmy-Owl, https://www.peruaves.org/strigidae/yungas-pygmy-owl-glaucidium-bolivianum/ ,freshly externally searched/opened and Identification/Behavior and adult captions actually read. Adult images sex unknown; voice/elevation/range needed for ID; brown/rufous morphs not sexes. Only text/captions examined this cycle, no claim new photo-pixel examination or hatch evidence.\nActual v7 adult bill/cere read saturated orange-yellow; correct both adults only to modest greenish-yellow, preserving small narrow anatomical footprint and horn shading. Young bill unchanged because age-specific colors unverified. Preserve left brown tail5 webspots/right rufous7, strong adult flank streaking (do not apply #35 faint-flank rule), older young plain grey crown/formed wings/two-foot fork grip. Pose and natural support are design inference, not dated developmental validation. Existing morph-not-sex footer retained; scientific false.",
   "full_prompt": "Precise local edit #36 Yungas Pygmy Owl v7 warm gouache board1536x1024. Change ONLY exposed bill and cere hues of BOTH ADULTS from saturated orange-yellow to restrained GREENISH-YELLOW with natural horn shading. Keep exact slender bill/cere size, outline and feather boundaries; no swollen colored eye-mask, no large bare-skin bulge, no green face feathers. Leave golden adult irises unchanged. Middle juvenile's bill and iris remain unchanged, age-specific color not established. Preserve entirely the juvenile plain greyish unspotted crown, weaker underside marks, formed folded wings and natural two-foot fork grip. Preserve left brown-morph tail five separate pale webspot rows and right rufous-morph seven pale orange oval tail marks, both nape eyes, adult strong flank streaks and all supports/forest. Do not infer rufous=female. Title v8. Keep labels and footer 'CONCEPT — SCIENTIFIC CALIBRATION PENDING' and 'Morph choices are not sex-linked; exact juvenile age unverified'. No other changes.",
   "source_ids": [
@@ -50,5 +54,6 @@
       ]
     },
     "review": "Actually viewed: title incorrectly remains v7; female bill green is too dark/olive and cere too broad. Needs second local edit."
-  }
+  },
+  "second_edit_prompt": "Correct this candidate #36 board locally. Title MUST read '36 · YUNGAS PYGMY OWL v8 · Glaucidium bolivianum', replace v7 only. Right adult female's bill became excessively dark olive-green: restore a pale yellowish-HORN bill with a subtle greenish-yellow tint, modest light shading, with a narrow cere restricted to the bill base. Shrink any green tint extending onto surrounding facial feathers; feather edges must stay brown/white, no green mask. Keep original slim bill outline, no bulging bare patch. Left adult bill if visible similarly pale greenish-yellow horn; do not paint its hidden bill. Everything else including yellow irises, unchanged orange-yellow juvenile bill, plain grey juvenile crown, all tail patterns/strong flank streaks/two-foot grips/forest/labels/footer remains as shown. Same painterly1536x1024."
 }

@@ -1552,3 +1552,7 @@ Actualv6 bothadultchinpatches nowblackishclear betweenwhitejowls, remain small n
 
 ## 20261128T2326Z 44-strix-uralensis-v11
 Actualv11 wholejuvenile reconstruction changed posture to upright, broad bodyzebrabands removed; fine outlinedwool/ringlets persist throughout torso, silhouette renderedveryelongated vsreference, so NEEDS_REVISION notscientificallyfaithful. Bothfeet broadbranchgrips andcompactformedfoldedwing/darkeyes/yellowbill supported, noflight; adults unchanged categoricaleyes/disc/bill/tail/footfeatures. Exactage/sex/subspecies/poseproportionsunknown; do nottreatheight asdevelopmentmeasure. New0/reuse3. Problempriorpixeltexturecopy→referenceguidednewuprighttorso→actualposechanged butloopprior persists. Hypothesis failed forfullfidelity; no claim full-region regeneration solvedtexture. Preservev10; postponeidenticalrecipe, seekreference/representation evidence beforefurtherattempt. Sciencefalse.
+
+
+## 20261128T2326Z 54-bubo-africanus-v7
+Actualv7 adultdisc finebrokenbrown marksvisible, blacklid/yellowiris/blackbill/darkruff intact, no pinklid. Whitechin/plainlowerbelly/upperchestflankbars/scapularpatches/tufts preserved; bothadultfeatheredtoes/darkclawrockgrips and youngformedwing/body-rocktwofeet support retained. Youngageflight/wingprecision stillunknown, no stageclaimorsexheightcalibration. LocalPWL only finefacemark visibility not measuredspeciesfidelity. New0/reuse2. Separate facialfeatherbars/barelid/iris constraints appliedonce visuallyeffective; do notpropagate toallage/species. Historicalv6retained/sciencefalse.

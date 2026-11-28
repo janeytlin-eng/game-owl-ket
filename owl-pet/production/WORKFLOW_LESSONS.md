@@ -1536,3 +1536,7 @@ Actual v8: concentric fine darkgray-brown arcs now visible on adult discs; more 
 
 ## 20261128T2231Z 50-strix-virgata-v7
 Actualv7 adultunderpartground noticeably cream/paledullyellow rather thangold, darkbrownverticalstreaks remain, no ventralbars introduced. Eye/brow/whiskers/cere/bill/white scapularrow preserved; baretoes/palehornclaws and grip preserved. Youngpinkbill/whiteface/down/shortformedwing/cavityfloorfeetbelly supportunchanged. Selectedlightmorph colourground correction PWL, not calibratedcolour or allmorphrule. Guatemala-to-Colombia sexsize boundary remains, unknownyoungageflight/scientificfalse. New0/reuse3; problemwarmgold→sourcepaleground→adultonlydesaturate→actualeffective. Backcheckv6 supersededonlythisscope; not transfer#45blackbars or#49facearcs tothisspecies.
+
+
+## 20261128T2231Z 51-strix-rufipes-v9
+Actualv9 labelAGEUNMEASURED andsourceinferencefooter legible; <=oneweek withdrawnfromdrawnindividual. Threebirds anatomy/plumage, rufousfeatheredfeet/darkeyes/yellowbill/adultmorphs, white-downyoung/peckwallpose/noadultflightfeathers/twofeetbellysupport/cupwooddebris visuallyretained. This is evidenceannotation PWL only, not biologicaltexturefix; exactyoungage/actions/featherfaithfulness/flight stillunknown. Primary173explicitcrossStrixinference preservedas sourcefact, not universalage. New0/reuse2, sourceboundarycorrection1. Rule sourceagevsillustrationage separate appliedandreadable, notfullscienceapproval orcolour-sexdiagnosis. v8 preserved.

@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-28T18:49:06.882Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-28T18:49:11.826Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T1829Z-cycle2-20261128T1829Z-32-glaucidium-castanotum-v8.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "RESEARCH_READY",
   "research": "Reuse CBOW-CEYLONBIRDCLUB-2009 CeylonBirdClub institutional account quotingobservations2001/2006/2009, https://www.ceylonbirdclub.org/endemic_bird_chestnut-backed-owlet.php targetedquery+actualnaturalhistory/nestingtextread2026-11-29: SriLankawetzone/oldwoodpeckerhole/jaktreecavity, no youngiris/age/firstflightclock. Do nottransfer unrelatedbarbetorowleggs fromsearchsnippets. ReuseCBOW-OWLPAGES-2120 DeaneLewis2020 https://www.owlpages.com/owls/species.php?s=2120 actualDescription/Habitat/Breeding read, adultyellowisholivebristledtoes/darkhornclaws/duskygreencere; secondarysharesbookreferencesnotindependentprimarydevelopment. ReuseCBOW-MIKKOLA-2013 actualprinted406/PDF408: adultyellowisholivetoes, chestnutmantle/fewdarkbars/blackventralshafts, mesoptilefluffierdiffusemarking, qualitativefemalelargernotfixedheight. Actualv7adulttoesstrongyelloworange, localmutedoliveyelloweditonly, retaindarkhornclaws, no#31bluishcere generictransfer. CurrentGlaucidiumcastanotum vsoldG.castanonotum/Taenioglauxcastanonota, samerepositoryspeciesnotnewcount. New0/reused3. Unknownindividualyoungiris/age/formedfeathermap/sexratio/nestchambersubstrate, preservewholeyoung and mossforksupport; sciencefalse.",
   "full_prompt": "Precise localized edit #32 Glaucidium castanotum v7. Change ONLY visible bare TOES on BOTH ADULTS from bright yellow-orange to muted natural yellowish-olive, slightly gray/greenish scaly skin. Keep dark horn claws, exact digit number/outlines/branchgrips, bristles and featheredtarsal borders. Do not alter ANY part of central juvenile including existing toe hues, diffuse head/breast markings/formedfoldedwings/shorttail/eyes/bill/pose/twosupportfeet. Preserve adultchestnutmantle/fewdarkbars/blackventralshaftstreaks/ceregreen/eyes/size and entirehumidforest/mossybranch/cavity. Title v8, allotherlabels and scientificpendingfooter unchanged. Exactly3birds same1536x1024 establishedwarmnaturalhistorystyle. No juvenile palette extrapolation or sexmultiplier.",
   "source_ids": [
@@ -50,5 +54,6 @@
       ]
     },
     "review": "Adulttoeolivehuevisible/youngunchanged, titlev7stale, textfixrequired."
-  }
+  },
+  "second_edit_prompt": "Text localization ONLY. On top parchment title replace 'v7' with 'v8'. Exact toptext: '32 · CHESTNUT-BACKED OWLET v8 · Glaucidium castanotum'. Preserve all3owls, adultmutedolivefeet/juvenilegoldfeet, allplumage/eyes/beaks/size/contacts, forest/branch/cavity, allotherlabels and bottomscientificpendingfooter. No other changes."
 }

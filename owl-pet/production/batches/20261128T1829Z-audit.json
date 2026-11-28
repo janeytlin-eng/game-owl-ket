@@ -1,0 +1,513 @@
+{
+  "owner": "20261128T1829Z",
+  "ended_at": "2026-11-28T18:53:28.077Z",
+  "results": [
+    {
+      "run_id": "20261128T1829Z-26-glaucidium-siju-v9",
+      "batch_id": "20261128T1725Z",
+      "cycle": 3,
+      "target": "26-glaucidium-siju-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:30:46.781Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:30:46.852Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:31:31.185Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:32:57.672Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:33:02.533Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:33:07.582Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:33:22.990Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1725Z-cycle3-20261128T1829Z-26-glaucidium-siju-v9.json",
+      "stage": "VERIFIED",
+      "research": "CORRECTION preservedv8review notdeleted: MIKKOLA-2013 sameCUPO-MIKKOLA-2013 book actualprinted382–383/PDF384–385 read2026-11-29, p383AdamRileyZapataNovemberadultphoto pixelsviewed. P382 text centralunmarkedthroat-to-lowerbreast but p383caption explicitlythroat-to-belly and photo broadwhitecentreextendinglow. Thus priorv8claimlongcentralwhiteextentnecessarilywrong withdrawn; exactwidth/boundarynotsettled. New CUPO-OWLPAGES-2020-1031, DeaneLewis, CubanPygmyOwl, updated2020-10-31, https://www.owlpages.com/owls/species.php?s=1950 actualInformation/Description/Breeding/Habitat read2026-11-29, secondarysynthesis citesMikkola/otherbooks NOTindependentreplication. Describes lateralupperbreastbrownishochrebars with plaincentre, featheredtarsi/bristledyellowishtoes/darkhornclaws, cavity/semiopenwoodland. Supports preservingwhitecentre and localupperbreastSIDEbars, not juvenileeye/age. ReuseCUPO-PYLE-ETAL-2004-JFO actualcachedprimaryp138/PDF3 reread: youngunmarkedback/streakedunderparts/indistinctcrownspots, dullerHYeyes tentativequestionmark. CurrentGlaucidiumsiju, no Taenioglauxattribution; subspecies notassigned, no newcount. New1indexedsecondary/reused2publications; sourcefactsvsdesignerbarplacementdistinct. Editonlybothadultlateralupperbreastbars notcentralbelly, keepyoungwhole/size/support. Unknownmicrofeathers/juvenileiris/sexheight remain; sciencefalse.",
+      "full_prompt": "Precise localized edit #26 Glaucidium siju v8. Change ONLY narrow SIDE regions of BOTH ADULTS' upper breast: make a few soft brownish-ochre horizontal crossbars on the lateral upper-breast feathers, instead of long vertical streaks there. Keep unmarked offwhite longitudinal CENTRAL throat/chest area, including its existing extension toward belly, since source photo supports that possibility. Preserve lower belly/flank streaks, adult plumage elsewhere/eyes/bills/feet/size, ENTIRE central juvenile unchanged, branch and forest. Title v9. Replace small footer sentence with 'Central white-area extent varies by source; juvenile iris and exact age unverified'. Retain scientific-pending footer and all rolelabels. Exactly3owls same1536x1024 warm naturalhistory style. No precisebarcount/sexcolourkey/newyoungstage.",
+      "source_ids": [
+        "CUPO-OWLPAGES-2020-1031",
+        "CUPO-MIKKOLA-2013",
+        "CUPO-PYLE-ETAL-2004-JFO"
+      ],
+      "new_sources": 1,
+      "source_corrections": 1,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:32:40.771Z",
+          "ended_at": "2026-11-28T18:32:57.644Z",
+          "elapsed_seconds": 16.873,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2302524,
+        "sha256": "39aae1b0dfcc4a861ad8b3f90ae03213a814cdc294a85887cc9bc4c8b4d26109",
+        "gitblob": "094740aba22ce2d8fa2864972474fb9a618b56bf",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-94a038df-7c46-40cd-889b-250d5b3e3425.png",
+      "imagegen_wait_seconds": 40.533,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS adult lateral bars and corrected evidence boundary; scientific pending",
+      "review": "Full actual image viewed against p383 adultphoto. Adultupperbreast sides nowcrossbarred, plaincentralstrip retained, lowerflankstreaks remain; barrows maytoo regular/colorwarm, PWL directiononly not exactfeathermap. Youngwhole/unknowniris/streakedunderparts/formedwings/twogrips, adultsotherparts/fourgrips/near-equalheights/forest unchanged. Titlev9 and correcteduncertaintyfooter legible. CORRECTION: v8NEEDS claim centralwhiteextendsbellynecessarilywrong overrestrictive, bookp383caption/photo supportextension; p382textstopslowerbreast, conflictretained. Priorreviewnotdeleted, no retrospectivewholeapproval. Problem→unilateraltextreading; evidence→actualsamebookphotoandcaption plus secondarynotindependent; edit→lateralupperbars+scopelabel; recheck→localgraphicpattern effective, finepatternunknown. Lesson compare prose/caption/photoplates beforeanatomicboundaryrules; apply to current26, inspectrelatedwhitepatch edits beforegeneralization, noothers newlyclaimedfixed.",
+      "reviewed_at": "2026-11-28T18:33:02.511Z",
+      "archived_at": "2026-11-28T18:33:07.555Z",
+      "archive_commit": "4fb8a5a3c29627ac9afe78f00fa9b104f3248149",
+      "ended_at": "2026-11-28T18:33:22.966Z",
+      "verification_exit_code": 0,
+      "commit_sha": "63bc60903e536def2182753dc7700dc4ce954258",
+      "credit_commit": "547161b27940ce4cc43e04666858929c622a0e18"
+    },
+    {
+      "run_id": "20261128T1829Z-28-glaucidium-perlatum-v9",
+      "batch_id": "20261128T1725Z",
+      "cycle": 4,
+      "target": "28-glaucidium-perlatum-v9",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:33:33.129Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:33:33.188Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:34:04.077Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:35:20.083Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:35:24.838Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:35:29.588Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:35:50.339Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1725Z-cycle4-20261128T1829Z-28-glaucidium-perlatum-v9.json",
+      "stage": "VERIFIED",
+      "research": "Reuse PSOW-SANBI-2025 NoziphoKhumalo/SANBIZoologicalResearch, Pearl-spottedowlet, published2025-10-09, https://www.sanbi.org/animal-of-the-week/pearl-spotted-owlet/ actualDescription/Habitat/Sex/Familylife read2026-11-29 aftertargetedexternalquery; open thornsavanna/woodpecker-barbetcavities and adultnapeeyes context, no juvenileiris onset. ReuseMIKKOLA-2013 actualprinted366/PDF368: yelloweyes/yellowishhornbill but BROWN CERE; adultfeatheredtarsi/brownishyellowtoes/darktiphornclaws, massconditionnotheightformula; selectedyoungplaincrown/mantle/deepyellowiris guideassertion notprimarychronology. Actualv8bothadultbeakbase/cerelooks yellow/olive withbill; editonlycere mutedbrown, preserveyellowhorn billandnostrilshape. CurrentGlaucidiumperlatum, olddiurnumsourcehistoricalmappingnotsettled (Clancey priorprimaryrecordnotnewlyreadhere); no diurnum→licuaguess. Youngwhole/formedwing/restingforksupport/uncertainphase retained. New0/reused2, no newcolourtest/sourcephotopixels. Exactcerehue/population/youngiris/age/sexratio unknown; localdiagnostic palette direction only. Adultflighttextdoesnotjustifyflyingjuvenile.",
+      "full_prompt": "Precise-object-edit #28 Glaucidium perlatum v8, ONLY both ADULTS' cere: the small fleshy nostril-bearing patch at BASE of each bill should be muted brown/gray-brown, contrasting subtly with remaining yellowish-horn curved bill. Do not recolour entire beak, iris, eyelid or facial feathers. Keep nostrils/shape and eyes unchanged. Preserve ENTIRE juvenile including provisional iris/plaincrown/mantle/formedwings/shorttail/twosupportedfeet, adults pearlspots/nape falseeyes/tails/scale/toes/claws, thorn savanna/cavity/branch, all labels/footer. Change title v8 to v9. Exactly3birds same1536x1024 warm naturalhistory style. No juvenile colour extrapolation or sexmultiplier.",
+      "source_ids": [
+        "PSOW-SANBI-2025",
+        "MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:35:00.843Z",
+          "ended_at": "2026-11-28T18:35:20.056Z",
+          "elapsed_seconds": 19.212,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2601381,
+        "sha256": "9b15161cb1067f5771ede8602e32f9ff1234c7954ddc3161c7c3371440139244",
+        "gitblob": "a5fe5743f703d4fb88a0529c415faa65b45d7b71",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-bc67bf1f-ebb0-47e1-90e8-10ee0ee4c181.png",
+      "imagegen_wait_seconds": 36.173,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS adult cere hue only; scientific pending",
+      "review": "Fullactualoutputviewed: adultcerebases subduedbrown/graybrown contrast with yellowhorn distalbill, left clearer/rightsidepartiallyobscured; PWL smallpalette-directiononlynotexactcolorimetry. Entireyounguncertainiris/plainmantle/formedwings/twogrips and adultpearlspots/napeeyes/tails/fourgrips/size/scene retained. Titlev9/footeractualreadable. Problem beakbaseblendedyellow→guidebrowncere→localadultedit→visiblebasecontrast, no scientificwholepass. Juvenileeyesequence/preciseday/subspecies/unresolvedbodymicrotextureunknown; cannotapplyadultcerehue toyoung. SANBIhabitatmatchedbutnotdevelopmentvalidation; noactiveflightpose. Lesson near-neighbourbareparts requireexplicitcere-vs-billmask semantics, visuallylimitedeffectthiscaseonly; #26yellowishgraycere notchangedby #28brownrule.",
+      "reviewed_at": "2026-11-28T18:35:24.820Z",
+      "archived_at": "2026-11-28T18:35:29.560Z",
+      "archive_commit": "981a02e46adbbfddeb0ecfaab3e83575643450cb",
+      "ended_at": "2026-11-28T18:35:50.317Z",
+      "verification_exit_code": 0,
+      "commit_sha": "8a5aa823a40f97b584eabb2eac0ae5b90caaea86",
+      "credit_commit": "c6215dcd9a0dc50695ea655fd9da42fe0de5b5f3"
+    },
+    {
+      "run_id": "20261128T1829Z-29-glaucidium-capense-v8",
+      "batch_id": "20261128T1725Z",
+      "cycle": 5,
+      "target": "29-glaucidium-capense-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:36:00.868Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:36:00.943Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:36:57.690Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:38:29.018Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:38:34.158Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:38:38.727Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:38:54.251Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1725Z-cycle5-20261128T1829Z-29-glaucidium-capense-v8.json",
+      "stage": "VERIFIED",
+      "research": "NEW ABOW-FISHPOOL-2023-A6: LincolnD.C.Fishpool (published2023-03-06), The distribution, specimens and status of Chestnut Owlet Glaucidium(capense)castaneum and Albertine Owlet G.(c.)albertinum, BullBOC143(1):85–110, DOI10.25226/bboc.v143i1.2023.a6, https://boc-online.org/bulletins/downloads/BBOC1431-PDFa.pdf actualoriginalprinted85/PDF87,101–102/PDF103–104 read2026-11-29; Fig5museumadultspecimenphotosp101 actuallyviewed. Shows scheffleri adultdorsalvariation/overlapcastaneum; paper proposescastaneumsubspecies/albertinumdistinct. Thisisoneanalysis notadoptedcomplete251roster; noautomaticmerge/speciescountchange, nojuvenilechronology. Sameissuecontainsotherindexedpapers; a6notexistingafterDOIsearch, indexednewarticle1notduplicatewholeissue. ReuseABOW-OWLPAGES-2020 actualDescription/Breeding https://www.owlpages.com/owls/species.php?s=2160 and ABOW-NEWMANS-WEB-2026 actualDescription/Habitat https://newmansbirds.com/birds/african-barred-owlet/; adultpattern/cavityriverinewoodland, excludedgenericfamilyjuveniletext. ReuseABOW-MIKKOLA-2013 actualprinted412–413/PDF414–415: formedmesoptilebrowner/lessbarredback/lessspottedbelow, adultbill/ceregreenishgray/yellowtint, hornclawdarktip, nofixedsexheight. CurrentGlaucidiumcapense oldTaenioglauxcapense, regionaltaxonunknown. Actualv7youngraisedformedwing notprovenage/flight; designvariantfoldwingresting, bothfeetunchanged, notclaimoldposturebiologicallywrong. New1/reused3publications, exactyoungiris/age/wingmap/flight unknown; sciencefalse.",
+      "full_prompt": "Precise-object-edit #29 Glaucidium capense v7. ONLY central young's raised wing: lower and fold it naturally against its flank in a quiet resting pose. Retain the already formed juvenile flight feathers, folded outlines attached to shoulder, do not erase wings or add mature adultplumage. Keep entire young body/head/bill/provisional iris/down, shorttail and BOTH feet gripping samefork unchanged. Both adults entirely preserved including corrected hornclaws/darktips, barring/shoulderspots, scale/eyes/bills/feet, sameforest/cavity/branch. Title v8. Change younglabel to AGE-UNKNOWN JUVENILE and add small readable bottomline 'Exact age, iris, feather map and subspecies unverified', keep scientificpendingfooter. Exactly3birds same1536x1024 naturalhistory style. No flight/newborn or knownage claim.",
+      "source_ids": [
+        "ABOW-FISHPOOL-2023-A6",
+        "ABOW-OWLPAGES-2020",
+        "ABOW-NEWMANS-WEB-2026",
+        "ABOW-MIKKOLA-2013"
+      ],
+      "new_sources": 1,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:38:08.978Z",
+          "ended_at": "2026-11-28T18:38:28.989Z",
+          "elapsed_seconds": 20.011,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2688700,
+        "sha256": "92faa28501cdcaac1852333aa208061de618263fbaf6753bbd3f7ef8d2a538ac",
+        "gitblob": "c793a474190f8c548c7bc602cbd20d18b4a7785c",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-54cdc686-0fc9-4939-8176-61c9e452f6e7.png",
+      "imagegen_wait_seconds": 43.124,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS resting folded-wing design; scientific pending",
+      "review": "Fullactualview: formerlyraisedwingfoldedagainstyoungflank with formedremigesretained/shoulderconnected, body/feet twoforkgrips/shorttailmaintained. PWL supportedrestingpose-designonly, notknownage/mechanism or claimpreviousposturewrong. Adultbarring/whitewingpatches/hornclaws/darktips/eyes/bills/scale/branch/riverineforest unchanged. Titlev8/ageunknown and limitsreadable. Youngcurledsurface/iris/precisefeathermap remainunknown, no materialrepairclaimed. FishpoolFig5 adultmuseumvariation cannotvalidate juvenileflight. Lesson useadulttaxonomicvariation aslimitationonuniversalpatternrule, not redrawallnominatefrom scheffleri ormergecontractualroster; scopeappliedhere, nocompletespecies-sciencevalidation.",
+      "reviewed_at": "2026-11-28T18:38:34.137Z",
+      "archived_at": "2026-11-28T18:38:38.707Z",
+      "archive_commit": "1e6d03d2d7931aba6e9ad22fc8c290762a27b225",
+      "ended_at": "2026-11-28T18:38:54.226Z",
+      "verification_exit_code": 0,
+      "commit_sha": "5c6ba6b28d28f1cfa25587e48a2283a1736326ca",
+      "credit_commit": "5486a700fd66ab060d7610a1d9f94894b3998ac5"
+    },
+    {
+      "run_id": "20261128T1829Z-30-glaucidium-cuculoides-v8",
+      "batch_id": "20261128T1725Z",
+      "cycle": 6,
+      "target": "30-glaucidium-cuculoides-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:39:06.285Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:39:06.350Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:39:43.233Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:41:08.024Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:41:12.840Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:41:18.461Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:41:40.403Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1725Z-cycle6-20261128T1829Z-30-glaucidium-cuculoides-v8.json",
+      "stage": "VERIFIED",
+      "research": "Reuse ASBO-HKBWS-AVIFAUNA-2024 RichardW.Lewthwaite2023v1.0 updated2024-01-09, AsianBarredOwlet https://avifauna.hkbws.org.hk/species/0190/026900 originalIdentification/Breeding/RangeSystematics freshlyread2026-11-29 aftertargetedsearch: HongKongwhiteleyi spottedjuvenileforehead/crown; undatedLock&Hui2003photosdescribed whitenataldownclosedeyes→greyerquillstageyelloworangeiris→juvenileyellowiris. ThosephotooriginalsNOTnewlyviewed, sequencesummarycannotdateartwork; textdoesnotprescribefootcolor. Naturalbanyanhollows and branchfamilycontext retained. ReuseASBO-MIKKOLA-2013 actualprinted408/PDF410: adultbaretoesgrayisholiveyellow/bristles/hornbrownclaws, yellowishgreenbill/greenishhorncere, femaleavgheaviernotfixedstandingratio; youngfinepalebuffheadspots/plainweakmantle/formedbarredwings. Actualv7adulttoesverypalepinkcream; editonlyadultbaretoehuetowarddullgrayoliveyellow, nojuveniletransfer, crownsleftspotted. CurrentGlaucidiumcuculoides oldTaenioglauxcuculoides/Athenecuculoides; sourcewhiteleyi vsguidewhitelyispellingretainedasmappingnotnewtaxon. New0/reused2; unknownexactage/iris-onsetpopulation/subspecies/feathermap/sexratio. Genericrecentfledglinglabeloverconfident withoutartindividualdate, changeageunknownjuvenile.",
+      "full_prompt": "Precise localized edit #30 Glaucidium cuculoides v7. ONLY both ADULTS' bare toes: muted grayish olive-yellow scaly skin, not pink/white or bright yellow. Preserve bristles, feathered tarsal borders, toe counts/shapes and same four adult branch grips; keep claws horn-brown without inventing white tips. Preserve whole central young including its existing toe hues, fine buff headspots (do not makecrownplain), weakmantle/formedfoldedwing/shorttail/eyes/bill and twodiagonalbranchgrips unchanged. Both adults otherplumage/eyes/bills/size/forest/banyancavity unchanged. Title v8, young label AGE-UNKNOWN JUVENILE; add small line 'Exact age, iris chronology and feather map unverified', retain scientificpendingfooter. Exactly3birds same1536x1024 painterlystyle.",
+      "source_ids": [
+        "ASBO-HKBWS-AVIFAUNA-2024",
+        "ASBO-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:40:49.906Z",
+          "ended_at": "2026-11-28T18:41:07.987Z",
+          "elapsed_seconds": 18.081,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "image_metadata": {
+        "bytes": 2435603,
+        "sha256": "af0d7429ca5ef06cf78e0c28875021801a7cc1984c821075da2a708cc68dc8b7",
+        "gitblob": "58616a65367d13ed06c33ab59ef549acc4c7febd",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-14396256-2710-4e3f-9753-98fff4159a4c.png",
+      "imagegen_wait_seconds": 42.868,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS adult toe hue; scientific pending",
+      "review": "Fullactualimageview: bothadultbaretoessubduedgrayoliveyellowratherthanpinkcream, smallbristles/tarsalborder/clawsandfourgripsretained. Youngwhole/itsfeet/finepalebuffcrownspots/weakmantle/formedwing/eyes/shorttail/twogrips unchanged. Adultplumage/bills/eyes/near-equalheight/forest/cavity retained; v8,ageunknownlabel/uncertaintyfooterreadable. PWL adulttoehuetargetonly, exactcolourstillunmeasured/softpartboundariespartlysmall. HKBWSundatedyoungirisstage summary notactualnewphoto or individualageproof. Problemcreamadulttoes→guidegrayoliveyellow→localedit→visiblehuedirection effective, no juvenilechronologyapproval. Lesson do notuniversalizeplaincrownsfromotherGlaucidium; #30headspots kept, #28plaincrown kept; these preservationchecksactuallyapplied, no new finefeather validation.",
+      "reviewed_at": "2026-11-28T18:41:12.824Z",
+      "archived_at": "2026-11-28T18:41:18.441Z",
+      "archive_commit": "f06b00ac4b2ce267f64371e2c19c60a38e5c70cc",
+      "ended_at": "2026-11-28T18:41:40.381Z",
+      "verification_exit_code": 0,
+      "commit_sha": "d6a9ee1cf6683aeb89f046e61029a1fd9dd1205e",
+      "credit_commit": "34b5e81f3a80e24910618c01d70613e3dc315f29"
+    },
+    {
+      "run_id": "20261128T1829Z-31-glaucidium-radiatum-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 1,
+      "target": "31-glaucidium-radiatum-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:41:53.116Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:41:53.178Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:43:25.886Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:44:55.631Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:45:00.594Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:46:24.952Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:46:31.579Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:46:36.126Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:46:56.282Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1829Z-cycle1-20261128T1829Z-31-glaucidium-radiatum-v8.json",
+      "stage": "VERIFIED",
+      "research": "Reuse JUOW-OISEAUXNET-LEBOFF-2026 Anne&GabrielLeboff, JungleOwlet gale387974, Jan2026/PilibhitUttarPradeshIndia, https://www.oiseaux.net/en/photos/gabriel.leboff/jungle.owlet.7.html?ctx=espece actualmetadataAND1024x682photo pixelsread2026-11-29 aftertwoengine-targetedsearch; https://www.oiseaux.net/photos/gabriel.leboff/images/chevechette.de.jungle.gale.7g.jpg . Existingindexalreadyphotoaccess2026-11-08, renewalnotnewsource. Shows fullyfeathered yelloweyed immaturetaggedbird bodypartlyaway/headback, closedwings/tail/branchsupport; no knownage, flight, juvenileeyeonset or sex. Supports analogousquietbodyorientation notspecificmotionsequence. ReuseJUOW-MIKKOLA-2013 actualprinted403/PDF405: fluffiermesoptile/lessdistinctlowerbars, adultcerebluish preserved, nosexsizedata. ReuseJUOW-OWLPAGES-2110 DeaneLewis2020 https://www.owlpages.com/owls/species.php?s=2110 actualDescription/Breeding read: cavitywoodpeckerbarbet/forestcontext, barepartdescriptionsadultonly, sharesbookreferencesnotindependentprimaryyoung. CurrentGlaucidiumradiatum oldTaenioglauxradiata/Strixradiata. New0/reused3, primaryMehta2013–17nestrecordhistoricalnotfreshlyreadthiscycle. Designvariant youngbodythreequarteraway/headtowardviewer, preserveformedfeathers/twogrips; notnewborn/noairborne. Unknownexactstage/feathermap/iris/sexratio/cavitygeometry; sciencefalse. Photoauthorcopyrightnooriginalphotoarchived/reproduced, links/smallfacts only.",
+      "full_prompt": "Edit target Image1 #31 Glaucidium radiatum v7. Research reference Image2 is a single immature-tagged wildbird for GENERAL supported resting orientation/formedfeathers only, do not copy its watermark/background/composition or exactindividual. Change ONLY central younger bird into a modest three-quarter body turned away, head turned naturally back toward viewer, closed folded wings with formedflightfeathers and shortbarredtail, BOTH feet securely gripping SAME mossy fork. Keep age-unknown older-immature stage; no flight/newborn. Retain warmbrown lighter youngpalette, lessdistinctunderpartsbarred wherevisible, yelloweyes/yellowgreenbill. Preserve BOTH ENTIRE ADULTS including blue-gray cere/greenbill/whitecentralbelly/barredflanks/scale/feet, cavity/forest/allfooter. Title v8, central label AGE-UNKNOWN OLDER IMMATURE; small bottomline 'Exact age, iris chronology and flight ability unverified'. Exactly3birds same1536x1024 warm naturalhistory style; no printedresearchinstructions.",
+      "source_ids": [
+        "JUOW-OISEAUXNET-LEBOFF-2026",
+        "JUOW-MIKKOLA-2013",
+        "JUOW-OWLPAGES-2110"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:44:33.948Z",
+          "ended_at": "2026-11-28T18:44:55.603Z",
+          "elapsed_seconds": 21.655,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        },
+        {
+          "started_at": "2026-11-28T18:46:04.915Z",
+          "ended_at": "2026-11-28T18:46:24.920Z",
+          "elapsed_seconds": 20.005,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "attempt1": {
+        "file": "/workspace/scratch/96400dc71dac/generated_images/exec-1a7d0bce-db8c-4d01-ba9e-bc25edd009e5.png",
+        "metadata": {
+          "bytes": 2837404,
+          "sha256": "54993cf14c884de331433431949787e0dd90170784393e67f41b7dd22ea2f6da",
+          "gitblob": "88ff595f500f698aa37c11642f6c0723f65d1c61",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "review": "Youngturnedbody/headbackwithformedwings,tailsupportvisible; onefootclearotheroccluded, nofloat. Titlewrongv7 and scientificpendingfooter omitted; secondtextedit required."
+      },
+      "second_edit_prompt": "Text localization ONLY: top title change '31 JUNGLE OWLET v7' to '31 JUNGLE OWLET v8'. Add slim readable bottom band with two lines: 'CONCEPT — SCIENTIFIC CALIBRATION PENDING' and 'Exact age, iris chronology and flight ability unverified'. Keep central label AGE-UNKNOWN OLDER IMMATURE, scientificname, adultlabels, all3birds/youngturnedpose/feathers/feet/branch/forest exactly as currentimage. Do not replace uncertaintylinewithconfidenceclaim. No other changes.",
+      "image_metadata": {
+        "bytes": 2754944,
+        "sha256": "fd1647cc3e1856bed59153ab363acf0fe145b7a2ad2e67f38d5abbd4c2109bf0",
+        "gitblob": "dc54fcc3f197053e9e92b0a1e6c2c673f60c031e",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-7d827c11-7861-4d11-9c81-74d5f1802621.png",
+      "imagegen_wait_seconds": 40.496,
+      "editing_wait_seconds": 34.621,
+      "review_result": "PASS_WITH_LIMITATIONS supported body-turn design and corrected labels; science pending",
+      "review": "Bothactualoutputsviewed: youngthreequarterback/body and headback naturallyconnected, closedformedwings/bartail retained; onegrippingfootclear, otheroccludedbybody/branch notassertbothvisible; belly/foot weight supported nofloat. Palettewarmer and tail/feathermapnotexactphotocalibration, PWL restingorientationonly/sciencefalse. Bothadultbluecere/greenbill/whitecentralbelly/barredflanks/scale/grips/forest unchanged. Firstmissedv8 and scientificpendingfooter, secondtexteditactualv8/bothpendinglinesreadable. Newphotoisexistingindexedsource refreshed, notnew hatchage/sex/flightproof. Lesson two-referenceeditingmaydropversion/footer, requiresseparatepixelcheck; secondeditfixedtextnotbiologicalvalidation. #27priorversionfailure relevant, thisisactualreapplication/verificationoftextcheck.",
+      "reviewed_at": "2026-11-28T18:46:31.555Z",
+      "archived_at": "2026-11-28T18:46:36.108Z",
+      "archive_commit": "fcd73cd12844af02bd889e4445efc9ad5ed04f23",
+      "ended_at": "2026-11-28T18:46:56.248Z",
+      "verification_exit_code": 0,
+      "commit_sha": "2158e532b24977d48aca46aaad10a2da5aba6556",
+      "credit_commit": "3cb7f2099256d98d3370f0ac1825b0858bb0fc44"
+    },
+    {
+      "run_id": "20261128T1829Z-32-glaucidium-castanotum-v8",
+      "batch_id": "20261128T1829Z",
+      "cycle": 2,
+      "target": "32-glaucidium-castanotum-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-28T18:47:10.772Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-28T18:47:10.839Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:47:41.402Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:49:06.882Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-28T18:49:11.826Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-28T18:50:26.673Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-28T18:50:33.044Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-28T18:50:37.841Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-28T18:50:54.488Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T1829Z-cycle2-20261128T1829Z-32-glaucidium-castanotum-v8.json",
+      "stage": "VERIFIED",
+      "research": "Reuse CBOW-CEYLONBIRDCLUB-2009 CeylonBirdClub institutional account quotingobservations2001/2006/2009, https://www.ceylonbirdclub.org/endemic_bird_chestnut-backed-owlet.php targetedquery+actualnaturalhistory/nestingtextread2026-11-29: SriLankawetzone/oldwoodpeckerhole/jaktreecavity, no youngiris/age/firstflightclock. Do nottransfer unrelatedbarbetorowleggs fromsearchsnippets. ReuseCBOW-OWLPAGES-2120 DeaneLewis2020 https://www.owlpages.com/owls/species.php?s=2120 actualDescription/Habitat/Breeding read, adultyellowisholivebristledtoes/darkhornclaws/duskygreencere; secondarysharesbookreferencesnotindependentprimarydevelopment. ReuseCBOW-MIKKOLA-2013 actualprinted406/PDF408: adultyellowisholivetoes, chestnutmantle/fewdarkbars/blackventralshafts, mesoptilefluffierdiffusemarking, qualitativefemalelargernotfixedheight. Actualv7adulttoesstrongyelloworange, localmutedoliveyelloweditonly, retaindarkhornclaws, no#31bluishcere generictransfer. CurrentGlaucidiumcastanotum vsoldG.castanonotum/Taenioglauxcastanonota, samerepositoryspeciesnotnewcount. New0/reused3. Unknownindividualyoungiris/age/formedfeathermap/sexratio/nestchambersubstrate, preservewholeyoung and mossforksupport; sciencefalse.",
+      "full_prompt": "Precise localized edit #32 Glaucidium castanotum v7. Change ONLY visible bare TOES on BOTH ADULTS from bright yellow-orange to muted natural yellowish-olive, slightly gray/greenish scaly skin. Keep dark horn claws, exact digit number/outlines/branchgrips, bristles and featheredtarsal borders. Do not alter ANY part of central juvenile including existing toe hues, diffuse head/breast markings/formedfoldedwings/shorttail/eyes/bill/pose/twosupportfeet. Preserve adultchestnutmantle/fewdarkbars/blackventralshaftstreaks/ceregreen/eyes/size and entirehumidforest/mossybranch/cavity. Title v8, allotherlabels and scientificpendingfooter unchanged. Exactly3birds same1536x1024 establishedwarmnaturalhistorystyle. No juvenile palette extrapolation or sexmultiplier.",
+      "source_ids": [
+        "CBOW-CEYLONBIRDCLUB-2009",
+        "CBOW-OWLPAGES-2120",
+        "CBOW-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "archive_transfers": [
+        {
+          "started_at": "2026-11-28T18:48:47.503Z",
+          "ended_at": "2026-11-28T18:49:06.852Z",
+          "elapsed_seconds": 19.349,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        },
+        {
+          "started_at": "2026-11-28T18:50:08.483Z",
+          "ended_at": "2026-11-28T18:50:26.642Z",
+          "elapsed_seconds": 18.159,
+          "scope": "base64 preparation+blob transfer+hash validation"
+        }
+      ],
+      "attempt1": {
+        "file": "/workspace/scratch/96400dc71dac/generated_images/exec-fe155529-3ce5-4672-aafa-f33332632fa0.png",
+        "metadata": {
+          "bytes": 2566562,
+          "sha256": "8f2b9ca31eb0100b028637551cfbda73a5541804b7c026a8dfc1719c91383553",
+          "gitblob": "b7f7d031bff31d0fdd9edd97c097281ef0f4f260",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        "review": "Adulttoeolivehuevisible/youngunchanged, titlev7stale, textfixrequired."
+      },
+      "second_edit_prompt": "Text localization ONLY. On top parchment title replace 'v7' with 'v8'. Exact toptext: '32 · CHESTNUT-BACKED OWLET v8 · Glaucidium castanotum'. Preserve all3owls, adultmutedolivefeet/juvenilegoldfeet, allplumage/eyes/beaks/size/contacts, forest/branch/cavity, allotherlabels and bottomscientificpendingfooter. No other changes.",
+      "image_metadata": {
+        "bytes": 2436401,
+        "sha256": "dd89fc6201ebcd275963203e910662b8d9d736a6041022a02c5497cec04a5de3",
+        "gitblob": "8b7d182c7b832866f212208d9dab011c2cd0fc4d",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/96400dc71dac/generated_images/exec-f38f4106-5043-4cb5-b840-406de7dc434a.png",
+      "imagegen_wait_seconds": 37.801,
+      "editing_wait_seconds": 33.681,
+      "review_result": "PASS_WITH_LIMITATIONS adult toe hue and version correction; scientific pending",
+      "review": "Bothfulloutputsactuallyviewed: adulttoesnowmutedoliveyellow/graygreen vspriorgold, darkhornclaws/featheredtarsi/fourgripsretained, younggoldtoes/wholeplumage/eyes/bill/formedfoldedwing/twogrips unchanged. PWL adultbaretoehuetargetonly, exactcolornotmeasured, juvenilepalette/age/iristimingunknown. Adultchestnutbacks/blackventralshafts/greenishcere/size/humidforestretained. Firstversionv7stale, secondtexteditv8actualreadable, footerpendingpreserved. Problemadultbrightorange→speciesownolivecitation→localedit→visibledirectioneffective, no generalGlaucidiumrule; #31bluecere nottransferred. Lessonversioncheckrequired even simplelocalizededits, #31/#27samefailurepattern actualreappliedcheck fixedhere. No new stageorwhole-scienceapproval.",
+      "reviewed_at": "2026-11-28T18:50:33.020Z",
+      "archived_at": "2026-11-28T18:50:37.818Z",
+      "archive_commit": "a9cb872f63b6a48510f9d9df78f92cc0fcf46d06",
+      "ended_at": "2026-11-28T18:50:54.459Z",
+      "verification_exit_code": 0,
+      "commit_sha": "cd812742dd0ab8db6fd937a4ac04fe322e4e83b6",
+      "credit_commit": "d0baa8bc5f173ce2c6a7f444d69150777f0054ba"
+    }
+  ],
+  "counts": {
+    "old": 1548,
+    "versions": 1554,
+    "species": 207,
+    "preserved": true
+  },
+  "readback_head": "d0baa8bc5f173ce2c6a7f444d69150777f0054ba"
+}

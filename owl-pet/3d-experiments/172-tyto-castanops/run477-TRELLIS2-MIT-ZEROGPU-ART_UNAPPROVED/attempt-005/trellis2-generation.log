@@ -1,0 +1,207 @@
+Loaded as API: https://microsoft-trellis-2.hf.space
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 7
+
+ - predict(api_name="/start_session") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(input, api_name="/preprocess_image") -> image_prompt
+    Parameters:
+     - [Image] input: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) (required)  (For input, either path or url must be provided. For output, path is always provided.) 
+    Returns:
+     - [Image] image_prompt: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) 
+
+ - predict(randomize_seed, seed, api_name="/get_seed") -> seed
+    Parameters:
+     - [Checkbox] randomize_seed: bool (not required, defaults to:   True)  
+     - [Slider] seed: float (not required, defaults to:   0)  
+    Returns:
+     - [Slider] seed: float (numeric value between 0 and 2147483647) 
+
+ - predict(api_name="/lambda") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(image, seed, resolution, ss_guidance_strength, ss_guidance_rescale, ss_sampling_steps, ss_rescale_t, shape_slat_guidance_strength, shape_slat_guidance_rescale, shape_slat_sampling_steps, shape_slat_rescale_t, tex_slat_guidance_strength, tex_slat_guidance_rescale, tex_slat_sampling_steps, tex_slat_rescale_t, api_name="/image_to_3d") -> 3d_asset_preview
+    Parameters:
+     - [Image] image: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) (required)  (For input, either path or url must be provided. For output, path is always provided.) 
+     - [Slider] seed: float (not required, defaults to:   0)  
+     - [Radio] resolution: Literal['512', '1024', '1536'] (not required, defaults to:   1024)  
+     - [Slider] ss_guidance_strength: float (not required, defaults to:   7.5)  
+     - [Slider] ss_guidance_rescale: float (not required, defaults to:   0.7)  
+     - [Slider] ss_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] ss_rescale_t: float (not required, defaults to:   5.0)  
+     - [Slider] shape_slat_guidance_strength: float (not required, defaults to:   7.5)  
+     - [Slider] shape_slat_guidance_rescale: float (not required, defaults to:   0.5)  
+     - [Slider] shape_slat_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] shape_slat_rescale_t: float (not required, defaults to:   3.0)  
+     - [Slider] tex_slat_guidance_strength: float (not required, defaults to:   1.0)  
+     - [Slider] tex_slat_guidance_rescale: float (not required, defaults to:   0.0)  
+     - [Slider] tex_slat_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] tex_slat_rescale_t: float (not required, defaults to:   3.0)  
+    Returns:
+     - [Html] 3d_asset_preview: str 
+
+ - predict(api_name="/lambda_1") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(decimation_target, texture_size, api_name="/extract_glb") -> (extracted_glb, download_glb)
+    Parameters:
+     - [Slider] decimation_target: float (not required, defaults to:   300000)  
+     - [Slider] texture_size: float (not required, defaults to:   2048)  
+    Returns:
+     - [Model3d] extracted_glb: filepath 
+     - [Downloadbutton] download_glb: filepath 
+
+TRELLIS2_IMAGE_TO_3D ELAPSED 15 STATUS StatusUpdate(code=<Status.PROGRESS: 'PROGRESS'>, rank=None, queue_size=None, eta=None, success=None, time=datetime.datetime(2026, 11, 29, 13, 28, 9, 828090), progress_data=[ProgressUnit(index=2, length=12, unit='steps', progress=None, desc='Sampling shape SLat')], log=None, type='status')
+TRELLIS2_IMAGE_TO_3D ELAPSED 30 STATUS StatusUpdate(code=<Status.PROGRESS: 'PROGRESS'>, rank=None, queue_size=None, eta=None, success=None, time=datetime.datetime(2026, 11, 29, 13, 28, 24, 106535), progress_data=[ProgressUnit(index=7, length=12, unit='steps', progress=None, desc='Sampling shape SLat')], log=None, type='status')
+TRELLIS2_IMAGE_TO_3D ELAPSED 45 STATUS StatusUpdate(code=<Status.PROGRESS: 'PROGRESS'>, rank=None, queue_size=None, eta=None, success=None, time=datetime.datetime(2026, 11, 29, 13, 28, 41, 294101), progress_data=[ProgressUnit(index=5, length=12, unit='steps', progress=None, desc='Sampling texture SLat')], log=None, type='status')
+TRELLIS2_IMAGE_TO_3D ELAPSED 60 STATUS StatusUpdate(code=<Status.PROGRESS: 'PROGRESS'>, rank=None, queue_size=None, eta=None, success=None, time=datetime.datetime(2026, 11, 29, 13, 28, 56, 625137), progress_data=[ProgressUnit(index=6, length=8, unit='steps', progress=None, desc='Rendering')], log=None, type='status')
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 132, in <module>
+    t=time.monotonic(); exported=wait_job(client.submit(100000,2048,api_name="/extract_glb"),"TRELLIS2_EXTRACT_GLB",900)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 54, in wait_job
+    return job.result()
+           ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py", line 1707, in result
+    return super().result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py", line 1233, in _inner
+    predictions = _predict(*data, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py", line 1356, in _predict
+    raise AppError(message=message, **result)
+gradio_client.exceptions.AppError: You have exceeded your ZeroGPU quota (120s requested vs. 119s left). Try again in 23:58:53. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+
+{
+  "run": "477",
+  "provider": "official public Hugging Face Space microsoft/TRELLIS.2",
+  "hardware": "public ZeroGPU; no paid endpoint, token, account or credits",
+  "model_license": "MIT; dependency licenses remain separate",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessed_sha256": "137363e224ed43445f627b65249b86d91d662a717026f21e7d6d2fa0d0d37a59",
+  "preprocessing": "alpha threshold >204, square crop, RGB premultiplied by alpha on black to match official Space",
+  "method": "image_to_3d then extract_glb in the same Gradio client session",
+  "parameters": {
+    "seed": 478,
+    "resolution": "1024",
+    "sparse_structure": [
+      7.5,
+      0.7,
+      12,
+      5.0
+    ],
+    "shape_slat": [
+      7.5,
+      0.5,
+      12,
+      3.0
+    ],
+    "texture_slat": [
+      1.0,
+      0.0,
+      12,
+      3.0
+    ],
+    "decimation_target": 100000,
+    "mobile_triangle_target_after_blender": 45000,
+    "texture_size": 2048
+  },
+  "variants": [],
+  "status": "GENERATION_OR_EXPORT_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "named_endpoints": [
+    "/start_session",
+    "/preprocess_image",
+    "/get_seed",
+    "/lambda",
+    "/image_to_3d",
+    "/lambda_1",
+    "/extract_glb"
+  ],
+  "generation_elapsed_seconds": 66.01,
+  "contact_sheets": [
+    "trellis2-mode-0-contact.jpg",
+    "trellis2-mode-1-contact.jpg",
+    "trellis2-mode-2-contact.jpg",
+    "trellis2-mode-3-contact.jpg",
+    "trellis2-mode-4-contact.jpg",
+    "trellis2-mode-5-contact.jpg"
+  ],
+  "preview_files": [
+    "trellis2-turntable-preview.html",
+    "trellis2-space-preview-m0-s0.jpg",
+    "trellis2-space-preview-m0-s1.jpg",
+    "trellis2-space-preview-m0-s2.jpg",
+    "trellis2-space-preview-m0-s3.jpg",
+    "trellis2-space-preview-m0-s4.jpg",
+    "trellis2-space-preview-m0-s5.jpg",
+    "trellis2-space-preview-m0-s6.jpg",
+    "trellis2-space-preview-m0-s7.jpg",
+    "trellis2-space-preview-m1-s0.jpg",
+    "trellis2-space-preview-m1-s1.jpg",
+    "trellis2-space-preview-m1-s2.jpg",
+    "trellis2-space-preview-m1-s3.jpg",
+    "trellis2-space-preview-m1-s4.jpg",
+    "trellis2-space-preview-m1-s5.jpg",
+    "trellis2-space-preview-m1-s6.jpg",
+    "trellis2-space-preview-m1-s7.jpg",
+    "trellis2-space-preview-m2-s0.jpg",
+    "trellis2-space-preview-m2-s1.jpg",
+    "trellis2-space-preview-m2-s2.jpg",
+    "trellis2-space-preview-m2-s3.jpg",
+    "trellis2-space-preview-m2-s4.jpg",
+    "trellis2-space-preview-m2-s5.jpg",
+    "trellis2-space-preview-m2-s6.jpg",
+    "trellis2-space-preview-m2-s7.jpg",
+    "trellis2-space-preview-m3-s0.jpg",
+    "trellis2-space-preview-m3-s1.jpg",
+    "trellis2-space-preview-m3-s2.jpg",
+    "trellis2-space-preview-m3-s3.jpg",
+    "trellis2-space-preview-m3-s4.jpg",
+    "trellis2-space-preview-m3-s5.jpg",
+    "trellis2-space-preview-m3-s6.jpg",
+    "trellis2-space-preview-m3-s7.jpg",
+    "trellis2-space-preview-m4-s0.jpg",
+    "trellis2-space-preview-m4-s1.jpg",
+    "trellis2-space-preview-m4-s2.jpg",
+    "trellis2-space-preview-m4-s3.jpg",
+    "trellis2-space-preview-m4-s4.jpg",
+    "trellis2-space-preview-m4-s5.jpg",
+    "trellis2-space-preview-m4-s6.jpg",
+    "trellis2-space-preview-m4-s7.jpg",
+    "trellis2-space-preview-m5-s0.jpg",
+    "trellis2-space-preview-m5-s1.jpg",
+    "trellis2-space-preview-m5-s2.jpg",
+    "trellis2-space-preview-m5-s3.jpg",
+    "trellis2-space-preview-m5-s4.jpg",
+    "trellis2-space-preview-m5-s5.jpg",
+    "trellis2-space-preview-m5-s6.jpg",
+    "trellis2-space-preview-m5-s7.jpg"
+  ],
+  "generation_html_characters": 10742455,
+  "preview_frame_count": 48,
+  "generation_status": "IMAGE_TO_3D_COMPLETED",
+  "error_type": "AppError",
+  "error": "You have exceeded your ZeroGPU quota (120s requested vs. 119s left). Try again in 23:58:53. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py\", line 132, in <module>\n    t=time.monotonic(); exported=wait_job(client.submit(100000,2048,api_name=\"/extract_glb\"),\"TRELLIS2_EXTRACT_GLB\",900)\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py\", line 54, in wait_job\n    return job.result()\n           ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1707, in result\n    return super().result(timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1233, in _inner\n    predictions = _predict(*data, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1356, in _predict\n    raise AppError(message=message, **result)\ngradio_client.exceptions.AppError: You have exceeded your ZeroGPU quota (120s requested vs. 119s left). Try again in 23:58:53. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens\n"
+}

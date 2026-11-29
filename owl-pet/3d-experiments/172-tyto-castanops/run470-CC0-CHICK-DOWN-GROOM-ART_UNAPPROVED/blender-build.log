@@ -1,0 +1,10 @@
+Blender 4.0.2
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run470_chick_down_groom.py", line 62, in <module>
+    "kept_body_components":[{"name":o.name,"faces":len(o.data.polygons)} for o in body_parts],
+                                    ^^^^^^
+ReferenceError: StructRNA of type Object has been removed
+Data are loaded, start creating Blender stuff
+glTF import finished in 0.04s
+
+Blender quit

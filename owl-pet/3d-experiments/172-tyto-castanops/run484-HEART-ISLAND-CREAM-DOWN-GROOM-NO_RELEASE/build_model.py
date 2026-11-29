@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run483: silhouette-conditioned true 3D body, photo-projected face atlas and short mesoptile fibres."""
+"""Run484 attempt 2: alpha-validated face atlas, preserved juvenile silhouette and soft down geometry."""
 import argparse, hashlib, json, math
 from pathlib import Path
 import numpy as np, trimesh
@@ -85,12 +85,15 @@ def make_atlas(source, out):
     heart_dist = heart_f / np.maximum(np.sqrt(heart_gx ** 2 + heart_gy ** 2), 1e-4)
     face_mask = np.clip((0.065 - heart_dist) / 0.12, 0.0, 1.0)
     face_mask = face_mask * face_mask * (3.0 - 2.0 * face_mask)
-    alpha = (source_alpha.astype(np.float32) / 255.0) * face_mask
+    alpha = source_alpha * face_mask  # source_alpha is already normalized to [0, 1]
 
     lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
     # Lift pale facial down while retaining the dark heart rim, eyes and beak.
     lift = np.clip((lum - 0.18) / 0.62, 0.0, 1.0) * 0.42
     graded = np.clip(rgb * (1.0 - lift[:, :, None]) + CREAM[None, None, :] * lift[:, :, None], 0, 1)
+    face_alpha_coverage = float(np.count_nonzero(alpha > 0.50) / alpha.size)
+    if face_alpha_coverage < 0.015 or float(alpha.max()) < 0.95:
+        raise RuntimeError(f"face atlas alpha unexpectedly empty: coverage={face_alpha_coverage:.5f}, max={float(alpha.max()):.4f}")
     composite = graded * alpha[:, :, None] + CREAM[None, None, :] * (1.0 - alpha[:, :, None])
 
     left = Image.fromarray(np.uint8(np.clip(composite * 255, 0, 255)), "RGB")
@@ -108,7 +111,9 @@ def make_atlas(source, out):
         "rear_sides": "warm cream down",
         "face_mask": "signed-distance heart mask centred at source pixel (256,164)",
         "border_connected_dark_pixels_removed": removed,
-        "edge_feather_width_px": 10
+        "edge_feather_width_px": 10,
+        "face_texture_alpha_coverage": face_alpha_coverage,
+        "face_texture_alpha_max": float(alpha.max()),
     }
 
 def main():
@@ -132,8 +137,9 @@ def main():
     zs = np.linspace(zmin, zmax, nz, dtype=np.float32)
     py0, py1 = float(s["y"][0]), float(s["y"][-1])
     t = np.clip((ys - py0) / (py1 - py0), 0, 1)
-    taper = np.sqrt(np.maximum(np.sin(np.pi * t), 0))
-    wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002) * taper, 0.002).astype(np.float32)
+    # The source contour already narrows naturally; a global sine taper
+    # incorrectly turns the rounded crown into a pointed egg.
+    wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002), 0.002).astype(np.float32)
     head_factor = 1.0 + 0.080 * np.exp(-((ys - 0.42) / 0.22) ** 2)
     neck_factor = 1.0 - 0.050 * np.exp(-((ys - 0.08) / 0.12) ** 2)
     shoulder_softness = 1.0 + 0.025 * np.exp(-((ys + 0.02) / 0.20) ** 2)
@@ -208,7 +214,7 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 11000
+    wanted = 6500
     for _ in range(24):
         if len(selected) >= wanted:
             break
@@ -230,9 +236,10 @@ def main():
     if len(selected) < wanted:
         raise RuntimeError(f"only sampled {len(selected)} down fibres")
 
-    # Dense short three-sided down cones: 7,500 tufts at three triangles each.
+    # Short, broad, closed four-sided mesoptile tufts. A closed base keeps
+    # normals deterministic and avoids the dark open triangular flecks in attempt 1.
     hv, hf, hc = [], [], []
-    sides = 3
+    sides = 4
     for p, n in zip(selected, normals):
         n = n / max(np.linalg.norm(n), 1e-8)
         down = np.array([0.0, -1.0, 0.0])
@@ -241,8 +248,8 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.97 + n * 0.12
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.010, 0.016))
-        width = float(RNG.uniform(0.0022, 0.0028))
+        length = float(RNG.uniform(0.009, 0.013))
+        width = float(RNG.uniform(0.0026, 0.0034))
         base = p + n * 0.001
         tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)
@@ -263,6 +270,9 @@ def main():
         hc.append([int(np.clip(c * 255, 0, 255)) for c in tip_shade] + [255])
         for k in range(sides):
             hf.append([start + k, start + (k + 1) % sides, start + sides])
+        # Close the tuft base with two triangles; its normal faces into the coat.
+        hf.append([start, start + 2, start + 1])
+        hf.append([start, start + 3, start + 2])
     hair = trimesh.Trimesh(vertices=np.asarray(hv, np.float32), faces=np.asarray(hf, np.int32), vertex_colors=np.asarray(hc, np.uint8), process=False)
     hair.fix_normals()
     hair.export(out / "soft-down-groom.ply")
@@ -288,7 +298,7 @@ def main():
         "source_foreground_fraction":s["fraction"],"body_scale":[SCALE_X,SCALE_Y,SCALE_Z],
         "depth_profile":"slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
         "front_relief":"scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
-        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"11,000 short broad tapered three-sided down tufts",
+        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"6,500 short broad closed four-sided mesoptile tufts",
         "discarded_small_component_faces":int(discarded_faces),
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),

@@ -1,0 +1,47 @@
+{
+  "run": "479",
+  "provider": "open-source TripoSR, local GitHub Actions CPU only",
+  "source_repo": "https://github.com/VAST-AI-Research/TripoSR",
+  "model_repo": "https://huggingface.co/stabilityai/TripoSR",
+  "license": "MIT for TripoSR code and pretrained model; upstream LICENSE included",
+  "hardware": "GitHub-hosted CPU runner, no GPU, no paid endpoint, no API token or credits",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessing": "alpha threshold >204; remove largest opaque near-black rectangular matte component; retain largest foreground component; crop and composite neutral gray RGB 127",
+  "marching_cubes": "scikit-image CPU patch replacing torchmcubes extension",
+  "parameters": {
+    "device": "cpu",
+    "threads": 2,
+    "chunk_size": 8192,
+    "marching_cubes_resolution": 256,
+    "density_threshold": 25.0,
+    "vertex_colors": true
+  },
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "preprocessed_sha256": "ce04bd5e959ffca3658903c2abee4c6a7b86e737c92594251160650c2aa95393",
+  "segmentation": {
+    "original_alpha_pixels": 145833,
+    "largest_near_black_component_pixels": 40029,
+    "largest_near_black_component_fraction": 0.274485,
+    "foreground_pixels_after_cleanup": 105802,
+    "foreground_bbox_xyxy": [
+      63,
+      38,
+      401,
+      473
+    ],
+    "foreground_components_before_keep": 2,
+    "method": "remove largest opaque RGB<=10 component only after 15-40% area sanity gate; retain largest remaining alpha component; preserve antialiased source alpha"
+  },
+  "marching_cubes_patch": "APPLIED",
+  "model_files": {
+    "config_bytes": 987,
+    "weights_bytes": 1677246742,
+    "weights_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
+  },
+  "model_download_seconds": 5.31,
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'rembg'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py\", line 76, in <module>\n    from tsr.system import TSR\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/third_party/TripoSR/tsr/system.py\", line 17, in <module>\n    from .utils import (\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/third_party/TripoSR/tsr/utils.py\", line 10, in <module>\n    import rembg\nModuleNotFoundError: No module named 'rembg'\n"
+}

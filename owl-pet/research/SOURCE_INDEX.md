@@ -10032,3 +10032,22 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ### Taxon/topic crosswalk addition
 - Bubo virginianus → adult sex-size direction: GHO-BROOKS-ARNOLD-2005, GHO-FRANK-LUTZ-1997, reused WHSO-MIKKOLA-2013, GHO-MCGILLIVRAY-1989 (the latter remains a prior abstract/index reference, not freshly re-read in this run).
 - Bubo virginianus → older immature / nest-site caution: reused GHO-HOFFMEISTER-SETZER-1947, GHO-USFWS-FLEDGLING-2021-11-26, WHSO-MIKKOLA-2013, GHO-IOC-AGECHART-2017.
+
+
+## 2026-11-29 — #56 Bubo virginianus v11 recovery: Cornell developmental and nest-behaviour reference
+
+### GHO-CORNELL-BIRDCAMS-FAQ-2022
+- **Title:** “Bird Cams FAQ: Great Horned Owl Nest”
+- **Author / institution / date:** Cornell Lab of Ornithology, Bird Cams; published 2022-01-24.
+- **Original URL:** https://www.allaboutbirds.org/news/bird-cams-faq-great-horned-owl-nest/
+- **Accessed / type:** 2026-11-29; institutional species FAQ synthesizing field-camera observations and cited scientific literature; secondary source, not a peer-reviewed developmental paper.
+- **Taxon / stage / scope:** Bubo virginianus; adults, nestlings, branchers and fledglings; the featured camera cohort is a specific Savannah, Georgia nesting site, while some FAQ summaries refer to broader literature.
+- **Pages / sections actually read:** HTML sections “How can you tell the male and the female adults apart?” (lines 187–190), “When will the young owls get their juvenile feathers?” (lines 230–232), “In general, what can I expect to see as the nestlings grow?” (lines 256–279), and “How old are the owls when they fledge?” (lines 282–285); no printed page numbers.
+- **Useful facts:** adult females are heavier while sexes are otherwise similar in appearance (FAQ section at lines 187–190). The developmental summary describes white natal down, a yellowish-white/grayish-buff mesoptile by about day 8, flight-feather sheaths beginning to rupture, more than half the juvenile plumage emerging by about two weeks, small ear-tuft patches by three weeks, a well-defined facial disc and white bib by about 11 weeks, and later completion of buff plumage/tufts (lines 230–232). The behavioural summary describes climbing/branching around day 40, fully feathered flight-capable young around days 45–49, short flights around seven weeks, and continued parental food delivery to young after fledging (lines 275–279, 282–285). The nest FAQ emphasizes that the species uses a wide variety of existing nests, cavities, cliffs, buildings, platforms, ledges, pipes and occasionally ground sites, and does not build a nest (lines 117–119).
+- **Evidence limits / confidence:** useful, species-specific institutional synthesis; developmental ages are approximate and should not be treated as a universal clock or exact age assignment for a depicted individual. The camera nest is one local site. The page is secondary and does not replace Hoffmeister & Setzer (1947) or other primary developmental observations.
+- **Design / review decision:** supports keeping the current #56 young as an explicitly age-unknown older immature/brancher with residual down and formed juvenile wing feathers, both feet supported on a branch, without asserting flight ability or a numeric age. Confirms that adult sexes should share plumage and that female fullness should remain qualitative. Reinforces that a perch is not a nest and no single nest material/type should be invented.
+- **Cross-links:** research/species/56-bubo-virginianus-v11.md; research/reviews/56-bubo-virginianus-v11-review.md; research/SOURCE_CORRECTIONS.md (CORR-GHO-FRANK-LUTZ-1997-2026-11-29); production/runs/20261129T1430Z-cycle3-56-bubo-virginianus-v11-archive-resume.json.
+
+### Taxon / topic crosswalk addition
+- Bubo virginianus → adult sex appearance and female mass direction: GHO-CORNELL-BIRDCAMS-FAQ-2022, GHO-FRANK-LUTZ-1997 (corrected by CORR-GHO-FRANK-LUTZ-1997-2026-11-29), GHO-BROOKS-ARNOLD-2005, reused WHSO-MIKKOLA-2013.
+- Bubo virginianus → nestling/brancher development and action boundaries: GHO-CORNELL-BIRDCAMS-FAQ-2022, reused GHO-HOFFMEISTER-SETZER-1947, GHO-IOC-AGECHART-2017, GHO-USFWS-FLEDGLING-2021-11-26, WHSO-MIKKOLA-2013.

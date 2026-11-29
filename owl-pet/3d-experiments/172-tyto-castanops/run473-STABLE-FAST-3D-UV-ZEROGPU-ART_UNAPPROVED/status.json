@@ -1,0 +1,15 @@
+{
+  "run": "473",
+  "provider": "Hugging Face public Space stabilityai/stable-fast-3d",
+  "hardware": "public ZeroGPU; anonymous Gradio client; no token",
+  "model": "stabilityai/stable-fast-3d",
+  "license": "Stability AI Community License; commercial use is permitted subject to registration/attribution and the USD 1M annual revenue threshold; verify entity eligibility before release",
+  "input": "qa-out/run473/rightmost_baby_owl_512_rgba.png",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "variants": [],
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "preprocess_response": "({'visible': True, 'value': '/tmp/gradio/d26f599d4f83a9be009c8ad8eac4f48f6342629df4587418cfcd2c3b7424633e/image.webp', '__type__': 'update'}, {'visible': False, '__type__': 'update'})",
+  "error": "AppError('The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run473_sf3d_zero.py\", line 109, in <module>\n    result=call(client,run_api,[uploaded,0.85,spec[\"remesh\"],spec[\"vertex_count\"],spec[\"texture_size\"]],spec[\"name\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run473_sf3d_zero.py\", line 66, in call\n    result=job.result(timeout=900)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1707, in result\n    return super().result(timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py\", line 58, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1233, in _inner\n    predictions = _predict(*data, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1350, in _predict\n    raise AppError(\ngradio_client.exceptions.AppError: The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().\n"
+}

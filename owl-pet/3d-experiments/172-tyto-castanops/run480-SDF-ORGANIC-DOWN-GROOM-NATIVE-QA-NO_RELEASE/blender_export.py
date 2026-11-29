@@ -3,6 +3,12 @@
 import bpy, math, json, os, sys
 from mathutils import Vector
 
+# Enable the bundled glTF exporter in headless Blender installations.
+try:
+    bpy.ops.preferences.addon_enable(module="io_scene_gltf2")
+except Exception as addon_error:
+    print("glTF add-on enable notice:", repr(addon_error))
+
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 if len(args) < 1:
     raise RuntimeError("usage: blender -b --python blender_export.py -- OUTPUT_DIR")
@@ -46,18 +52,28 @@ def make_material(name, color, roughness=0.6, metallic=0.0):
     return mat
 
 def import_ply(path, name):
-    if hasattr(bpy.ops.import_mesh, "ply"):
-        bpy.ops.import_mesh.ply(filepath=path)
-    elif hasattr(bpy.ops.wm, "ply_import"):
+    # Blender 4.0 removed the legacy Python import_mesh.ply operator.
+    # Prefer the built-in wm.ply_import; fall back only for older Blender.
+    try:
         bpy.ops.wm.ply_import(filepath=path)
-    else:
-        raise RuntimeError("No PLY importer in this Blender build")
-    obj = bpy.context.selected_objects[0]
+    except Exception as modern_error:
+        try:
+            bpy.ops.import_mesh.ply(filepath=path)
+        except Exception as legacy_error:
+            raise RuntimeError(
+                "PLY import failed with both Blender APIs; "
+                f"modern={modern_error!r}; legacy={legacy_error!r}"
+            ) from legacy_error
+    selected = list(bpy.context.selected_objects)
+    if not selected:
+        raise RuntimeError(f"PLY importer returned no selected mesh for {path}")
+    obj = next((item for item in selected if item.type == "MESH"), None)
+    if obj is None:
+        raise RuntimeError(f"PLY importer returned no mesh object for {path}")
     obj.name = name
     for poly in obj.data.polygons:
         poly.use_smooth = True
     return obj
-
 def convert_curve_to_mesh(name, points, radii, material, cyclic=False, bevel=0.01, resolution=3):
     curve = bpy.data.curves.new(name + "_curve", type="CURVE")
     curve.dimensions = "3D"
@@ -257,6 +273,9 @@ stats = {
     "render_views": sorted(os.listdir(render_dir)),
     "release": "ART_UNAPPROVED_NO_RELEASE"
 }
+if not os.path.isfile(glb_path) or os.path.getsize(glb_path) < 10000:
+    raise RuntimeError("GLB export did not create a valid-sized file")
 with open(os.path.join(OUT, "blender-export.json"), "w", encoding="utf-8") as f:
     json.dump(stats, f, indent=2)
 print(json.dumps(stats, indent=2))
+print("RUN480_BLENDER_EXPORT_OK")

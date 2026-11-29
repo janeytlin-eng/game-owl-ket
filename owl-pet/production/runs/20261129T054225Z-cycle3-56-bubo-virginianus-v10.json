@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T054225Z-cycle3-56-bubo-virginianus-v10",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v10",
+  "species_number": 56,
+  "scientific_name": "Bubo virginianus",
+  "historical_name": "Strix virginiana",
+  "started_at": "2026-11-29T05:27:59Z",
+  "ended_at": "2026-11-29T05:52:07.703Z",
+  "status": "PARTIAL_ARCHIVE_BLOCKED",
+  "batch_progress_before": "2/6",
+  "batch_progress_after": "2/6",
+  "next_cycle": 3,
+  "unique_species_before": 207,
+  "unique_species_after": 207,
+  "total_species": 251,
+  "previous_run_records": [
+    "owl-pet/production/runs/20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8.json",
+    "owl-pet/production/runs/20261129T0425Z-cycle3-56-bubo-virginianus-v9.json"
+  ],
+  "repository_reconciliation": {
+    "latest_archived_version": "v7",
+    "manifest_versions": [
+      "v1",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7"
+    ],
+    "v7_path_exists": true,
+    "v8_path_exists": false,
+    "v9_path_exists": false,
+    "v10_path_exists": false,
+    "prior_report_claim_v8_latest_archived": "not supported by current manifests/direct path lookup; prior record preserved unchanged",
+    "duplicate_of_species_number": 14,
+    "new_unique_species_credit": 0
+  },
+  "stages": [
+    {
+      "stage": "RESEARCH_READY",
+      "status": "COMPLETE",
+      "at": null,
+      "notes": "Mikkola text extraction and two new species-specific sources read; exact stage boundary not separately instrumented.",
+      "source_index": "owl-pet/research/SOURCE_INDEX.md",
+      "new_sources": 2,
+      "reused_sources": 4
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "status": "COMPLETE",
+      "at": "2026-11-29T05:30:49.951Z",
+      "notes": "Two ImageGen generations; selected warm parchment output. Timestamp from local file mtime.",
+      "selected_raw_path": "/mnt/data/a_vintage_natural_history_illustration_field_gui.png",
+      "selected_raw_sha256": "119a0320d2acd2fe3b9199e8f6fb36a2f71d4c90c221eadf935b7847913c714d"
+    },
+    {
+      "stage": "REVIEWED",
+      "status": "COMPLETE",
+      "at": "2026-11-29T05:52:07.703Z",
+      "notes": "Full plate and three crops opened; visual PASS_WITH_LIMITATIONS; exact review boundary not separately instrumented.",
+      "review_record": "owl-pet/research/reviews/56-bubo-virginianus-v10-review.md"
+    },
+    {
+      "stage": "ARCHIVED",
+      "status": "BLOCKED",
+      "at": "2026-11-29T05:52:07.703Z",
+      "error": "fal.upload_attachment returned BLOCKED_FILE_REFERENCE: this file is unavailable for connector egress. GitHub connector has no local-path binary upload action; create_blob requires base64 content not available from the current file-path interface."
+    },
+    {
+      "stage": "VERIFIED",
+      "status": "BLOCKED",
+      "at": "2026-11-29T05:52:07.703Z",
+      "error": "No image blob was created, so exact remote image byte/hash/size readback is impossible. Canonical BATCH_STATE write also failed with h2 protocol error."
+    }
+  ],
+  "prompt_record": {
+    "status": "RECONSTRUCTED_NOT_VERBATIM",
+    "text": "Create a warm, museum-quality natural-history field-guide plate in the project's approved parchment, fine-border, watercolor/colored-pencil style. Show exactly three Great Horned Owls (Bubo virginianus) on one continuous natural branch: adult male on the left, an age-unknown older juvenile in the center, and adult female on the right. Preserve species identity: prominent ear tufts, yellow irises, dark hooked bill, pale throat patch, mottled brown upperparts, barred underparts, feathered tarsi and strong talons. Adult male and female have the same plumage; show only a modest, evidence-bounded female-larger direction, with the female a little taller/full-bodied, not an exaggerated ratio. The juvenile is not a newborn: use a pale buff, fluffy body with residual down, less conspicuous ear tufts, a compact folded wing with formed but still juvenile barred feathers, and a short/partly hidden tail. Do not invent an exact age, sex, first-flight date, subspecies, or rare nestling detail. Give every bird a natural, visible two-foot branch grip and plausible balance. Use an open woodland/woodland-edge background; the branch is a perch, not a nest, and no nest materials should be invented. Keep exactly three birds, clean readable labels, a restrained scientific field-guide composition, and a science-pending status rather than claiming scientific certification.",
+    "reason": "The original ImageGen tool-call prompt string was not exposed as a retrievable text artifact in this run."
+  },
+  "image_files": [
+    {
+      "role": "raw_selected_imagegen_output",
+      "path": "/mnt/data/a_vintage_natural_history_illustration_field_gui.png",
+      "bytes": 3137104,
+      "sha256": "119a0320d2acd2fe3b9199e8f6fb36a2f71d4c90c221eadf935b7847913c714d",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "role": "final_local_candidate",
+      "path": "/mnt/data/56-bubo-virginianus-v10.png",
+      "bytes": 2842099,
+      "sha256": "4de41ac05df5773f5cc6dc42b21be9f30810a18c1c5d5f0f229418fa5af92d8b",
+      "width": 1536,
+      "height": 1024,
+      "annotation": "#56 added as typography only; bird pixels unchanged"
+    },
+    {
+      "role": "male_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v10-male-review.png",
+      "bytes": 653688,
+      "sha256": "2f43062c78bc2e71776cc2a1b336406f61b343109a9e372bdd6e1178b6163276"
+    },
+    {
+      "role": "juvenile_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v10-juvenile-review.png",
+      "bytes": 613322,
+      "sha256": "8a153e59b47108fe6ac7f93754fda50a321da0ada8a10cd98699cc9cda3e462b"
+    },
+    {
+      "role": "female_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v10-female-review.png",
+      "bytes": 695192,
+      "sha256": "2ace77703997e0e62299830caa73c6a5545da44035784041dcaf602be3f54ab6"
+    }
+  ],
+  "research": {
+    "source_index_path": "owl-pet/research/SOURCE_INDEX.md",
+    "new_source_ids": [
+      "GHO-BROOKS-ARNOLD-2005",
+      "GHO-FRANK-LUTZ-1997"
+    ],
+    "reused_source_ids": [
+      "WHSO-MIKKOLA-2013",
+      "GHO-HOFFMEISTER-SETZER-1947",
+      "GHO-IOC-AGECHART-2017",
+      "GHO-USFWS-FLEDGLING-2021-11-26"
+    ],
+    "corrected_sources": 0,
+    "unverified_search_leads": 0
+  },
+  "review": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "scientifically_verified": false,
+    "issues_found": [
+      "v9 adult female size direction too weak/reversed"
+    ],
+    "issues_corrected": [
+      "v10 adult female made modestly fuller/larger while retaining identical plumage"
+    ],
+    "recheck": "full plate and male/juvenile/female crops reopened; no further visual edit indicated",
+    "unknowns": [
+      "exact juvenile age",
+      "juvenile sex",
+      "first flight timing",
+      "subspecies",
+      "precise pair size ratio",
+      "nest site"
+    ]
+  },
+  "archive": {
+    "status": "BLOCKED",
+    "github_image_blob_created": false,
+    "manifest_updated": false,
+    "exact_remote_readback": false,
+    "errors": [
+      "fal.upload_attachment: BLOCKED_FILE_REFERENCE: this file is unavailable for connector egress",
+      "BATCH_STATE create_blob: h2 protocol error: error reading a body from connection",
+      "BATCH_STATE update_file: h2 protocol error: error reading a body from connection"
+    ]
+  },
+  "lease": {
+    "status": "BLOCKED",
+    "record": "owl-pet/production/leases/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
+    "canonical_state_persisted": false,
+    "requested_heartbeat": "2026-11-29T05:42:25.319Z",
+    "requested_expiry": "2026-11-29T05:57:25.319Z",
+    "released_at": "2026-11-29T05:52:07.703Z"
+  },
+  "credit": {
+    "cycle_credited": false,
+    "reason": "ARCHIVED and VERIFIED stages incomplete; exact PNG bytes not in main; canonical BATCH_STATE not updated"
+  },
+  "next_action": "Retry a supported exact-byte binary upload/readback and a canonical BATCH_STATE update. Keep batch 20261129T0128Z at 2/6, next_cycle=3; do not start cycle 4."
+}

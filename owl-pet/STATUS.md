@@ -1,3 +1,14 @@
+## 2026-11-29 13:42 +08 — #56 v10 cycle-3 resume (PARTIAL / ARCHIVE_BLOCKED)
+
+- Current oldest PARTIAL batch remains 20261129T0128Z, 2/6, next_cycle=3; no other PARTIAL batch. Unique species count remains 207/251. #56 is a revision/duplicate of #14, not a new species.
+- #56 v10 generated and visually reviewed: PASS_WITH_LIMITATIONS; female is modestly fuller/larger than male with same plumage; age-unknown older immature retains residual down plus formed barred wing and branch support. Scientific verification remains false.
+- Current manifests show #56 v7 is the latest remotely archived version; v8/v9/v10 paths are absent. Previous v8/v9 run records are preserved unchanged.
+- Two new sources added to research/SOURCE_INDEX.md: Brooks & Arnold 2005 (pp.498–501), Frank & Lutz 1997 (pp.185–189); four prior IDs reused. Mikkola guide text re-queried for printed pp.262–264; page-image rendering failed, so only text extraction is claimed.
+- Exact original PNG archive/readback blocked: fal.upload_attachment returned BLOCKED_FILE_REFERENCE; GitHub has no local-path binary upload action. Canonical BATCH_STATE.json update failed via both create_blob and update_file with H2 body transport error. Sidecar checkpoint records the blocker; no cycle credit and no manifest update.
+- Run: production/runs/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json · research: research/species/56-bubo-virginianus-v10.md · review: research/reviews/56-bubo-virginianus-v10-review.md · report: production/batches/20261129T054225Z-cycle3-56-bubo-virginianus-v10-report.md
+
+---
+
 ## 2026-11-29 12:43 +08 — #56 v9 cycle-3 partial
 
 - Resumed the oldest repository PARTIAL batch `20261129T0128Z`; the preceding `20261129T0027Z` batch is COMPLETE 6/6. Current batch remains **2/6**, `next_cycle=3`; no second PARTIAL batch is listed in the current ledger.

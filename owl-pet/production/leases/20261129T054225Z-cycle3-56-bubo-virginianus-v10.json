@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "owner": "owl-pet-production",
+  "run_id": "20261129T054225Z-cycle3-56-bubo-virginianus-v10",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v10",
+  "requested_lease": {
+    "heartbeat_at": "2026-11-29T05:42:25.319Z",
+    "expires_at": "2026-11-29T05:57:25.319Z",
+    "duration_minutes": 15
+  },
+  "status": "BLOCKED",
+  "canonical_state_persisted": false,
+  "error": "Canonical BATCH_STATE.json write failed: create_blob and update_file both returned h2 protocol error: error reading a body from connection for the ~3.1 MB JSON body.",
+  "released_at": "2026-11-29T05:52:07.703Z",
+  "release_reason": "No canonical active lease could be persisted; no active lock is left. Resume by reconciling this run/checkpoint with BATCH_STATE before further work."
+}

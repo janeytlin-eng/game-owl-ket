@@ -10001,3 +10001,34 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 - **Evidence limits / confidence:** high confidence for the visible plumage and species label; a single image cannot establish age in days, sex, subspecies, typical behaviour, flight competence, or nest structure. The photograph does not explain why the wings are spread; do not label the action as flight or as a normal perch posture.
 - **Design decision supported:** an older juvenile/fledgling may show formed barred flight feathers while some soft juvenile feathering remains. Use this only as a plumage-stage reference; do not copy the ground pose, infer exact age/flight, or treat vegetation as a nest.
 - **Related records:** [#56 v9 research](species/56-bubo-virginianus-v9.md); [visual review](reviews/56-bubo-virginianus-v9-review.md); [production run](../production/runs/20261129T0425Z-cycle3-56-bubo-virginianus-v9.json).
+
+
+## 2026-11-29 — #56 Bubo virginianus v10 evidence additions
+
+### GHO-BROOKS-ARNOLD-2005
+- **Title:** “Unusual Tail Measurements of Bubo virginianus from Texas”
+- **Authors / year:** Daniel M. Brooks and Keith A. Arnold, 2005
+- **Publication:** The Southwestern Naturalist 50(4): 498–501. No DOI located in the sources consulted; the full-text PDF is hosted in a USGS individual-data S3 location.
+- **Original URL:** https://usgs-cru-individual-data.s3.amazonaws.com/jwcain/intellcont/Cain%20et%20al.%202005%20SWN50_506_513-1.pdf
+- **Access date / type:** 2026-11-29; full-text journal article PDF read, original museum-specimen morphometric note.
+- **Taxon / stage / geography:** Bubo virginianus adults of known sex from Texas; B. v. virginianus, B. v. pallescens, and intergrades.
+- **Useful facts:** 47 adult known-sex specimens were used from 80 examined (28 males, 19 females). Mean unflattened wing chord was larger in females in all three categories (nominate 365.8 vs 349.6 mm; pallescens 363.2 vs 339.2 mm; intergrades 365.3 vs 339.6 mm). Tail means were not uniformly female-longer: in pallescens males averaged 206.0 mm and females 202.5 mm.
+- **Pages / location:** printed pp. 498–501; Table 1 contains the sexed morphometrics; introduction discusses reversed sexual size dimorphism and cites McGillivray (1989).
+- **Limits / confidence:** small Texas-only sample; subspecies/intergrade assignment relied primarily on ventral coloration; the paper itself cautions that sample size was small. Strong for the reported sample measurements, moderate for generalizing the direction, not a fixed body-height ratio.
+- **Design / review decision:** supports a modestly fuller/larger adult female while retaining identical adult plumage; do not turn the wing-chord or tail means into a precise standing-height multiplier. Cross-link: owl-pet/research/species/56-bubo-virginianus-v10.md, owl-pet/research/reviews/56-bubo-virginianus-v10-review.md, local v10 candidate.
+
+### GHO-FRANK-LUTZ-1997
+- **Title:** “Great Horned Owl (Bubo virginianus) Productivity and Home Range Characteristics in a Shortgrass Prairie”
+- **Authors / year:** Rosemary A. Frank and R. Scott Lutz, 1997
+- **Publication:** in Duncan, Johnson & Nicholls (eds.), Biology and Conservation of Owls of the Northern Hemisphere: 2nd International Symposium, USDA Forest Service General Technical Report NC-190, pp. 185–189. Series DOI: https://doi.org/10.2737/NC-GTR-190
+- **Original URLs:** https://research.fs.usda.gov/treesearch/15478 ; full text https://research.fs.usda.gov/download/treesearch/15478.pdf
+- **Access date / type:** 2026-11-29; USDA Forest Service Treesearch record and full-text original field-study chapter read.
+- **Taxon / stage / geography:** adult breeding pairs and young Bubo virginianus at Rocky Mountain Arsenal National Wildlife Refuge, Colorado; 1994–1996.
+- **Useful facts:** the reported mean body mass was 1,194.7 g for males (n=10) and 1,388.3 g for females (n=6), with p=0.057; the female mean is higher but the small sample does not meet the conventional 0.05 threshold. The chapter records use/reuse of several existing nest situations, including old raptor or magpie nests, buildings, and cottonwood crooks; it does not support inventing one universal nest form.
+- **Pages / location:** printed pp. 185–189; body-size table and nest-site/reuse discussion.
+- **Limits / confidence:** local shortgrass-prairie population, small sexed sample, informally refereed GTR chapter; mass difference is directional, not a precise visual proportion or universal rule.
+- **Design / review decision:** cross-check for the subtle female size direction; keep the plate on a branch perch, not a fabricated nest. Habitat is not a single fixed backdrop; the selected open-woodland edge is a presentation choice, not a claim about the Colorado study site. Cross-link: owl-pet/research/species/56-bubo-virginianus-v10.md, owl-pet/research/reviews/56-bubo-virginianus-v10-review.md.
+
+### Taxon/topic crosswalk addition
+- Bubo virginianus → adult sex-size direction: GHO-BROOKS-ARNOLD-2005, GHO-FRANK-LUTZ-1997, reused WHSO-MIKKOLA-2013, GHO-MCGILLIVRAY-1989 (the latter remains a prior abstract/index reference, not freshly re-read in this run).
+- Bubo virginianus → older immature / nest-site caution: reused GHO-HOFFMEISTER-SETZER-1947, GHO-USFWS-FLEDGLING-2021-11-26, WHSO-MIKKOLA-2013, GHO-IOC-AGECHART-2017.

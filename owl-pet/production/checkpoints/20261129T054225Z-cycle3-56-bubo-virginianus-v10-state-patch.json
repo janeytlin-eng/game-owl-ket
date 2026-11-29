@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "at": "2026-11-29T05:52:07.703Z",
+  "run_id": "20261129T054225Z-cycle3-56-bubo-virginianus-v10",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "canonical_batch_state_path": "owl-pet/production/BATCH_STATE.json",
+  "canonical_state_update": "BLOCKED",
+  "canonical_state_update_error": "Both create_blob and update_file failed with h2 protocol error while sending the ~3.1 MB BATCH_STATE.json.",
+  "authoritative_readback_before": {
+    "batch_status": "PARTIAL",
+    "completed_cycles": 2,
+    "next_cycle": 3,
+    "other_partial_batches": 0,
+    "unique_species": 207,
+    "total_species": 251,
+    "lease": null
+  },
+  "proposed_reconciliation": {
+    "batch_status": "PARTIAL",
+    "completed_cycles": 2,
+    "next_cycle": 3,
+    "current_stage": "ARCHIVE_BLOCKED",
+    "active_lease": null,
+    "last_run_id": "20261129T054225Z-cycle3-56-bubo-virginianus-v10",
+    "unique_species": 207,
+    "total_species": 251
+  },
+  "run_record": "owl-pet/production/runs/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
+  "lease_record": "owl-pet/production/leases/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
+  "rule": "This sidecar is not a replacement for BATCH_STATE.json. Next run must read canonical BATCH_STATE first, inspect this run and lease record, and not credit cycle 3."
+}

@@ -5,8 +5,8 @@
   "batch_id": "20261129T0128Z",
   "cycle": 3,
   "target": "56-bubo-virginianus-v11-recovery",
-  "heartbeat_at": "2026-11-29T05:55:37Z",
-  "expires_at": "2026-11-29T06:10:37Z",
+  "heartbeat_at": "2026-11-29T05:57:00Z",
+  "expires_at": "2026-11-29T06:12:00Z",
   "duration_minutes": 15,
   "status": "ACTIVE",
   "canonical_state_read": {
@@ -14,6 +14,6 @@
     "blob_sha": "cbd434a23b76a3c2ab38fcd7f9f20eae079f269d",
     "content_returned": false
   },
-  "authoritative_resume_basis": "Latest v10 run record and released lease sidecar: batch 20261129T0128Z remains PARTIAL 2/6, next_cycle=3; no other PARTIAL batch; unique species 207/251. Canonical JSON is too large for fetch_file content response.",
+  "authoritative_resume_basis": "Latest v10 run record and released lease sidecar: batch 20261129T0128Z remains PARTIAL 2/6, next_cycle=3; no other PARTIAL batch; unique species 207/251. Canonical JSON fetch returned empty content.",
   "note": "This sidecar lease does not claim canonical BATCH_STATE mutation."
 }

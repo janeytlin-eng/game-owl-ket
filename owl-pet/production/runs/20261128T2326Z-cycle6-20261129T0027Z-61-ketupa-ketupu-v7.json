@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T00:40:52.267Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T00:43:17.664Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2326Z-cycle6-20261129T0027Z-61-ketupa-ketupu-v7.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29上海。本轮新增0复用3：BFOW-SHARMA-JHA-JAIN-2015，Manoj Sharma/Soma Jha/Atul Jain，2015-04-30，Buffy Fish Owl breeding in Sundarbans Tiger Reserve, India，Indian BIRDS10(1):27–28，https://indianbirds.in/pdfs/IB_10_1_Sharma_BuffyFishOwl.pdf ，本轮定向外部检索并实读原PDF28成人辨识段126–137：喙上白新月/眉白、黄虹膜黑喙、无条纹暖棕脸/向侧耳簇、下腹纵纹减弱、裸跗；这是印度成鸟不能当新加坡幼鸟发育序列。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷300/PDF302实读：白额/黄眼黑睑/灰黑喙、裸长跗黄灰趾、暗角爪；白绒幼鸟不套成年纹。该书雌大/疑性别色差断言缺本图分性别测量，不以立姿差做已核验。BFOW-BESG-NEST-2016，YC Wee/Harry Geno-Oehlers，2016-05-03，https://besgroup.org/2016/05/03/buffy-fish-owl-nesting-in-a-birds-nest-fern/ ，本轮搜索可见完整索引正文但直接open只验证等待墙，故原文历史复用，非新鲜照片/正文访问：蕨巢小白绒休息幼鸟、偶尔挪位，孵化日推定。旧Strix ketupu/Bubo ketupu对应Ketupa ketupu。本轮仅成年喙上小白新月显露，保留warmbrown面盘/下腹淡纹、脚与小幼鸟自然蕨巢腹支撑。精确幼龄/虹膜时序/飞行和量化性二型未知，不能把成人白新月给幼鸟。",
   "full_prompt": "Use case precise-object-edit. On #61 Buffy Fish Owl v6 add/reveal ONLY a small clearly visible whitish feather crescent immediately ABOVE the base of the bill in BOTH ADULTS, gently joining existing pale eyebrow/forehead feathers. Original Sharma2015 adult-description p28 specifies a prominent white crescent above bill. Keep the rest of adult facial disc warm brown and unstreaked, not white mask, not a throat bib; blackbill and yellowiris/black eyelids intact. Do NOT change middle early downy nestling at all. Keep adult lower belly/flanks faint or unstreaked, strong upper chest shaft streaks, sideward tufts, bare scaly legs/toes/claws/grips, relative sizes and existing roles. Exact sex dimensions unknown. Keep fern nest/humus/woodedwetlandwater, tiny young white down and tucked wing/no tail/low supported belly, text AGE UNKNOWN unchanged. Add v7 to title and small footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING'. Same established naturalistic painterly style.",
   "source_ids": [
@@ -25,5 +29,18 @@
     "WHSO-MIKKOLA-2013",
     "BFOW-BESG-NEST-2016"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2689191,
+    "sha256": "a58a2793aac2bbf05f1181ece6d5a7a39405b51e808d822dcff15d82531d8b14",
+    "gitblob": "e09ade9b71745e6cf8daf7ce3c847e7079b2b966",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-76365e8b-2eae-4b5b-9bc4-0ca341413c23.png",
+  "imagegen_wait_seconds": 81.844,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

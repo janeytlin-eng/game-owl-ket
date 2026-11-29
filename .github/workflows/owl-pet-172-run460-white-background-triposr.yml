@@ -1,0 +1,223 @@
+name: "Owl #172 Run460 — opaque RGB background TripoSR ablation (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run460-white-composite-triposr-ablation-no-release"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run460-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run460-white-background-triposr
+  cancel-in-progress: false
+jobs:
+  reconstruct-and-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: \${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE/input/rightmost_baby_owl_512_rgba.png
+            owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE/viewer
+            owl-pet/3d-experiments/172-tyto-castanops/run460-WHITE-BACKGROUND-TRIPOSR-ABLATION-NO_RELEASE
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        id: model-cache
+        with:
+          path: ~/.local/share/shapestudio/models
+          key: shapestudio-models-ubuntu-triposr-isnet-v1
+      - name: Build two opaque inputs and reconstruct with free TripoSR CPU
+        run: |
+          set -uo pipefail
+          RUN_DIR="owl-pet/3d-experiments/172-tyto-castanops/run460-WHITE-BACKGROUND-TRIPOSR-ABLATION-NO_RELEASE"
+          D="owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE"
+          mkdir -p qa-out/input qa-out/export-085 qa-out/export-075
+          cp "$D/input/rightmost_baby_owl_512_rgba.png" qa-out/input/source-alpha.png
+          ACTUAL_INPUT_BLOB="$(git hash-object qa-out/input/source-alpha.png)"
+          echo "$ACTUAL_INPUT_BLOB" > qa-out/input-git-blob-sha1.txt
+          if [ "$ACTUAL_INPUT_BLOB" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then
+            echo "Pinned RGBA source crop SHA mismatch" > qa-out/STOP_REASON.txt
+            exit 0
+          fi
+          WHEEL=qa-out/presidium_shapestudio-0.1.7-py3-none-any.whl
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 "https://github.com/senacula/senacula-shapestudio/releases/download/v0.1.7/presidium_shapestudio-0.1.7-py3-none-any.whl" -o "$WHEEL" >qa-out/wheel-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/wheel-download.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio wheel download failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          echo "11222ee67e338bdcb08ded061562b266fdf41df247a78eb445f14233f0543b17  $WHEEL" | sha256sum -c - >qa-out/wheel-sha256.log 2>&1
+          rc=$?; echo "$rc" > qa-out/wheel-hash.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio wheel SHA-256 mismatch" > qa-out/STOP_REASON.txt; exit 0; fi
+          python -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "$WHEEL" >qa-out/pip-install.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio / CPU PyTorch installation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/pip install --disable-pip-version-check pillow trimesh >qa-out/pip-extra.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-extra.exit
+          if [ "$rc" -ne 0 ]; then echo "Pillow / trimesh installation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio doctor --json >qa-out/doctor.json 2>qa-out/doctor.stderr
+          rc=$?; echo "$rc" > qa-out/doctor.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio doctor failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio plan --model triposr --preset best --json >qa-out/plan.json 2>qa-out/plan.stderr
+          rc=$?; echo "$rc" > qa-out/plan.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR CPU plan refused" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio download-model triposr --yes >qa-out/model-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/model-download.exit
+          if [ "$rc" -ne 0 ]; then echo "Pinned TripoSR weights download failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          import numpy as np
+          from PIL import Image
+          src=Path("qa-out/input/source-alpha.png")
+          rgba=Image.open(src).convert("RGBA")
+          a=np.asarray(rgba)[...,3]
+          stats={"size":list(rgba.size),"alpha_min":int(a.min()),"alpha_max":int(a.max()),
+                 "coverage_alpha_gt_0":float((a>0).mean()),"coverage_alpha_gt_128":float((a>128).mean()),
+                 "source_sha256":hashlib.sha256(src.read_bytes()).hexdigest()}
+          Path("qa-out/source-alpha-stats.json").write_text(json.dumps(stats,indent=2))
+          variants=[("085",(255,255,255),"pure_white"),("075",(248,246,239),"warm_offwhite")]
+          for label,color,name in variants:
+              bg=Image.new("RGBA",rgba.size,(*color,255))
+              rgb=Image.alpha_composite(bg,rgba).convert("RGB")
+              rgb.save(f"qa-out/input/background_{label}.png",optimize=True)
+              rgb.save(f"qa-out/input/background_{label}.jpg",quality=98,subsampling=0)
+          print(json.dumps({"source":stats,"backgrounds":[{"label":v[0],"rgb":v[1],"name":v[2]} for v in variants]},indent=2))
+          PY
+          rc=$?; echo "$rc" > qa-out/composite.exit
+          if [ "$rc" -ne 0 ]; then echo "Opaque RGB compositing failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio reconstruct qa-out/input/background_085.png --model triposr --preset best --foreground 0.85 --no-remove-bg --threads 4 --out qa-out/export-085 >qa-out/reconstruct-085.log 2>&1
+          rc=$?; echo "$rc" > qa-out/reconstruct-085.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR white-background reconstruction failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          GLB="$(find qa-out/export-085 -maxdepth 1 -type f -name '*.glb' | head -n 1)"
+          if [ -z "$GLB" ]; then echo "No white-background GLB was exported" > qa-out/STOP_REASON.txt; exit 0; fi
+          cp "$GLB" qa-out/candidate_085.glb
+          .venv/bin/shapestudio reconstruct qa-out/input/background_075.png --model triposr --preset best --foreground 0.85 --no-remove-bg --threads 4 --out qa-out/export-075 >qa-out/reconstruct-075.log 2>&1
+          rc=$?; echo "$rc" > qa-out/reconstruct-075.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR warm-off-white reconstruction failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          GLB="$(find qa-out/export-075 -maxdepth 1 -type f -name '*.glb' | head -n 1)"
+          if [ -z "$GLB" ]; then echo "No warm-off-white GLB was exported" > qa-out/STOP_REASON.txt; exit 0; fi
+          cp "$GLB" qa-out/candidate_075.glb
+          .venv/bin/python - <<'PY'
+          import hashlib,json,struct
+          from pathlib import Path
+          import numpy as np,trimesh
+          result={}
+          for label,name in (("085","pure_white"),("075","warm_offwhite")):
+              p=Path("qa-out/candidate_"+label+".glb");b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12);doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              scene=trimesh.load(p,force="scene",process=False)
+              geoms=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+              if not geoms: raise RuntimeError("no triangle mesh in "+label)
+              mesh=trimesh.util.concatenate(geoms)
+              tri=mesh.vertices[mesh.faces]
+              twice=np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)
+              result[label]={"background":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
+                "magic_ok":magic==0x46546c67,"gltf_version":version,"declared_length_matches":length==len(b),
+                "vertices":int(len(mesh.vertices)),"triangles":int(len(mesh.faces)),"bounds":mesh.bounds.tolist(),
+                "extents":mesh.extents.tolist(),"watertight":bool(mesh.is_watertight),
+                "winding_consistent":bool(mesh.is_winding_consistent),"is_volume":bool(mesh.is_volume),
+                "components":int(len(mesh.split(only_watertight=False))),
+                "degenerate_faces_lt_1e-12":int((twice<1e-12).sum()),
+                "materials":doc.get("materials",[]),
+                "has_vertex_colors":any("COLOR_0" in q.get("attributes",{}) for m in doc.get("meshes",[]) for q in m.get("primitives",[]))}
+          Path("qa-out/mesh-audit.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          PY
+          rc=$?; echo "$rc" > qa-out/mesh-audit.exit
+          if [ "$rc" -ne 0 ]; then echo "GLB mesh audit failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          sha256sum qa-out/candidate_085.glb qa-out/candidate_075.glb qa-out/input/background_085.png qa-out/input/background_075.png > qa-out/SHA256SUMS.txt
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: "22"
+      - name: Actual desktop and phone-size WebGL2 eight-view QA
+        if: always()
+        run: |
+          set -uo pipefail
+          if [ ! -s qa-out/candidate_085.glb ] || [ ! -s qa-out/candidate_075.glb ]; then
+            echo "Skipped: both candidate GLBs are not available" > qa-out/browser-skipped.txt
+            exit 0
+          fi
+          mkdir -p qa-out/viewer/public
+          cp -a owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE/viewer/. qa-out/viewer/
+          cp qa-out/candidate_085.glb qa-out/viewer/public/variant_085.glb
+          cp qa-out/candidate_075.glb qa-out/viewer/public/variant_075.glb
+          cd qa-out/viewer
+          npm install --no-save --silent three@0.181 vite@7.2 playwright@1.56 > ../npm-install.log 2>&1
+          rc=$?; echo "$rc" > ../npm-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Viewer dependencies failed" > ../browser-skipped.txt; exit 0; fi
+          npx playwright install --with-deps chromium > ../playwright-install.log 2>&1
+          rc=$?; echo "$rc" > ../playwright-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Chromium install failed" > ../browser-skipped.txt; exit 0; fi
+          npx vite --host 127.0.0.1 --port 4173 > ../vite.log 2>&1 &
+          echo $! > ../vite.pid
+          sleep 5
+          node smoke.mjs > ../browser-smoke.log 2>&1
+          rc=$?; echo "$rc" > ../browser-smoke.exit
+          exit 0
+      - name: Make actual contact sheets from browser captures
+        if: always()
+        run: |
+          if [ ! -s qa-out/browser/browser_qa.json ]; then echo "No browser screenshots to contact-sheet" > qa-out/contact-sheet-skipped.txt; exit 0; fi
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          root=Path("qa-out/browser")
+          views=["pX","mX","pY","mY","pZ","mZ","diagpXpZ","diagmXpZ"]
+          for variant in ("variant_085","variant_075"):
+              for device in ("desktop","phone390x844"):
+                  files=[root/f"{variant}-{device}-{v}.png" for v in views]
+                  if not all(p.exists() for p in files): continue
+                  thumb=(300,170) if device=="desktop" else (150,325)
+                  cellw,cellh=thumb[0],thumb[1]+28
+                  sheet=Image.new("RGB",(cellw*4,cellh*2),(244,242,236))
+                  draw=ImageDraw.Draw(sheet)
+                  for i,p in enumerate(files):
+                      im=Image.open(p).convert("RGB");im.thumbnail(thumb)
+                      x=(i%4)*cellw+(cellw-im.width)//2;y=(i//4)*cellh+24+(thumb[1]-im.height)//2
+                      sheet.paste(im,(x,y))
+                      draw.text(((i%4)*cellw+8,(i//4)*cellh+5),views[i],fill=(30,35,38))
+                  sheet.save(root/f"{variant}-{device}-contact.jpg",quality=92)
+          PY
+      - name: Upload temporary QA artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owl172-run460-rgb-background-triposr-NO_RELEASE
+          path: qa-out/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Permanently archive actual outputs on the isolated research branch
+        if: always()
+        run: |
+          set -uo pipefail
+          RUN_DIR="owl-pet/3d-experiments/172-tyto-castanops/run460-WHITE-BACKGROUND-TRIPOSR-ABLATION-NO_RELEASE"
+          mkdir -p "$RUN_DIR"
+          rm -rf qa-out/viewer/node_modules qa-out/viewer/public
+          cp -a qa-out/. "$RUN_DIR"/
+          {
+            echo "# Run460 execution result"
+            echo
+            echo "- branch: \${{ github.ref_name }}"
+            echo "- workflow run: \${{ github.run_id }}"
+            echo "- completed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- release decision: NO_RELEASE pending independent visual review"
+            echo "- paid APIs/credits: none"
+            echo "- source crop: d8a969a3fe0d9a7955196e4cd8f4327cd20f8534"
+            echo "- input variable: RGB background only (pure white vs warm off-white)"
+            echo
+            if [ -f qa-out/STOP_REASON.txt ]; then echo "## Stop reason"; cat qa-out/STOP_REASON.txt; fi
+            if [ -f qa-out/mesh-audit.json ]; then echo "## Mesh audit"; cat qa-out/mesh-audit.json; fi
+            if [ -f qa-out/browser/browser_qa.json ]; then echo "## Browser QA"; grep -E '"(runner|checkedAt|variant|device|glError|webglVersion|triangles|orbitCameraChanged)"' qa-out/browser/browser_qa.json | head -80; fi
+          } > "$RUN_DIR/EXECUTION.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$RUN_DIR"
+          git diff --cached --quiet || git commit -m "Run460 archive opaque RGB background TripoSR ablation"
+          git push origin "HEAD:\${{ github.ref_name }}"

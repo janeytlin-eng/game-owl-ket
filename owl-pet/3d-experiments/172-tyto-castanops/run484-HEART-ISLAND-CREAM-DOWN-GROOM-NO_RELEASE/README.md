@@ -31,3 +31,8 @@ This is a new isolated experiment branch derived from the Run483 research branch
 - SwiftShader compatibility is not a physical phone GPU test.
 - Visual review remains mandatory even if every automated gate passes.
 - No paid generation endpoint, credits or quota.
+
+
+## 2026-11-30 — attempt-005 rejected; attempt-006 started
+
+Attempt-005 produced a real 2.10 MB PBR GLB (47,528 triangles), passed watertight-body, UV/PBR and SwiftShader WebGL2 checks at 390×844/1280×800, but failed visual review: cylindrical/blocky body, jagged face edge, dot-like down and exposed feet. See `attempt-005/VISUAL_REVIEW.md`. Attempt-006 uses a rounded ellipsoid blend, smaller heart mask, curved tapered fibres, cream fibre atlas and shorter feet. All work remains on this isolated branch; no production prototype or 251-species assets changed.

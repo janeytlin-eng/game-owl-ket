@@ -129,7 +129,7 @@ try:
  status["generation_status"]="IMAGE_TO_3D_COMPLETED";save_status()
  # Gradio Client keeps the hidden output_buf state within this same client session.
  # The public /extract_glb endpoint therefore accepts only its two visible controls.
- t=time.monotonic(); exported=wait_job(client.submit(30000,2048,api_name="/extract_glb"),"TRELLIS2_EXTRACT_GLB",900)
+ t=time.monotonic(); exported=wait_job(client.submit(100000,2048,api_name="/extract_glb"),"TRELLIS2_EXTRACT_GLB",900)
  (ROOT/"export-result-summary.json").write_text(json.dumps(brief(exported),ensure_ascii=False,indent=2),encoding="utf-8")
  target=ROOT/"trellis2-textured-raw.glb";source=copy_glb(exported,target);data=target.read_bytes()
  status["export_elapsed_seconds"]=round(time.monotonic()-t,2)

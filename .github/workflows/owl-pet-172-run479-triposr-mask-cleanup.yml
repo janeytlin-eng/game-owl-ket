@@ -109,8 +109,9 @@ jobs:
         run: |
           set -euo pipefail
           ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED"
-          mkdir -p "$ARCHIVE/attempt-001"
-          if [ -d qa-out/run479 ]; then cp -a qa-out/run479/. "$ARCHIVE/attempt-001/"; fi
+          ATTEMPT_DIR="$ARCHIVE/attempt-$(printf '%03d' "$GITHUB_RUN_NUMBER")"
+          mkdir -p "$ATTEMPT_DIR"
+          if [ -d qa-out/run479 ]; then cp -a qa-out/run479/. "$ATTEMPT_DIR/"; fi
           cat > "$ARCHIVE/README.md" <<'EOF'
           # Run479 — TripoSR with corrected alpha matte
 

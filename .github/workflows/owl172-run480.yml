@@ -47,7 +47,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-003"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-004"
           mkdir -p "$RUN"
           curl -fL --retry 3 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/00bd678b1ee8c386fe3d0df779bfa5194b1584bd/owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" -o "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
@@ -55,7 +55,7 @@ jobs:
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/viewer.html" "$RUN/viewer.html"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
+          sudo apt-get install -y blender libegl1 libgl1-mesa-dri python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
           # Ubuntu 24.04 does not ship python3-trimesh in its archive. Trimesh
           # is pure Python here; use the distro NumPy/SciPy stack without
           # allowing pip to replace ABI-coupled scientific packages.
@@ -82,6 +82,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export EGL_PLATFORM=surfaceless
+          ldconfig -p | grep -F 'libEGL.so.1'
           blender -b -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
           test -s "$RUN_OUT/blender-export.json"
           test -s "$RUN_OUT/tyto-castanops-juvenile-run480.glb"
@@ -126,7 +129,7 @@ jobs:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-003"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-004"
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then
             STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"

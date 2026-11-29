@@ -1,0 +1,147 @@
+name: "Owl #172 Run479 - TripoSR corrected matte and Blender audit"
+on:
+  push:
+    branches:
+      - "research/owl172-run479-triposr-mask-cleanup"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run479-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run479-triposr-mask-cleanup
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      HF_HOME: /home/runner/.cache/huggingface
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run479-triposr-mask-cleanup
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run479-triposr-mask-cleanup.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Clone MIT TripoSR source
+        run: |
+          set -euo pipefail
+          mkdir -p third_party qa-out/run479
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git third_party/TripoSR
+          git -C third_party/TripoSR rev-parse HEAD > qa-out/run479/triposr-source-commit.txt
+          cp third_party/TripoSR/LICENSE qa-out/run479/triposr-MIT-LICENSE.txt
+      - name: Install CPU-only PyTorch and dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu "torch==2.4.1+cpu" > qa-out/run479/pytorch-install.log 2>&1
+          python -m pip install --disable-pip-version-check "numpy==1.26.4" "scipy" "omegaconf==2.3.0" "Pillow==10.1.0" "einops==0.7.0" "transformers==4.44.2" "trimesh==4.0.5" "rembg==2.0.50" "onnxruntime" "huggingface-hub==0.25.2" "scikit-image" "imageio[ffmpeg]" > qa-out/run479/deps-install.log 2>&1
+          python -c "import torch,numpy,scipy,trimesh,skimage,transformers,rembg,onnxruntime,imageio,omegaconf,einops; print('CPU dependencies OK',torch.__version__)"
+      - name: Generate TripoSR mesh with corrected alpha matte
+        run: |
+          set -euo pipefail
+          python owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py > qa-out/run479/triposr-generation.log 2>&1
+          test -s qa-out/run479/triposr-raw.glb
+          python -c "import json; s=json.load(open('qa-out/run479/status.json')); assert s['status']=='GENERATION_SUCCEEDED',s"
+      - name: Install Blender and matching Python 3.11 NumPy for glTF importer
+        run: |
+          set -euo pipefail
+          sudo apt-get update > qa-out/run479/apt-update.log 2>&1
+          sudo apt-get install -y blender > qa-out/run479/apt-install.log 2>&1
+          python -m pip install --disable-pip-version-check --target /tmp/run479-blender-pydeps "numpy==1.26.4" > qa-out/run479/blender-numpy-install.log 2>&1
+          PYTHONPATH=/tmp/run479-blender-pydeps blender -b -t 2 --python-expr "import sys,numpy; print('BLENDER_PYTHON',sys.version); print('NUMPY',numpy.__version__)" > qa-out/run479/blender-numpy-probe.log 2>&1
+          grep -q "NUMPY 1.26.4" qa-out/run479/blender-numpy-probe.log
+          blender --version > qa-out/run479/blender-version.txt
+      - name: Blender mobile optimization and eight-view renders
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/tmp/run479-blender-pydeps blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run479_render_audit.py > qa-out/run479/blender-render.log 2>&1
+          test -s qa-out/run479/triposr-mobile.glb
+          test -s qa-out/run479/blender-render-audit.json
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run479")
+          for axis in ("yup","zup"):
+              names=[root/f"{axis}_{v}.png" for v in ("front","quarter","side","back")]
+              tiles=[]
+              for p in names:
+                  if p.exists():
+                      im=Image.open(p).convert("RGB").resize((384,384))
+                      tile=Image.new("RGB",(384,414),(245,241,233));tile.paste(im,(0,30))
+                      ImageDraw.Draw(tile).text((12,8),p.stem,fill=(65,55,45));tiles.append(tile)
+              if len(tiles)==4:
+                  sheet=Image.new("RGB",(768,828),(245,241,233))
+                  for i,im in enumerate(tiles):sheet.paste(im,((i%2)*384,(i//2)*414))
+                  sheet.save(root/f"{axis}-contact.jpg",quality=92)
+          PY
+      - name: Trimesh topology and vertex-color audit
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check "networkx<3.4" > qa-out/run479/topology-deps-install.log 2>&1
+          python owl-pet/3d-experiments/172-tyto-castanops/tools/run479_trimesh_audit.py > qa-out/run479/trimesh-audit.log 2>&1
+          test -s qa-out/run479/trimesh-audit.json
+      - name: Three.js WebGL2 desktop and phone-size audit
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/viewer479
+          cd qa-out/viewer479
+          npm init -y > ../run479/npm-init.log 2>&1
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../run479/npm-install.log 2>&1
+          npx playwright install chromium > ../run479/playwright-install.log 2>&1
+          cd "$GITHUB_WORKSPACE"
+          cp owl-pet/3d-experiments/172-tyto-castanops/tools/run479_webgl_qa.mjs qa-out/viewer479/
+          node qa-out/viewer479/run479_webgl_qa.mjs > qa-out/run479/webgl-run.log 2>&1
+          test -s qa-out/run479/browser-qa.json
+      - name: Archive Run479 evidence on isolated branch only
+        if: always()
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE/attempt-001"
+          if [ -d qa-out/run479 ]; then cp -a qa-out/run479/. "$ARCHIVE/attempt-001/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run479 — TripoSR with corrected alpha matte
+
+          Research-only. ART_UNAPPROVED / NO_RELEASE until multi-view visual, topology, mobile WebGL and rights gates pass.
+
+          - Model/source: VAST-AI-Research/TripoSR, MIT; upstream LICENSE archived.
+          - Runtime: CPU-only GitHub-hosted runner; no paid endpoint, token, GPU or credits.
+          - Corrects a discovered source-alpha defect: a large opaque black background rectangle was attached to the foreground matte. Only edge-connected near-black components are removed; isolated eyes and facial details are retained.
+          - Exports a real neural GLB with vertex colors; Blender creates a separate mobile derivative capped at 50k triangles.
+          - Blender NumPy is installed into a dedicated Python 3.11 target directory and import-tested before glTF operations.
+          - Eight Blender renders compare Y-up and Z-up interpretations, four views each.
+          - Trimesh audits connected components, winding, degenerates, vertex colors and triangle budget.
+          - Three.js / WebGL2 runs desktop and 390x844 phone viewports using SwiftShader; this is not a physical-device GPU/FPS certification.
+          - One reference view only: side/back remain inferred and require visual review.
+
+          This isolated branch does not modify main, the live owl-pet prototype, source concept art or the 251-species production pipeline.
+          EOF
+          find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run479 corrected matte TripoSR model and QA"
+            git fetch origin research/owl172-run479-triposr-mask-cleanup
+            git rebase origin/research/owl172-run479-triposr-mask-cleanup
+            git push origin HEAD:research/owl172-run479-triposr-mask-cleanup
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run479-triposr-mask-cleanup
+          path: owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run484 attempt 3 Blender export with centerline-aligned heart photo projection and mobile LOD."""
+"""Run484 attempt 4 Blender export with softly capped juvenile silhouette and cream down."""
 import bpy, json, math, os, sys, numpy as np
 from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
@@ -76,7 +76,7 @@ for poly in body.data.polygons:
 
 down_mat = bpy.data.materials.new("Ivory_short_down_fibres_PBR"); down_mat.use_nodes = True
 dbs = down_mat.node_tree.nodes.get("Principled BSDF"); dbs.inputs["Roughness"].default_value = .98
-if "Base Color" in dbs.inputs: dbs.inputs["Base Color"].default_value = (0.965,0.945,0.885,1.0)
+if "Base Color" in dbs.inputs: dbs.inputs["Base Color"].default_value = (0.985,0.970,0.925,1.0)
 for key in ("Sheen Weight","Sheen"):
     if key in dbs.inputs: dbs.inputs[key].default_value = .95; break
 down.data.materials.clear(); down.data.materials.append(down_mat)

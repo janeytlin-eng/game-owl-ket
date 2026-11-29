@@ -37,3 +37,14 @@
 - Mikkola guide page-image read failed internally in this run; prior text extraction for printed pp.262–264 is reused. No fresh page-image inspection claimed.
 - Exact image upload remains blocked: `fal.upload_attachment` returned `BLOCKED_FILE_REFERENCE`; no GitHub image blob, manifest update or remote byte readback. Canonical `BATCH_STATE.json` fetch returned empty content; it was not overwritten. Sidecar checkpoint is evidence only, not a replacement.
 - Run: `production/runs/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json` · [research](research/species/56-bubo-virginianus-v11.md) · [review](research/reviews/56-bubo-virginianus-v11-review.md) · [correction](research/SOURCE_CORRECTIONS.md) · [report](production/batches/20261129T055537Z-cycle3-56-bubo-virginianus-v11-report.md) · [checkpoint](production/checkpoints/20261129T055537Z-cycle3-56-bubo-virginianus-v11-state-patch.json)
+
+
+## 2026-11-29 14:49 +08 — #56 v11 archive recovery (PARTIAL / ARCHIVE_BLOCKED)
+
+- Continued oldest PARTIAL batch `20261129T0128Z`; it remains 2/6, `next_cycle=3`; other PARTIAL batches 0. Unique species remains 207/251. #56 is a revision/duplicate of #14.
+- Recovered the local #56 v11 original from the mounted workspace; reopened full plate and independent male/juvenile/female crops. Exact local PNG: `/mnt/data/56-bubo-virginianus-v11.png`, 1536×1024, 3,448,523 bytes, SHA-256 `3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab`. Visual review PASS_WITH_LIMITATIONS; science=false; no edit indicated.
+- Newly read Cornell Lab Bird Cams FAQ (2022-01-24; sections lines 117–119, 187–190, 230–232, 275–279, 282–285) and indexed stable ID `GHO-CORNELL-BIRDCAMS-FAQ-2022`. New sources 1; reused 6 existing source IDs; Frank & Lutz correction remains 1 existing correction. Mikkola extracted text for printed pp.262–264 reused; fresh PDF page-image read failed internally again.
+- Source index commit `e44763c168b4690a799f7968162729fd87117d80`; research addendum `206851ab0c986946af3dfa1dba7f6621ad7fd758`; review addendum `4fa61d964ae89272e2e2571abb4523973282d5a8`.
+- Exact PNG archive remains BLOCKED: `fal.upload_attachment` returned `BLOCKED_FILE_REFERENCE`; GitHub connector exposes no local-path binary upload, and no image blob/manifest entry/remote byte readback exists. Do not credit cycle 3.
+- Canonical BATCH_STATE was successfully compacted without dropping ledger history and updated to ARCHIVE_BLOCKED; lease released. Ledger commit `2d05c91e510a6066a6a888f003808de2bf5ef39d`; lease release commit `2fb8d03b4fd0f0c87edb704039269daa08f99f18`. Run record: `production/runs/20261129T1430Z-cycle3-56-bubo-virginianus-v11-archive-resume.json`; report: `production/batches/20261129T1430Z-cycle3-56-v11-archive-resume-report.md`.
+- Next: recover exact-byte binary upload/readback. Keep batch 2/6, next cycle 3; do not start cycle 4.

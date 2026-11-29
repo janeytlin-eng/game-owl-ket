@@ -12,7 +12,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, zoom
 from skimage.measure import marching_cubes
 
-SEED = 480
+SEED = 481
 RNG = np.random.default_rng(SEED)
 
 def smooth_min(a, b, k):
@@ -31,8 +31,8 @@ def heart_polygon():
     t = np.linspace(0.0, 2.0 * np.pi, 128, endpoint=False)
     x = 16.0 * np.sin(t) ** 3
     y = 13.0 * np.cos(t) - 5.0 * np.cos(2*t) - 2.0 * np.cos(3*t) - np.cos(4*t)
-    x = x / 16.0 * 0.405
-    y = (y - (y.min() + y.max()) * 0.5) / (y.max() - y.min()) * 0.425 + 0.445
+    x = x / 16.0 * 0.36
+    y = (y - (y.min() + y.max()) * 0.5) / (y.max() - y.min()) * 0.385 + 0.39
     return np.stack([x, y], axis=1).astype(np.float32)
 
 def polygon_signed_distance(X2, Y2, poly):
@@ -67,11 +67,12 @@ def make_body(out_dir: Path, source_path: Path):
         alpha = np.asarray(im)[:, :, 3]
         foreground_fraction = float(np.count_nonzero(alpha > 16) / alpha.size)
         source_size = list(im.size)
+        source_sha256 = hashlib.sha256(source_path.read_bytes()).hexdigest()
     else:
-        foreground_fraction, source_size = None, None
+        foreground_fraction, source_size, source_sha256 = None, None, None
 
-    nx, ny, nz = 144, 176, 128
-    bounds = (-0.66, 0.66, -0.92, 0.96, -0.62, 0.62)
+    nx, ny, nz = 152, 168, 128
+    bounds = (-0.72, 0.72, -0.92, 0.92, -0.62, 0.62)
     xmin, xmax, ymin, ymax, zmin, zmax = bounds
     xs = np.linspace(xmin, xmax, nx, dtype=np.float32)
     ys = np.linspace(ymin, ymax, ny, dtype=np.float32)
@@ -81,20 +82,20 @@ def make_body(out_dir: Path, source_path: Path):
 
     # One continuous pear/egg-shaped chick volume: broad crown, round chest,
     # softly tucked flank volumes; no adult remiges or exposed tail.
-    body = ellipsoid_sdf(X, Y, Z, (0.0, -0.12, 0.0), (0.515, 0.665, 0.425))
-    head = ellipsoid_sdf(X, Y, Z, (0.0, 0.405, 0.0), (0.505, 0.495, 0.418))
-    chest = ellipsoid_sdf(X, Y, Z, (0.0, -0.405, -0.008), (0.435, 0.385, 0.378))
-    left_flank = ellipsoid_sdf(X, Y, Z, (-0.355, -0.115, 0.018), (0.205, 0.405, 0.332))
-    right_flank = ellipsoid_sdf(X, Y, Z, (0.355, -0.115, 0.018), (0.205, 0.405, 0.332))
-    field = smooth_min(body, head, 0.205)
-    field = smooth_min(field, chest, 0.16)
-    field = smooth_min(field, left_flank, 0.12)
-    field = smooth_min(field, right_flank, 0.12)
+    body = ellipsoid_sdf(X, Y, Z, (0.0, -0.10, 0.0), (0.60, 0.56, 0.455))
+    head = ellipsoid_sdf(X, Y, Z, (0.0, 0.35, 0.0), (0.585, 0.45, 0.44))
+    chest = ellipsoid_sdf(X, Y, Z, (0.0, -0.36, -0.008), (0.50, 0.31, 0.405))
+    left_flank = ellipsoid_sdf(X, Y, Z, (-0.405, -0.12, 0.018), (0.215, 0.355, 0.355))
+    right_flank = ellipsoid_sdf(X, Y, Z, (0.405, -0.12, 0.018), (0.215, 0.355, 0.355))
+    field = smooth_min(body, head, 0.19)
+    field = smooth_min(field, chest, 0.14)
+    field = smooth_min(field, left_flank, 0.105)
+    field = smooth_min(field, right_flank, 0.105)
 
     # A true extruded heart-shaped facial volume blended into the crown.
     heart = heart_polygon()
     face2d = polygon_signed_distance(X2, Y2, heart)
-    face3d = np.maximum(face2d[:, :, None], np.abs(Z + 0.462) - 0.096)
+    face3d = np.maximum(face2d[:, :, None], np.abs(Z + 0.448) - 0.086)
     field = smooth_min(field, face3d, 0.045)
 
     # Low-amplitude anisotropic stochastic relief: soft down, not scales or
@@ -105,7 +106,7 @@ def make_body(out_dir: Path, source_path: Path):
     noise = gaussian_filter(noise, sigma=(1.2, 1.6, 1.0))
     noise /= max(float(noise.std()), 1e-6)
     surface_mask = np.clip(1.0 - np.abs(field) / 0.095, 0.0, 1.0)
-    field = field + (0.0028 * noise * surface_mask).astype(np.float32)
+    field = field + (0.0038 * noise * surface_mask).astype(np.float32)
 
     dx, dy, dz = (xs[1]-xs[0], ys[1]-ys[0], zs[1]-zs[0])
     verts, faces, normals, values = marching_cubes(
@@ -119,14 +120,14 @@ def make_body(out_dir: Path, source_path: Path):
     # shade variation. No black mask/back patch is painted onto the down.
     v = verts
     grain = (np.sin(v[:,0]*47.0 + v[:,1]*13.0) * np.cos(v[:,1]*39.0 - v[:,2]*11.0)) * 0.010
-    back_warm = np.clip((v[:,2] - 0.02) / 0.55, 0.0, 1.0) * 0.022
+    back_warm = np.clip((v[:,2] - 0.02) / 0.55, 0.0, 1.0) * 0.012
     base = np.column_stack([
         0.925 - back_warm + grain,
         0.885 - back_warm * 0.78 + grain * 0.78,
         0.805 - back_warm * 0.55 + grain * 0.50
     ])
-    face_zone = point_in_polygon(v, heart) & (v[:,2] < -0.425)
-    face_glow = np.clip(1.0 - np.sqrt((v[:,0]/0.43)**2 + ((v[:,1]-0.445)/0.43)**2), 0, 1)
+    face_zone = point_in_polygon(v, heart) & (v[:,2] < -0.39)
+    face_glow = np.clip(1.0 - np.sqrt((v[:,0]/0.39)**2 + ((v[:,1]-0.39)/0.39)**2), 0, 1)
     face_col = np.column_stack([
         0.925 + 0.012*face_glow,
         0.865 + 0.010*face_glow,
@@ -143,7 +144,7 @@ def make_body(out_dir: Path, source_path: Path):
     # Each tuft is a tapered, bent 3D strand, not a stack of primitive balls.
     areas = body_mesh.area_faces
     probs = areas / max(float(areas.sum()), 1e-12)
-    n_wanted = 750
+    n_wanted = 2200
     selected_pts, selected_normals = [], []
     attempts = 0
     while len(selected_pts) < n_wanted and attempts < 8:
@@ -155,7 +156,7 @@ def make_body(out_dir: Path, source_path: Path):
         pts = (1-r1)[:,None]*tri[:,0] + (r1*(1-r2))[:,None]*tri[:,1] + (r1*r2)[:,None]*tri[:,2]
         ns = body_mesh.face_normals[ids]
         in_face = point_in_polygon(pts, heart) & (pts[:,2] < -0.405)
-        eye_keepout = (pts[:,2] < -0.43) & (pts[:,1] > 0.35) & (np.abs(np.abs(pts[:,0])-0.155) < 0.11)
+        eye_keepout = (pts[:,2] < -0.42) & (pts[:,1] > 0.40) & (np.abs(np.abs(pts[:,0])-0.145) < 0.095)
         valid = ~(in_face | eye_keepout)
         for p, n in zip(pts[valid], ns[valid]):
             selected_pts.append(p)
@@ -165,19 +166,20 @@ def make_body(out_dir: Path, source_path: Path):
         attempts += 1
 
     hair_vertices, hair_faces, hair_colors = [], [], []
-    sides = 4
+    sides = 3
     for i, (p, n) in enumerate(zip(selected_pts, selected_normals)):
         n = n / max(np.linalg.norm(n), 1e-8)
         raw = RNG.normal(size=3)
-        tangent = raw - np.dot(raw, n) * n
-        tangent += np.array([0.0, -0.34, 0.0], dtype=np.float32)
+        down = np.array([0.0, -1.0, 0.0], dtype=np.float32)
+        tangent = down - np.dot(down, n) * n
+        tangent += 0.10 * (raw - np.dot(raw, n) * n)
         tangent -= np.dot(tangent, n) * n
         tangent /= max(np.linalg.norm(tangent), 1e-8)
-        length = float(RNG.uniform(0.020, 0.043))
-        width = float(RNG.uniform(0.0024, 0.0042))
-        p0 = p + n * 0.0015
-        p1 = p + tangent * (length * 0.48) + n * 0.008
-        p2 = p + tangent * length + n * 0.003
+        length = float(RNG.uniform(0.014, 0.028))
+        width = float(RNG.uniform(0.0014, 0.0022))
+        p0 = p + n * 0.0010
+        p1 = p + tangent * (length * 0.48) + n * 0.004
+        p2 = p + tangent * length + n * 0.001
         axis_a = np.cross(tangent, n)
         if np.linalg.norm(axis_a) < 1e-6:
             axis_a = np.cross(tangent, np.array([1.0, 0.0, 0.0]))
@@ -212,10 +214,13 @@ def make_body(out_dir: Path, source_path: Path):
     hair_mesh.export(hair_path)
 
     stats = {
-        "run": 480,
-        "method": "original implicit-surface sculpt + surface-sampled curved down filaments",
+        "run": 481,
+        "method": "rounder implicit juvenile sculpt + 2,200 downward-biased tapered mesoptile filaments",
         "provider": "local CPU / Blender / NumPy / scikit-image; no paid endpoint or external model",
         "seed": SEED,
+        "source_sha256": source_sha256,
+        "down_strands": int(len(selected_pts)),
+        "down_sides": sides,
         "source_reference": str(source_path),
         "source_image_size": source_size,
         "source_foreground_fraction": foreground_fraction,

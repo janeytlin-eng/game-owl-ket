@@ -26,9 +26,17 @@ for (const [label, viewport] of [
     const screenshot = path.join(out,label + '-' + view + '.png');
     await page.screenshot({path:screenshot,fullPage:false});
     const info = await page.evaluate(()=>window.__qa.info());
-    results.push({viewport:label,view,...info,screenshot:path.basename(screenshot),errors:[]});
+    results.push({viewport:label,view,...info,screenshot:path.basename(screenshot)});
     if (!info.webgl2 || info.glError!==0) throw new Error(label+'/'+view+' WebGL2 check failed: '+JSON.stringify(info));
   }
+  await page.mouse.move(Math.round(viewport.width*0.5),Math.round(viewport.height*0.5));
+  await page.mouse.down();
+  await page.mouse.move(Math.round(viewport.width*0.62),Math.round(viewport.height*0.5),{steps:5});
+  await page.mouse.up();
+  await page.waitForTimeout(250);
+  const orbitInfo=await page.evaluate(()=>window.__qa.info());
+  results.push({viewport:label,interaction:'drag-orbit',...orbitInfo});
+  if (!orbitInfo.webgl2 || orbitInfo.glError!==0) throw new Error(label+' drag orbit WebGL2 check failed');
   await page.close();
 }
 await browser.close();

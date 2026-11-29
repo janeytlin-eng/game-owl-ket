@@ -1,5 +1,5 @@
 # Run480b clean branch: derived from current main, isolated from all production cycles.
-name: owl172 Run480 original SDF sculpt
+name: owl172 Run481 rounder juvenile SDF sculpt
 
 on:
   push:
@@ -47,9 +47,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-004"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005"
           mkdir -p "$RUN"
-          curl -fL --retry 3 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/00bd678b1ee8c386fe3d0df779bfa5194b1584bd/owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" -o "$RUN/source-juvenile.png"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-004/source-juvenile.png" "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
           echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/viewer.html" "$RUN/viewer.html"
@@ -129,7 +129,7 @@ jobs:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-004"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005"
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then
             STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"
@@ -138,7 +138,7 @@ jobs:
           fi
           cat > "$RUN/status.json" <<EOF
           {
-            "run": 480,
+            "run": 481,
             "state": "$STATE",
             "prepare": "$PREPARE_OUTCOME",
             "build": "$BUILD_OUTCOME",
@@ -155,6 +155,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$RUN"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Run480 SDF sculpt and native WebGL QA evidence"
+            git commit -m "Archive Run481 juvenile sculpt and WebGL QA evidence"
             git push origin "HEAD:${TARGET_BRANCH}"
           fi

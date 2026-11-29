@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import the SDF sculpt, add restrained avian facial/foot anatomy, export GLB and render four views."""
 import bpy, math, json, os, sys
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 # Enable the bundled glTF exporter in headless Blender installations.
 try:
@@ -26,11 +26,11 @@ def make_vertex_material(name, obj, roughness=0.9):
     bsdf.inputs["Roughness"].default_value = roughness
     for key in ("Subsurface Weight", "Subsurface"):
         if key in bsdf.inputs:
-            bsdf.inputs[key].default_value = 0.07
+            bsdf.inputs[key].default_value = 0.10
             break
     for key in ("Sheen Weight", "Sheen"):
         if key in bsdf.inputs:
-            bsdf.inputs[key].default_value = 0.24
+            bsdf.inputs[key].default_value = 0.38
             break
     attrs = getattr(obj.data, "color_attributes", None)
     layer_name = attrs[0].name if attrs and len(attrs) else "Col"
@@ -139,21 +139,21 @@ def heart_points():
     ymax = max(y for _, y in raw)
     points = []
     for x, y in raw:
-        x = x / 16.0 * 0.405
-        y = (y - 0.5 * (ymin + ymax)) / (ymax - ymin) * 0.425 + 0.445
-        points.append((x, y, -0.558))
+        x = x / 16.0 * 0.36
+        y = (y - 0.5 * (ymin + ymax)) / (ymax - ymin) * 0.385 + 0.39
+        points.append((x, y, -0.548))
     return points
 
 def add_foot(x, skin_mat, claw_mat, side):
     # Short, partly hidden tarsus and four naturally splayed toes.
-    joint = (x, -0.755, -0.015)
-    convert_curve_to_mesh("Tarsus_" + side, [(x, -0.615, 0.035), (x, -0.695, 0.015), joint],
-                          [0.85, 0.72, 0.55], skin_mat, bevel=0.015, resolution=3)
+    joint = (x, -0.715, -0.015)
+    convert_curve_to_mesh("Tarsus_" + side, [(x, -0.585, 0.035), (x, -0.655, 0.015), joint],
+                          [0.90, 0.78, 0.60], skin_mat, bevel=0.017, resolution=3)
     toe_paths = [
-        [(x, -0.755, -0.015), (x-0.045, -0.800, -0.080), (x-0.083, -0.824, -0.115)],
-        [(x, -0.755, -0.015), (x-0.010, -0.817, -0.120), (x-0.014, -0.842, -0.155)],
-        [(x, -0.755, -0.015), (x+0.045, -0.802, -0.078), (x+0.082, -0.824, -0.108)],
-        [(x, -0.755, 0.000), (x+0.018, -0.795, 0.080), (x+0.020, -0.820, 0.112)]
+        [(x, -0.715, -0.015), (x-0.048, -0.755, -0.080), (x-0.086, -0.790, -0.115)],
+        [(x, -0.715, -0.015), (x-0.010, -0.775, -0.120), (x-0.014, -0.812, -0.155)],
+        [(x, -0.715, -0.015), (x+0.048, -0.755, -0.078), (x+0.086, -0.790, -0.108)],
+        [(x, -0.715, 0.000), (x+0.018, -0.750, 0.080), (x+0.020, -0.785, 0.112)]
     ]
     for i, path in enumerate(toe_paths):
         convert_curve_to_mesh("Toe_" + side + "_" + str(i+1), path,
@@ -173,7 +173,7 @@ down_mat = make_vertex_material("Ivory_soft_down_vertex_PBR", down, 0.95)
 # Keep a mobile-safe triangle budget while retaining the separately sampled
 # fine groom. The continuous sculpt is simplified first, not the eye/face.
 body_faces_before = len(body.data.polygons)
-target_body_faces = 26000
+target_body_faces = 17000
 if body_faces_before > target_body_faces:
     mod = body.modifiers.new("Mobile_body_LOD", "DECIMATE")
     mod.ratio = target_body_faces / float(body_faces_before)
@@ -186,7 +186,7 @@ if body_faces_before > target_body_faces:
 
 eye_mat = make_material("Deep_walnut_gloss_eyes", (0.025, 0.018, 0.013), 0.12, 0.02)
 highlight_mat = make_material("Eye_soft_catchlight", (1.0, 0.94, 0.82), 0.18)
-rim_mat = make_material("Warm_buff_heart_disc_edge", (0.48, 0.315, 0.19), 0.78)
+rim_mat = make_material("Soft_warm_buff_heart_disc_edge", (0.60, 0.53, 0.44), 0.88)
 beak_mat = make_material("Ivory_horn_beak", (0.80, 0.66, 0.48), 0.42)
 skin_mat = make_material("Muted_warm_gray_foot_skin", (0.39, 0.34, 0.29), 0.76)
 claw_mat = make_material("Dark_brown_horn_claws", (0.12, 0.075, 0.045), 0.38)
@@ -194,27 +194,27 @@ claw_mat = make_material("Dark_brown_horn_claws", (0.12, 0.075, 0.045), 0.38)
 # The heart outline is a shallow feathered rim; the facial volume itself is
 # already part of the continuous SDF body.
 convert_curve_to_mesh("Integrated_heart_disc_feather_rim", heart_points(),
-                      [1.0] * 128, rim_mat, cyclic=True, bevel=0.008, resolution=3)
+                      [1.0] * 128, rim_mat, cyclic=True, bevel=0.006, resolution=3)
 
-for side, x in (("L", -0.155), ("R", 0.155)):
-    # Dark eyes are seated into the disc rather than pasted on its surface.
-    add_uv_sphere("Eye_socket_" + side, (x, 0.505, -0.556), (0.086, 0.094, 0.030), rim_mat)
-    add_uv_sphere("Dark_eye_" + side, (x, 0.505, -0.580), (0.064, 0.070, 0.052), eye_mat)
-    add_uv_sphere("Eye_catchlight_" + side, (x-0.017, 0.529, -0.625), (0.012, 0.014, 0.006), highlight_mat, 20, 12)
-    # Fine lower eyelid arc.
+for side, x in (("L", -0.145), ("R", 0.145)):
+    # Smaller, recessed eyes preserve the soft juvenile expression.
+    add_uv_sphere("Eye_socket_" + side, (x, 0.455, -0.525), (0.070, 0.076, 0.022), rim_mat)
+    add_uv_sphere("Dark_eye_" + side, (x, 0.455, -0.548), (0.052, 0.060, 0.040), eye_mat)
+    add_uv_sphere("Eye_catchlight_" + side, (x-0.014, 0.476, -0.582), (0.009, 0.010, 0.004), highlight_mat, 20, 12)
+    # Fine lower eyelid arc, deliberately low contrast.
     pts = []
     for i in range(28):
         a = math.pi * (0.08 + 0.84 * i / 27.0)
-        pts.append((x + 0.074*math.cos(a), 0.505 - 0.079*math.sin(a), -0.607))
-    convert_curve_to_mesh("Lower_eyelid_" + side, pts, [0.55]*len(pts), rim_mat, bevel=0.004, resolution=2)
+        pts.append((x + 0.061*math.cos(a), 0.455 - 0.066*math.sin(a), -0.570))
+    convert_curve_to_mesh("Lower_eyelid_" + side, pts, [0.45]*len(pts), rim_mat, bevel=0.003, resolution=2)
 
 # Short, softly hooked ivory beak; not an adult-length bill.
 convert_curve_to_mesh("Short_ivory_hooked_beak",
-                      [(0.0, 0.365, -0.565), (0.0, 0.315, -0.635), (0.0, 0.245, -0.620)],
-                      [1.0, 0.58, 0.035], beak_mat, bevel=0.038, resolution=4)
+                      [(0.0, 0.335, -0.535), (0.0, 0.285, -0.600), (0.0, 0.225, -0.585)],
+                      [1.0, 0.58, 0.035], beak_mat, bevel=0.034, resolution=4)
 
-add_foot(-0.185, skin_mat, claw_mat, "L")
-add_foot(0.185, skin_mat, claw_mat, "R")
+add_foot(-0.22, skin_mat, claw_mat, "L")
+add_foot(0.22, skin_mat, claw_mat, "R")
 
 # Scene and lighting.
 scene = bpy.context.scene
@@ -225,10 +225,10 @@ scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.film_transparent = False
 scene.render.resolution_percentage = 100
-scene.world.color = (0.75, 0.72, 0.66)
+scene.world.color = (0.56, 0.53, 0.48)
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "Medium High Contrast"
-scene.view_settings.exposure = 0.0
+scene.view_settings.exposure = -0.45
 scene.view_settings.gamma = 1.0
 
 def area_light(name, loc, energy, size, color):
@@ -243,18 +243,26 @@ def area_light(name, loc, energy, size, color):
     obj.rotation_euler = (Vector((0.0, 0.0, 0.0)) - obj.location).to_track_quat("-Z", "Y").to_euler()
     return obj
 
-area_light("Large_soft_key", (-3.0, 3.8, -4.0), 520.0, 4.0, (1.0, 0.88, 0.72))
-area_light("Cool_fill", (3.5, 1.0, -2.0), 280.0, 3.0, (0.78, 0.86, 1.0))
-area_light("Warm_rim", (0.0, 2.5, 3.5), 430.0, 3.0, (1.0, 0.84, 0.68))
+area_light("Large_soft_key", (-3.0, 3.8, -4.0), 250.0, 4.0, (1.0, 0.90, 0.78))
+area_light("Cool_fill", (3.5, 1.0, -2.0), 145.0, 3.0, (0.82, 0.88, 1.0))
+area_light("Warm_rim", (0.0, 2.5, 3.5), 165.0, 3.0, (1.0, 0.90, 0.78))
 
 def camera_for(name, location):
     data = bpy.data.cameras.new(name)
     cam = bpy.data.objects.new(name, data)
     bpy.context.collection.objects.link(cam)
     cam.location = location
-    cam.rotation_euler = (Vector((0.0, -0.02, 0.0)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    target = Vector((0.0, -0.02, 0.0))
+    direction = (target - cam.location).normalized()
+    world_up = Vector((0.0, 1.0, 0.0))
+    right = direction.cross(world_up)
+    if right.length < 1e-6:
+        right = Vector((1.0, 0.0, 0.0))
+    right.normalize()
+    up = right.cross(direction).normalized()
+    cam.rotation_euler = Matrix((right, up, -direction)).transposed().to_euler()
     data.type = "ORTHO"
-    data.ortho_scale = 2.15
+    data.ortho_scale = 2.05
     scene.camera = cam
     return cam
 
@@ -271,7 +279,7 @@ for name, loc in views.items():
     scene.render.filepath = os.path.join(render_dir, name + ".png")
     bpy.ops.render.render(write_still=True)
 
-glb_path = os.path.join(OUT, "tyto-castanops-juvenile-run480.glb")
+glb_path = os.path.join(OUT, "tyto-castanops-juvenile-run481.glb")
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(
     filepath=glb_path,
@@ -283,6 +291,8 @@ bpy.ops.export_scene.gltf(
 )
 
 stats = {
+    "run": 481,
+    "camera_basis": "explicit world-Y up; corrected side-view roll",
     "blender_version": bpy.app.version_string,
     "body_faces_before_decimate": body_faces_before,
     "body_faces_after_decimate": len(body.data.polygons),
@@ -298,4 +308,4 @@ if not os.path.isfile(glb_path) or os.path.getsize(glb_path) < 10000:
 with open(os.path.join(OUT, "blender-export.json"), "w", encoding="utf-8") as f:
     json.dump(stats, f, indent=2)
 print(json.dumps(stats, indent=2))
-print("RUN480_BLENDER_EXPORT_OK")
+print("RUN481_BLENDER_EXPORT_OK")

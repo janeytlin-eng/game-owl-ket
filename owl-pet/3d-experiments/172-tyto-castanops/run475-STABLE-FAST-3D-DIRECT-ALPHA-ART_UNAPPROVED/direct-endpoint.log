@@ -1,0 +1,61 @@
+Loaded as API: https://stabilityai-stable-fast-3d.hf.space
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 4
+
+ - predict(fr, api_name="/update_foreground_ratio") -> preview_background_removal
+    Parameters:
+     - [Slider] fr: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+
+ - predict(x, api_name="/lambda") -> 3d_model
+    Parameters:
+     - [File] x: filepath (required)  
+    Returns:
+     - [Litmodel3d] 3d_model: filepath 
+
+ - predict(image, fr, api_name="/requires_bg_remove") -> (preview_background_removal, 3d_model)
+    Parameters:
+     - [Image] image: filepath (required)  
+     - [Slider] fr: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+     - [Litmodel3d] 3d_model: filepath 
+
+ - predict(input_image, foreground_ratio, remesh_option, vertex_count, texture_size, api_name="/run_button") -> (preview_background_removal, 3d_model)
+    Parameters:
+     - [Image] input_image: filepath (required)  
+     - [Slider] foreground_ratio: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+     - [Radio] remesh_option: Literal['None', 'Triangle', 'Quad'] (not required, defaults to:   None)  
+     - [Slider] vertex_count: float (not required, defaults to:   -1)  (numeric value between -1 and 20000) 
+     - [Slider] texture_size: float (not required, defaults to:   1024)  (numeric value between 512 and 2048) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+     - [Litmodel3d] 3d_model: filepath 
+
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py", line 88, in <module>
+    source_path=copy_result(result)
+                ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py", line 68, in copy_result
+    raise RuntimeError("No valid GLB in direct endpoint result; candidates="+repr(candidates)+" errors="+repr(errors)+" result="+repr(result)[:4000])
+RuntimeError: No valid GLB in direct endpoint result; candidates=[] errors=[] result={'env_map': '/tmp/gradio/e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8/rightmost_baby_owl_512_rgba.png', '__type__': 'update'}
+
+{
+  "run": "475",
+  "provider": "Hugging Face public Space stabilityai/stable-fast-3d",
+  "hardware": "public ZeroGPU; anonymous Gradio client; no token or paid endpoint",
+  "model": "stabilityai/stable-fast-3d",
+  "method": "direct /lambda File -> LitModel3D endpoint; bypasses the failing /requires_bg_remove and /run_button callbacks",
+  "input": "qa-out/run475/rightmost_baby_owl_512_rgba.png",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "variants": [],
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "license_gate": "Stability AI Community License; verify registration, attribution and entity revenue eligibility before any release",
+  "direct_endpoint": "/lambda",
+  "error": "RuntimeError(\"No valid GLB in direct endpoint result; candidates=[] errors=[] result={'env_map': '/tmp/gradio/e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8/rightmost_baby_owl_512_rgba.png', '__type__': 'update'}\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py\", line 88, in <module>\n    source_path=copy_result(result)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py\", line 68, in copy_result\n    raise RuntimeError(\"No valid GLB in direct endpoint result; candidates=\"+repr(candidates)+\" errors=\"+repr(errors)+\" result=\"+repr(result)[:4000])\nRuntimeError: No valid GLB in direct endpoint result; candidates=[] errors=[] result={'env_map': '/tmp/gradio/e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8/rightmost_baby_owl_512_rgba.png', '__type__': 'update'}\n"
+}

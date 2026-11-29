@@ -1,0 +1,17 @@
+{
+  "run": "475",
+  "provider": "Hugging Face public Space stabilityai/stable-fast-3d",
+  "hardware": "public ZeroGPU; anonymous Gradio client; no token or paid endpoint",
+  "model": "stabilityai/stable-fast-3d",
+  "method": "direct /lambda File -> LitModel3D endpoint; bypasses the failing /requires_bg_remove and /run_button callbacks",
+  "input": "qa-out/run475/rightmost_baby_owl_512_rgba.png",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "variants": [],
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "license_gate": "Stability AI Community License; verify registration, attribution and entity revenue eligibility before any release",
+  "direct_endpoint": "/lambda",
+  "error": "RuntimeError(\"No valid GLB in direct endpoint result; candidates=[] errors=[] result={'env_map': '/tmp/gradio/e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8/rightmost_baby_owl_512_rgba.png', '__type__': 'update'}\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py\", line 88, in <module>\n    source_path=copy_result(result)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py\", line 68, in copy_result\n    raise RuntimeError(\"No valid GLB in direct endpoint result; candidates=\"+repr(candidates)+\" errors=\"+repr(errors)+\" result=\"+repr(result)[:4000])\nRuntimeError: No valid GLB in direct endpoint result; candidates=[] errors=[] result={'env_map': '/tmp/gradio/e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8/rightmost_baby_owl_512_rgba.png', '__type__': 'update'}\n"
+}

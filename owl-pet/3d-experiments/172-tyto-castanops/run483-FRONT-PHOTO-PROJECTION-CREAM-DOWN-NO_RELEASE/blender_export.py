@@ -103,7 +103,7 @@ scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.device="CPU"
 scene.render.threads_mode="FIXED"; scene.render.threads=4
 scene.render.resolution_x=640; scene.render.resolution_y=640; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"; scene.render.film_transparent=False
-scene.view_settings.view_transform="AgX"; scene.view_settings.look="Medium High Contrast"; scene.view_settings.exposure=-.45
+scene.view_settings.view_transform="AgX"; scene.view_settings.look="AgX - Medium High Contrast"; scene.view_settings.exposure=-.45
 scene.world.use_nodes=True; bg=scene.world.node_tree.nodes.get("Background")
 bg.inputs["Color"].default_value=(.58,.55,.49,1); bg.inputs["Strength"].default_value=.62
 def light(name,loc,energy,size,color):

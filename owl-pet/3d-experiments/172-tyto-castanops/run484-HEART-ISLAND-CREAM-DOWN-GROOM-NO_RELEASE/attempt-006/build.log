@@ -1,0 +1,8 @@
+/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt006.py:174: RuntimeWarning: invalid value encountered in power
+  analytic_w = 0.70 * np.power(ellipse, 0.72)
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt006.py", line 366, in <module>
+    main()
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt006.py", line 255, in main
+    raise RuntimeError(f"body topology failed: watertight={body.is_watertight}, components={components}")
+RuntimeError: body topology failed: watertight=False, components=1

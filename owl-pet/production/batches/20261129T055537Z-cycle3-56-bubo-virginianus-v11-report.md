@@ -1,6 +1,7 @@
 # 2026-11-29 — resume batch 20261129T0128Z cycle 3: #56 v11 recovery
 
 **Result: PARTIAL / ARCHIVE_BLOCKED. No cycle credit.**  
+**Run window:** 2026-11-29 13:55:37–14:06:31 +08.  
 **Current batch:** 2/6, next_cycle=3. **Other PARTIAL batches:** 0 per the latest v10 run record and lease sidecar.  
 **Unique species:** 207/251 before and after; #56 is a revision/duplicate of #14, not a new species.
 

@@ -132,11 +132,11 @@ def main():
         return b * (1.0 - h) + a * h - k * h * (1.0 - h)
 
     for sign in (-1.0, 1.0):
-        qwing = np.sqrt(((X - sign * 0.52) / 0.24) ** 2 +
-                        ((Y + 0.10) / 0.40) ** 2 +
-                        ((Z - 0.015) / 0.26) ** 2)
-        wing_sdf = (qwing - 1.0) * 0.24
-        field = smooth_min(field, wing_sdf.astype(np.float32), 0.10)
+        qwing = np.sqrt(((X - sign * 0.44) / 0.29) ** 2 +
+                        ((Y + 0.10) / 0.42) ** 2 +
+                        ((Z - 0.015) / 0.30) ** 2)
+        wing_sdf = (qwing - 1.0) * 0.29
+        field = smooth_min(field, wing_sdf.astype(np.float32), 0.16)
 
     # Shallow relief is sculpted into the front surface, not added as a flat face card.
     xn = X / 0.43

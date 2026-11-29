@@ -45,7 +45,11 @@ jobs:
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/viewer.html" "$RUN/viewer.html"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-trimesh python3-pil
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
+          # Ubuntu 24.04 does not ship python3-trimesh in its archive. Trimesh
+          # is pure Python here; use the distro NumPy/SciPy stack without
+          # allowing pip to replace ABI-coupled scientific packages.
+          python3 -m pip install --break-system-packages --no-deps trimesh==4.5.3
           python3 - <<'PY'
           import numpy, scipy, skimage, trimesh
           from PIL import Image

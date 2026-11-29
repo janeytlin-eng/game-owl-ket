@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T01:31:28.870Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T01:32:55.974Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle3-20261129T0128Z-56-bubo-virginianus-v7.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29上海，新0复用2。GHO-IOC-AGECHART-2017：International Owl Center《Great Horned Owl Age Chart》，出版年未注明（2013/14/17为样本年），https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf ，本轮定向网络检索、原PDF1/14文字及缓存原页14照片实际重看：指名亚种3窝圈养理想食物、血检性别，38/42/44/48天个体已有形成翼羽同时残留弥散绒羽，不是胸腹规则长蕨叶/发辫。年龄不直接赋给概念个体，不证明其飞行。WHSO-MIKKOLA-2013，Heimo Mikkola2013上传图鉴印刷262/PDF264本轮实读：雌平均质量更大但同羽色、个体地域变化；juvenile浅褐/暗黄绒、腹部模糊斑、小耳羽，足羽密。当前Bubo virginianus（旧Strix virginiana），旧文virgininianus拼写笔误已更正历史，不改#56/#14同种计数。新设计假设：不再逐丝去卷而把胸腹整体羽面表示改为短散羽片、弥散色块，保留已形成翼和受支持静姿；低对比纹理由照片定性约束，无定量羽片尺寸/灰度。#44上轮降线描仅减对比未解，不能宣称本次已有效。精确日龄/性别/亚种/首飞/姿态比例仍未知。",
   "full_prompt": "Use case precise-object-edit. Edit target #56 v6 RIGHT older juvenile only, specifically breast/belly residual down. REPLACE the existing long layered fern-frond / combed hair feather pattern with a compact diffuse coat of short unordered soft feather tufts. Use broad soft buff-grey tonal masses with tiny broken granular feather tips, no internal drawn filaments. Reference image2 lower 48-day actual owl shows formed wing feathers coexisting with fuzzy unstructured belly; use texture principle only, NOT exact age/pose or captive background. Keep juvenile developed barred CLOSED wing entirely unchanged, all wing feather lengths, head/yelloweyes/darkbill/smalltufts, shorttail and twofeet gripping branch, silhouette and same calm supported pose. Never repaint it as white hatchling or adultbarredbreast. Preserve bothadult entirely, all habitat/nestbranch/labels. Change v6 to v7 only, maintain AGE UNKNOWN and SCIENCE PENDING/FLIGHT UNVERIFIED. Same illustration style but belly down softly diffuse, NOT outline rings, ropelocks, long fronds, curls, regular feather rows or adultbreast bars. This is a texture-representation experiment, no scientific-approval claim.",
   "source_ids": [
     "GHO-IOC-AGECHART-2017",
     "WHSO-MIKKOLA-2013"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2955227,
+    "sha256": "976af537c09c177fde69a7bcc58a488da1c67e21ca371826336d425e2cece6cc",
+    "gitblob": "6567abc5b78f95c719b0338731b01b8ad1d7892b",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-640a6121-54d6-4c2c-b13f-61348e34f9b5.png",
+  "imagegen_wait_seconds": 38.745,
+  "editing_wait_seconds": 0,
+  "review_result": "NEEDS_REVISION"
 }

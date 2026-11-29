@@ -139,13 +139,13 @@ def main():
         field = smooth_min(field, wing_sdf.astype(np.float32), 0.10)
 
     # Shallow relief is sculpted into the front surface, not added as a flat face card.
-    xn = X / 0.36
-    yn = (Y - 0.37) / 0.40
+    xn = X / 0.43
+    yn = (Y - 0.37) / 0.43
     hq = xn * xn + yn * yn - 1.0
     heart_f = hq ** 3 - xn * xn * yn ** 3
     heart_gx = 6.0 * xn * hq ** 2 - 2.0 * xn * yn ** 3
     heart_gy = 6.0 * yn * hq ** 2 - 3.0 * xn * xn * yn ** 2
-    heart_dist = heart_f / np.maximum(np.sqrt((heart_gx / 0.36) ** 2 + (heart_gy / 0.40) ** 2), 1e-4)
+    heart_dist = heart_f / np.maximum(np.sqrt((heart_gx / 0.43) ** 2 + (heart_gy / 0.43) ** 2), 1e-4)
     heart_fill = np.clip((0.045 - heart_dist) / 0.09, 0.0, 1.0)
     heart_rim = np.exp(-((heart_dist / 0.018) ** 2))
     front_surface = np.exp(-(((Z + D) / 0.055) ** 2))
@@ -179,8 +179,8 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 7500
-    for _ in range(20):
+    wanted = 10000
+    for _ in range(24):
         if len(selected) >= wanted:
             break
         ids = RNG.choice(len(f), wanted * 2, replace=True, p=probs)
@@ -210,10 +210,10 @@ def main():
         tangent = down - np.dot(down, n) * n
         raw = RNG.normal(size=3)
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
-        direction = tangent * 0.76 + n * 0.42
+        direction = tangent * 0.92 + n * 0.22
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.022, 0.032))
-        width = float(RNG.uniform(0.0015, 0.0023))
+        length = float(RNG.uniform(0.018, 0.026))
+        width = float(RNG.uniform(0.0016, 0.0022))
         base = p + n * 0.001
         tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)

@@ -59,7 +59,19 @@ for poly in body.data.polygons:
         uf, vf = .5*clamp(px/512.0), 1.0-clamp(py/512.0)
         ub = .70 + .12*clamp((float(v.co.x)+.72)/1.44)
         vb = .20 + .60*clamp((y+.72)/1.58)
-        w = clamp((float(v.normal.z)+.55)/.25); w = w*w*(3.0-2.0*w)
+        # Only the heart-shaped facial disc receives the source photograph.
+        # Outside it, including all side and rear surfaces, use the cream coat atlas.
+        xn = float(v.co.x) / 0.43
+        yn = (y - 0.37) / 0.43
+        hq = xn*xn + yn*yn - 1.0
+        hf = hq**3 - xn*xn*yn**3
+        gx = 6.0*xn*hq*hq - 2.0*xn*yn**3
+        gy = 6.0*yn*hq*hq - 3.0*xn*xn*yn*yn
+        hd = hf / max(math.sqrt((gx/0.43)**2 + (gy/0.43)**2), 1e-5)
+        face = clamp((0.055 - hd) / 0.11); face = face*face*(3.0-2.0*face)
+        front = clamp((-float(v.normal.z) - 0.18) / 0.52); front = front*front*(3.0-2.0*front)
+        photo = face * front
+        w = 1.0 - photo
         uv.data[li].uv = (uf*(1-w)+ub*w,vf*(1-w)+vb*w)
 
 down_mat = bpy.data.materials.new("Ivory_short_down_fibres_PBR"); down_mat.use_nodes = True

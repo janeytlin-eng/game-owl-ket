@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const file=new URLSearchParams(location.search).get('model')||'juvenile-v1.glb';
+window.__qa={loaded:false,frames:0,errors:[],model:file};
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setClearColor(0xd8d1c6,1);document.body.appendChild(renderer.domElement);
+  const gl=renderer.getContext();
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xd8d1c6);
+  scene.add(new THREE.HemisphereLight(0xfff4df,0x69615a,2.1));
+  const key=new THREE.DirectionalLight(0xffe9cf,3.0);key.position.set(3,5,6);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xcbdcf0,1.15);fill.position.set(-4,2,-3);scene.add(fill);
+  const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.001,1000);
+  let center=new THREE.Vector3(),distance=2;
+  const dirs={front:new THREE.Vector3(0,0,1),back:new THREE.Vector3(0,0,-1),side:new THREE.Vector3(1,0,0),threequarter:new THREE.Vector3(1,0,1).normalize()};
+  const loader=new GLTFLoader();
+  const gltf=await loader.loadAsync('/public/'+file);
+  scene.add(gltf.scene);
+  const box=new THREE.Box3().setFromObject(gltf.scene);center=box.getCenter(new THREE.Vector3());
+  const size=box.getSize(new THREE.Vector3());distance=Math.max(size.x,size.y,size.z)*2.7;
+  const setView=name=>{const d=dirs[name];camera.up.set(0,1,0);camera.position.copy(center).addScaledVector(d,distance);camera.lookAt(center);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.render(scene,camera);window.__qa.view=name;};
+  const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};
+  addEventListener('resize',resize);
+  const triangles=()=>{renderer.info.reset();renderer.render(scene,camera);return renderer.info.render.triangles;};
+  const pixels=()=>{gl.finish();const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);let n=0;for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-216)+Math.abs(a[i+1]-209)+Math.abs(a[i+2]-198)>42)n++;}return n/(w*h);};
+  window.__qa.setView=setView;
+  window.__qa.snapshot=()=>({model:file,view:window.__qa.view,webgl2:renderer.capabilities.isWebGL2,webglVersion:gl.getParameter(gl.VERSION),renderer:String(gl.getParameter(gl.RENDERER)),triangles:triangles(),glError:gl.getError(),visiblePixelFraction:pixels(),canvas:[gl.drawingBufferWidth,gl.drawingBufferHeight],frames:window.__qa.frames});
+  setView('front');window.__qa.loaded=true;
+  const tick=()=>{renderer.render(scene,camera);window.__qa.frames++;requestAnimationFrame(tick);};tick();
+}catch(e){window.__qa.errors.push(String(e));window.__qa.loaded=false;}

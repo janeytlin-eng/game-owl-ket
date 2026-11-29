@@ -1,14 +1,17 @@
-# Run475 — Stable Fast 3D direct alpha-preserving endpoint
+# Run475 — Stable Fast 3D API endpoint mapping probe
 
-Research-only. ART_UNAPPROVED / NO_RELEASE until visual, technical and license gates pass.
+Research-only. **API_DISCOVERY_ONLY / NO_RELEASE. No 3D generation was performed.**
 
-- Provider: public Hugging Face Space stabilityai/stable-fast-3d, advertised as free ZeroGPU.
-- New route: call the public /lambda File to LitModel3D endpoint directly, once.
-- Why: Runs472–474 repeatedly entered the failing /requires_bg_remove and /run_button callback path even though the source already carries alpha. Run475 bypasses those callbacks rather than retrying them.
-- Input: pinned rightmost #172 v3 chick crop; SHA-256 is recorded and checked before submission.
-- If a GLB is returned, Blender renders front/quarter/side/back and records mesh/material/UV metrics; Three.js checks WebGL2 on desktop and 390×844 phone-size emulation.
-- SwiftShader is software rendering, not physical mobile GPU/FPS/memory/thermal certification.
-- Stability AI Community License applies. Registration, attribution and entity revenue eligibility must be verified before any release.
-- No paid endpoint, credits, token, subscription or account is used.
+The pinned #172 rightmost chick crop was submitted once to the public anonymous Stable Fast 3D Space, but the selected endpoint was misclassified. The Gradio API schema labels the `/lambda` input as **HDR Env Map**. The actual dependency graph binds it to the HDR environment-map file selector (component 20), not to the generation button. Its response was an `env_map` update object, not a GLB.
 
-Single-view reconstruction cannot prove hidden-side anatomy. This archive is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.
+The real generation path is `/run_button`, triggered by the Run button (component 13). It depends on hidden state components 1 and 2, populated by the input-image change callback `/requires_bg_remove`. Run474's browser attempt reached the Run UI but produced an Error and no GLB. Run475 therefore did not solve the Space's generation failure; it only exposed the endpoint-mapping mistake.
+
+- Provider: public Hugging Face Space stabilityai/stable-fast-3d; no token, paid endpoint or account.
+- Input: pinned rightmost #172 v3 chick crop; SHA-256 is recorded and verified.
+- No GLB was produced. Blender and WebGL audits were correctly skipped.
+- SwiftShader phone-size testing remains a software smoke test, not physical-device certification.
+- Stability AI Community License would require registration, attribution and entity eligibility review before any release.
+
+See POSTMORTEM.md, corrected-status.json, gradio-api.json and direct-endpoint.log. Do not repeat the `/lambda` call. The next SF3D attempt must use the actual `/run_button` event with its hidden state chain, or move to another free model if the Space continues to error.
+
+No paid credits, token, subscription or paid fallback. This archive is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.

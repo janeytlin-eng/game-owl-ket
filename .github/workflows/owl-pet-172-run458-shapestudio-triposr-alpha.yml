@@ -194,7 +194,9 @@ jobs:
       - name: Pixel visibility and contact sheet
         if: always()
         run: |
-          python - <<'PY'
+          PYTHON=python
+          if [ -x .venv/bin/python ]; then PYTHON=.venv/bin/python; fi
+          "$PYTHON" - <<'PY'
           from pathlib import Path
           import json
           from PIL import Image,ImageDraw

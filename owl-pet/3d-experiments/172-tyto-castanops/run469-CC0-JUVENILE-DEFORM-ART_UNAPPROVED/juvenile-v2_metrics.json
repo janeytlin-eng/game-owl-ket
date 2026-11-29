@@ -1,0 +1,110 @@
+{
+  "variant": "juvenile-v2",
+  "bytes": 5264752,
+  "sha256": "7b464b3925635f2e105cc6bdf7aa1d684076e3a22dda31f4a1a143a86d804db5",
+  "reimport_mesh_objects": 1,
+  "vertices": 11400,
+  "triangles": 16096,
+  "bounds": [
+    [
+      -0.48769596219062805,
+      -0.8168208003044128,
+      -0.6840664744377136
+    ],
+    [
+      0.48714420199394226,
+      0.8101047873497009,
+      0.7050917744636536
+    ]
+  ],
+  "removed_support_components": [
+    {
+      "name": "Mesh.016",
+      "faces": 155,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.089",
+      "faces": 200,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.091",
+      "faces": 202,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.095",
+      "faces": 930,
+      "reason": "stand_base"
+    },
+    {
+      "name": "Mesh.096",
+      "faces": 955,
+      "reason": "stand_base"
+    },
+    {
+      "name": "Mesh.101",
+      "faces": 56,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.104",
+      "faces": 64,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.113",
+      "faces": 69,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.149",
+      "faces": 242,
+      "reason": "stand_rod"
+    },
+    {
+      "name": "Mesh.150",
+      "faces": 79,
+      "reason": "stand_rod"
+    },
+    {
+      "name": "Mesh.151",
+      "faces": 141,
+      "reason": "stand_rod"
+    },
+    {
+      "name": "Mesh.152",
+      "faces": 130,
+      "reason": "stand_rod"
+    },
+    {
+      "name": "Mesh.155",
+      "faces": 93,
+      "reason": "stand_rod"
+    },
+    {
+      "name": "Mesh.161",
+      "faces": 122,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.163",
+      "faces": 103,
+      "reason": "perch"
+    },
+    {
+      "name": "Mesh.180",
+      "faces": 329,
+      "reason": "perch"
+    }
+  ],
+  "rendered_views": [
+    "front",
+    "quarter",
+    "side",
+    "back"
+  ],
+  "texture_recolor": "cream-white diffuse atlas; dark pixels retained",
+  "microrelief_strength": 0.003
+}

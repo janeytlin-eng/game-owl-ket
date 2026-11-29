@@ -69,7 +69,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 4 2>&1 | tee "$RUN_OUT/blender.log"
+          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 5 2>&1 | tee "$RUN_OUT/blender.log"
           test -s "$RUN_OUT/blender-export.json"
           test -s "$RUN_OUT/tyto-castanops-juvenile-run484.glb"
           for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done

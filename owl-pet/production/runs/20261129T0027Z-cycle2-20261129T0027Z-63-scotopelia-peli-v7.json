@@ -25,11 +25,15 @@
     {
       "stage": "ARCHIVED",
       "at": "2026-11-29T00:49:30.840Z"
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-29T00:49:56.868Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json",
-  "stage": "ARCHIVED",
+  "stage": "VERIFIED",
   "research": "2026-11-29上海访问。新增0复用2：WHSO-MIKKOLA-2013，Heimo Mikkola2013上传摄影图鉴，本轮实读印刷304/PDF306：成年姜褐上体暗斑/横斑，肩羽有少量buff-white；无真正耳簇、头羽松长；黑褐眼/黑喙灰蜡膜，裸草黄腿足、灰角爪暗尖；幼鸟白绒/浅黄白下体，未提供本图确切龄日。PFOW-BIRDLIFE-SA-2025-ECOLOGY，Alan Lee2025，BirdLife South Africa Red Data Book机构物种正文，https://www.birdlife.org.za/red-data-book/red-list/pels-fishing-owl/ ，本轮定向网络检索并实读Identification128–130及Ecology146–148（已续读实际正文）：深眼圆头无显面盘，成年颜色/斑条个体变异，雌略大雄更深红只定性不能定图高比，裸跗/足底刺适鱼；幼鸟浅绒保留概括不是定龄序列。本轮v6成人肩羽整体暖褐，缺少可辨少量buff-white，限定加稀疏断续淡肩羽斑，不能变成整条白肩带，保留其余自然变量/幼鸟。Scotopelia peli旧Bubo peli及更旧Strix peli对应#63/#156同种不重计。现自然树叉休息幼鸟为阶段参考设计，非巢位证明；精确羽序/日龄/首飞/性别及白肩斑数量未知。",
   "full_prompt": "Precise-object-edit of #63 Pel's Fishing Owl v6. ONLY BOTH ADULT scapular feather patch colour: reveal a FEW small irregular buff-white/very pale cream patches on the scapular/shoulder feathers, mixed with existing gingerbrown/dusky patterns. Mikkola p304 says scapulars with some buff-white. Keep sparse, broken, softly natural, no bold continuous white shoulder stripe and not symmetrical polka dots; preserve individual variation. Do NOT alter juvenile at all. Both adults retain round tuftless heads, dark eyes/blackbills/greycere, discrete shaft-and-terminal spots below, flight/tail barring, bare straw legs/toes/greyhorn darktippedclaws/grips and sizes/sexlabels. Keep young largepalewhitedown/compactformedfoldedwing/twofeetbellysupport on fork, exactage unknown/flight unverified. Preserve clearwater/riparianforest and warm naturalhistory style. Title add v7; subtle footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING'. No new age, nest or sexsize assertions.",
   "source_ids": [
@@ -52,5 +56,8 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "实看v7：左右成年肩羽出现少量不连续淡乳白/浅黄白小斑，未连成大白肩带，其余姜褐上体/下腹离散轴端斑、翼尾横斑保留。圆头无耳簇/暗眼黑喙灰蜡膜/裸草黄腿足/灰角色暗尖爪和抓枝保留。中幼鸟全部原浅绒/闭合翼/两足腹在树叉支撑保留；幼鸟绒纹仍需精确羽序校准，不用成年局部改色推出全图通过。局部PWL，仅少量浅肩羽显露/对比方向；白斑数量/面积/个体变异没有定量标尺，精确日龄/首飞/分性别比例未知。问题v6成人肩羽不显淡斑→图鉴304说somebuffwhite，限定局部→实际散斑出现；这是该种可选表型，不说全种每鸟必同样斑位。新0复用2，原机构正文Identification/Ecology实际读取；回查#59不把浅斑扩为所有渔鸮连续肩带。",
   "reviewed_at": "2026-11-29T00:49:23.834Z",
-  "archived_at": "2026-11-29T00:49:30.822Z"
+  "archived_at": "2026-11-29T00:49:30.822Z",
+  "archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
+  "ended_at": "2026-11-29T00:49:56.842Z",
+  "verification_exit_code": 0
 }

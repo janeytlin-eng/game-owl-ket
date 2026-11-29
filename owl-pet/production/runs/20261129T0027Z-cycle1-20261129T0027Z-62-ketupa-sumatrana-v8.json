@@ -17,11 +17,15 @@
     {
       "stage": "IMAGE_GENERATED",
       "at": "2026-11-29T00:46:15.015Z"
+    },
+    {
+      "stage": "REVIEWED",
+      "at": "2026-11-29T00:46:21.040Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json",
-  "stage": "IMAGE_GENERATED",
+  "stage": "REVIEWED",
   "research": "访问2026-11-29上海，新0复用3：WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷290/PDF292：成年跗羽到黄灰趾基略外，暗角色爪；灰白面盘/无明显ruff、暗褐眼浅黄喙蜡膜，雌较大说法无分性别称重。v7成年踝下至趾基裸黄较明显，设计仅薄短羽缘恢复到近端趾基，不足以测量覆盖毫米。BEOW-SGBIRDS-2026 Bird Society of Singapore未注明日期物种正文 https://singaporebirds.com/species/barred-eagle-owl/ ，本轮定向检索并实读Identification19–21/Habitat23–25：成鸟暗眼黄喙外向耳簇/幼鸟白褐横斑，不能定27日龄。BEOW-FOLEY-2013-P34-37 Con Foley/Lau Weng Thor/Lau Jia Sheng/Tan Kok Hui2013 Breeding Barred Eagle Owl BirdingASIA19:34–37，https://confoley.com/barred-eagle-owl/ ，本轮直接open超时，历史已核验估27日龄盆土站立理羽案例复用；不称本轮读新原文或照片。将画中27日龄改为未测年龄、注明来源估龄，避免迁移同种不同阶段。Ketupa sumatrana旧Bubo sumatranus/Strix sumatrana、Johor指名亚种，不泛化婆罗洲tenuifasciata。幼鸟既有绒纹仍有规则感，年龄/羽序/首次飞行/分性别比例未科学校准；成人趾羽规则不得给幼鸟/鱼鸮裸跗套用。",
   "full_prompt": "Precise-object-edit #62 Barred Eagle-Owl v7. Correct only BOTH ADULT lower-leg feather termination: add a thin natural fringe of short pale buff/cream feathering covering the exposed ankle immediately above toe junction, reaching just slightly past the BASE of the toes. Guide Mikkola2013 p290 says feathered tarsi to a little beyond toe bases. Keep most of each toe bare/scaly yellowish-grey and all dark horn claws, exact grips/feet shape. No thick boots or fully feather-covered digits. Do NOT alter middle juvenile at all. Preserve adults' dirtygreywhite facial discs, darkhazel eyes/yellowbills/longoutwardtufts, upperbars/lowerarrowspots, sizes and roles; no newsexratio. Change young label to 'JUVENILE · AGE UNMEASURED · UPRIGHT / PREENING', add small footer 'SOURCE STAGE: APPROX. DAY 27 · CONCEPT AGE/FLIGHT UNVERIFIED'. Exact age pertains to source observation, not this illustration. Keep bougainvillea planter soil footsupport and hotel forest setting, allthreebirds, same painterly style. Title v8.",
   "source_ids": [
@@ -42,5 +46,7 @@
   "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-1ed541ff-ce93-41f7-935e-f87f58da0b0c.png",
   "imagegen_wait_seconds": 39.004,
   "editing_wait_seconds": 0,
-  "review_result": "PASS_WITH_LIMITATIONS"
+  "review_result": "PASS_WITH_LIMITATIONS",
+  "review": "实际查看v8：两成年足踝近端增加薄短浅羽缘，盖到趾基附近，多数趾仍裸鳞黄灰、暗角色爪/抓枝不变；没有做成全羽毛靴。羽缘覆盖长度/真实羽区未定量，仅局部PWL。灰白面盘无加粗ruff/暗眼黄喙/水平长耳羽/上胸横带下腹箭斑维持。中央幼鸟理羽姿态/足与盆土支撑/闭合短翼不变；AGE UNMEASURED及来源估27天/飞行未知页脚可读。科学false，幼鸟规则卷绒/精确羽龄仍待校准，不因成人足改正确就认为幼鸟通过。新0复用3，Foley直接open超时只历史证据复用。问题成年裸踝→按图鉴羽到趾基局部编辑→实际薄羽增加，覆盖程度仍需实照；回查本轮#59/#61裸跗不受此规则影响。",
+  "reviewed_at": "2026-11-29T00:46:21.023Z"
 }

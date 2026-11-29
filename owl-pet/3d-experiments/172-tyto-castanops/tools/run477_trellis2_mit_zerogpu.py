@@ -69,18 +69,19 @@ def paths(obj):
     v=getattr(x,k,None)
     if isinstance(v,str):walk(v)
  walk(obj);return list(dict.fromkeys(out))
-def save_previews(items):
- saved=[]
- for i,item in enumerate(items if isinstance(items,(list,tuple)) else [items]):
-  if isinstance(item,Image.Image):
-   p=ROOT/f"trellis2-preview-{i:02d}.png";item.save(p);saved.append(p.name);continue
-  for c in paths(item):
-   if c.startswith(("http://","https://")):continue
-   p=Path(c)
-   if p.is_file() and p.suffix.lower() in {".png",".jpg",".jpeg",".webp"}:
-    dst=ROOT/f"trellis2-preview-{i:02d}{p.suffix.lower()}"
-    if p.resolve()!=dst.resolve():shutil.copy2(p,dst)
-    saved.append(dst.name);break
+def save_previews(html):
+ import re,base64
+ if not isinstance(html,str) or "data:image" not in html:raise RuntimeError("TRELLIS.2 did not return an HTML turntable")
+ html_path=ROOT/"trellis2-turntable-preview.html"
+ html_path.write_text(html,encoding="utf-8")
+ saved=[html_path.name]
+ matches=re.findall(r"data:image/(jpeg|jpg|png);base64,([^\"'\\s]+)",html)
+ for i,(fmt,payload) in enumerate(matches):
+  raw=base64.b64decode(payload)
+  ext="jpg" if fmt in ("jpeg","jpg") else "png"
+  p=ROOT/f"trellis2-space-preview-{i:02d}.{ext}"
+  p.write_bytes(raw);saved.append(p.name)
+ if len(matches)<8:raise RuntimeError("Expected multi-view turntable images; found only "+str(len(matches)))
  return saved
 def copy_glb(obj,dst):
  import urllib.request
@@ -107,10 +108,14 @@ try:
  args=[handle_file(str(PREP)),477,"512",7.5,0.7,12,5.0,7.5,0.5,12,3.0,1.0,0.0,12,3.0]
  t=time.monotonic(); generated=wait_job(client.submit(*args,api_name="/image_to_3d"),"TRELLIS2_IMAGE_TO_3D",1800)
  status["generation_elapsed_seconds"]=round(time.monotonic()-t,2)
- (ROOT/"generation-result-summary.json").write_text(json.dumps(brief(generated),ensure_ascii=False,indent=2),encoding="utf-8")
- if not isinstance(generated,(list,tuple)) or len(generated)<2:raise RuntimeError("Unexpected generation result "+repr(brief(generated)))
- state=generated[0];status["generation_state_summary"]=brief(state);status["preview_files"]=save_previews(generated[1]);status["generation_status"]="IMAGE_TO_3D_COMPLETED";save_status()
- t=time.monotonic(); exported=wait_job(client.submit(state,30000,2048,api_name="/extract_glb"),"TRELLIS2_EXTRACT_GLB",900)
+ if not isinstance(generated,str) or "data:image" not in generated:raise RuntimeError("Expected current TRELLIS.2 HTML turntable output, got "+repr(brief(generated)))
+ status["preview_files"]=save_previews(generated)
+ status["generation_html_characters"]=len(generated)
+ status["preview_frame_count"]=max(0,len(status["preview_files"])-1)
+ status["generation_status"]="IMAGE_TO_3D_COMPLETED";save_status()
+ # Gradio Client keeps the hidden output_buf state within this same client session.
+ # The public /extract_glb endpoint therefore accepts only its two visible controls.
+ t=time.monotonic(); exported=wait_job(client.submit(30000,2048,api_name="/extract_glb"),"TRELLIS2_EXTRACT_GLB",900)
  (ROOT/"export-result-summary.json").write_text(json.dumps(brief(exported),ensure_ascii=False,indent=2),encoding="utf-8")
  target=ROOT/"trellis2-textured-mobile.glb";source=copy_glb(exported,target);data=target.read_bytes()
  status["export_elapsed_seconds"]=round(time.monotonic()-t,2)

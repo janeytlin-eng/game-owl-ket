@@ -55,6 +55,8 @@ def join_parts(items,name):
     return obj
 body_component_names=[o.name for o in body_parts]
 face_component_names=[o.name for o in face_parts]
+body_component_records=[{"name":o.name,"faces":len(o.data.polygons)} for o in body_parts]
+face_component_records=[{"name":o.name,"faces":len(o.data.polygons)} for o in face_parts]
 body=join_parts(body_parts,"juvenile_torso_source")
 face=join_parts(face_parts,"juvenile_heart_face_source")
 base_body_mesh=body.data.copy()
@@ -63,8 +65,8 @@ body_lo,body_hi,body_d,body_c=bounds(body)
 H=max(body_d.z,1e-6); W=max(body_d.x,1e-6); D=max(body_d.y,1e-6)
 (ROOT/"selection_audit.json").write_text(json.dumps({
  "source_sha256":"d8cb600b65b0be40eb93d50de0fe4c3f68ba2460c5008db63b8e831a12863aa2",
- "kept_body_components":[{"name":o.name,"faces":len(o.data.polygons)} for o in body_parts],
- "kept_face_components":[{"name":o.name,"faces":len(o.data.polygons)} for o in face_parts],
+ "kept_body_components":body_component_records,
+ "kept_face_components":face_component_records,
  "removed_component_count":len(removed),"removed_components":removed,
  "body_bounds_min":list(body_lo),"body_bounds_max":list(body_hi),"body_dimensions":list(body_d)},indent=2))
 # Recolor the diffuse atlas to low-saturation ivory; preserve dark eye and bill values.

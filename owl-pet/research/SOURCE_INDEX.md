@@ -9885,3 +9885,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 
 ### 20261128T2326Z 去重与勘误
 本次新增来源0，复用稳定ID10个、出版物8份：UROW-MIKKOLA-2013、SEO-MIKKOLA-2013-P280-281、WHSO-MIKKOLA-2013是同一Mikkola2013图鉴的历史条目标识，合并计1本，不重造来源。其余7份为Bekmansurov2014、Kazama2005、SANBI物种页、Peregrine Fund物种页、IOC已知日龄图、Srinivasan2013、Reddy/Ramachandran2023。来源事实更正0。#56研究文本virgininianus是一次拼写笔误，规范Bubo virginianus，旧名Strix virginiana；保留原运行文本并追加勘误，不改变名录。六轮均研究/生成/查看/复查/归档/VERIFIED，科学完整通过0。[集中交付](../production/batches/20261128T2326Z-six-cycle-review.md)。
+
+
+## 20261129T0027Z 44-strix-uralensis-v12
+访问2026-11-29上海。本轮复用3来源，新增0：UROW-BEKMANSUROV-2014-RC29，Rinur H. Bekmansurov2014 Raptor Conservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57，https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf ，实看缓存原PDF印刷55图3E：箱口较大幼鸟体形紧凑、灰褐杂绒，不支持v11拉长柱状身体，照片不能提供精确日龄/比例量值/飞行/性别。UROW-KAZAMA-JBBA-2005-P28-32 Tatsuo Kazama2005 JBBA18(2):28–32 DOI10.14491/jbba.AR135，https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en ，本轮定向检索并实读摘要：新潟出巢后首两周在附近枝头，不能普遍化为定龄或首次飞行。UROW-MIKKOLA-2013，Heimo Mikkola2013用户图鉴，本轮实读印刷350/PDF352，成年诊断/宽尾/雌鸟平均重等不提供固定画中高度比，幼鸟mesoptile与幼龄阶段分开。Strix uralensis/旧Syrnium uralense对应保留44。问题v11姿态细长/环绒未解决，本次不同假设：先将右鸟中躯缩短为紧凑椭圆、头脚保持；以短哑光分散羽片低微对比取代线描纤维。羽纹处理为表现方式设计推断，无实测羽片尺寸，参考只定性。保留成人、足支撑/闭翼和科学未定标签；不再用更直立姿势当生物改进。
+[Research/prompt](species/44-strix-uralensis-v12.md) · [Review](reviews/44-strix-uralensis-v12-review.md)

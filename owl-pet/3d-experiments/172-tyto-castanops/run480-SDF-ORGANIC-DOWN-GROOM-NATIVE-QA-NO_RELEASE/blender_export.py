@@ -52,8 +52,15 @@ def make_material(name, color, roughness=0.6, metallic=0.0):
     return mat
 
 def import_ply(path, name):
-    # Blender 4.0 removed the legacy Python import_mesh.ply operator.
-    # Prefer the built-in wm.ply_import; fall back only for older Blender.
+    # Blender 4.0+ uses wm.ply_import; older releases use import_mesh.ply.
+    # Track newly created objects instead of trusting selected_objects:
+    # the PLY operator can leave the previously imported mesh selected.
+    bpy.ops.object.select_all(action="DESELECT")
+    try:
+        bpy.context.view_layer.objects.active = None
+    except Exception:
+        pass
+    before_names = {obj.name for obj in bpy.data.objects}
     try:
         bpy.ops.wm.ply_import(filepath=path)
     except Exception as modern_error:
@@ -64,13 +71,22 @@ def import_ply(path, name):
                 "PLY import failed with both Blender APIs; "
                 f"modern={modern_error!r}; legacy={legacy_error!r}"
             ) from legacy_error
-    selected = list(bpy.context.selected_objects)
-    if not selected:
-        raise RuntimeError(f"PLY importer returned no selected mesh for {path}")
-    obj = next((item for item in selected if item.type == "MESH"), None)
-    if obj is None:
-        raise RuntimeError(f"PLY importer returned no mesh object for {path}")
+    created = [
+        obj for obj in bpy.data.objects
+        if obj.name not in before_names and obj.type == "MESH"
+    ]
+    if not created:
+        raise RuntimeError(f"PLY importer created no new mesh object for {path}")
+    if len(created) != 1:
+        names = [obj.name for obj in created]
+        raise RuntimeError(f"Expected one mesh from {path}; created {names}")
+    obj = created[0]
+    if obj.data.users > 1:
+        obj.data = obj.data.copy()
     obj.name = name
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
     for poly in obj.data.polygons:
         poly.use_smooth = True
     return obj
@@ -161,7 +177,11 @@ target_body_faces = 26000
 if body_faces_before > target_body_faces:
     mod = body.modifiers.new("Mobile_body_LOD", "DECIMATE")
     mod.ratio = target_body_faces / float(body_faces_before)
+    bpy.ops.object.select_all(action="DESELECT")
+    body.select_set(True)
     bpy.context.view_layer.objects.active = body
+    if body.data.users > 1:
+        body.data = body.data.copy()
     bpy.ops.object.modifier_apply(modifier=mod.name)
 
 eye_mat = make_material("Deep_walnut_gloss_eyes", (0.025, 0.018, 0.013), 0.12, 0.02)

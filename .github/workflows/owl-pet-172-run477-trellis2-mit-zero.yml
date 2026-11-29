@@ -141,17 +141,28 @@ jobs:
           set -euo pipefail
           ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run477-TRELLIS2-MIT-ZEROGPU-ART_UNAPPROVED"
           mkdir -p "$ARCHIVE"
-          if [ -d qa-out/run477 ]; then cp -a qa-out/run477/. "$ARCHIVE/"; fi
+          if [ -f "$ARCHIVE/status.json" ]; then
+            mkdir -p "$ARCHIVE/attempt-003"
+            for f in "$ARCHIVE"/*; do
+              b=$(basename "$f")
+              case "$b" in README.md|SHA256SUMS.txt|attempt-*) continue ;; esac
+              mv "$f" "$ARCHIVE/attempt-003/"
+            done
+          fi
+          ATTEMPT=$(printf "attempt-%03d" "$GITHUB_RUN_NUMBER")
+          mkdir -p "$ARCHIVE/$ATTEMPT"
+          if [ -d qa-out/run477 ]; then cp -a qa-out/run477/. "$ARCHIVE/$ATTEMPT/"; fi
           cat > "$ARCHIVE/README.md" <<'EOF'
           # Run477 - TRELLIS.2 MIT ZeroGPU image-to-3D and PBR GLB
 
           Research-only. ART_UNAPPROVED / NO_RELEASE until independent visual, technical, mobile and rights gates pass.
+          Latest attempt: $ATTEMPT. Previous failed evidence is retained in attempt-003 and in its original Actions artifact.
 
           - Provider: official public Hugging Face Space microsoft/TRELLIS.2, running on ZeroGPU; no paid endpoint, account token or credits.
           - Model/Space license: MIT. This does not automatically relicense third-party dependencies or source concept art.
           - API: /image_to_3d then /extract_glb in the same Gradio session, preserving latent state.
           - Input: pinned #172 rightmost chick crop. Preprocessing mirrors official alpha threshold, square crop and alpha-premultiplied RGB.
-          - Generation resolution 512; fixed seed 477; official default sampler settings; GLB target 30,000 faces and 2048 texture.
+          - Generation resolution 1024; fixed seed 478; official default sampler settings; Space minimum GLB target 100,000 faces and 2048 texture. Blender creates a separate 45,000-triangle mobile derivative while preserving the raw GLB.
           - Blender renders Y-up and Z-up hypotheses, each with front, quarter, side and back views.
           - Trimesh audits connected components, degenerates, UV and PBR slots.
           - Three.js tests WebGL2 at 1280x800 and 390x844. SwiftShader is software rendering, not physical phone GPU/FPS/memory/thermal certification.
@@ -164,7 +175,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$ARCHIVE"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Run477 TRELLIS.2 MIT ZeroGPU textured GLB probe and QA"
+            git commit -m "Archive Run477 TRELLIS.2 MIT ZeroGPU 1024 PBR GLB and mobile QA"
             git push origin HEAD:research/owl172-run477-trellis2-mit-zero
           fi
       - uses: actions/upload-artifact@v4

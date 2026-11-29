@@ -3,3 +3,5 @@ Run479: fix the source alpha matte by removing only edge-connected near-black ba
 Retry Run479 after changing the matte guard to reject only edge-connected dark background, not isolated dark eyes or claws. Preserve previous failed attempt in archive.
 
 Run479 attempt 3: use Ubuntu python3-numpy for Blender's Python 3.12 (not a cp311 wheel), preserve prior attempts under distinct attempt directories, then inspect multi-view renders, topology and WebGL2.
+
+Run479 attempt 4: disable Cycles denoising because Ubuntu Blender build has no OpenImageDenoiser; explicitly export vertex colors with Blender 4.0 export_colors=True; verify the mobile GLB retains COLOR_0 before WebGL QA.

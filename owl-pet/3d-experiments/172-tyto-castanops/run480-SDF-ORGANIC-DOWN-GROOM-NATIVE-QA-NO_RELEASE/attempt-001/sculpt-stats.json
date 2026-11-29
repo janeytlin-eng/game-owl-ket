@@ -1,0 +1,36 @@
+{
+  "run": 480,
+  "method": "original implicit-surface sculpt + surface-sampled curved down filaments",
+  "provider": "local CPU / Blender / NumPy / scikit-image; no paid endpoint or external model",
+  "seed": 480,
+  "source_reference": "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001/source-juvenile.png",
+  "source_image_size": [
+    512,
+    512
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "grid": [
+    144,
+    176,
+    128
+  ],
+  "bounds": [
+    -0.66,
+    0.66,
+    -0.92,
+    0.96,
+    -0.62,
+    0.62
+  ],
+  "heart_disc": "extruded 2D heart SDF, smooth-unioned into crown",
+  "surface_relief": "anisotropic low-amplitude stochastic displacement",
+  "body_vertices": 81366,
+  "body_triangles": 162728,
+  "down_vertices": 9000,
+  "down_triangles": 12000,
+  "body_watertight": true,
+  "body_winding_consistent": true,
+  "body_bytes": 3417621,
+  "down_bytes": 300299,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

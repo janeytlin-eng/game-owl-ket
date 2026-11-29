@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run481 Tyto castanops juvenile — interactive GLB viewer</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f1ece2}
+#stage{width:100vw;height:100dvh;display:block}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#status{position:fixed;left:10px;top:10px;padding:7px 10px;border-radius:9px;background:#fff9;color:#3a3028;font:12px system-ui}
+#hint{position:fixed;right:12px;bottom:12px;padding:7px 10px;border-radius:9px;background:#fff9;color:#6d6257;font:11px system-ui}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="status">Loading GLB…</div><div id="hint">Drag to rotate · pinch/scroll to zoom</div>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+import { GLTFLoader } from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from './node_modules/three/examples/jsm/controls/OrbitControls.js';
+
+const stage=document.getElementById('stage');
+const status=document.getElementById('status');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xf1ece2);
+const camera=new THREE.PerspectiveCamera(34,1,0.01,100);
+camera.up.set(0,1,0);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
+renderer.setPixelRatio(1);
+renderer.setSize(stage.clientWidth,stage.clientHeight,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=0.95;
+stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xfff2df,0x77716a,1.25));
+const key=new THREE.DirectionalLight(0xfff0d9,1.55);key.position.set(-3,4,-4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xd8e4ff,0.65);fill.position.set(4,1,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xffe8d0,0.75);rim.position.set(0,3,4);scene.add(rim);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.dampingFactor=0.07;
+controls.enablePan=false;
+controls.minDistance=1.6;
+controls.maxDistance=8;
+controls.target.set(0,0,0);
+let model=null, radius=1, center=new THREE.Vector3(), gltfTriangles=0, modelBounds=null;
+const loader=new GLTFLoader();
+loader.load('./tyto-castanops-juvenile-run481.glb',g=>{
+  model=g.scene;
+  const box=new THREE.Box3().setFromObject(model);
+  center.copy(box.getCenter(new THREE.Vector3()));
+  const sphere=box.getBoundingSphere(new THREE.Sphere());
+  radius=sphere.radius;
+  model.position.sub(center);
+  modelBounds=box.getSize(new THREE.Vector3()).toArray();
+  controls.minDistance=radius*1.45;
+  controls.maxDistance=radius*5.5;
+  scene.add(model);
+  gltfTriangles=0;
+  model.traverse(o=>{if(o.isMesh){const g=o.geometry;gltfTriangles+=g.index?g.index.count/3:g.attributes.position.count/3;}});
+  setView('front');
+  status.textContent='GLB loaded · '+Math.round(gltfTriangles)+' triangles';
+  window.__qa.ready=true;
+},undefined,e=>{status.textContent='GLB ERROR: '+String(e);window.__qa.error=String(e)});
+function setView(view){
+  const d=Math.max(radius*3.35,2.15);
+  const pos={front:[0,0,-d],quarter:[d*.72,0,-d*.72],side:[d,0,0],back:[0,0,d]}[view]||[0,0,-d];
+  controls.target.set(0,0,0);
+  camera.position.set(...pos);
+  camera.lookAt(0,0,0);
+  controls.update();
+  renderer.render(scene,camera);
+}
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  if(model)setView('front');
+}
+window.addEventListener('resize',resize);
+window.__qa={
+  ready:false,error:null,
+  setView:(v)=>{setView(v);return v;},
+  info:()=>({webgl2:renderer.capabilities.isWebGL2,triangles:gltfTriangles,
+    glError:renderer.getContext().getError(),viewport:[stage.clientWidth,stage.clientHeight],
+    renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),
+    version:renderer.getContext().getParameter(renderer.getContext().VERSION),
+    cameraPosition:camera.position.toArray(),modelBounds:modelBounds})
+};
+renderer.setAnimationLoop(()=>{if(model){controls.update();renderer.render(scene,camera)}});
+</script>
+</body>
+</html>

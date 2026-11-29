@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
           filter: blob:none
           sparse-checkout: |
@@ -204,8 +204,8 @@ jobs:
           {
             echo "# Run460 execution result"
             echo
-            echo "- branch: \${{ github.ref_name }}"
-            echo "- workflow run: \${{ github.run_id }}"
+            echo "- branch: ${{ github.ref_name }}"
+            echo "- workflow run: ${{ github.run_id }}"
             echo "- completed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "- release decision: NO_RELEASE pending independent visual review"
             echo "- paid APIs/credits: none"
@@ -220,4 +220,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "$RUN_DIR"
           git diff --cached --quiet || git commit -m "Run460 archive opaque RGB background TripoSR ablation"
-          git push origin "HEAD:\${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

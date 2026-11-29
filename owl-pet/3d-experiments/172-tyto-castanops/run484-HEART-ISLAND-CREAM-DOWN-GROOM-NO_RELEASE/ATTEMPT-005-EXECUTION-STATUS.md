@@ -1,16 +1,13 @@
-# Run484 attempt-005 execution checkpoint
+# Run484 attempt-005 execution and review checkpoint
 
-Checked: 2026-11-30 07:03–07:06 Asia/Shanghai.
+Checked: 2026-11-30 07:43 Asia/Shanghai.
 
-- Attempt-004 has been visually rejected; see `attempt-004/VISUAL_REVIEW.md`.
-- Attempt-005 code changes are committed on this isolated research branch:
-  - rounded crown/rump cap and lower silhouette crop;
-  - tighter heart-disc atlas mask and reduced relief;
-  - front-hemisphere projection separated from cream side/rear UVs;
-  - 9,000 short closed triangular down tufts.
-- The dedicated workflow file was added to `.github/workflows/owl172-run484.yml` on main, scoped only to `research/owl172-run484-heart-island-cream-down` and this #172 experiment directory. No 251-species workflow was edited.
-- A branch trigger marker was committed after the workflow existed on main.
-- At the final check, `attempt-005/status.json`, GLB, renders and audit were still absent (GitHub Contents API returned 404). Therefore no claim is made that attempt-005 has run or succeeded.
-- Current connected GitHub tool surface exposes job/log retrieval by known run/job ID but no workflow-run listing or workflow-dispatch action. This prevents verifying/dispatching the run from this execution context; check Actions for workflow `Owl #172 Run484 heart-island cream down` before changing the pipeline again.
+- The dedicated workflow was triggered and completed on the isolated research branch.
+- Build used `build_model.py --attempt 5`; Blender export used attempt 5 after correcting the workflow argument and status metadata.
+- `status.json`: prepare/build/Blender export/GLB audit/browser WebGL2 all success; release remains `ART_UNAPPROVED_NO_RELEASE`.
+- GLB and four Cycles renders were actually generated and archived. Technical audit: 2,104,884 bytes, 47,528 triangles, one watertight body component, valid UV/PBR payload, no degenerate/non-finite geometry. SwiftShader WebGL2 passed 390×844 and 1280×800, four views and drag-orbit.
+- All four renders were opened and reviewed. The result is **ART_REJECTED / NO_RELEASE**: boxy/cylindrical torso, jagged face-patch edge, stubble-like down, side profile too flat, feet too exposed. Full review: `attempt-005/VISUAL_REVIEW.md`.
+- The first run's status/export metadata said attempt 4 while the builder said attempt 5. The workflow argument and status metadata were corrected; the completed rerun now consistently reports attempt 5.
+- Attempt-006 builder/export scripts are being added as separate files; attempt-005 evidence remains immutable.
 
-No paid service was used. Main prototype and 251-species production assets remain untouched.
+No paid service was used. Main prototype and 251-species production pipeline remain untouched.

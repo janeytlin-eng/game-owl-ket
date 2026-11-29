@@ -59,7 +59,7 @@ def silhouette(path):
         "y": ym[order].astype(np.float32),
         "w": np.maximum(half * sx, 0.002)[order].astype(np.float32),
         "cx": ((center - 256) * sx)[order].astype(np.float32),
-        "crop": [top, bottom], "size": list(im.size),
+        "crop": [top, bottom], "size": [int(arr.shape[1]), int(arr.shape[0])],
         "sx": float(sx), "sy": float(sy),
         "fraction": float(np.count_nonzero(mask) / mask.size),
         "sha": hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -88,7 +88,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--source", required=True)
+    ap.add_argument("--attempt", type=int, default=1)
     a = ap.parse_args()
+    global RNG
+    seed = SEED + max(0, a.attempt - 1)
+    RNG = np.random.default_rng(seed)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     s = silhouette(a.source)
@@ -197,9 +201,9 @@ def main():
     projection = {"sx":s["sx"],"sy":s["sy"],"top":s["crop"][0],"y0":0.86,"center_y":s["y"].tolist(),"center_x":s["cx"].tolist(),"atlas":atlas}
     (out / "projection.json").write_text(json.dumps(projection, indent=2))
     stats = {
-        "run":483,"attempt":1,"method":"alpha silhouette loft + front photo projection on UV-mapped continuous 3D body + 3000 short curved 3-sided down fibres",
+        "run":483,"attempt":a.attempt,"method":"alpha silhouette loft + front photo projection on UV-mapped continuous 3D body + 3000 short curved 3-sided down fibres",
         "provider":"local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
-        "seed":SEED,"source_sha256":s["sha"],"source_size":s["size"],"source_crop_rows":s["crop"],
+        "seed":seed,"source_sha256":s["sha"],"source_size":s["size"],"source_crop_rows":s["crop"],
         "source_foreground_fraction":s["fraction"],"depth_profile":"0.61 base, fuller head 0.68",
         "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),

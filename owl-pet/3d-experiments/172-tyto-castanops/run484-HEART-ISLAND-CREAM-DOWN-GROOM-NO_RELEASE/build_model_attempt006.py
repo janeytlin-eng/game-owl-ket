@@ -170,7 +170,7 @@ def main():
     # The analytic component prevents a nearly cylindrical, box-like torso while
     # retaining the reference's shoulder and rump proportions.
     u = np.clip((ys - py0) / (py1 - py0), 0.0, 1.0)
-    ellipse = np.sin(np.pi * u)
+    ellipse = np.clip(np.sin(np.pi * u), 0.0, 1.0)
     analytic_w = 0.70 * np.power(ellipse, 0.72)
     analytic_w *= 1.0 + 0.105 * np.exp(-((ys - 0.46) / 0.25) ** 2)
     wy = (0.42 * source_w + 0.58 * analytic_w).astype(np.float32)

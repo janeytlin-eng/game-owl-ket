@@ -9989,3 +9989,15 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 - Evidence limits: guide account is species-level and summarizes broad variation; it does not provide an exact juvenile age, a universal flight threshold, or a fixed standing-height sex ratio. The adult-pair caption warns that apparent facial whiteness may be individual variation.
 - Design/check decision: retain identical adult plumage and only a moderate female fullness/size difference; keep juvenile age-unknown older immature with fluffy residual down, less conspicuous ear-tufts, folded formed wing and secure two-foot support. Branch is a perch, not a claimed nest. Pair with primary development study and International Owl Center known-age chart; do not infer exact age or flight ability from the image.
 - Linked records: research/species/56-bubo-virginianus-v8.md; research/reviews/56-bubo-virginianus-v8-review-20261129-resume.md; production/runs/20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8.json.
+
+## GHO-USFWS-FLEDGLING-2021-11-26 — Great Horned Owl Fledgling (U.S. Fish & Wildlife Service media record)
+- **Author / institution:** James Lyon / U.S. Fish & Wildlife Service.
+- **Date:** 2021-11-26 (photo date shown on the official media page).
+- **Original URLs:** https://www.fws.gov/media/great-horned-owl-fledgling ; original image https://www.fws.gov/sites/default/files/2021-11/merritt_island_soggy_great_horned_owl_fledgling.JPG
+- **Accessed:** 2026-11-29.
+- **Source type / rights:** official agency field photograph; page identifies the image as public domain.
+- **Taxon / stage:** *Bubo virginianus*; subspecies not stated; fledgling/juvenile, exact age and sex not stated.
+- **Evidence actually inspected:** official page identifies species, date, photographer and Merritt Island National Wildlife Refuge; original 2816×2112 photograph opened at full resolution. Visible features include yellow irides, dark facial disk, developed dark-and-pale barred remiges/rectrices, and residual soft feathering around the body; the bird is low in vegetation with wings spread.
+- **Evidence limits / confidence:** high confidence for the visible plumage and species label; a single image cannot establish age in days, sex, subspecies, typical behaviour, flight competence, or nest structure. The photograph does not explain why the wings are spread; do not label the action as flight or as a normal perch posture.
+- **Design decision supported:** an older juvenile/fledgling may show formed barred flight feathers while some soft juvenile feathering remains. Use this only as a plumage-stage reference; do not copy the ground pose, infer exact age/flight, or treat vegetation as a nest.
+- **Related records:** [#56 v9 research](species/56-bubo-virginianus-v9.md); [visual review](reviews/56-bubo-virginianus-v9-review.md); [production run](../production/runs/20261129T0425Z-cycle3-56-bubo-virginianus-v9.json).

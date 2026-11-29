@@ -95,13 +95,20 @@ def add_uv_sphere(name, location, scale, material, segments=32, rings=20):
     return obj
 
 def heart_points():
-    points = []
+    # Match the exact normalization used by build_model.py so the visible rim
+    # follows the integrated SDF heart instead of a hand-estimated outline.
+    raw = []
     for i in range(128):
         t = 2.0 * math.pi * i / 128
         x = 16.0 * math.sin(t) ** 3
         y = 13.0 * math.cos(t) - 5.0 * math.cos(2*t) - 2.0 * math.cos(3*t) - math.cos(4*t)
+        raw.append((x, y))
+    ymin = min(y for _, y in raw)
+    ymax = max(y for _, y in raw)
+    points = []
+    for x, y in raw:
         x = x / 16.0 * 0.405
-        y = (y - 0.5 * (12.0 - 17.0)) / 29.0 * 0.425 + 0.445
+        y = (y - 0.5 * (ymin + ymax)) / (ymax - ymin) * 0.425 + 0.445
         points.append((x, y, -0.558))
     return points
 
@@ -236,7 +243,7 @@ bpy.ops.export_scene.gltf(
     export_apply=True,
     export_colors=True,
     export_materials="EXPORT",
-    export_yup=True
+    export_yup=False  # model coordinates are already Y-up for the Three.js viewer
 )
 
 stats = {

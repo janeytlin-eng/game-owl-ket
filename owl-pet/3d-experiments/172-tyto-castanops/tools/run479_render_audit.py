@@ -47,7 +47,7 @@ report={"raw_bytes":RAW.stat().st_size,"raw_sha256":raw_sha,"raw_triangles":raw_
  "vertex_color_layers":color_layers,"materials":sorted({m.name for o in meshes for m in o.data.materials if m}),
  "uv_layers":sum(len(o.data.uv_layers) for o in meshes),"dimensions":[float(v) for v in dims],
  "blender_version":bpy.app.version_string}
-scene.render.engine="CYCLES";scene.cycles.samples=16;scene.render.resolution_x=768;scene.render.resolution_y=768
+scene.render.engine="CYCLES";scene.cycles.samples=16;scene.cycles.use_denoising=Falsescene.render.resolution_x=768;scene.render.resolution_y=768
 scene.render.image_settings.file_format="PNG";scene.render.film_transparent=False
 scene.view_settings.view_transform="Standard";scene.view_settings.look="Medium High Contrast"
 world=bpy.data.worlds.new("run479_world");world.use_nodes=True

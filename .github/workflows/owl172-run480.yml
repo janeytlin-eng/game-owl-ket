@@ -7,12 +7,14 @@ on:
       - "research/owl172-run480b-native-sculpt-clean"
     paths:
       - ".github/workflows/owl172-run480.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/**"
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - "main"
     paths:
       - ".github/workflows/owl172-run480.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/**"
 
 concurrency:
   group: owl172-run480-native-sculpt
@@ -37,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-002"
           mkdir -p "$RUN"
           curl -fL --retry 3 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/00bd678b1ee8c386fe3d0df779bfa5194b1584bd/owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" -o "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
@@ -73,6 +75,9 @@ jobs:
         run: |
           set -euo pipefail
           blender -b -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
+          test -s "$RUN_OUT/blender-export.json"
+          test -s "$RUN_OUT/tyto-castanops-juvenile-run480.glb"
+          for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
 
       - name: Audit GLB geometry and mobile budgets
         id: audit
@@ -81,6 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/audit_glb.py" "$RUN_OUT" 2>&1 | tee "$RUN_OUT/audit.log"
+          test -s "$RUN_OUT/glb-audit.json"
 
       - name: Verify real Three.js WebGL2 loading on phone and desktop viewports
         id: browser
@@ -98,6 +104,7 @@ jobs:
           echo "$SERVER_PID" > http-server.pid
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           RUN_OUT="$PWD" node browser_qa.mjs 2>&1 | tee browser.log
+          test -s "$RUN_OUT/browser-qa.json"
 
       - name: Persist complete result or failure evidence
         if: always()
@@ -111,7 +118,7 @@ jobs:
           TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-002"
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then
             STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"

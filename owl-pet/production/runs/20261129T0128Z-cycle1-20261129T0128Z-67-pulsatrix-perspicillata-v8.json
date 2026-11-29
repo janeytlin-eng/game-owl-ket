@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T01:45:09.436Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T01:46:24.782Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0128Z-cycle1-20261129T0128Z-67-pulsatrix-perspicillata-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-29上海，新0复用4。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴本轮印刷310/PDF312实读：成年黑颏与白喉半领须分开、暗胸带/素黄腹，暗上体/飞尾横斑，乳黄趾羽/裸趾淡灰，幼白绒暗脸/褐横斑翼；雌质量较重不等于固定站高。SPO-OWLPAGES-CURRENT Deane Lewis2020-10-28 https://www.owlpages.com/owls/species.php?s=1470 本轮针对性检索实际Description64–67/Habitat76/原描述84读：black chin/white throat semicollar明确同图鉴但共享源二手。SPO-PEREGRINE-ACCOUNT-2026 The Peregrine Fund发布日未显示 https://peregrinefund.org/explore-raptors-species/owls/spectacled-owl 本轮实际WhereTheyLive38–43/WhatTheyDo45–48：成熟热带林/暗脸黄眼白喉暗胸/白幼暗心脸，仅机构综合不精确羽图。SPO-GOMES-ETAL-2011-P4-5 Gomes等2011 https://www.academia.edu/3209097/Acompanhamento_do_desenvolvimento_de_ninhego_de_Pulsatrix_perspicillata_Strigiformes_Strigidae_durante_processo_de_supress%C3%A3o_de_vegeta%C3%A7%C3%A3o_em_aproveitamento_hidrel%C3%A9trico 仅历史已核验洞幼伸翼不离地记录复用，p4–5与p6–8定位冲突仍未解，本轮未读原文/照片，不能假称新证据。实际v7成年喙下白羽连入白喉，限定小颏区补黑，不改整个喉半领，不触幼鸟已形成翼或把白绒概括当幼体全无飞羽。Pulsatrix perspicillata旧Strix perspicillata Latham1790对照保留，不强定亚种，不改251。未知精确年龄/飞行/比例/羽序；本次小色区分区不是科学全通过，幼绒纹理仍需原始影像而不宣称已改善。",
   "full_prompt": "Precise-object-edit #67 Spectacled Owl v7. BOTH ADULTS only, very small chin feather patch immediately beneath bill: it is currently swallowed into pale throat ruff; make that small central CHIN dark blackish-brown, joining dark face. Keep broad WHITE THROAT semicollar below chin and all white spectacles/cheekstreaks clearly intact. Do not blacken the wholethroat or erase pale semicollar. Adult hornbills yelloweyes/darkplain upperwingcoverts/barred remiges andtail/unmarkedbuffbelly/creamyfeatheredtoes/darkclaws/proportions/grips unchanged. CENTRAL white-down cavityjuvenile ENTIRELY UNCHANGED, including darkface, raised barred formedwing/oppositebarredcoverts and twofootfloor support; no age/flight claim. Same naturalhistory illustration/forest/cavity/lighting. Add tiny blankareafooter '67 · Pulsatrix perspicillata v8 · CONCEPT / SCIENTIFIC CALIBRATION PENDING'. Retain ageunknown label. Exactthreeowls.",
   "source_ids": [
@@ -26,5 +30,18 @@
     "SPO-PEREGRINE-ACCOUNT-2026",
     "SPO-GOMES-ETAL-2011-P4-5"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2530659,
+    "sha256": "b05f4cf8e74baf564901efd62f59ec92953e8b07b1bb9e11c519ef4dca5daf02",
+    "gitblob": "38eb97a76679e3a3a8a6163eeec817150daccc22",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-f9c57a49-1169-4772-9b5e-d19b6de97396.png",
+  "imagegen_wait_seconds": 35.257,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

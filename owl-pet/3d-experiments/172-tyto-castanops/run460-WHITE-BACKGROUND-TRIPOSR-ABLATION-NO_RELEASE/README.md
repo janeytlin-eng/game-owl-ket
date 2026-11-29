@@ -9,3 +9,12 @@ Model: TripoSR (MIT), CPU; Shape Studio (Apache-2.0). No paid API, no credits, n
 Both outputs are research candidates only. The run records native GLB topology, real eight-axis Three.js WebGL2 desktop and 390×844 phone-emulation screenshots, orbit interaction, GL errors, and contact sheets. Software WebGL/phone emulation is not physical-device GPU, FPS, thermal, or battery certification. A successful GLB export or WebGL load is not visual approval.
 
 **Isolation:** this branch is based on Run459 and only writes under this Run460 evidence folder plus its dedicated workflow/trigger. It does not modify `main`, the 251-species production flow, production manifests, the original concept, or deployment.
+
+
+## Independent visual review — ART_REJECTED
+
+The two opaque RGB composites did **not** remove the cuboid. The eight-view desktop and 390×844 phone-emulation contact sheets show the same failure in both variants: a dark, rectangular, box-like volume dominates the model; the owl's cream face/down appears mainly on one face, while the opposite and lateral views remain block-like or reveal an artificial shell. The warm off-white background is marginally different in tone but does not change the topology or silhouette in a useful way.
+
+The mesh audits and browser tests are technically clean (GLB v2, declared lengths match, watertight, WebGL2 loads, 0 GL errors, orbit changes), but these are runtime checks, not art approval. The pure-white variant has 97,304 vertices / 194,524 triangles / 45 connected components; warm off-white has 87,157 vertices / 174,258 triangles / 26 components. Both fail the visual gate.
+
+**Decision: ART_REJECTED / NO_RELEASE.** Do not use either GLB as the pet, and do not promote them to production. The experiment isolates background RGB as insufficient; the next useful step is to change the reconstruction's foreground/background handling or inspect whether the background cuboid can be separated without destroying the chick geometry. No main or 251-species workflow changes.

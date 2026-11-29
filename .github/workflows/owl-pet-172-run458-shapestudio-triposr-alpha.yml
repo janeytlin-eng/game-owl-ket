@@ -37,7 +37,6 @@ jobs:
           echo "$ACTUAL_INPUT_BLOB" > qa-out/input-git-blob-sha1.txt
           if [ "$ACTUAL_INPUT_BLOB" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then echo "Input Git blob SHA mismatch; no inference" > qa-out/STOP_REASON.txt; exit 0; fi
           echo "0" > qa-out/input-hash.exit
-          if [ "$rc" -ne 0 ]; then echo "Input SHA mismatch; no inference" > qa-out/STOP_REASON.txt; exit 0; fi
           curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 \
             "https://github.com/senacula/senacula-shapestudio/releases/download/v0.1.7/presidium_shapestudio-0.1.7-py3-none-any.whl" \
             -o "$WHEEL" >qa-out/wheel-download.log 2>&1
@@ -100,6 +99,10 @@ jobs:
           print(json.dumps(result,indent=2))
           PY
           echo "Candidate GLB created and audited" > qa-out/RECONSTRUCTION_STATUS.txt
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: "22"
       - name: Multi-axis real WebGL2 rendering on desktop and iPhone-size viewport
         if: always()
         run: |
@@ -220,11 +223,11 @@ jobs:
           set -euo pipefail
           D=owl-pet/3d-experiments/172-tyto-castanops/run458-SHAPESTUDIO-TRIPOSR-ALPHA-INPUT-NO_RELEASE
           mkdir -p "$D"
-          cp -a qa-out/. "$D/" 2>/dev/null || true
+          rsync -a --exclude=node_modules --exclude=public/candidate.glb qa-out/ "$D/" 2>/dev/null || true
           cat > "$D/README.md" <<'EOF'
           # Run458 — free Shape Studio TripoSR with verified transparent juvenile crop — NO_RELEASE
 
-          This run qualifies Senacula Shape Studio 0.1.7 (Apache-2.0), using its permissively licensed TripoSR CPU tier and MIT checkpoint. This is a controlled re-test of the TripoSR family, not a claim that the neural architecture is new: Run92/92B previously rejected TripoSR after U²-Net masking damaged an eye and the single-view mesh hallucinated an implausible rear. This run instead uses the independently archived 512×512 RGBA crop of the rightmost #172 v3 chick, pinned by SHA-256 d8a969a3fe0d9a7955196e4cd8f4327cd20f8534, with background removal explicitly disabled. The Shape Studio wheel is pinned by SHA-256 11222ee67e338bdcb08ded061562b266fdf41df247a78eb445f14233f0543b17.
+          This run qualifies Senacula Shape Studio 0.1.7 (Apache-2.0), using its permissively licensed TripoSR CPU tier and MIT checkpoint. This is a controlled re-test of the TripoSR family, not a claim that the neural architecture is new: Run92/92B previously rejected TripoSR after U²-Net masking damaged an eye and the single-view mesh hallucinated an implausible rear. This run instead uses the independently archived 512×512 RGBA crop of the rightmost #172 v3 chick, pinned by Git blob SHA-1 d8a969a3fe0d9a7955196e4cd8f4327cd20f8534, with background removal explicitly disabled. The Shape Studio wheel is pinned by SHA-256 11222ee67e338bdcb08ded061562b266fdf41df247a78eb445f14233f0543b17.
 
           No credits are purchased, no paid API is called, main is not modified, and the 251-species production pipeline, original concept and live deployment are not touched. Evidence includes tool hardware/fit output, pinned model download and reconstruction logs, native GLB/OBJ/turntable if produced, mesh/material/topology audit, eight actual WebGL2 views on desktop and iPhone-size emulation, orbit interaction, GL errors, pixel-visibility fractions and a contact sheet. Browser phone emulation is not a physical phone GPU test. TripoSR is single-view; the rear is a generated hypothesis, not biological evidence.
 

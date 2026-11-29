@@ -1,0 +1,271 @@
+name: "Owl #172 Run467 — recover Run466 Hunyuan3D-2.1 mesh, render and mobile WebGL audit"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run467-hunyuan21-render-recovery"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run467-trigger.txt"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: owl172-run467-hunyuan21-render-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover-render-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run467-hunyuan21-render-recovery
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run467-hunyuan21-render-recovery.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore the already generated free ZeroGPU GLB artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/restored qa-out/run467
+          curl -fL --retry 3 --connect-timeout 20 --max-time 240 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/janeytlin-eng/game-owl-ket/actions/artifacts/15303220107/zip" \
+            -o qa-out/run466-artifact.zip
+          unzip -q qa-out/run466-artifact.zip -d qa-out/restored
+          SRC="qa-out/restored/run466/run466_hunyuan21_source_ART_UNAPPROVED.glb"
+          test -s "$SRC"
+          cp "$SRC" qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb
+          echo "2efb88d4a77bd0ac55040f3c6c58b21c7041944776473ebdb32c25e4a4412856  qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb" | sha256sum -c -
+          cp qa-out/restored/run466/run466_status.json qa-out/run467/run466_status.json
+          cp qa-out/restored/run466/rightmost_baby_owl_512_rgba.png qa-out/run467/ 2>/dev/null || true
+          sha256sum qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb > qa-out/run467/model-SHA256SUMS.txt
+
+      - name: Install free Blender and matching Ubuntu NumPy
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out
+          sudo apt-get update 2>&1 | tee qa-out/apt-update.log
+          sudo apt-get install -y blender python3-numpy 2>&1 | tee qa-out/apt-install.log
+          blender --version | tee qa-out/blender-version.txt
+          /usr/bin/python3 -c "import sys,numpy; print('SYSTEM_PYTHON',sys.version); print('SYSTEM_NUMPY',numpy.__version__,numpy.__file__)" | tee qa-out/system-numpy.txt
+          BLENDER_NUMPY_SITE="/usr/lib/python3/dist-packages"
+          BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',sys.version,numpy.__version__,numpy.__file__)" > qa-out/blender-numpy-probe.log 2>&1
+          grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
+          echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+
+      - name: Render two axis hypotheses with real Blender Cycles
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pillow==12.3.0 > qa-out/pip-render.log 2>&1
+          SRC="owl-pet/3d-experiments/172-tyto-castanops/tools/run466_hunyuan21_zerogpu_probe.py"
+          python - <<'PY'
+          from pathlib import Path
+          source=Path("owl-pet/3d-experiments/172-tyto-castanops/tools/run466_hunyuan21_zerogpu_probe.py").read_text()
+          source=source.replace("scene.cycles.use_denoising = True","scene.cycles.use_denoising = False")
+          Path("qa-out/run467/render_zup.py").write_text(source)
+          y=source.replace('camera.location = center + Vector((4 * sin(angle), -4 * cos(angle), 1.5)) * size',
+                           'camera.location = center + Vector((4 * sin(angle), 1.5, -4 * cos(angle))) * size')
+          Path("qa-out/run467/render_yup.py").write_text(y)
+          PY
+          export PYTHONPATH="$BLENDER_NUMPY_SITE${PYTHONPATH:+:$PYTHONPATH}"
+          blender -b -t 2 -P qa-out/run467/render_zup.py -- --mode render \
+            --model qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb --out qa-out/run467/zup \
+            > qa-out/run467/blender-zup.log 2>&1
+          blender -b -t 2 -P qa-out/run467/render_yup.py -- --mode render \
+            --model qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb --out qa-out/run467/yup \
+            > qa-out/run467/blender-yup.log 2>&1
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          root=Path("qa-out/run467")
+          names=["front","quarter","side","back"]
+          sheet=Image.new("RGB",(1280,2560),(245,242,236))
+          draw=ImageDraw.Draw(sheet)
+          for row,axis in enumerate(["zup","yup"]):
+              for col,name in enumerate(names):
+                  p=root/axis/f"run466_{name}_cycles_ART_UNAPPROVED.png"
+                  if not p.exists(): raise SystemExit(f"Missing rendered view: {p}")
+                  im=Image.open(p).convert("RGB").resize((640,640))
+                  x=(col%2)*640; y=row*1280+(col//2)*640
+                  sheet.paste(im,(x,y))
+                  draw.text((x+12,y+12),f"{axis.upper()} · {name}",fill=(20,20,20))
+          sheet.save(root/"run467_axis_hypotheses_contact.jpg",quality=90)
+          PY
+
+      - name: Independent mesh audit and mobile LOD probe
+        if: always()
+        run: |
+          set +e
+          python -m pip install --disable-pip-version-check numpy==2.3.5 trimesh==4.11.1 > qa-out/pip-audit.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/pip-audit.exit
+          if [ "$rc" -ne 0 ]; then echo "Audit dependencies unavailable" > qa-out/audit-skipped.txt; exit 0; fi
+          python - <<'PY'
+          import json,hashlib,struct
+          from pathlib import Path
+          import numpy as np,trimesh
+          root=Path("qa-out/run467")
+          p=root/"run466_hunyuan21_source_ART_UNAPPROVED.glb"
+          b=p.read_bytes()
+          magic,version,length=struct.unpack_from("<III",b,0)
+          scene=trimesh.load(p,force="scene",process=False)
+          meshes=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+          report={
+            "bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
+            "glb_magic_ok":magic==0x46546c67,"version":version,"declared_length_matches":length==len(b),
+            "mesh_objects":len(meshes),"vertices":sum(len(m.vertices) for m in meshes),
+            "triangles":sum(len(m.faces) for m in meshes),
+            "bounds":scene.bounds.tolist() if scene.bounds is not None else None,
+            "all_finite":all(np.isfinite(m.vertices).all() for m in meshes),
+            "degenerate_faces":sum(int(np.any(m.area_faces<1e-12)) for m in meshes),
+            "watertight":all(bool(m.is_watertight) for m in meshes),
+            "components":[len(m.split(only_watertight=False)) for m in meshes]
+          }
+          (root/"run467_glb_audit.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          exit 0
+
+      - name: Three.js WebGL2 desktop and phone viewport smoke test
+        if: always()
+        run: |
+          set +e
+          mkdir -p qa-out/viewer/public qa-out/run467/browser
+          cp qa-out/run467/run466_hunyuan21_source_ART_UNAPPROVED.glb qa-out/viewer/public/model.glb 2>/dev/null
+          if [ ! -s qa-out/viewer/public/model.glb ]; then echo "No GLB for browser QA" > qa-out/run467/browser-skipped.txt; exit 0; fi
+          cd qa-out/viewer
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+          if [ "$?" -ne 0 ]; then echo "npm install failed" > ../run467/browser-skipped.txt; exit 0; fi
+          npx playwright install chromium > ../playwright-install.log 2>&1
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run467 GLB axis and WebGL2 audit</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e4dc}canvas{display:block;width:100%;height:100%}</style></head><body><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          const q=new URLSearchParams(location.search),axis=q.get('axis')||'y';
+          window.qa={loaded:false,errors:[],axis};
+          try{
+            const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0xe8e4dc,1);document.body.appendChild(renderer.domElement);
+            const gl=renderer.getContext(),scene=new THREE.Scene();scene.background=new THREE.Color(0xe8e4dc);
+            scene.add(new THREE.HemisphereLight(0xfff5e5,0x665b4f,2.0));
+            const key=new THREE.DirectionalLight(0xffe6c6,3);key.position.set(3,5,6);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xcbdcf0,1.1);fill.position.set(-4,2,-3);scene.add(fill);
+            const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.001,100);
+            const gltf=await new GLTFLoader().loadAsync('/public/model.glb');scene.add(gltf.scene);
+            if(axis==='z')gltf.scene.rotation.x=-Math.PI/2;
+            const box=new THREE.Box3().setFromObject(gltf.scene),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
+            const distance=Math.max(size.x,size.y,size.z)*2.8;
+            const dirs={front:new THREE.Vector3(0,0,1),quarter:new THREE.Vector3(1,0,1).normalize(),side:new THREE.Vector3(1,0,0),back:new THREE.Vector3(0,0,-1)};
+            window.qa.setView=name=>{camera.up.set(0,1,0);camera.position.copy(center).addScaledVector(dirs[name],distance);camera.lookAt(center);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.render(scene,camera);window.qa.view=name;};
+            window.qa.snapshot=()=>{gl.finish();const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);let n=0;for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-232)+Math.abs(a[i+1]-228)+Math.abs(a[i+2]-220)>42)n++;}renderer.render(scene,camera);return {axis,view:window.qa.view,webgl2:renderer.capabilities.isWebGL2,renderer:String(gl.getParameter(gl.RENDERER)),triangles:renderer.info.render.triangles,glError:gl.getError(),visiblePixelFraction:n/(w*h),canvas:[w,h]};};
+            window.qa.loaded=true;window.qa.setView('front');
+          }catch(e){window.qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import {chromium} from 'playwright';import fs from 'node:fs';import path from 'node:path';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+          const results=[];
+          for(const axis of ['y','z'])for(const vp of [{name:'desktop',width:1280,height:800},{name:'phone',width:390,height:844}]){
+            const page=await browser.newPage({viewport:{width:vp.width,height:vp.height},deviceScaleFactor:1});
+            page.on('pageerror',e=>results.push({axis,viewport:vp.name,pageError:String(e)}));
+            await page.goto('http://127.0.0.1:4173/?axis='+axis,{waitUntil:'networkidle',timeout:120000});
+            await page.waitForTimeout(500);
+            const ready=await page.evaluate(()=>({loaded:!!window.qa?.loaded,errors:window.qa?.errors||[]}));
+            if(!ready.loaded){results.push({axis,viewport:vp.name,ready});await page.close();continue;}
+            for(const view of ['front','quarter','side','back']){
+              await page.evaluate(v=>window.qa.setView(v),view);await page.waitForTimeout(100);
+              const metrics=await page.evaluate(()=>window.qa.snapshot());
+              const shot=path.join('../run467/browser',axis+'-'+vp.name+'-'+view+'.png');await page.screenshot({path:shot});
+              results.push({axis,viewport:vp.name,...metrics,screenshot:shot});
+            }
+            await page.close();
+          }
+          await browser.close();fs.writeFileSync('../run467/browser/browser-qa.json',JSON.stringify(results,null,2));
+          const failures=results.filter(x=>x.pageError||x.ready?.loaded===false||x.glError!==0||x.webgl2===false);
+          console.log(JSON.stringify({captures:results.length,failures},null,2));if(failures.length)process.exitCode=1;
+          JS
+          python -m http.server 4173 --directory . > ../viewer-server.log 2>&1 &
+          server=$!
+          sleep 2
+          node smoke.mjs
+          rc=$?
+          kill "$server" 2>/dev/null || true
+          echo "$rc" > ../run467/browser/browser.exit
+          cd ../..
+          exit 0
+
+      - name: Archive independent research evidence on the isolated branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          OUT="owl-pet/3d-experiments/172-tyto-castanops/run467-HUNYUAN21-RENDER-RECOVERY-ART_UNAPPROVED"
+          mkdir -p "$OUT"
+          cp -a qa-out/run467/. "$OUT/" 2>/dev/null
+          cp qa-out/apt-update.log qa-out/apt-install.log qa-out/blender-version.txt qa-out/system-numpy.txt qa-out/blender-numpy-probe.log qa-out/pip-render.log qa-out/pip-audit.log "$OUT/" 2>/dev/null
+          cp qa-out/run466-artifact.zip "$OUT/" 2>/dev/null
+          cat > "$OUT/README.md" <<'MD'
+          # Run467 — Run466 Hunyuan3D-2.1 mesh recovery, native renders and WebGL2 audit
+
+          **Research-only / ART_UNAPPROVED / NO_RELEASE.** This run does not submit a second Hunyuan generation request. It restores the exact Run466 ZeroGPU GLB from artifact 15303220107, verifies its SHA-256, repairs the Blender NumPy dependency, and attempts independent geometry/render/browser inspection.
+
+          - Original model: run466_hunyuan21_source_ART_UNAPPROVED.glb
+          - Expected SHA-256: 2efb88d4a77bd0ac55040f3c6c58b21c7041944776473ebdb32c25e4a4412856
+          - Provider: public anonymous Hugging Face ZeroGPU, Tencent Hunyuan3D-2.1.
+          - License: Tencent Hunyuan 3D 2.1 Community License; territory and distribution conditions require separate review. No commercial/public release is authorized by this experiment.
+          - Blender uses Ubuntu's free python3-numpy package exposed through /usr/lib/python3/dist-packages; Cycles denoising is disabled for distro compatibility.
+          - Both Z-up and Y-up camera hypotheses are rendered because the raw GLB has no explicit node rotation and the coordinate convention must be established empirically.
+          - Browser tests use Chromium SwiftShader with desktop and phone-size viewports. They are software-rendering smoke tests, not physical-device GPU/performance certification.
+
+          A valid GLB, high triangle count, successful browser load or attractive single view is not an art pass. The front concept cannot prove hidden anatomy. Do not promote this model to the owl-pet prototype or any of the 251-species production paths.
+          MD
+          find "$OUT" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$OUT/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run467 Hunyuan3D-2.1 render recovery audit"
+            git fetch origin research/owl172-run467-hunyuan21-render-recovery
+            git rebase origin/research/owl172-run467-hunyuan21-render-recovery
+            git push origin "HEAD:research/owl172-run467-hunyuan21-render-recovery"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run467-hunyuan21-render-recovery
+          path: |
+            qa-out/run467
+            qa-out/run466-artifact.zip
+            qa-out/apt-update.log
+            qa-out/apt-install.log
+            qa-out/blender-version.txt
+            qa-out/system-numpy.txt
+            qa-out/blender-numpy-probe.log
+            qa-out/pip-render.log
+            qa-out/pip-audit.log
+          if-no-files-found: warn
+          retention-days: 30

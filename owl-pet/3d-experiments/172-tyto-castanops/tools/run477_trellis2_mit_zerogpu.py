@@ -75,9 +75,10 @@ def save_previews(html):
  html_path=ROOT/"trellis2-turntable-preview.html"
  html_path.write_text(html,encoding="utf-8")
  saved=[html_path.name]
- matches=re.findall(r"data:image/(jpeg|jpg|png);base64,([^\"'\\s]+)",html)
+ matches=re.findall(r"data:image/(jpeg|jpg|png);base64,([A-Za-z0-9+/]+={0,2})",html)
  for i,(fmt,payload) in enumerate(matches):
-  raw=base64.b64decode(payload)
+  payload += "=" * (-len(payload)%4)
+  raw=base64.b64decode(payload,validate=True)
   ext="jpg" if fmt in ("jpeg","jpg") else "png"
   p=ROOT/f"trellis2-space-preview-{i:02d}.{ext}"
   p.write_bytes(raw);saved.append(p.name)

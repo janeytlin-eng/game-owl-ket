@@ -9910,3 +9910,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0027Z 62-ketupa-sumatrana-v8
 访问2026-11-29上海，新0复用3：WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷290/PDF292：成年跗羽到黄灰趾基略外，暗角色爪；灰白面盘/无明显ruff、暗褐眼浅黄喙蜡膜，雌较大说法无分性别称重。v7成年踝下至趾基裸黄较明显，设计仅薄短羽缘恢复到近端趾基，不足以测量覆盖毫米。BEOW-SGBIRDS-2026 Bird Society of Singapore未注明日期物种正文 https://singaporebirds.com/species/barred-eagle-owl/ ，本轮定向检索并实读Identification19–21/Habitat23–25：成鸟暗眼黄喙外向耳簇/幼鸟白褐横斑，不能定27日龄。BEOW-FOLEY-2013-P34-37 Con Foley/Lau Weng Thor/Lau Jia Sheng/Tan Kok Hui2013 Breeding Barred Eagle Owl BirdingASIA19:34–37，https://confoley.com/barred-eagle-owl/ ，本轮直接open超时，历史已核验估27日龄盆土站立理羽案例复用；不称本轮读新原文或照片。将画中27日龄改为未测年龄、注明来源估龄，避免迁移同种不同阶段。Ketupa sumatrana旧Bubo sumatranus/Strix sumatrana、Johor指名亚种，不泛化婆罗洲tenuifasciata。幼鸟既有绒纹仍有规则感，年龄/羽序/首次飞行/分性别比例未科学校准；成人趾羽规则不得给幼鸟/鱼鸮裸跗套用。
 [Research/prompt](species/62-ketupa-sumatrana-v8.md) · [Review](reviews/62-ketupa-sumatrana-v8-review.md)
+
+
+## 20261129T0027Z 63-scotopelia-peli-v7
+2026-11-29上海访问。新增0复用2：WHSO-MIKKOLA-2013，Heimo Mikkola2013上传摄影图鉴，本轮实读印刷304/PDF306：成年姜褐上体暗斑/横斑，肩羽有少量buff-white；无真正耳簇、头羽松长；黑褐眼/黑喙灰蜡膜，裸草黄腿足、灰角爪暗尖；幼鸟白绒/浅黄白下体，未提供本图确切龄日。PFOW-BIRDLIFE-SA-2025-ECOLOGY，Alan Lee2025，BirdLife South Africa Red Data Book机构物种正文，https://www.birdlife.org.za/red-data-book/red-list/pels-fishing-owl/ ，本轮定向网络检索并实读Identification128–130及Ecology146–148（已续读实际正文）：深眼圆头无显面盘，成年颜色/斑条个体变异，雌略大雄更深红只定性不能定图高比，裸跗/足底刺适鱼；幼鸟浅绒保留概括不是定龄序列。本轮v6成人肩羽整体暖褐，缺少可辨少量buff-white，限定加稀疏断续淡肩羽斑，不能变成整条白肩带，保留其余自然变量/幼鸟。Scotopelia peli旧Bubo peli及更旧Strix peli对应#63/#156同种不重计。现自然树叉休息幼鸟为阶段参考设计，非巢位证明；精确羽序/日龄/首飞/性别及白肩斑数量未知。
+[Research/prompt](species/63-scotopelia-peli-v7.md) · [Review](reviews/63-scotopelia-peli-v7-review.md)

@@ -59,20 +59,12 @@ for poly in body.data.polygons:
         uf, vf = .5*clamp(px/512.0), 1.0-clamp(py/512.0)
         ub = .70 + .12*clamp((float(v.co.x)+.72)/1.44)
         vb = .20 + .60*clamp((y+.72)/1.58)
-        # Only the heart-shaped facial disc receives the source photograph.
-        # Outside it, including all side and rear surfaces, use the cream coat atlas.
-        xn = (float(v.co.x) - projection["face_cx"]) / projection["face_rx"]
-        yn = (y - projection["face_cy"]) / projection["face_ry"]
-        hq = xn*xn + yn*yn - 1.0
-        hf = hq**3 - xn*xn*yn**3
-        gx = 6.0*xn*hq*hq - 2.0*xn*yn**3
-        gy = 6.0*yn*hq*hq - 3.0*xn*xn*yn*yn
-        hd = hf / max(math.sqrt((gx/projection["face_rx"])**2 + (gy/projection["face_ry"])**2), 1e-5)
-        face = clamp((0.055 - hd) / 0.11); face = face*face*(3.0-2.0*face)
-        front = clamp((-float(v.co.z) - 0.03) / 0.18); front = front*front*(3.0-2.0*front)
-        photo = face * front
-        w = 1.0 - photo
-        uv.data[li].uv = (uf*(1-w)+ub*w,vf*(1-w)+vb*w)
+        # The left atlas tile is already heart-masked: cream outside the disc.
+        # Project the whole front hemisphere into that tile, and send sides/rear
+        # to the uniform cream tile. This avoids per-vertex UV cross-fading that
+        # stretched the facial disc into a broad rectangular patch.
+        front = clamp((-float(v.co.z) - 0.24) / 0.12)
+        uv.data[li].uv = (uf, vf) if front >= 0.5 else (ub, vb)
 
 down_mat = bpy.data.materials.new("Ivory_short_down_fibres_PBR"); down_mat.use_nodes = True
 dbs = down_mat.node_tree.nodes.get("Principled BSDF"); dbs.inputs["Roughness"].default_value = .98

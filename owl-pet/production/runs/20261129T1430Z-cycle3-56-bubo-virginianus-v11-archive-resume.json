@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T1430Z-cycle3-56-bubo-virginianus-v11-archive-resume",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v11-archive-resume",
+  "species_number": 56,
+  "scientific_name": "Bubo virginianus",
+  "historical_name": "Strix virginiana",
+  "started_at": "2026-11-29T06:30:45Z",
+  "status": "STARTED",
+  "batch_progress_before": "2/6",
+  "batch_progress_after": "2/6",
+  "next_cycle": 3,
+  "unique_species_before": 207,
+  "unique_species_after": 207,
+  "total_species": 251,
+  "repository_reconciliation": {
+    "canonical_batch_state_blob": "cbd434a23b76a3c2ab38fcd7f9f20eae079f269d",
+    "canonical_state_parsed_via_fetch_blob": true,
+    "current_batch_id": "20261129T0128Z",
+    "current_batch_completed": 2,
+    "oldest_partial_batch": "20261129T0128Z",
+    "next_cycle": 3,
+    "other_partial_batches": 0,
+    "active_lease": null,
+    "prior_v11_run": "owl-pet/production/runs/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json",
+    "prior_v11_status": "PARTIAL_ARCHIVE_BLOCKED",
+    "local_image_recovered": true,
+    "prior_v11_image_sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+    "latest_archived_concept_version": "v7",
+    "v8_to_v11_not_in_design_manifest": true,
+    "duplicate_of_species_number": 14,
+    "unique_species_credit": 0
+  },
+  "lease": {
+    "record": "owl-pet/production/leases/20261129T1430Z-cycle3-56-bubo-virginianus-v11-archive-resume.json",
+    "status": "ACTIVE",
+    "heartbeat_at": "2026-11-29T06:30:45Z",
+    "expires_at": "2026-11-29T06:45:45Z",
+    "canonical_state_persisted": false
+  },
+  "stages": [
+    {
+      "stage": "RESEARCH_READY",
+      "status": "IN_PROGRESS",
+      "at": "2026-11-29T06:30:45Z",
+      "notes": "Reused v11's already committed research; this resume newly read Cornell Lab Bird Cams FAQ lines 187-189, 230-232, 275-279, 282-285 and confirmed Mikkola searchable extraction for printed pp.262-264. Mikkola page-image read again failed internally."
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "status": "REUSED_FROM_PRIOR_RUN",
+      "at": "2026-11-29T06:30:45Z",
+      "source_run": "20261129T055537Z-cycle3-56-bubo-virginianus-v11",
+      "path": "/mnt/data/56-bubo-virginianus-v11.png",
+      "bytes": 3448523,
+      "sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+      "dimensions": "1536x1024",
+      "generation_id": "134530a6-952c-4124-9139-5e240d674a6e"
+    },
+    {
+      "stage": "REVIEWED",
+      "status": "RECHECKED_THIS_RUN",
+      "at": "2026-11-29T06:30:45Z",
+      "result": "PASS_WITH_LIMITATIONS",
+      "full_plate_opened": true,
+      "independent_crops_opened": [
+        "male",
+        "juvenile",
+        "female"
+      ],
+      "scientifically_verified": false
+    },
+    {
+      "stage": "ARCHIVED",
+      "status": "PENDING",
+      "at": null
+    },
+    {
+      "stage": "VERIFIED",
+      "status": "PENDING",
+      "at": null
+    }
+  ],
+  "prompt_record": {
+    "status": "RECONSTRUCTED_NOT_VERBATIM",
+    "text": "Create a warm, museum-quality natural-history field-guide plate in the project's approved parchment, fine double-border, watercolor/colored-pencil style. Show exactly three Great Horned Owls (Bubo virginianus) on one continuous natural branch: adult male on the left, age-unknown older juvenile in the center, adult female on the right. Preserve yellow irises, prominent ear tufts, dark hooked bill, pale throat, mottled brown upperparts, barred underparts, feathered tarsi and strong talons. Adult male and female have the same adult plumage; show the female subtly but visibly fuller/larger, without a numeric ratio or exaggerated dimorphism. The juvenile has buff residual down plus partly formed barred wing feathers and less conspicuous ear tufts; label the age exactly AGE UNKNOWN and do not assign months, sex, or first-flight status. All six feet visibly grip the branch with plausible balance. Use an open woodland edge; branch is a perch, not a nest. Keep exactly three birds, clean readable labels, and the footer CONCEPT PLATE · SCIENCE PENDING."
+  },
+  "research": {
+    "source_index": "owl-pet/research/SOURCE_INDEX.md",
+    "new_source_ids": [
+      "GHO-CORNELL-BIRDCAMS-FAQ-2022"
+    ],
+    "reused_source_ids": [
+      "GHO-FRANK-LUTZ-1997",
+      "GHO-BROOKS-ARNOLD-2005",
+      "WHSO-MIKKOLA-2013",
+      "GHO-HOFFMEISTER-SETZER-1947",
+      "GHO-IOC-AGECHART-2017",
+      "GHO-USFWS-FLEDGLING-2021-11-26"
+    ],
+    "corrected_source_ids": [
+      "GHO-FRANK-LUTZ-1997"
+    ],
+    "mikkola_access": "Searchable extracted text for printed pp.262-264 available; page-image rendering at PDF pp.264-266 failed internally.",
+    "index_write_pending": true
+  },
+  "review": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "scientifically_verified": false,
+    "visual_observations": [
+      "species diagnostic head/eye/ear-tuft pattern coherent",
+      "adult plumage shared",
+      "female subtly fuller/larger, no numeric scale implied",
+      "juvenile retains buff residual down with formed barred wing feathers and less conspicuous tufts",
+      "all six feet supported on branch",
+      "branch treated as perch, not nest"
+    ],
+    "unknowns": [
+      "exact juvenile age",
+      "juvenile sex",
+      "first-flight timing",
+      "subspecies",
+      "precise adult pair size ratio",
+      "nest location",
+      "juvenile iris chronology"
+    ]
+  },
+  "image_files": [
+    {
+      "role": "selected_raw_imagegen_output",
+      "path": "/mnt/data/56-bubo-virginianus-v11.png",
+      "bytes": 3448523,
+      "sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "timing": {
+    "state_read_and_reconciliation_seconds": null,
+    "research_read_seconds": null,
+    "image_generation_seconds": 0,
+    "image_reuse": true,
+    "visual_recheck_seconds": null,
+    "archive_seconds": null,
+    "platform_timeout_telemetry": false
+  },
+  "completed": false,
+  "credited": false,
+  "next_action": "Persist the newly read Cornell source in the source index, then attempt exact-byte GitHub binary archival and canonical ledger update. Do not advance cycle 4."
+}

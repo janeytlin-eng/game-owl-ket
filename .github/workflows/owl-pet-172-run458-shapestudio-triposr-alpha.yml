@@ -19,6 +19,11 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            owl-pet/3d-experiments/172-tyto-castanops/run458-trigger.txt
+            owl-pet/3d-experiments/172-tyto-castanops/run458-SHAPESTUDIO-TRIPOSR-ALPHA-INPUT-NO_RELEASE
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

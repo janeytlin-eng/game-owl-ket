@@ -1,0 +1,253 @@
+name: "Owl #172 Run471 — Hunyuan plush remesh, heart face and down groom"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run471-hunyuan-plush-remesh-groom"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run471-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owl172-run471-hunyuan-plush-remesh-groom
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run471-hunyuan-plush-remesh-groom
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run471-hunyuan-plush-remesh-groom.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore exact Hunyuan3D-2.1 ZeroGPU output from Run466
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/restored qa-out/run471
+          curl -fL --retry 3 --connect-timeout 20 --max-time 240 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/janeytlin-eng/game-owl-ket/actions/artifacts/15303220107/zip" \
+            -o qa-out/run466-artifact.zip
+          unzip -q qa-out/run466-artifact.zip -d qa-out/restored
+          SRC="qa-out/restored/run466/run466_hunyuan21_source_ART_UNAPPROVED.glb"
+          test -s "$SRC"
+          cp "$SRC" qa-out/run471/run466_hunyuan21_source_ART_UNAPPROVED.glb
+          echo "2efb88d4a77bd0ac55040f3c6c58b21c7041944776473ebdb32c25e4a4412856  qa-out/run471/run466_hunyuan21_source_ART_UNAPPROVED.glb" | sha256sum -c -
+          cp qa-out/restored/run466/run466_status.json qa-out/run471/run466_status.json
+          cp qa-out/restored/run466/rightmost_baby_owl_512_rgba.png qa-out/run471/ 2>/dev/null || true
+
+      - name: Install free Blender and matching NumPy
+        run: |
+          set -euo pipefail
+          sudo apt-get update > qa-out/apt-update.log 2>&1
+          sudo apt-get install -y blender python3-numpy > qa-out/apt-install.log 2>&1
+          blender --version > qa-out/blender-version.txt
+          BLENDER_NUMPY_SITE="/usr/lib/python3/dist-packages"
+          BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',numpy.__version__)" > qa-out/blender-numpy-probe.log 2>&1
+          grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
+          echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+
+      - name: Build two true 3D plush chick variants in Blender
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$BLENDER_NUMPY_SITE:$PYTHONPATH"
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run471_hunyuan_plush_remesh_groom.py > qa-out/blender-build.log 2>&1
+          test -s qa-out/run471/chick-v1.glb
+          test -s qa-out/run471/chick-v2.glb
+          test -s qa-out/run471/build_summary.json
+
+      - name: Independent GLB integrity and triangle audit
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          root=Path("qa-out/run471");out={}
+          for name in ["chick-v1.glb","chick-v2.glb"]:
+              p=root/name;b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              if magic!=0x46546c67 or version!=2 or length!=len(b) or jtype!=0x4e4f534a:
+                  raise SystemExit("Invalid GLB header: "+name)
+              doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              tri=0
+              for mesh in doc.get("meshes",[]):
+                  for prim in mesh.get("primitives",[]):
+                      if prim.get("mode",4)!=4: continue
+                      if "indices" in prim:
+                          tri += doc["accessors"][prim["indices"]]["count"]//3
+                      else:
+                          tri += doc["accessors"][prim["attributes"]["POSITION"]]["count"]//3
+              out[name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"version":version,
+                         "declared_length_ok":length==len(b),"meshes":len(doc.get("meshes",[])),
+                         "materials":len(doc.get("materials",[])),"images":len(doc.get("images",[])),
+                         "triangles":tri}
+              if tri>260000: raise SystemExit("Mobile triangle budget exceeded: "+name+" "+str(tri))
+          (root/"independent-glb-audit.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          PY
+
+      - name: Three.js WebGL2 desktop and phone viewport audit
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/viewer/public qa-out/run471/browser
+          cp qa-out/run471/chick-v1.glb qa-out/viewer/public/chick-v1.glb
+          cp qa-out/run471/chick-v2.glb qa-out/viewer/public/chick-v2.glb
+          cd qa-out/viewer
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+          npx playwright install chromium > ../playwright-install.log 2>&1
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eee9df}canvas{display:block;width:100%;height:100%}</style></head><body><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script><script type="module" src="./main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          window.qa={ready:false,errors:[]};
+          try{
+            const r=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+            const gl=r.getContext(),s=new THREE.Scene();s.background=new THREE.Color(0xeee9df);
+            s.add(new THREE.HemisphereLight(0xfff6e7,0x61564a,2.1));
+            const key=new THREE.DirectionalLight(0xffe8c9,2.8);key.position.set(3,5,6);s.add(key);
+            const fill=new THREE.DirectionalLight(0xd9e3f0,0.9);fill.position.set(-4,2,-3);s.add(fill);
+            const c=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.001,100);
+            const models={};
+            for(const k of ['v1','v2']){
+              const g=await new GLTFLoader().loadAsync('/public/chick-'+k+'.glb');
+              s.add(g.scene);g.scene.visible=false;
+              const box=new THREE.Box3().setFromObject(g.scene);
+              models[k]={scene:g.scene,center:box.getCenter(new THREE.Vector3()),size:box.getSize(new THREE.Vector3())};
+            }
+            const dirs={front:new THREE.Vector3(0,0,1),quarter:new THREE.Vector3(1,0,1).normalize(),
+                        side:new THREE.Vector3(1,0,0),back:new THREE.Vector3(0,0,-1)};
+            window.qa.view=(model,view)=>{
+              for(const m of Object.values(models))m.scene.visible=false;
+              const m=models[model];m.scene.visible=true;
+              c.up.set(0,1,0);c.position.copy(m.center).addScaledVector(dirs[view],Math.max(...m.size.toArray())*2.8);
+              c.lookAt(m.center);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.render(s,c);
+              window.qa.current={model,view};
+            };
+            window.qa.snapshot=()=>{
+              gl.finish();const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(w*h*4);
+              gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);
+              let n=0;for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-238)+Math.abs(a[i+1]-233)+Math.abs(a[i+2]-223)>45)n++;}
+              return {webgl2:r.capabilities.isWebGL2,renderer:String(gl.getParameter(gl.RENDERER)),
+                triangles:r.info.render.triangles,glError:gl.getError(),visiblePixelFraction:n/(w*h),current:window.qa.current};
+            };
+            window.qa.ready=true;window.qa.view('v1','front');
+          }catch(e){window.qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import {chromium} from 'playwright';import fs from 'node:fs';import path from 'node:path';
+          const b=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+          const out=[];
+          for(const vp of [{name:'desktop',width:1280,height:800},{name:'phone',width:390,height:844}]){
+            const p=await b.newPage({viewport:{width:vp.width,height:vp.height},deviceScaleFactor:1});
+            p.on('pageerror',e=>out.push({viewport:vp.name,pageError:String(e)}));
+            await p.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:120000});await p.waitForTimeout(300);
+            const ready=await p.evaluate(()=>({ready:!!window.qa?.ready,errors:window.qa?.errors||[]}));
+            if(!ready.ready)throw new Error(JSON.stringify(ready));
+            for(const model of ['v1','v2'])for(const view of ['front','quarter','side','back']){
+              await p.evaluate(x=>window.qa.view(x.model,x.view),{model,view});await p.waitForTimeout(120);
+              const m=await p.evaluate(()=>window.qa.snapshot());
+              if(!m.webgl2||m.glError!==0||m.visiblePixelFraction<0.002)throw new Error(JSON.stringify(m));
+              const f=path.join('../run471/browser',model+'-'+vp.name+'-'+view+'.png');
+              await p.screenshot({path:f});out.push({viewport:vp.name,...m,screenshot:f});
+            }
+            await p.close();
+          }
+          await b.close();fs.writeFileSync('../run471/browser/browser-qa.json',JSON.stringify(out,null,2));
+          console.log(JSON.stringify({captures:out.length,results:out},null,2));
+          JS
+          python -m http.server 4173 --directory . > ../viewer-server.log 2>&1 &
+          server=$!
+          sleep 2
+          node smoke.mjs
+          kill "$server" 2>/dev/null || true
+          cd ../..
+
+      - name: Contact sheets and SHA256 manifest
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --user pillow==12.3.0 > qa-out/pip-pillow.log 2>&1
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          import hashlib
+          root=Path("qa-out/run471")
+          for model in ["chick-v1","chick-v2"]:
+              sheet=Image.new("RGB",(1536,1536),(242,238,230));d=ImageDraw.Draw(sheet)
+              for i,view in enumerate(["front","quarter","side","back"]):
+                  im=Image.open(root/f"{model}_{view}.png").convert("RGB").resize((768,768))
+                  x=(i%2)*768;y=(i//2)*768;sheet.paste(im,(x,y));d.text((x+12,y+10),view.upper(),fill=(40,35,30))
+              sheet.save(root/f"{model}_contact.jpg",quality=92)
+          files=sorted(p for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS.txt")
+          (root/"SHA256SUMS.txt").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p.relative_to(root))+"\n" for p in files))
+          PY
+
+      - name: Archive Run471 independently on isolated research branch
+        if: always()
+        run: |
+          set +e
+          OUT="owl-pet/3d-experiments/172-tyto-castanops/run471-HUNYUAN-PLUSH-REMESH-GROOM-ART_UNAPPROVED"
+          mkdir -p "$OUT"
+          cp -a qa-out/run471/. "$OUT/" 2>/dev/null
+          cp qa-out/blender-build.log qa-out/blender-version.txt qa-out/blender-numpy-probe.log qa-out/apt-install.log qa-out/apt-update.log "$OUT/" 2>/dev/null
+          cat > "$OUT/README.md" <<'MD'
+          # Run471 — Hunyuan3D-2.1 plush remesh, heart face and 3D down groom
+
+          Research only; ART_UNAPPROVED / NO_RELEASE pending independent visual review.
+
+          Input is the exact Run466 public ZeroGPU Hunyuan3D-2.1 GLB generated from the pinned #172 rightmost chick crop. This run does not submit another model-generation request. Blender voxel remeshing and smoothing attempt to merge the oversized feather flakes into a continuous compact chick body; a raised 3D heart-shaped facial disc, eyes and bill are modelled as details; short surface-following 3D down tufts are added to the torso/head while keeping the face and feet clear. Two density variants are exported as real GLB files.
+
+          Hunyuan3D-2.1 is under Tencent's Community License. This is a research-only evaluation; no public or commercial release is authorized here. A single source view cannot establish hidden biological anatomy. Chromium uses SwiftShader software WebGL2; it is not a physical phone GPU/FPS/memory/thermal test. No paid service or credits used.
+
+          No changes to main, the live owl-pet prototype, source concept images, or the 251-species production pipeline.
+          MD
+          find "$OUT" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$OUT/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git add -f "$OUT/chick-v1.glb" "$OUT/chick-v2.glb" "$OUT/chick-v1_contact.jpg" "$OUT/chick-v2_contact.jpg" 2>/dev/null
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive isolated Run471 Hunyuan plush remesh and down groom"
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase FETCH_HEAD
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run471-hunyuan-plush-remesh-groom
+          path: |
+            qa-out/run471
+            qa-out/blender-build.log
+            qa-out/blender-version.txt
+            qa-out/blender-numpy-probe.log
+            qa-out/apt-install.log
+            qa-out/apt-update.log
+          if-no-files-found: warn
+          retention-days: 30

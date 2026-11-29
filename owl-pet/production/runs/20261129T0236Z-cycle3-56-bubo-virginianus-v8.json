@@ -1,0 +1,34 @@
+{
+  "run_id": "20261129T0236Z-56-bubo-virginianus-v8",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v8",
+  "action": "REVISION",
+  "started_at": "2026-11-29T02:36:47.000Z",
+  "stages": [
+    {
+      "stage": "STARTED",
+      "at": "2026-11-29T02:36:47.000Z"
+    }
+  ],
+  "lease": {
+    "owner": "20261129T0236Z-56-bubo-virginianus-v8",
+    "run_id": "20261129T0236Z-56-bubo-virginianus-v8",
+    "heartbeat_at": "2026-11-29T02:36:47.000Z",
+    "expires_at": "2026-11-29T02:51:47.000Z",
+    "batch_id": "20261129T0128Z",
+    "cycle": 3,
+    "target": "56-bubo-virginianus-v8",
+    "canonical_batch_state_update": "BLOCKED: 4.1MB BATCH_STATE blob update failed with connector h2 body transport error; this sidecar lease does not mutate canonical state"
+  },
+  "scientifically_verified": false,
+  "status": "IN_PROGRESS",
+  "pending_steps": [
+    "RESEARCH_READY",
+    "IMAGE_GENERATED",
+    "REVIEWED",
+    "ARCHIVED",
+    "VERIFIED"
+  ],
+  "note": "Separate lease sidecar only. BATCH_STATE.json update attempted and failed at transport; do not count cycle until canonical state can be reconciled."
+}

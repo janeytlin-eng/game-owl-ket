@@ -1,0 +1,185 @@
+name: "Owl #172 Run478 - TripoSR CPU MIT image-to-3D"
+on:
+  push:
+    branches:
+      - "research/owl172-run478-triposr-cpu-mit"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run478-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run478-triposr-cpu-mit
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      HF_HOME: /home/runner/.cache/huggingface
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run478-triposr-cpu-mit
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run478-triposr-cpu-mit.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Clone MIT TripoSR source
+        run: |
+          set -euo pipefail
+          mkdir -p third_party qa-out/run478
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git third_party/TripoSR
+          git -C third_party/TripoSR rev-parse HEAD > qa-out/run478/triposr-source-commit.txt
+          cp third_party/TripoSR/LICENSE qa-out/run478/triposr-MIT-LICENSE.txt
+      - name: Install CPU-only PyTorch and dependencies
+        run: |
+          set +e
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu "torch==2.4.1+cpu" > qa-out/run478/pytorch-install.log 2>&1
+          torch_rc=$?
+          python -m pip install --disable-pip-version-check "numpy==1.26.4" "omegaconf==2.3.0" "Pillow==10.1.0" "einops==0.7.0" "transformers==4.44.2" "trimesh==4.0.5" "rembg==2.0.50" "onnxruntime" "huggingface-hub==0.25.2" "scikit-image" "imageio[ffmpeg]" > qa-out/run478/deps-install.log 2>&1
+          deps_rc=$?
+          printf "torch=%s\ndeps=%s\n" "$torch_rc" "$deps_rc" > qa-out/run478/install-exit-codes.txt
+          exit 0
+      - name: Generate CPU TripoSR GLB with vertex colors
+        run: |
+          set -euo pipefail
+          if python -c "import torch, numpy, trimesh, skimage, transformers, rembg, onnxruntime, imageio, omegaconf, einops" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run478_triposr_cpu.py > qa-out/run478/triposr-generation.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run478/generation-exit-code.txt
+          else
+            echo "CPU dependency installation failed; TripoSR skipped." > qa-out/run478/generation-skipped.txt
+            printf '{"run":"478","status":"DEPENDENCY_INSTALL_FAILED","release":"ART_UNAPPROVED_NO_RELEASE"}\n' > qa-out/run478/status.json
+          fi
+      - name: Blender mobile optimization and eight-view renders
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run478/triposr-raw.glb ]; then
+            set +e
+            sudo apt-get update > qa-out/run478/apt-update.log 2>&1
+            apt_rc=$?
+            if [ "$apt_rc" -eq 0 ]; then sudo apt-get install -y blender > qa-out/run478/apt-install.log 2>&1; apt_rc=$?; fi
+            set -e
+            echo "$apt_rc" > qa-out/run478/blender-install-exit-code.txt
+            if [ "$apt_rc" -eq 0 ] && command -v blender >/dev/null 2>&1; then
+              blender --version > qa-out/run478/blender-version.txt
+              set +e
+              blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run478_render_audit.py > qa-out/run478/blender-render.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run478/blender-render-exit-code.txt
+              python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run478")
+          for axis in ("yup","zup"):
+              names=[root/f"{axis}_{v}.png" for v in ("front","quarter","side","back")]
+              tiles=[]
+              for p in names:
+                  if p.exists():
+                      im=Image.open(p).convert("RGB").resize((384,384))
+                      tile=Image.new("RGB",(384,414),(245,241,233));tile.paste(im,(0,30))
+                      ImageDraw.Draw(tile).text((12,8),p.stem,fill=(65,55,45));tiles.append(tile)
+              if tiles:
+                  sheet=Image.new("RGB",(768,828),(245,241,233))
+                  for i,im in enumerate(tiles):sheet.paste(im,((i%2)*384,(i//2)*414))
+                  sheet.save(root/f"{axis}-contact.jpg",quality=92)
+          PY
+            else
+              echo "Blender install failed; render audit skipped." > qa-out/run478/blender-render.log
+            fi
+          else
+            echo "No TripoSR GLB; Blender audit skipped." > qa-out/run478/blender-render.log
+          fi
+      - name: Trimesh topology and vertex-color audit
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run478/triposr-mobile.glb ] && python -c "import trimesh, numpy, networkx" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run478_trimesh_audit.py > qa-out/run478/trimesh-audit.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run478/trimesh-audit-exit-code.txt
+          else
+            echo "No optimized GLB or topology dependencies; Trimesh audit skipped." > qa-out/run478/trimesh-audit.log
+          fi
+      - name: Three.js WebGL2 desktop and phone-size audit
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run478/triposr-mobile.glb ]; then
+            mkdir -p qa-out/viewer478
+            set +e
+            cd qa-out/viewer478
+            npm init -y > ../run478/npm-init.log 2>&1
+            npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../run478/npm-install.log 2>&1
+            npm_rc=$?
+            if [ "$npm_rc" -eq 0 ]; then npx playwright install chromium > ../run478/playwright-install.log 2>&1; pw_rc=$?; else pw_rc=1; fi
+            cd "$GITHUB_WORKSPACE"
+            set -e
+            if [ "$npm_rc" -eq 0 ] && [ "$pw_rc" -eq 0 ]; then
+              cp owl-pet/3d-experiments/172-tyto-castanops/tools/run478_webgl_qa.mjs qa-out/viewer478/
+              set +e
+              node qa-out/viewer478/run478_webgl_qa.mjs > qa-out/run478/webgl-run.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run478/webgl-exit-code.txt
+            else
+              echo "Three.js or Playwright installation failed; WebGL audit skipped." > qa-out/run478/webgl-run.log
+            fi
+          else
+            echo "No optimized GLB; WebGL2 audit skipped." > qa-out/run478/webgl-run.log
+          fi
+      - name: Archive Run478 evidence on isolated branch only
+        if: always()
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run478-TRIPOSR-CPU-MIT-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE/attempt-001"
+          if [ -d qa-out/run478 ]; then cp -a qa-out/run478/. "$ARCHIVE/attempt-001/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run478 - TripoSR CPU-only MIT reconstruction
+
+          Research-only. ART_UNAPPROVED / NO_RELEASE until visual, technical, mobile and rights gates pass.
+
+          - Model and source code: VAST-AI-Research/TripoSR, MIT license; upstream license included.
+          - Runtime: CPU-only GitHub-hosted runner. No ZeroGPU, paid endpoint, account token or credits.
+          - CPU marching cubes: scikit-image implementation, avoiding CUDA/C++ extension compilation.
+          - Input: pinned #172 rightmost chick crop; alpha foreground crop and neutral gray background.
+          - Output: true neural 3D mesh with vertex colors, not SVG or primitive assembly.
+          - Blender tests Y-up and Z-up, four views each, and produces a separate mobile mesh derivative.
+          - Trimesh checks topology, connected components, degenerates and vertex colors.
+          - Three.js tests WebGL2 at desktop and 390x844 phone dimensions using SwiftShader software rendering; not physical-device FPS/memory certification.
+          - Source is a single view; side/back are model inferences and must pass visual review.
+
+          This branch is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.
+          EOF
+          find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run478 TripoSR CPU MIT mesh and QA evidence"
+            git fetch origin research/owl172-run478-triposr-cpu-mit
+            git rebase origin/research/owl172-run478-triposr-cpu-mit
+            git push origin HEAD:research/owl172-run478-triposr-cpu-mit
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run478-triposr-cpu-mit
+          path: owl-pet/3d-experiments/172-tyto-castanops/run478-TRIPOSR-CPU-MIT-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

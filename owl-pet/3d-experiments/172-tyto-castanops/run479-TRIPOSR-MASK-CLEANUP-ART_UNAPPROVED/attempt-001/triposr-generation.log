@@ -1,8 +1,5 @@
-Traceback (most recent call last):
-  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py", line 64, in <module>
-    raise RuntimeError("Residual near-black background remains after matte cleanup")
-RuntimeError: Residual near-black background remains after matte cleanup
-
+/home/runner/work/game-owl-ket/game-owl-ket/third_party/TripoSR/tsr/system.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(weight_path, map_location="cpu")
 {
   "run": "479",
   "provider": "open-source TripoSR, local GitHub Actions CPU only",
@@ -22,7 +19,7 @@ RuntimeError: Residual near-black background remains after matte cleanup
     "density_threshold": 25.0,
     "vertex_colors": true
   },
-  "status": "GENERATION_FAILED",
+  "status": "GENERATION_SUCCEEDED",
   "release": "ART_UNAPPROVED_NO_RELEASE",
   "mask_cleanup": {
     "algorithm": "edge-connected near-black component removal",
@@ -38,7 +35,36 @@ RuntimeError: Residual near-black background remains after matte cleanup
     "cleaned_input_sha256": "2a75dd6a4ab69e78796f81ddac01c4cb999d1b3e1529e1fdf752dd72848e3524",
     "preprocessed_sha256": "c4733f8b3299a5920102fdf6470fc50228b5e12adfe55023d296b7d6a58870da"
   },
-  "error_type": "RuntimeError",
-  "error": "Residual near-black background remains after matte cleanup",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py\", line 64, in <module>\n    raise RuntimeError(\"Residual near-black background remains after matte cleanup\")\nRuntimeError: Residual near-black background remains after matte cleanup\n"
+  "marching_cubes_patch": "APPLIED",
+  "model_files": {
+    "config_bytes": 987,
+    "weights_bytes": 1677246742,
+    "weights_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
+  },
+  "model_download_seconds": 5.46,
+  "model_load_seconds": 3.55,
+  "inference_seconds": 10.65,
+  "mesh_extract_seconds": 15.73,
+  "raw_glb": {
+    "name": "triposr-raw.glb",
+    "bytes": 3473216,
+    "sha256": "19060ca51c8d13a2158c9a4225fac1756d94662bedd4f8e303ee3e7ffe8dbcd3",
+    "vertices": 86812,
+    "triangles": 173600,
+    "watertight": true,
+    "winding_consistent": true,
+    "vertex_color_count": 86812,
+    "bounds": [
+      [
+        -0.4588773846626282,
+        -0.39905649423599243,
+        -0.3390057682991028
+      ],
+      [
+        0.48692870140075684,
+        0.4229457378387451,
+        0.3375052213668823
+      ]
+    ]
+  }
 }

@@ -60,8 +60,11 @@ try:
   "cleaned_input_sha256":sha(clean_path),"preprocessed_sha256":sha(inp)}
  # Guard against the rectangular matte returning: no large edge-connected black region
  # may remain in the RGB input after neutral compositing.
- if (np.asarray(prepared).max(axis=2)<24).sum()>100:
-  raise RuntimeError("Residual near-black background remains after matte cleanup")
+ dark_prepared=(np.asarray(prepared).max(axis=2)<24)
+ dark_labels,dark_n=ndimage.label(dark_prepared)
+ dark_edge=np.unique(np.concatenate([dark_labels[0,:],dark_labels[-1,:],dark_labels[:,0],dark_labels[:,-1]]))
+ if np.any(dark_edge>0):
+  raise RuntimeError("Residual edge-connected near-black background remains after matte cleanup")
  iso=REPO/"tsr/models/isosurface.py";text=iso.read_text(encoding="utf-8")
  old="from torchmcubes import marching_cubes"
  patch="""from skimage import measure

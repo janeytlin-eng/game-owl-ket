@@ -38,3 +38,15 @@
 - Exact subspecies and individual feather variation are not established.
 - The plate is a concept illustration, not a specimen-calibrated anatomical plate.
 - Exact PNG bytes are not in GitHub; no image manifest entry or remote readback exists. The image is local-only and cycle 3 remains uncredited.
+
+
+## 2026-11-29 independent archive-resume recheck
+
+The exact local PNG was re-opened at full 1536×1024 resolution and its SHA-256/byte size recomputed. Three independent crops (adult male, juvenile, adult female) were created from the recovered original and opened separately.
+
+- The male and female retain the same adult plumage and diagnostic yellow eyes, ear tufts, pale throat, barred underparts and feathered feet. The female is subtly fuller; the illustration does not claim a measured standing-height ratio.
+- The central bird retains a down-rich body, formed barred juvenile wing feathers, less conspicuous tufts and a short/partly hidden tail. Its yellow iris is consistent with the inspected USFWS fledgling photograph but does not establish a universal iris-age sequence; the juvenile remains AGE UNKNOWN.
+- All six feet contact the same branch with plausible support. The branch is explicitly a perch, not a nest. No nest materials or exact nest site are invented.
+- Cornell's FAQ (2022-01-24, lines 230–232 and 275–285) provides a broad developmental/branching boundary, but does not justify assigning this individual an exact age or flight status.
+
+**Recheck result:** PASS_WITH_LIMITATIONS; no image edit indicated. Scientific verification remains false. The full plate and crop views do not establish subspecies, exact juvenile age/sex, first-flight timing, precise pair-size ratio or nest location. Exact image bytes are still local-only until GitHub binary archival and remote readback succeed.

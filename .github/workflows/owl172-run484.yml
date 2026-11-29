@@ -4,6 +4,7 @@ on:
     branches: ["research/owl172-run484-heart-island-cream-down"]
     paths:
       - ".github/workflows/owl172-run484.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/**"
   workflow_dispatch:
 permissions:
   contents: write

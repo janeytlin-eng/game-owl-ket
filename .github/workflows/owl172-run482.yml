@@ -1,0 +1,114 @@
+name: Owl #172 Run482 source-silhouette juvenile sculpt
+on:
+  push:
+    branches: ["research/owl172-run482-source-silhouette-sculpt"]
+    paths:
+      - ".github/workflows/owl172-run482.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/**"
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency:
+  group: owl172-run482-source-silhouette-sculpt
+  cancel-in-progress: false
+jobs:
+  sculpt-and-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          ref: \${{ github.ref_name }}
+      - name: Prepare CPU-only tools and immutable reference
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/attempt-001"
+          mkdir -p "$RUN"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005/source-juvenile.png" "$RUN/source-juvenile.png"
+          echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
+          echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/viewer.html" "$RUN/viewer.html"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
+          python3 -m pip install --break-system-packages --no-deps trimesh==4.5.3
+          python3 - <<'PY'
+          import numpy,scipy,skimage,trimesh
+          from PIL import Image
+          print("CPU packages:",numpy.__version__,scipy.__version__,skimage.__version__,trimesh.__version__)
+          PY
+          blender --version | head -n 2
+          sha256sum "$RUN/source-juvenile.png" | tee "$RUN/source-sha256.txt"
+      - name: Build silhouette-conditioned sculpt and down groom
+        id: build
+        if: steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/build_model.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" 2>&1 | tee "$RUN_OUT/build.log"
+          test -s "$RUN_OUT/sculpt-body.ply"
+          test -s "$RUN_OUT/soft-down-groom.ply"
+          test -s "$RUN_OUT/sculpt-stats.json"
+      - name: Export GLB and render four views with CPU Cycles
+        id: blender
+        if: steps.build.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
+          test -s "$RUN_OUT/blender-export.json"
+          test -s "$RUN_OUT/tyto-castanops-juvenile-run482.glb"
+          for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
+      - name: Audit GLB topology, PBR and mobile budgets
+        id: audit
+        if: steps.blender.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/audit_glb.py" "$RUN_OUT" 2>&1 | tee "$RUN_OUT/audit.log"
+          test -s "$RUN_OUT/glb-audit.json"
+      - name: Verify Three.js WebGL2 on phone and desktop sizes
+        id: browser
+        if: steps.audit.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_OUT"
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
+          npx playwright install chromium 2>&1 | tee playwright-install.log
+          python3 -m http.server 8765 --directory "$PWD" > http-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          RUN_OUT="$PWD" node browser_qa.mjs 2>&1 | tee browser.log
+          test -s "$RUN_OUT/browser-qa.json"
+      - name: Persist complete or failed evidence
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: \${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: \${{ steps.build.outcome }}
+          BLENDER_OUTCOME: \${{ steps.blender.outcome }}
+          AUDIT_OUTCOME: \${{ steps.audit.outcome }}
+          BROWSER_OUTCOME: \${{ steps.browser.outcome }}
+          TARGET_BRANCH: \${{ github.ref_name }}
+        run: |
+          set +e
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/attempt-001"
+          mkdir -p "$RUN"
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
+          cat > "$RUN/status.json" <<EOF
+          {"run":482,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          EOF
+          rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run482 silhouette-conditioned juvenile sculpt and QA"
+            git push origin "HEAD:\${TARGET_BRANCH}"
+          fi

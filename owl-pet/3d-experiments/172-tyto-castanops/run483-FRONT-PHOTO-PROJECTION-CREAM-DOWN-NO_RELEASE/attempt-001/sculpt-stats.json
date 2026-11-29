@@ -1,0 +1,37 @@
+{
+  "run": 483,
+  "attempt": 1,
+  "method": "alpha silhouette loft + front photo projection on UV-mapped continuous 3D body + 3000 short curved 3-sided down fibres",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
+  "seed": 483,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    418
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "depth_profile": "0.61 base, fuller head 0.68",
+  "photo_texture_atlas": {
+    "atlas": "juvenile-atlas.png",
+    "size": [
+      1024,
+      512
+    ],
+    "front": "photo projection",
+    "rear": "solid warm cream"
+  },
+  "down_strands": 3000,
+  "down_sides": 3,
+  "body_vertices": 56208,
+  "body_triangles": 112412,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 27000,
+  "down_triangles": 36000,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

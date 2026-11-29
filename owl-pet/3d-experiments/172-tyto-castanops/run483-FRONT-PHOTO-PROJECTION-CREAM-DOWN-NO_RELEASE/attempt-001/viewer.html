@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run483 Tyto juvenile viewer</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3ecdf}#stage{width:100vw;height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:none}#status,#hint{position:fixed;padding:8px 11px;border-radius:10px;background:#fff9;color:#594b3e;font:12px system-ui}#status{left:10px;top:10px}#hint{right:12px;bottom:12px;font-size:11px}</style></head><body>
+<div id="stage"></div><div id="status">Loading GLB…</div><div id="hint">Drag to rotate · pinch/scroll to zoom</div>
+<script>window.__qa={ready:false,error:null,info:null,setView:null};window.addEventListener('error',e=>{window.__qa.error=String(e.message||e.error||'window error')});window.addEventListener('unhandledrejection',e=>{window.__qa.error=String(e.reason||'unhandled rejection')});</script>
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+import {GLTFLoader} from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from './node_modules/three/examples/jsm/controls/OrbitControls.js';
+const stage=document.getElementById('stage'),status=document.getElementById('status');
+try{
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3ecdf);
+ const camera=new THREE.PerspectiveCamera(34,1,.01,100);camera.up.set(0,1,0);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});
+ renderer.setPixelRatio(1);renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;stage.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xfff4e3,0x8a8073,1.25));
+ const key=new THREE.DirectionalLight(0xfff0dc,1.15);key.position.set(-3,4,-4);scene.add(key);
+ const fill=new THREE.DirectionalLight(0xf0e6d7,.62);fill.position.set(4,1,2);scene.add(fill);
+ const rim=new THREE.DirectionalLight(0xffe8d1,.48);rim.position.set(0,3,4);scene.add(rim);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.enablePan=false;
+ let model=null,radius=1,triangles=0,bounds=null;
+ function setView(v){const d=Math.max(radius*3.35,2.15),p={front:[0,0,-d],quarter:[d*.72,0,-d*.72],side:[d,0,0],back:[0,0,d]}[v]||[0,0,-d];controls.target.set(0,0,0);camera.position.set(...p);camera.lookAt(0,0,0);controls.update();renderer.render(scene,camera)}
+ window.__qa.setView=setView;
+ window.__qa.info=()=>({webgl2:renderer.capabilities.isWebGL2,triangles,glError:renderer.getContext().getError(),viewport:[stage.clientWidth,stage.clientHeight],renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),version:renderer.getContext().getParameter(renderer.getContext().VERSION),bounds});
+ new GLTFLoader().load('./tyto-castanops-juvenile-run483.glb',g=>{model=g.scene;const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),sphere=box.getBoundingSphere(new THREE.Sphere());radius=sphere.radius;model.position.sub(center);bounds=box.getSize(new THREE.Vector3()).toArray();controls.minDistance=radius*1.45;controls.maxDistance=radius*5.5;scene.add(model);model.traverse(o=>{if(o.isMesh)triangles+=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3});setView('front');status.textContent='GLB loaded · '+Math.round(triangles)+' triangles';window.__qa.ready=true},undefined,e=>{status.textContent='GLB ERROR: '+String(e);window.__qa.error=String(e)});
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(model)setView('front')}
+ window.addEventListener('resize',resize);renderer.setAnimationLoop(()=>{if(model){controls.update();renderer.render(scene,camera)}});
+}catch(e){status.textContent='WEBGL START ERROR: '+String(e);window.__qa.error=String(e)}
+</script></body></html>

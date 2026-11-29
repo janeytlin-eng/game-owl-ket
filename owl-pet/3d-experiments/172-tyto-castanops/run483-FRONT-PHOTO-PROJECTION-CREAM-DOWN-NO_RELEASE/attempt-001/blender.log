@@ -1,0 +1,10 @@
+Blender 4.0.2
+PLY import of 'sculpt-body.ply' took 20.8 ms
+PLY import of 'soft-down-groom.ply' took 6.3 ms
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/blender_export.py", line 106, in <module>
+    scene.view_settings.view_transform="AgX"; scene.view_settings.look="Medium High Contrast"; scene.view_settings.exposure=-.45
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: bpy_struct: item.attr = val: enum "Medium High Contrast" not found in ('None', 'AgX - Punchy', 'AgX - Greyscale', 'AgX - Very High Contrast', 'AgX - High Contrast', 'AgX - Medium High Contrast', 'AgX - Base Contrast', 'AgX - Medium Low Contrast', 'AgX - Low Contrast', 'AgX - Very Low Contrast')
+
+Blender quit

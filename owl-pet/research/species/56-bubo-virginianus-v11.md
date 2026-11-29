@@ -62,3 +62,14 @@ Selected ImageGen generation ID: `134530a6-952c-4124-9139-5e240d674a6e`. Four ge
 ## Production result
 
 Visual review: PASS_WITH_LIMITATIONS. Scientific verification: false. The selected candidate includes an AGE UNKNOWN label, matching adult plumage, a modest female-larger cue, a down-plus-formed-wing juvenile, and branch support. Exact original PNG archive/readback is blocked. `fal.upload_attachment` returned `BLOCKED_FILE_REFERENCE` for both the current ImageGen attachment and the selected file reference. GitHub's available binary path requires a complete base64 payload; no local-path binary upload action is exposed in the connected tool set. No image blob, manifest entry, or remote byte readback exists. Do not credit cycle 3 or advance to cycle 4.
+
+
+## 2026-11-29 archive-resume research addendum
+
+### Newly read institutional source: GHO-CORNELL-BIRDCAMS-FAQ-2022
+
+The Cornell Lab of Ornithology Bird Cams FAQ was opened and read at https://www.allaboutbirds.org/news/bird-cams-faq-great-horned-owl-nest/ (published 2022-01-24; accessed 2026-11-29). Relevant sections: adult sex appearance, HTML lines 187–190; juvenile feather sequence, lines 230–232; nestling behaviour and branching, lines 256–279; fledging, lines 282–285. The FAQ reports adult females as heavier but otherwise similar in appearance; describes an age-progressive white-down → buff/grayish mesoptile → emerging juvenile feather sequence; and reports climbing/branching around day 40, short flights around seven weeks and flight-capable fully feathered young around days 45–49. It also stresses the species' diverse use of existing nests and other sites, with no nest-building.
+
+**Design consequence (inference):** the age-unknown older immature on a branch is a defensible conservative stage; no exact age, flight status or nest site is assigned. The branch remains a perch, not a nest. The FAQ is secondary and its ages are not treated as a universal developmental clock. Full source metadata and crosswalk are in research/SOURCE_INDEX.md under GHO-CORNELL-BIRDCAMS-FAQ-2022.
+
+The uploaded Mikkola guide was re-found in the Library; searchable extracted text for printed pp.262–264 remains available. A fresh PDF page-image read for PDF pp.264–266 again failed internally, so no new image inspection of those pages is claimed.

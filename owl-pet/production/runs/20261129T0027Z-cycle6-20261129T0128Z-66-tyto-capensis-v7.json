@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T01:42:50.058Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T01:44:12.344Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle6-20261129T0128Z-66-tyto-capensis-v7.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-29上海，新0复用3。WHSO-MIKKOLA-2013 Heimo Mikkola2013本轮印刷104/PDF106实读：白腿羽、黄灰裸趾黑爪，雌雄羽似/旧性别质量未知不推翻后来区域研究；初绒白/次绒金黄概括不用于本已离巢样幼鸟定龄。AGO-OWLPAGES-2020 Deane Lewis2020-11-12 https://www.owlpages.com/owls/species.php?s=210 本轮定向外搜、实际Description58–60/Breeding67–68/Habitat69读：下三分之一跗跖与趾稀疏刚毛淡黄灰，暗灰棕黑爪；共享图鉴的二手非独立测量。AGO-BLSA-RDB-2025 Craig Whittington-Jones评估/Cassie Carstens复核2025 BirdLifeSouthAfrica https://www.birdlife.org.za/red-data-book/red-list/african-grass-owl/ 本轮实际Identification128–130/Ecology140–143：灰足，幼离巢更暗无背白斑，rufous脸繁殖成鸟存在不作年龄/性别专属键，湿长草地通道平台。书中黄灰/机构灰在定性范围相容，无定量色值；现图adult趾偏粉紫，限定去粉紫转低饱和黄灰。不改66-v6已校对上体细白点，幼鸟全保留。SEO-OSTRICH-RSD-2008/AGO-WHITTINGTON-2012旧记录存在而本轮未重读，非新增/不列本轮读源数；保留原雌鸟体量不杜撰高度。Tyto capensis旧与T.longimembris合并历史保留，现分别不改251。未知幼鸟精确年龄/飞行、色度、地区性别比例；局部裸部校对不是科学全通过。",
   "full_prompt": "Precise-object-edit #66 African Grass Owl v6: ONLY BOTH ADULTS exposed lower tarsi and toes. Correct the present pink/lilac cast toward muted pale yellowish-grey, with sparse short bristles, NOT dense toe feather socks. Keep existing dark brown-black curved claws and exact toe-ground contacts. Preserve feathered upperlegs, longleg length, joint geometry, all upperparts finewhitespots on sootyolivebrown ground, separate palebarred flightfeathers, cream male and warmbuff female face (rufous breedingadult variation documented), dark eyes/palebills. CENTRAL recent fledgling entirely unchanged, darker unspottedback, supportedgroundpose. Same damp tallgrass runway and naturalhistory style. Add small '66 · Tyto capensis v7 · CONCEPT / SCIENTIFIC CALIBRATION PENDING' in blank area. No new age, flight claim or sexheight ratio, no extra limbs. Scientific age unknown label retained.",
   "source_ids": [
@@ -25,5 +29,18 @@
     "AGO-OWLPAGES-2020",
     "AGO-BLSA-RDB-2025"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2788260,
+    "sha256": "48858583eaa9f0d13734e067aa370d7d100afd116bed9ea5e450b2bf6ccdd480",
+    "gitblob": "9756a93e317505a38b83815578d64ab271ce43fb",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-2214b5e1-f835-4171-b26a-ca236f554f4a.png",
+  "imagegen_wait_seconds": 39.566,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

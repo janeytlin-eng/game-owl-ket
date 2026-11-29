@@ -1,0 +1,644 @@
+{
+  "results": [
+    {
+      "run_id": "20261129T0027Z-44-strix-uralensis-v12",
+      "batch_id": "20261128T2326Z",
+      "cycle": 3,
+      "target": "44-strix-uralensis-v12",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:30:07.205Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:30:07.281Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:30:39.948Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:32:08.986Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:32:15.406Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:33:40.539Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:33:46.802Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:33:52.989Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:34:15.617Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle3-20261129T0027Z-44-strix-uralensis-v12.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海。本轮复用3来源，新增0：UROW-BEKMANSUROV-2014-RC29，Rinur H. Bekmansurov2014 Raptor Conservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57，https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf ，实看缓存原PDF印刷55图3E：箱口较大幼鸟体形紧凑、灰褐杂绒，不支持v11拉长柱状身体，照片不能提供精确日龄/比例量值/飞行/性别。UROW-KAZAMA-JBBA-2005-P28-32 Tatsuo Kazama2005 JBBA18(2):28–32 DOI10.14491/jbba.AR135，https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en ，本轮定向检索并实读摘要：新潟出巢后首两周在附近枝头，不能普遍化为定龄或首次飞行。UROW-MIKKOLA-2013，Heimo Mikkola2013用户图鉴，本轮实读印刷350/PDF352，成年诊断/宽尾/雌鸟平均重等不提供固定画中高度比，幼鸟mesoptile与幼龄阶段分开。Strix uralensis/旧Syrnium uralense对应保留44。问题v11姿态细长/环绒未解决，本次不同假设：先将右鸟中躯缩短为紧凑椭圆、头脚保持；以短哑光分散羽片低微对比取代线描纤维。羽纹处理为表现方式设计推断，无实测羽片尺寸，参考只定性。保留成人、足支撑/闭翼和科学未定标签；不再用更直立姿势当生物改进。",
+      "full_prompt": "Use case precise-object-edit. Target image1 #44 Ural Owl v11, reference image2 scientific original Fig3E bottom photo ONLY for compact older young silhouette and diffuse grey-brown down, not nestbox/background. Correct the right juvenile's abnormally elongated column torso: shorten its body between shoulder and feet, make compact soft oval with slight hunched shoulders, keep head and both gripping feet in natural alignment, reduce head-to-foot height by about a fifth as a DESIGN correction not measured-age claim. Keep both adults and all background unchanged. Render juvenile torso as soft matte feather masses with tiny irregular short flat brush dabs and low-contrast mottling, no drawn individual hair outlines; wings remain compact closed developing grey-brown feathers, eyes dark and bill small yellow. This is a new surface representation, NOT wool, curls, rings, contour swirls, rows, zebra bands or long fronds. Same naturalhistory illustration palette and quality. Twofeet securely grip broad branch, slight tree-side support, no flying, no mature long tail. Title v12. Preserve all science pending/age unmeasured/unsexed/flight unknown labels. Do not present anatomical precision as verified.",
+      "source_ids": [
+        "UROW-BEKMANSUROV-2014-RC29",
+        "UROW-KAZAMA-JBBA-2005-P28-32",
+        "UROW-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "attempt1": {
+        "bytes": 2505480,
+        "sha256": "6cfcd2ca47eee13282d2802f46baa3179f6fec3a4369b2db97157fc8d15f2d06",
+        "gitblob": "cce6bd8530b953051ea298b20b9e7836a952a3d7",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "attempt1_review": "compactness improved, loop outlines still strong; reject texture, retry once as separate juvenile surface reconstruction",
+      "imagegen_wait_seconds": 37.659,
+      "second_edit_prompt": "Precise-object-edit of same #44 v12, change ONLY right juvenile torso surface. Keep its now compact silhouette, head, twofeet and folded wing. Paint OVER every white curving squiggle/spiral on juvenile chest, belly, shoulders and top of head with a soft continuous grey-brown matte down surface. Use diffuse mottled areas with a few tiny straight tapering down tips ONLY along silhouette. Inside body do not draw individual strands at all; almost no linework, low detail, softly shaded powdery plumage. Preserve faint irregular grey-brown mesoptile patches, not fur tufts or bald skin. Keep adult detailed brushwork unchanged. No loops, no curly filaments, no ornate texture and no frond leaves. Keep all labels, habitat, diagnostic darkeyes/yellowbill unchanged. This is a controlled lower-detail rendering experiment, not a verified exact-age feather map.",
+      "reason": "actualview attempt1failedlooptexture",
+      "image_metadata": {
+        "bytes": 2463365,
+        "sha256": "8f6f7905c3108bd06793f94b155513f9f1f1ce96dad3b1f74d01b875801f6072",
+        "gitblob": "7691f0b5aa2d145b407cf4a223b06b33743a1dad",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-ad42a98e-84b1-4ae8-b0a5-462b73bc8a8c.png",
+      "editing_wait_seconds": 35.657,
+      "review_result": "NEEDS_REVISION",
+      "review": "本轮两次实际生成并查看。初编躯干较v11明显短/圆紧凑，但仍大量亮卷圈；attempt1原图先持久归档后二编。二编减少胸腹卷线高光对比、上胸更朦胧，但腹侧仍见细闭环/毛线，参考Fig3E羽面未达到，不标科学通过；NEEDS_REVISION。成年面盘/深眼黄喙/长尾/羽足不变，右幼鸟无耳簇/深眼黄喙、闭合形成翼/短尾/双足抓枝支撑及未定年龄飞行标签保留。问题—证据—修改—复查：原照片紧凑轮廓→缩短拉长躯干成功于设计；降低体内线描二编仅对比减弱，结构无独立验证，不能说去卷方法有效。以更低细节画法也可能保留旧纹先验，暂不继续同提示。实际回看上轮#56/#58记录同类卷绒未解，此次未改它们不计修订。日龄/比例/亚种/性别/飞行仍未知。新0复用3，图鉴实际350、原论文摘要与照片实查，来源与设计推断分开。",
+      "reviewed_at": "2026-11-29T00:33:46.784Z",
+      "archived_at": "2026-11-29T00:33:52.968Z",
+      "archive_commit": "95f5c17aeca8c61437fe33b97a14024aba737c18",
+      "ended_at": "2026-11-29T00:34:15.586Z",
+      "verification_exit_code": 0,
+      "commit_sha": "68606b598756dea5ef357f39e0aec20927e9605c",
+      "credit_commit": "80a5d57d6f97ad13f2d7ab2accbf7b43dc9f9c94"
+    },
+    {
+      "run_id": "20261129T0027Z-59-ketupa-zeylonensis-v8",
+      "batch_id": "20261128T2326Z",
+      "cycle": 4,
+      "target": "59-ketupa-zeylonensis-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:34:29.791Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:34:29.856Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:34:55.835Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:36:19.692Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:36:26.849Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:36:33.690Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:36:54.891Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle4-20261129T0027Z-59-ketupa-zeylonensis-v8.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29上海访问。复用2来源新增0：WHSO-MIKKOLA-2013，Heimo Mikkola2013《Owls of the World》用户上传PDF，本轮实读印刷298/PDF300：成年淡绿灰喙、黄灰裸腿足、horn-brown爪，雌平均质量较大不意味着固定立姿高度；幼鸟较浅/窄轴纹，勿套新生白绒。BFOW-HKBWS-AVIFAUNA-2026，香港观鸟会The Avifauna of Hong Kong物种正文，未注明网页发布日期，https://avifauna.hkbws.org.hk/species/0190/027400 ，本轮定向网络检索并实读Identification11–22/Habitat45/Breeding58–60：裸长腿/灰喙/细交叉横斑+纵轴纹、幼鸟较浅短耳簇且虹膜受光线影响；巢位多样不必统一洞巢，日历首飞日期不是本图精确日龄依据。Ketupa zeylonensis/旧Bubo zeylonensis；香港orientalis资料不自动涵盖全亚种。本轮v7实际图左右成年爪全冷黑灰，图鉴horn-brown支持局部低饱和角褐近端而保留自然暗尖设计（深浅光影非实测色标）。不改腿羽边界、既有大幼鸟形成翼、步态与支撑。幼鸟日龄/首飞/分性别尺寸仍未知。上轮细波状腹纹保留，不能套#60无横斑。",
+      "full_prompt": "Use case precise-object-edit. Edit #59 Brown Fish Owl v7 only BOTH ADULT claw material colour. Their cold solid graphite talons should have muted brown horn keratin proximal shafts, naturally shadowed dark brown tips; not bright amber, not black paint and not yellow toes. Keep exact talon count/hook geometry and branch grip, grey-yellow bare legs/toes and scale texture unchanged. Do not change the middle juvenile AT ALL. Preserve bothadult palegreenishgrey bills, yellow irises, tousled horizontal tufts, existing fine wavy brown crossbars plus boldblackshaftstreaks, no new plumage markings. Same warm forest/stream/bark branch/nest context and all labels, three individuals/relative size. Add v8 in title. No new age/flight/sex-dimorphism claims. Horn-brown from Mikkola p298 is colour direction, not calibrated reflectance.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "BFOW-HKBWS-AVIFAUNA-2026"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 3072579,
+        "sha256": "09d9edb417131bc79c785d96b065fc8a2ebfb94968e4f2554352f4fdea2920be",
+        "gitblob": "ed9e2ed505a1d996cc426dd6b67119b7da9a98c6",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-78f396f4-84f5-4e3b-b716-335a9223bdea.png",
+      "imagegen_wait_seconds": 32.277,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实看v8：两成年爪近端有角质棕褐、末端暗褐，保持钩形/趾数/抓枝；裸黄灰腿趾仍裸无羽。成年绿灰喙黄眼/横耳羽/纵轴纹与细波交叉斑保持；中幼鸟全貌/形成翼/较短耳羽/张嘴和双足步态支撑不变。局部PWL，非物种精确光谱色标/全图科学通过。证据horn-brown→限定成年爪改色→可见近端暖褐，形态与色度仍定性。已有巢位是情景推断而非唯一野巢，幼鸟精确羽龄/飞行、成年尺度分性别未测。新0复用2。回查#60 guide灰角色爪不同，不能把#59棕爪迁移全渔鸮；#54黑爪同样保留。",
+      "reviewed_at": "2026-11-29T00:36:26.831Z",
+      "archived_at": "2026-11-29T00:36:33.670Z",
+      "archive_commit": "1cf9f9e293b6bdf6631746ef2da7e417ad7bbe25",
+      "ended_at": "2026-11-29T00:36:54.861Z",
+      "verification_exit_code": 0,
+      "commit_sha": "a322cab4176f768fa4d98296d791f95572a32776",
+      "credit_commit": "1f4066144edad0263e04a822d436fe28b67745aa"
+    },
+    {
+      "run_id": "20261129T0027Z-60-ketupa-flavipes-v8",
+      "batch_id": "20261128T2326Z",
+      "cycle": 5,
+      "target": "60-ketupa-flavipes-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:37:09.226Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:37:09.282Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:37:48.065Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:39:21.159Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:39:27.545Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:39:33.991Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:39:56.055Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle5-20261129T0027Z-60-ketupa-flavipes-v8.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海；新增0复用3：TFO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷302/PDF304本轮实读：成年面盘淡、眉/眼先/前额白衬托，喉白、暗蓝喙黄眼，腿半羽半裸/绿灰黄足、灰角色爪；无称重分性别样本，不能定高度比。幼鸟细浅纵纹并绒腹，非成熟羽被校准。TFO-NTM-TMAV0148-2026，国立台湾博物馆未注明发布日期物种标本正文 https://collections.culture.tw/ntm_collectionsweb/EN/Collection?GID=04MRMA0WMB 本轮定向检索并实读description70–72：眼先/喉白、黄褐腹粗纵纹、幼鸟纹细浅，裸部泛黄色；标本尺寸字段单位异常，未用于比例或活体颜色定标。TFO-SPNP-NPUST-2026-L8-20，雪霸国家公园/屏科大2026年机构野外观察 https://www.spnp.gov.tw/ch/specialreport/latest-news/3717 ，本轮open首次恢复实际正文8–20而非导航：武陵活乌心石中空Y分叉腐植蕨类，约40/30日龄是野外团队估计、非画中个体孵化日；离巢预计是预测非已证实首飞。访问范围恢复1不算新出版物。旧Bubo flavipes对应Ketupa flavipes，单型；v7成人额眼先偏橙，局部显露白色眉/眼先/前额，不漂白整冠；同时将幼鸟40日龄标签归因到来源而非画中实测，保留形态/支撑。未知羽龄/飞行和绝对尺度；现洞景并非精确复刻武陵活树Y巢。",
+      "full_prompt": "Precise-object-edit #60 Tawny Fish Owl. Two bounded corrections only: (1) BOTH ADULTS, reveal modest off-white feathering on lores directly beside bill and small central forehead above bill connecting softly to existing pale eyebrow bases. Face remains poorly defined and mostly pale warm buff; do NOT bleach orange crown or create a big snowy face/disc mask. Guide p302 and TaiwanMuseum species account specify white lores/forehead/eyebrows and throat. Preserve existing white throat patch, darkbluebill, yellowiris, adult body streaks WITHOUT crossbars, greyolive-yellow bare feet/hornclaws/half feather legs. (2) Replace juvenile label with 'JUVENILE · AGE UNMEASURED · NEST-SUPPORTED'. Add subtle footer 'FIELD SOURCE: APPROX. 40 DAYS · CONCEPT AGE/FLIGHT UNVERIFIED'. Keep juvenile anatomy/plumage/feet/pose/formedfoldedwing and tree support untouched. Source's 40-day fieldestimate does not age the concept. Same exactthreebird layout/stream/hollow/fernforest style, title add v8. No new sex height rule, no flight assertion.",
+      "source_ids": [
+        "TFO-MIKKOLA-2013",
+        "TFO-NTM-TMAV0148-2026",
+        "TFO-SPNP-NPUST-2026-L8-20"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2914822,
+        "sha256": "b55bf671d6a3158bcae7759caac2ec839b7b0e179a109373395ec28e8e301619",
+        "gitblob": "6be5e56847173950b0e832c6922de5139074de46",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-f1fea5f9-f34f-4862-9f3d-9f27070a541c.png",
+      "imagegen_wait_seconds": 39.976,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际v8两成年眼先/小额区显露暖白，头顶橙褐未漂白，喉白/蓝暗喙黄眼/横耳羽和纵轴纹保留，未新增交叉腹纹。幼鸟形态/闭合形成翼/两足与巢缘支撑未变；AGE UNMEASURED/NEST SUPPORTED及来源约40天与画中飞行未核实页脚可读。局部PWL，白区宽度未测不称完全科学通过。证据—图鉴302及台博眼先白→限定小羽区编辑→可见增白；机构40日龄估计→图中归因文字而非定龄→检查文字落实。source访问范围恢复1（SPNP真实正文），新增0复用3；未看实时直播，不称连续羽序观测。仍未知精确羽序/飞行/分性别比例及洞巢与所引活树Y巢情景差异。规则回查#59不白额特征不能迁移，已按#59保留橙额；本种局部白色不作为全部鱼鸮通用。",
+      "reviewed_at": "2026-11-29T00:39:27.527Z",
+      "archived_at": "2026-11-29T00:39:33.972Z",
+      "archive_commit": "0885d495590eafb67199c440fe36cb312a7c273a",
+      "ended_at": "2026-11-29T00:39:56.030Z",
+      "verification_exit_code": 0,
+      "commit_sha": "c02060a3143822c3e85b1109a07e00c6d0481852",
+      "credit_commit": "ec68c964674c8b83428418946e66735f5b5ef38d"
+    },
+    {
+      "run_id": "20261129T0027Z-61-ketupa-ketupu-v7",
+      "batch_id": "20261128T2326Z",
+      "cycle": 6,
+      "target": "61-ketupa-ketupu-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:40:09.023Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:40:09.081Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:40:52.267Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:43:17.664Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:43:24.140Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:43:30.332Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:43:51.692Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261128T2326Z-cycle6-20261129T0027Z-61-ketupa-ketupu-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29上海。本轮新增0复用3：BFOW-SHARMA-JHA-JAIN-2015，Manoj Sharma/Soma Jha/Atul Jain，2015-04-30，Buffy Fish Owl breeding in Sundarbans Tiger Reserve, India，Indian BIRDS10(1):27–28，https://indianbirds.in/pdfs/IB_10_1_Sharma_BuffyFishOwl.pdf ，本轮定向外部检索并实读原PDF28成人辨识段126–137：喙上白新月/眉白、黄虹膜黑喙、无条纹暖棕脸/向侧耳簇、下腹纵纹减弱、裸跗；这是印度成鸟不能当新加坡幼鸟发育序列。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷300/PDF302实读：白额/黄眼黑睑/灰黑喙、裸长跗黄灰趾、暗角爪；白绒幼鸟不套成年纹。该书雌大/疑性别色差断言缺本图分性别测量，不以立姿差做已核验。BFOW-BESG-NEST-2016，YC Wee/Harry Geno-Oehlers，2016-05-03，https://besgroup.org/2016/05/03/buffy-fish-owl-nesting-in-a-birds-nest-fern/ ，本轮搜索可见完整索引正文但直接open只验证等待墙，故原文历史复用，非新鲜照片/正文访问：蕨巢小白绒休息幼鸟、偶尔挪位，孵化日推定。旧Strix ketupu/Bubo ketupu对应Ketupa ketupu。本轮仅成年喙上小白新月显露，保留warmbrown面盘/下腹淡纹、脚与小幼鸟自然蕨巢腹支撑。精确幼龄/虹膜时序/飞行和量化性二型未知，不能把成人白新月给幼鸟。",
+      "full_prompt": "Use case precise-object-edit. On #61 Buffy Fish Owl v6 add/reveal ONLY a small clearly visible whitish feather crescent immediately ABOVE the base of the bill in BOTH ADULTS, gently joining existing pale eyebrow/forehead feathers. Original Sharma2015 adult-description p28 specifies a prominent white crescent above bill. Keep the rest of adult facial disc warm brown and unstreaked, not white mask, not a throat bib; blackbill and yellowiris/black eyelids intact. Do NOT change middle early downy nestling at all. Keep adult lower belly/flanks faint or unstreaked, strong upper chest shaft streaks, sideward tufts, bare scaly legs/toes/claws/grips, relative sizes and existing roles. Exact sex dimensions unknown. Keep fern nest/humus/woodedwetlandwater, tiny young white down and tucked wing/no tail/low supported belly, text AGE UNKNOWN unchanged. Add v7 to title and small footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING'. Same established naturalistic painterly style.",
+      "source_ids": [
+        "BFOW-SHARMA-JHA-JAIN-2015",
+        "WHSO-MIKKOLA-2013",
+        "BFOW-BESG-NEST-2016"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2689191,
+        "sha256": "a58a2793aac2bbf05f1181ece6d5a7a39405b51e808d822dcff15d82531d8b14",
+        "gitblob": "e09ade9b71745e6cf8daf7ce3c847e7079b2b966",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-76365e8b-2eae-4b5b-9bc4-0ca341413c23.png",
+      "imagegen_wait_seconds": 81.844,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实看v7两成人喙基上方小白新月/眉基相接更可见，宽度仍较小、受光线影响，不是白面盘；暖棕无纹脸/黄眼黑睑/黑喙/侧向耳簇与下腹淡纹保持。小白绒幼鸟腹部低伏蕨丛天然支撑、无成熟展开翼/尾，与成人裸腿足抓枝均保留；科学待定页脚落实。局部PWL（辨识羽区显露，精确宽度未校准），非全图科学通过。来源—小白新月描述→限定成鸟编辑→实际微小白色区域可见，但不能自称准确重现印度原个体/新加坡性差；成年性别比例、幼鸟准确年龄/虹膜时序/首飞、巢材料细节仍未知。BESG直接open等待验证墙已记录，原文历史复用；新0复用3。#60眼先白与#61喙上新月不是同一解剖范围，未向#59额部泛化。",
+      "reviewed_at": "2026-11-29T00:43:24.120Z",
+      "archived_at": "2026-11-29T00:43:30.314Z",
+      "archive_commit": "4fbdf8cbe31a4a0ab3774f8077f3cda212ab381f",
+      "ended_at": "2026-11-29T00:43:51.662Z",
+      "verification_exit_code": 0,
+      "commit_sha": "3ceacaab12bb550d84c08e433c54ae3438c63eb1",
+      "credit_commit": "f086d4347776ee57814efb5764e74680bda87c7c"
+    },
+    {
+      "run_id": "20261129T0027Z-62-ketupa-sumatrana-v8",
+      "batch_id": "20261129T0027Z",
+      "cycle": 1,
+      "target": "62-ketupa-sumatrana-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:44:03.757Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:44:03.812Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:44:39.791Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:46:15.015Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:46:21.040Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:46:26.589Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:46:48.624Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海，新0复用3：WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮实读印刷290/PDF292：成年跗羽到黄灰趾基略外，暗角色爪；灰白面盘/无明显ruff、暗褐眼浅黄喙蜡膜，雌较大说法无分性别称重。v7成年踝下至趾基裸黄较明显，设计仅薄短羽缘恢复到近端趾基，不足以测量覆盖毫米。BEOW-SGBIRDS-2026 Bird Society of Singapore未注明日期物种正文 https://singaporebirds.com/species/barred-eagle-owl/ ，本轮定向检索并实读Identification19–21/Habitat23–25：成鸟暗眼黄喙外向耳簇/幼鸟白褐横斑，不能定27日龄。BEOW-FOLEY-2013-P34-37 Con Foley/Lau Weng Thor/Lau Jia Sheng/Tan Kok Hui2013 Breeding Barred Eagle Owl BirdingASIA19:34–37，https://confoley.com/barred-eagle-owl/ ，本轮直接open超时，历史已核验估27日龄盆土站立理羽案例复用；不称本轮读新原文或照片。将画中27日龄改为未测年龄、注明来源估龄，避免迁移同种不同阶段。Ketupa sumatrana旧Bubo sumatranus/Strix sumatrana、Johor指名亚种，不泛化婆罗洲tenuifasciata。幼鸟既有绒纹仍有规则感，年龄/羽序/首次飞行/分性别比例未科学校准；成人趾羽规则不得给幼鸟/鱼鸮裸跗套用。",
+      "full_prompt": "Precise-object-edit #62 Barred Eagle-Owl v7. Correct only BOTH ADULT lower-leg feather termination: add a thin natural fringe of short pale buff/cream feathering covering the exposed ankle immediately above toe junction, reaching just slightly past the BASE of the toes. Guide Mikkola2013 p290 says feathered tarsi to a little beyond toe bases. Keep most of each toe bare/scaly yellowish-grey and all dark horn claws, exact grips/feet shape. No thick boots or fully feather-covered digits. Do NOT alter middle juvenile at all. Preserve adults' dirtygreywhite facial discs, darkhazel eyes/yellowbills/longoutwardtufts, upperbars/lowerarrowspots, sizes and roles; no newsexratio. Change young label to 'JUVENILE · AGE UNMEASURED · UPRIGHT / PREENING', add small footer 'SOURCE STAGE: APPROX. DAY 27 · CONCEPT AGE/FLIGHT UNVERIFIED'. Exact age pertains to source observation, not this illustration. Keep bougainvillea planter soil footsupport and hotel forest setting, allthreebirds, same painterly style. Title v8.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "BEOW-SGBIRDS-2026",
+        "BEOW-FOLEY-2013-P34-37"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2847870,
+        "sha256": "b2a457442452620cf328207186e3a31cb503f8e6a4e08c8c896560b2ff27c838",
+        "gitblob": "5d028c6e669b8e42a3f03ccd028d8389f504e0cc",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-1ed541ff-ce93-41f7-935e-f87f58da0b0c.png",
+      "imagegen_wait_seconds": 39.004,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际查看v8：两成年足踝近端增加薄短浅羽缘，盖到趾基附近，多数趾仍裸鳞黄灰、暗角色爪/抓枝不变；没有做成全羽毛靴。羽缘覆盖长度/真实羽区未定量，仅局部PWL。灰白面盘无加粗ruff/暗眼黄喙/水平长耳羽/上胸横带下腹箭斑维持。中央幼鸟理羽姿态/足与盆土支撑/闭合短翼不变；AGE UNMEASURED及来源估27天/飞行未知页脚可读。科学false，幼鸟规则卷绒/精确羽龄仍待校准，不因成人足改正确就认为幼鸟通过。新0复用3，Foley直接open超时只历史证据复用。问题成年裸踝→按图鉴羽到趾基局部编辑→实际薄羽增加，覆盖程度仍需实照；回查本轮#59/#61裸跗不受此规则影响。",
+      "reviewed_at": "2026-11-29T00:46:21.023Z",
+      "archived_at": "2026-11-29T00:46:26.571Z",
+      "archive_commit": "8bdd005ae7dc1d6d67986d94c7add8489fe6ecbc",
+      "ended_at": "2026-11-29T00:46:48.595Z",
+      "verification_exit_code": 0,
+      "commit_sha": "94608bb0e4a14e449426846ddafe0554da073207",
+      "credit_commit": "7dd1ded25a27688747f6b90724941d7d1ed8ab3c"
+    },
+    {
+      "run_id": "20261129T0027Z-63-scotopelia-peli-v7",
+      "batch_id": "20261129T0027Z",
+      "cycle": 2,
+      "target": "63-scotopelia-peli-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T00:47:00.736Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:47:00.796Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:47:43.302Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:49:17.351Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:49:23.858Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:49:30.840Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:49:56.868Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29上海访问。新增0复用2：WHSO-MIKKOLA-2013，Heimo Mikkola2013上传摄影图鉴，本轮实读印刷304/PDF306：成年姜褐上体暗斑/横斑，肩羽有少量buff-white；无真正耳簇、头羽松长；黑褐眼/黑喙灰蜡膜，裸草黄腿足、灰角爪暗尖；幼鸟白绒/浅黄白下体，未提供本图确切龄日。PFOW-BIRDLIFE-SA-2025-ECOLOGY，Alan Lee2025，BirdLife South Africa Red Data Book机构物种正文，https://www.birdlife.org.za/red-data-book/red-list/pels-fishing-owl/ ，本轮定向网络检索并实读Identification128–130及Ecology146–148（已续读实际正文）：深眼圆头无显面盘，成年颜色/斑条个体变异，雌略大雄更深红只定性不能定图高比，裸跗/足底刺适鱼；幼鸟浅绒保留概括不是定龄序列。本轮v6成人肩羽整体暖褐，缺少可辨少量buff-white，限定加稀疏断续淡肩羽斑，不能变成整条白肩带，保留其余自然变量/幼鸟。Scotopelia peli旧Bubo peli及更旧Strix peli对应#63/#156同种不重计。现自然树叉休息幼鸟为阶段参考设计，非巢位证明；精确羽序/日龄/首飞/性别及白肩斑数量未知。",
+      "full_prompt": "Precise-object-edit of #63 Pel's Fishing Owl v6. ONLY BOTH ADULT scapular feather patch colour: reveal a FEW small irregular buff-white/very pale cream patches on the scapular/shoulder feathers, mixed with existing gingerbrown/dusky patterns. Mikkola p304 says scapulars with some buff-white. Keep sparse, broken, softly natural, no bold continuous white shoulder stripe and not symmetrical polka dots; preserve individual variation. Do NOT alter juvenile at all. Both adults retain round tuftless heads, dark eyes/blackbills/greycere, discrete shaft-and-terminal spots below, flight/tail barring, bare straw legs/toes/greyhorn darktippedclaws/grips and sizes/sexlabels. Keep young largepalewhitedown/compactformedfoldedwing/twofeetbellysupport on fork, exactage unknown/flight unverified. Preserve clearwater/riparianforest and warm naturalhistory style. Title add v7; subtle footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING'. No new age, nest or sexsize assertions.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "PFOW-BIRDLIFE-SA-2025-ECOLOGY"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2733778,
+        "sha256": "5d7053d19902ddcb60bdcdf03da27613a4241598b3f64cebbb9d0393722afe51",
+        "gitblob": "1c29deeb087e96b9c09376d9f7a04aa76d21c9ff",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-70061ccf-4a7a-4f19-bebb-544b0232378a.png",
+      "imagegen_wait_seconds": 40.896,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实看v7：左右成年肩羽出现少量不连续淡乳白/浅黄白小斑，未连成大白肩带，其余姜褐上体/下腹离散轴端斑、翼尾横斑保留。圆头无耳簇/暗眼黑喙灰蜡膜/裸草黄腿足/灰角色暗尖爪和抓枝保留。中幼鸟全部原浅绒/闭合翼/两足腹在树叉支撑保留；幼鸟绒纹仍需精确羽序校准，不用成年局部改色推出全图通过。局部PWL，仅少量浅肩羽显露/对比方向；白斑数量/面积/个体变异没有定量标尺，精确日龄/首飞/分性别比例未知。问题v6成人肩羽不显淡斑→图鉴304说somebuffwhite，限定局部→实际散斑出现；这是该种可选表型，不说全种每鸟必同样斑位。新0复用2，原机构正文Identification/Ecology实际读取；回查#59不把浅斑扩为所有渔鸮连续肩带。",
+      "reviewed_at": "2026-11-29T00:49:23.834Z",
+      "archived_at": "2026-11-29T00:49:30.822Z",
+      "archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
+      "ended_at": "2026-11-29T00:49:56.842Z",
+      "verification_exit_code": 0,
+      "commit_sha": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+      "credit_commit": "15e4aee5ba164d6c738cffb86748d51f7b8c9ea1"
+    }
+  ],
+  "timings": [
+    {
+      "target": "44-strix-uralensis-v12",
+      "research_ready_seconds": 32.667,
+      "generation_wait_seconds": 37.659,
+      "second_edit_wait_seconds": 35.657,
+      "ready_to_final_image_persisted_seconds": 180.591,
+      "review_to_archive_seconds": 6.187,
+      "archive_to_verified_seconds": 22.628,
+      "cycle_seconds": 248.336,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:30:07.281Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:30:39.948Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:32:08.986Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:32:15.406Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:33:40.539Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:33:46.802Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:33:52.989Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:34:15.617Z"
+        }
+      ]
+    },
+    {
+      "target": "59-ketupa-zeylonensis-v8",
+      "research_ready_seconds": 25.979,
+      "generation_wait_seconds": 32.277,
+      "second_edit_wait_seconds": 0,
+      "ready_to_final_image_persisted_seconds": 83.857,
+      "review_to_archive_seconds": 6.841,
+      "archive_to_verified_seconds": 21.201,
+      "cycle_seconds": 145.035,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:34:29.856Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:34:55.835Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:36:19.692Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:36:26.849Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:36:33.690Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:36:54.891Z"
+        }
+      ]
+    },
+    {
+      "target": "60-ketupa-flavipes-v8",
+      "research_ready_seconds": 38.783,
+      "generation_wait_seconds": 39.976,
+      "second_edit_wait_seconds": 0,
+      "ready_to_final_image_persisted_seconds": 93.094,
+      "review_to_archive_seconds": 6.446,
+      "archive_to_verified_seconds": 22.064,
+      "cycle_seconds": 166.773,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:37:09.282Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:37:48.065Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:39:21.159Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:39:27.545Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:39:33.991Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:39:56.055Z"
+        }
+      ]
+    },
+    {
+      "target": "61-ketupa-ketupu-v7",
+      "research_ready_seconds": 43.186,
+      "generation_wait_seconds": 81.844,
+      "second_edit_wait_seconds": 0,
+      "ready_to_final_image_persisted_seconds": 145.397,
+      "review_to_archive_seconds": 6.192,
+      "archive_to_verified_seconds": 21.36,
+      "cycle_seconds": 222.611,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:40:09.081Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:40:52.267Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:43:17.664Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:43:24.140Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:43:30.332Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:43:51.692Z"
+        }
+      ]
+    },
+    {
+      "target": "62-ketupa-sumatrana-v8",
+      "research_ready_seconds": 35.979,
+      "generation_wait_seconds": 39.004,
+      "second_edit_wait_seconds": 0,
+      "ready_to_final_image_persisted_seconds": 95.224,
+      "review_to_archive_seconds": 5.549,
+      "archive_to_verified_seconds": 22.035,
+      "cycle_seconds": 164.812,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:44:03.812Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:44:39.791Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:46:15.015Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:46:21.040Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:46:26.589Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:46:48.624Z"
+        }
+      ]
+    },
+    {
+      "target": "63-scotopelia-peli-v7",
+      "research_ready_seconds": 42.506,
+      "generation_wait_seconds": 40.896,
+      "second_edit_wait_seconds": 0,
+      "ready_to_final_image_persisted_seconds": 94.049,
+      "review_to_archive_seconds": 6.982,
+      "archive_to_verified_seconds": 26.028,
+      "cycle_seconds": 176.072,
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T00:47:00.796Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T00:47:43.302Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T00:49:17.351Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T00:49:23.858Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T00:49:30.840Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T00:49:56.868Z"
+        }
+      ]
+    }
+  ]
+}

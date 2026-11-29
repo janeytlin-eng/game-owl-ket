@@ -9915,3 +9915,7 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0027Z 63-scotopelia-peli-v7
 2026-11-29上海访问。新增0复用2：WHSO-MIKKOLA-2013，Heimo Mikkola2013上传摄影图鉴，本轮实读印刷304/PDF306：成年姜褐上体暗斑/横斑，肩羽有少量buff-white；无真正耳簇、头羽松长；黑褐眼/黑喙灰蜡膜，裸草黄腿足、灰角爪暗尖；幼鸟白绒/浅黄白下体，未提供本图确切龄日。PFOW-BIRDLIFE-SA-2025-ECOLOGY，Alan Lee2025，BirdLife South Africa Red Data Book机构物种正文，https://www.birdlife.org.za/red-data-book/red-list/pels-fishing-owl/ ，本轮定向网络检索并实读Identification128–130及Ecology146–148（已续读实际正文）：深眼圆头无显面盘，成年颜色/斑条个体变异，雌略大雄更深红只定性不能定图高比，裸跗/足底刺适鱼；幼鸟浅绒保留概括不是定龄序列。本轮v6成人肩羽整体暖褐，缺少可辨少量buff-white，限定加稀疏断续淡肩羽斑，不能变成整条白肩带，保留其余自然变量/幼鸟。Scotopelia peli旧Bubo peli及更旧Strix peli对应#63/#156同种不重计。现自然树叉休息幼鸟为阶段参考设计，非巢位证明；精确羽序/日龄/首飞/性别及白肩斑数量未知。
 [Research/prompt](species/63-scotopelia-peli-v7.md) · [Review](reviews/63-scotopelia-peli-v7-review.md)
+
+
+### 20261129T0027Z：来源去重与访问范围
+本次新增0、复用13个稳定ID，UROW-MIKKOLA-2013/WHSO-MIKKOLA-2013/TFO-MIKKOLA-2013同为Mikkola2013图鉴，合并计1本，实际不同出版物/机构文档11。来源事实更正0；TFO-SPNP-NPUST-2026-L8-20本轮导航恢复原正文8–20，访问范围升级1非新文献；BFOW-BESG-NEST-2016直接open等待验证墙、BEOW-FOLEY-2013-P34-37直接open超时，均历史证据复用不称新看照片。#60/#62的40天/27天改为来源估龄而画中年龄未测，为设计归因修正2非原文纠错。图鉴六页均实际重读，#44原PDF55图3E缓存实际像素重看，未复制第三方整页入仓。#44二编仍环纹未解；5项成年局部PWL不等于全图科学通过。[本次原图/研究/实际错误/逐阶段SHA](../production/batches/20261129T0027Z-six-cycle-review.md)。

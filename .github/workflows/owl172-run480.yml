@@ -30,12 +30,13 @@ jobs:
           mkdir -p "$RUN"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" "$RUN/source-juvenile.png"
           echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/viewer.html" "$RUN/viewer.html"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
           sudo apt-get update
           sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-trimesh python3-pil
           python3 - <<'PY'
           import numpy, scipy, skimage, trimesh
           from PIL import Image
-          import bpy
           print("system-python packages:", numpy.__version__, scipy.__version__, skimage.__version__, trimesh.__version__)
           PY
           blender --version | head -n 2

@@ -9890,3 +9890,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0027Z 44-strix-uralensis-v12
 访问2026-11-29上海。本轮复用3来源，新增0：UROW-BEKMANSUROV-2014-RC29，Rinur H. Bekmansurov2014 Raptor Conservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57，https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf ，实看缓存原PDF印刷55图3E：箱口较大幼鸟体形紧凑、灰褐杂绒，不支持v11拉长柱状身体，照片不能提供精确日龄/比例量值/飞行/性别。UROW-KAZAMA-JBBA-2005-P28-32 Tatsuo Kazama2005 JBBA18(2):28–32 DOI10.14491/jbba.AR135，https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en ，本轮定向检索并实读摘要：新潟出巢后首两周在附近枝头，不能普遍化为定龄或首次飞行。UROW-MIKKOLA-2013，Heimo Mikkola2013用户图鉴，本轮实读印刷350/PDF352，成年诊断/宽尾/雌鸟平均重等不提供固定画中高度比，幼鸟mesoptile与幼龄阶段分开。Strix uralensis/旧Syrnium uralense对应保留44。问题v11姿态细长/环绒未解决，本次不同假设：先将右鸟中躯缩短为紧凑椭圆、头脚保持；以短哑光分散羽片低微对比取代线描纤维。羽纹处理为表现方式设计推断，无实测羽片尺寸，参考只定性。保留成人、足支撑/闭翼和科学未定标签；不再用更直立姿势当生物改进。
 [Research/prompt](species/44-strix-uralensis-v12.md) · [Review](reviews/44-strix-uralensis-v12-review.md)
+
+
+## 20261129T0027Z 59-ketupa-zeylonensis-v8
+2026-11-29上海访问。复用2来源新增0：WHSO-MIKKOLA-2013，Heimo Mikkola2013《Owls of the World》用户上传PDF，本轮实读印刷298/PDF300：成年淡绿灰喙、黄灰裸腿足、horn-brown爪，雌平均质量较大不意味着固定立姿高度；幼鸟较浅/窄轴纹，勿套新生白绒。BFOW-HKBWS-AVIFAUNA-2026，香港观鸟会The Avifauna of Hong Kong物种正文，未注明网页发布日期，https://avifauna.hkbws.org.hk/species/0190/027400 ，本轮定向网络检索并实读Identification11–22/Habitat45/Breeding58–60：裸长腿/灰喙/细交叉横斑+纵轴纹、幼鸟较浅短耳簇且虹膜受光线影响；巢位多样不必统一洞巢，日历首飞日期不是本图精确日龄依据。Ketupa zeylonensis/旧Bubo zeylonensis；香港orientalis资料不自动涵盖全亚种。本轮v7实际图左右成年爪全冷黑灰，图鉴horn-brown支持局部低饱和角褐近端而保留自然暗尖设计（深浅光影非实测色标）。不改腿羽边界、既有大幼鸟形成翼、步态与支撑。幼鸟日龄/首飞/分性别尺寸仍未知。上轮细波状腹纹保留，不能套#60无横斑。
+[Research/prompt](species/59-ketupa-zeylonensis-v8.md) · [Review](reviews/59-ketupa-zeylonensis-v8-review.md)

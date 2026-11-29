@@ -8,27 +8,144 @@
   "stages": [
     {
       "stage": "STARTED",
-      "at": "2026-11-29T02:36:47.000Z"
+      "at": "2026-11-29T02:36:47.000Z",
+      "verified": true,
+      "record": "lease sidecar and run record committed"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": null,
+      "verified": true,
+      "observed_at": "2026-11-29T02:49:01.178Z",
+      "timing_note": "Exact completion timestamp not emitted by the research tools; source reads and source-index commit are evidenced."
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": null,
+      "verified": true,
+      "observed_at": "2026-11-29T02:44:40.333366Z",
+      "timing_note": "Generated file was present in the conversation file listing by this timestamp; exact imagegen completion time not exposed."
+    },
+    {
+      "stage": "REVIEWED",
+      "at": "2026-11-29T02:49:01.178Z",
+      "verified": true,
+      "method": "Full image and two crops opened; visual checklist in research/reviews/56-bubo-virginianus-v8-review.md",
+      "result": "PASS_WITH_LIMITATIONS"
+    },
+    {
+      "stage": "ARCHIVED",
+      "at": "2026-11-29T02:49:01.178Z",
+      "verified": false,
+      "text_records": true,
+      "image_binary": false,
+      "blocker": "No connector path to transfer the 3.27 MB local PNG as a Git blob."
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-29T02:49:01.178Z",
+      "verified": false,
+      "blocker": "Concept image not in main and canonical BATCH_STATE not updated; cycle not credited."
     }
   ],
   "lease": {
     "owner": "20261129T0236Z-56-bubo-virginianus-v8",
     "run_id": "20261129T0236Z-56-bubo-virginianus-v8",
-    "heartbeat_at": "2026-11-29T02:38:30.000Z",
-    "expires_at": "2026-11-29T02:53:30.000Z",
+    "heartbeat_at": "2026-11-29T02:49:01.178Z",
+    "expires_at": "2026-11-29T02:49:01.178Z",
     "batch_id": "20261129T0128Z",
     "cycle": 3,
     "target": "56-bubo-virginianus-v8",
-    "canonical_batch_state_update": "BLOCKED: 4.1MB BATCH_STATE blob update failed with connector h2 body transport error; this sidecar lease does not mutate canonical state"
+    "canonical_batch_state_update": "BLOCKED: 4.1MB BATCH_STATE blob update failed with connector h2 body transport error; this sidecar lease does not mutate canonical state",
+    "status": "RELEASED",
+    "released_at": "2026-11-29T02:49:01.178Z",
+    "release_reason": "Stopped after research, generation and visual review; image binary transfer and canonical batch-state update are blocked."
   },
   "scientifically_verified": false,
-  "status": "IN_PROGRESS",
+  "status": "PARTIAL_ARCHIVE_BLOCKED",
   "pending_steps": [
-    "RESEARCH_READY",
-    "IMAGE_GENERATED",
-    "REVIEWED",
-    "ARCHIVED",
-    "VERIFIED"
+    "Transfer the exact local PNG bytes to a GitHub blob under design/concepts/56-bubo-virginianus-v8.png",
+    "Read back the image bytes and verify SHA-256",
+    "Update concept/image manifests without altering v1–v7",
+    "Reconcile the canonical BATCH_STATE lease and cycle credit only after all required archive checks pass"
   ],
-  "note": "Separate lease sidecar only. BATCH_STATE.json update attempted and failed at transport; do not count cycle until canonical state can be reconciled."
+  "note": "Separate lease sidecar only. BATCH_STATE.json update attempted and failed at transport; do not count cycle until canonical state can be reconciled.",
+  "updated_at": "2026-11-29T02:49:01.178Z",
+  "research": {
+    "source_index": "owl-pet/research/SOURCE_INDEX.md",
+    "new_sources": 0,
+    "reused_sources": 3,
+    "corrected_sources": 0,
+    "read_this_run": [
+      "GHO-HOFFMEISTER-SETZER-1947 via PDFRoom mirror, printed pp.159–161,165–166,169–170",
+      "GHO-IOC-AGECHART-2017 PDF pp.1,14"
+    ],
+    "reused_prior_only": [
+      "WHSO-MIKKOLA-2013 printed pp.262–263/PDF264–265"
+    ],
+    "source_index_commit": "a84a629e39ba4c127dbf8ba81982fac79eb66d08"
+  },
+  "imagegen": {
+    "tool": "image_gen.text2im",
+    "generation_id": "14d34c97-6449-404a-9b4f-56c7255a56f6",
+    "prompt": "A vintage natural-history field-guide plate depicts three great horned owls perched along a sturdy branch against a warm parchment background, framed by delicate rules and muted oak foliage. Large serif text reads “#56 GREAT HORNED OWL,” with “Bubo virginianus” beneath, while labels identify the slimmer adult male, the fluffy older juvenile of unknown age, and the broader adult female; the bottom reads “CONCEPT PLATE · SCIENCE PENDING” in a refined, earth-toned watercolor style.",
+    "local_path": "/mnt/data/56-bubo-virginianus-v8.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 3268198,
+    "sha256": "5346550039d1022d8311e2560e4ac78af393a9ee40729285ea564244b0f9e61e",
+    "repository_path": "owl-pet/design/concepts/56-bubo-virginianus-v8.png",
+    "repository_blob_sha": null,
+    "archive_status": "BLOCKED_LOCAL_BINARY_NOT_TRANSFERRED"
+  },
+  "review": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "scientifically_verified": false,
+    "edit_count": 0,
+    "full_image_opened": true,
+    "juvenile_crop_opened": true,
+    "adult_crop_opened": true,
+    "issues_unresolved": [
+      "juvenile exact age/sex/subspecies/flight/iris chronology",
+      "juvenile wing-bar micro-pattern is stylized",
+      "tail partly obscured",
+      "v7 original not re-opened for pixel comparison"
+    ]
+  },
+  "timing": {
+    "started_at": "2026-11-29T02:36:47.000Z",
+    "updated_at": "2026-11-29T02:49:01.178Z",
+    "elapsed_seconds": 734,
+    "research_seconds": null,
+    "imagegen_wait_seconds": null,
+    "review_seconds": null,
+    "archive_seconds": null,
+    "note": "Per-stage duration telemetry was not exposed; missing values are null rather than estimated."
+  },
+  "errors": [
+    {
+      "step": "BATCH_STATE lease update",
+      "error": "4.1 MB text-body create/update attempt failed at connector transport (h2 body transport error); subsequent readback confirms canonical file unchanged."
+    },
+    {
+      "step": "Original concept binary read",
+      "error": "fetch_blob on PNG returned UTF-8 decode error; fetch_file encoding=base64 returned empty content for the 3.27 MB PNG."
+    },
+    {
+      "step": "Image archive",
+      "error": "No current connector action accepts the local sandbox path as binary content; no image blob was created."
+    }
+  ],
+  "current_batch": {
+    "batch_id": "20261129T0128Z",
+    "completed_cycles": 2,
+    "next_cycle": 3,
+    "credited": false
+  },
+  "unique_species_coverage_before": 207,
+  "unique_species_coverage_after": 207,
+  "new_species": 0,
+  "revision_candidate": 1,
+  "revision_credited": 0,
+  "next_action": "Resume this same cycle 3/6 and candidate v8; do not start cycle 4 or count a revision until the original image is archived and BATCH_STATE is updated/read back."
 }

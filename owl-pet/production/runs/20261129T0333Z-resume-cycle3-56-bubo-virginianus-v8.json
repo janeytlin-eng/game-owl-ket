@@ -1,0 +1,36 @@
+{
+  "run_id": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v8",
+  "action": "RESUME_ARCHIVE",
+  "started_at": "2026-11-29T03:33:00Z",
+  "stages": [
+    {
+      "stage": "STARTED",
+      "at": "2026-11-29T03:33:00Z",
+      "verified": true,
+      "evidence": "Canonical BATCH_STATE confirms oldest PARTIAL 20261129T0128Z is 2/6, next_cycle=3; no active lease; reuse existing reviewed v8 candidate."
+    }
+  ],
+  "lease": {
+    "owner": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
+    "run_id": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
+    "heartbeat_at": "2026-11-29T03:33:00Z",
+    "expires_at": "2026-11-29T03:48:00Z",
+    "batch_id": "20261129T0128Z",
+    "cycle": 3,
+    "target": "56-bubo-virginianus-v8",
+    "status": "ACTIVE"
+  },
+  "scientifically_verified": false,
+  "stage": "STARTED",
+  "resume_from": "owl-pet/production/runs/20261129T0236Z-cycle3-56-bubo-virginianus-v8.json",
+  "pending_steps": [
+    "Verify local original PNG bytes/SHA-256",
+    "Archive exact original PNG bytes to design/concepts/56-bubo-virginianus-v8.png",
+    "Update image manifests without overwriting v1-v7",
+    "Commit review/research/run and reconcile BATCH_STATE only after exact remote readback"
+  ],
+  "status": "RESUMING_ARCHIVE"
+}

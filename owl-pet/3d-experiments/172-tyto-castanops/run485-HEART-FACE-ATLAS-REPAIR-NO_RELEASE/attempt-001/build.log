@@ -1,0 +1,54 @@
+{
+  "run": 485,
+  "attempt": 1,
+  "method": "upright alpha-silhouette SDF juvenile body + alpha-independent heart photo projection + curved cream mesoptile down",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
+  "seed": 485,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    418
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "body_scale": [
+    0.9,
+    1.05,
+    0.96
+  ],
+  "depth_profile": "slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
+  "front_relief": "stronger heart rim, recessed eyes and raised bill sculpted into continuous SDF surface",
+  "photo_texture_atlas": {
+    "atlas": "juvenile-atlas.png",
+    "size": [
+      1024,
+      512
+    ],
+    "front": "heart-disc-only photo projection",
+    "rear_sides": "warm cream down",
+    "face_mask": "signed-distance heart mask centred at source pixel (256,164)",
+    "border_connected_dark_pixels_removed": 0,
+    "edge_feather_width_px": 10,
+    "face_core_pixels": 52675,
+    "face_core_dark_pixels": 23803,
+    "face_core_rgb_std": 0.2908775210380554,
+    "source_alpha_coverage_in_core": 0.0033883232696383606,
+    "atlas_dark_pixels": 26389,
+    "atlas_rgb_std": 60.03523635864258
+  },
+  "down_strands": 2600,
+  "down_sides": 4,
+  "down_geometry": "2,600 broad short curved four-sided tufts with two tapered rings",
+  "discarded_small_component_faces": 0,
+  "body_vertices": 77960,
+  "body_triangles": 155916,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 23400,
+  "down_triangles": 31200,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

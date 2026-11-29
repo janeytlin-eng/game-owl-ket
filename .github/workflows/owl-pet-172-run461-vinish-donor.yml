@@ -1,0 +1,222 @@
+name: "Owl #172 Run461 — free Vinish Barn Owl donor audit (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run461-vinish-barn-owl-donor-audit-no-release"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run461-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run461-vinish-donor
+  cancel-in-progress: false
+jobs:
+  inspect-and-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "research/owl172-run461-vinish-barn-owl-donor-audit-no-release"
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            owl-pet/3d-experiments/172-tyto-castanops/run461-VINISH-BARN-OWL-DONOR-AUDIT-NO_RELEASE
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download free CC BY 4.0 GLB and source preview
+        run: |
+          set -uo pipefail
+          mkdir -p qa-out
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 "https://vinish-models.pages.dev/birds/barn-owl.glb" -o qa-out/barn-owl.glb >qa-out/download-glb.log 2>&1
+          rc=$?; echo "$rc" > qa-out/download-glb.exit
+          if [ "$rc" -ne 0 ]; then echo "Direct GLB download failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 120 "https://vinish-models.pages.dev/birds/barn-owl.webp" -o qa-out/source-preview.webp >qa-out/download-preview.log 2>&1
+          rc=$?; echo "$rc" > qa-out/download-preview.exit
+          sha256sum qa-out/barn-owl.glb > qa-out/SHA256SUMS.txt
+          cat > qa-out/CREDITS.txt <<'EOF'
+          "Barn Owl" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0.
+          Source page: https://vinish.dev/free-3d-models/birds
+          Direct asset: https://vinish-models.pages.dev/birds/barn-owl.glb
+          License permits modification and commercial use with attribution. This is an adult/game-style donor asset, not the target juvenile.
+          EOF
+      - name: Audit GLB structure, mesh and embedded metadata
+        if: always()
+        run: |
+          set -uo pipefail
+          if [ ! -s qa-out/barn-owl.glb ]; then echo "Skipped: GLB missing" > qa-out/mesh-audit-skipped.txt; exit 0; fi
+          python -m pip install --disable-pip-version-check numpy trimesh pillow >qa-out/pip-install.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-install.exit
+          if [ "$rc" -ne 0 ]; then echo "trimesh/numpy installation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          python - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          import numpy as np,trimesh
+          p=Path("qa-out/barn-owl.glb"); b=p.read_bytes()
+          magic,version,length=struct.unpack_from("<III",b,0)
+          jlen,jtype=struct.unpack_from("<II",b,12)
+          doc=json.loads(b[20:20+jlen].decode("utf-8"))
+          scene=trimesh.load(p,force="scene",process=False)
+          meshes=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+          total_v=sum(len(m.vertices) for m in meshes);total_f=sum(len(m.faces) for m in meshes)
+          parts=[]
+          for i,m in enumerate(meshes):
+              parts.append({"index":i,"name":getattr(m,"metadata",{}).get("name"),"vertices":len(m.vertices),"triangles":len(m.faces),
+                            "bounds":m.bounds.tolist(),"extents":m.extents.tolist(),"watertight":bool(m.is_watertight),
+                            "components":len(m.split(only_watertight=False))})
+          skins=doc.get("skins",[])
+          result={"file_bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"magic_ok":magic==0x46546c67,
+            "gltf_version":version,"declared_length_matches":length==len(b),"asset":doc.get("asset",{}),
+            "scene_nodes":len(doc.get("nodes",[])),"mesh_defs":len(doc.get("meshes",[])),"materials":doc.get("materials",[]),
+            "images":[{"mimeType":x.get("mimeType"),"bufferView":x.get("bufferView")} for x in doc.get("images",[])],
+            "textures":len(doc.get("textures",[])),"skins":[{"name":s.get("name"),"joint_count":len(s.get("joints",[]))} for s in skins],
+            "animations":[{"name":a.get("name"),"channels":len(a.get("channels",[])),"samplers":len(a.get("samplers",[]))} for a in doc.get("animations",[])],
+            "mesh_objects":len(meshes),"vertices":total_v,"triangles":total_f,
+            "scene_bounds":scene.bounds.tolist() if scene.bounds is not None else None,"parts":parts}
+          Path("qa-out/mesh-audit.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+          rc=$?; echo "$rc" > qa-out/mesh-audit.exit
+      - name: Prepare actual Three.js desktop and phone WebGL2 inspection
+        if: always()
+        run: |
+          set -uo pipefail
+          if [ ! -s qa-out/barn-owl.glb ]; then echo "Skipped: GLB missing" > qa-out/browser-skipped.txt; exit 0; fi
+          mkdir -p qa-out/viewer/public qa-out/browser
+          cp qa-out/barn-owl.glb qa-out/viewer/public/barn-owl.glb
+          cat > qa-out/viewer/package.json <<'EOF'
+          {"type":"module"}
+          EOF
+          cat > qa-out/viewer/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run461 donor GLB QA</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20272e}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:fixed;left:8px;top:8px;color:#f5eee3;background:#10161ccc;padding:6px 9px;border-radius:7px;font:11px system-ui;z-index:2}</style></head><body><div id="hud">DONOR ONLY · CC BY 4.0 · NO RELEASE</div><script type="module" src="/main.js"></script></body></html>
+          EOF
+          cat > qa-out/viewer/main.js <<'EOF'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+          window.__qa={loaded:false,frames:0,errors:[],triangles:0,meshCount:0,animations:[],glError:null};
+          try{
+            const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x20272e,1);document.body.appendChild(renderer.domElement);
+            const gl=renderer.getContext();window.__qa.webglVersion=gl.getParameter(gl.VERSION);window.__qa.renderer=String(gl.getParameter(gl.RENDERER));
+            const scene=new THREE.Scene();scene.background=new THREE.Color(0x20272e);scene.add(new THREE.HemisphereLight(0xfff1dd,0x5d6872,2));
+            const key=new THREE.DirectionalLight(0xffe9d2,3);key.position.set(3,5,6);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xc5d8ee,1.2);fill.position.set(-4,2,-3);scene.add(fill);
+            const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.001,1000);
+            const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.enablePan=false;
+            let center=new THREE.Vector3(),distance=3;
+            const dirs={"+X":new THREE.Vector3(1,0,0),"-X":new THREE.Vector3(-1,0,0),"+Y":new THREE.Vector3(0,1,0),"-Y":new THREE.Vector3(0,-1,0),"+Z":new THREE.Vector3(0,0,1),"-Z":new THREE.Vector3(0,0,-1),"diag+X+Z":new THREE.Vector3(1,0,1).normalize(),"diag-X+Z":new THREE.Vector3(-1,0,1).normalize()};
+            window.__qa.setView=(name)=>{const d=dirs[name];camera.up=(Math.abs(d.y)>.95)?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0);camera.position.copy(center).addScaledVector(d,distance);camera.lookAt(center);controls.target.copy(center);controls.update();window.__qa.view=name;};
+            new GLTFLoader().load('/barn-owl.glb',gltf=>{
+              const root=gltf.scene;scene.add(root);root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root);if(box.isEmpty())throw new Error('empty bounds');
+              center.copy(box.getCenter(new THREE.Vector3()));const size=box.getSize(new THREE.Vector3());
+              const tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)*.5),th=tv*(innerWidth/innerHeight);
+              distance=Math.max(size.x/(2*th*.72),size.y/(2*tv*.72),size.z/(2*tv*.72))*1.12;
+              camera.near=Math.max(.0005,distance*.001);camera.far=Math.max(100,distance*100);camera.updateProjectionMatrix();
+              root.traverse(o=>{if(o.isMesh){window.__qa.meshCount++;window.__qa.triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;}});
+              window.__qa.animations=gltf.animations.map(a=>a.name);window.__qa.bounds=size.toArray();window.__qa.loaded=true;window.__qa.setView('+Z');
+            },undefined,e=>window.__qa.errors.push(String(e)));
+            function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera);window.__qa.frames++;window.__qa.glError=gl.getError();}
+            frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+          }catch(e){window.__qa.errors.push(String(e));}
+          EOF
+          cat > qa-out/viewer/smoke.mjs <<'EOF'
+          import fs from 'node:fs';
+          import {chromium,devices} from 'playwright';
+          const output='../browser';fs.mkdirSync(output,{recursive:true});
+          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox','--enable-webgl','--disable-dev-shm-usage']});
+          const result={runner:'GitHub Ubuntu Chromium SwiftShader; iPhone-size emulation, not physical phone',checkedAt:new Date().toISOString(),cases:[]};
+          const views=['+X','-X','+Y','-Y','+Z','-Z','diag+X+Z','diag-X+Z'];
+          for(const setting of [{name:'desktop',viewport:{width:1280,height:720},mobile:false},{name:'phone390x844',viewport:{width:390,height:844},mobile:true}]){
+            const ctx=await browser.newContext(setting.mobile?{viewport:setting.viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2,userAgent:devices['iPhone 13'].userAgent}:{viewport:setting.viewport});
+            const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            const one={device:setting.name,views:[]};
+            try{
+              await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:60000});
+              await page.waitForFunction(()=>window.__qa?.loaded||window.__qa?.errors?.length>0,null,{timeout:60000});await page.waitForTimeout(600);
+              for(const view of views){
+                await page.evaluate(v=>window.__qa.setView(v),view);await page.waitForTimeout(220);
+                const state=await page.evaluate(()=>({loaded:window.__qa.loaded,frames:window.__qa.frames,triangles:window.__qa.triangles,meshCount:window.__qa.meshCount,animations:window.__qa.animations,glError:window.__qa.glError,webglVersion:window.__qa.webglVersion,renderer:window.__qa.renderer,bounds:window.__qa.bounds}));
+                const file='barn-owl-'+setting.name+'-'+view.replaceAll('+','p').replaceAll('-','m')+'.png';
+                await page.screenshot({path:output+'/'+file});one.views.push({view,file,...state});
+              }
+              const before=await page.evaluate(()=>window.__qa.view);const x=setting.viewport.width*.35,y=setting.viewport.height*.45;
+              await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+setting.viewport.width*.18,y+12,{steps:12});await page.mouse.up();await page.waitForTimeout(300);
+              const after=await page.evaluate(()=>window.__qa.view);one.orbitCameraChanged=before!==after;
+            }catch(e){one.error=String(e);}
+            one.pageErrors=errors;result.cases.push(one);await ctx.close();
+          }
+          await browser.close();fs.writeFileSync(output+'/browser_qa.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+          const bad=result.cases.some(c=>c.error||c.pageErrors?.length||!c.orbitCameraChanged||c.views?.some(v=>!v.loaded||v.triangles<=0||v.glError!==0||!String(v.webglVersion).includes('WebGL 2')));
+          if(bad)process.exitCode=2;
+          EOF
+          cd qa-out/viewer
+          npm install --no-save --silent three@0.181 vite@7.2 playwright@1.56 > ../npm-install.log 2>&1
+          rc=$?; echo "$rc" > ../npm-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Viewer dependencies failed" > ../browser-skipped.txt; exit 0; fi
+          npx playwright install --with-deps chromium > ../playwright-install.log 2>&1
+          rc=$?; echo "$rc" > ../playwright-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Chromium install failed" > ../browser-skipped.txt; exit 0; fi
+          npx vite --host 127.0.0.1 --port 4173 > ../vite.log 2>&1 &
+          sleep 5
+          node smoke.mjs > ../browser-smoke.log 2>&1
+          rc=$?; echo "$rc" > ../browser-smoke.exit
+          exit 0
+      - name: Make desktop and phone contact sheets
+        if: always()
+        run: |
+          if [ ! -s qa-out/browser/browser_qa.json ]; then echo "No browser screenshots" > qa-out/contact-sheet-skipped.txt; exit 0; fi
+          python -m pip install --disable-pip-version-check pillow >qa-out/pip-pillow.log 2>&1 || true
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          root=Path("qa-out/browser");views=["pX","mX","pY","mY","pZ","mZ","diagpXpZ","diagmXpZ"]
+          for device in ("desktop","phone390x844"):
+              files=[root/f"barn-owl-{device}-{v}.png" for v in views]
+              if not all(p.exists() for p in files): continue
+              thumb=(300,170) if device=="desktop" else (150,325);cw,ch=thumb[0],thumb[1]+28
+              sheet=Image.new("RGB",(cw*4,ch*2),(244,242,236));draw=ImageDraw.Draw(sheet)
+              for i,p in enumerate(files):
+                  im=Image.open(p).convert("RGB");im.thumbnail(thumb)
+                  x=(i%4)*cw+(cw-im.width)//2;y=(i//4)*ch+24+(thumb[1]-im.height)//2
+                  sheet.paste(im,(x,y));draw.text(((i%4)*cw+8,(i//4)*ch+5),views[i],fill=(30,35,38))
+              sheet.save(root/f"barn-owl-{device}-contact.jpg",quality=92)
+          PY
+      - name: Upload temporary donor QA artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owl172-run461-vinish-barn-owl-donor-NO_RELEASE
+          path: qa-out/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Permanently archive donor and evidence on isolated research branch
+        if: always()
+        run: |
+          set -uo pipefail
+          RUN_DIR="owl-pet/3d-experiments/172-tyto-castanops/run461-VINISH-BARN-OWL-DONOR-AUDIT-NO_RELEASE"
+          mkdir -p "$RUN_DIR" qa-out
+          rm -rf qa-out/viewer/node_modules qa-out/viewer/public
+          cp -a qa-out/. "$RUN_DIR"/
+          {
+            echo "# Run461 execution result"
+            echo
+            echo "- branch: research/owl172-run461-vinish-barn-owl-donor-audit-no-release"
+            echo "- workflow run: 462..."
+            echo "- completed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- release decision: NO_RELEASE pending visual review"
+            echo "- source: https://vinish.dev/free-3d-models/birds"
+            echo "- license: CC BY 4.0; credit required"
+            echo "- paid APIs/credits: none"
+            echo
+            if [ -f qa-out/STOP_REASON.txt ]; then echo "## Stop reason"; cat qa-out/STOP_REASON.txt; fi
+            if [ -f qa-out/mesh-audit.json ]; then echo "## Mesh audit"; cat qa-out/mesh-audit.json; fi
+            if [ -f qa-out/browser/browser_qa.json ]; then echo "## Browser QA"; grep -E '"(runner|checkedAt|device|glError|webglVersion|triangles|orbitCameraChanged|animations)"' qa-out/browser/browser_qa.json | head -100; fi
+          } > "$RUN_DIR/EXECUTION.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$RUN_DIR"
+          git diff --cached --quiet || git commit -m "Run461 archive free Vinish Barn Owl donor and QA"
+          git push origin "HEAD:research/owl172-run461-vinish-barn-owl-donor-audit-no-release"

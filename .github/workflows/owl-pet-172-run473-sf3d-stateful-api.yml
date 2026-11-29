@@ -3,7 +3,7 @@ name: "Owl #172 Run473 — Stable Fast 3D UV-textured ZeroGPU reconstruction"
 on:
   push:
     branches:
-      - "research/owl172-run473-sf3d-zero-uv"
+      - "research/owl172-run473-sf3d-stateful-api"
     paths:
       - "owl-pet/3d-experiments/172-tyto-castanops/run473-trigger.txt"
 
@@ -21,11 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: research/owl172-run473-sf3d-zero-uv
+          ref: research/owl172-run473-sf3d-stateful-api
           fetch-depth: 1
           persist-credentials: true
           sparse-checkout: |
-            .github/workflows/owl-pet-172-run473-sf3d-zero-uv.yml
+            .github/workflows/owl-pet-172-run473-sf3d-stateful-api.yml
             owl-pet/3d-experiments/172-tyto-castanops
           sparse-checkout-cone-mode: false
 
@@ -142,7 +142,7 @@ jobs:
           git add "$ARCHIVE"
           if ! git diff --cached --quiet; then
             git commit -m "Archive Run473 Stable Fast 3D UV reconstruction and QA"
-            git push origin HEAD:research/owl172-run473-sf3d-zero-uv
+            git push origin HEAD:research/owl172-run473-sf3d-stateful-api
           fi
 
       - uses: actions/upload-artifact@v4

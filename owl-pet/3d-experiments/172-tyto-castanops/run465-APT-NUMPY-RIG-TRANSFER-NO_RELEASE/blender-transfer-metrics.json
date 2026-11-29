@@ -1,0 +1,332 @@
+{
+  "source": {
+    "path": "qa-out/barn-owl.glb",
+    "sha256": "1cda789a86924a707cd884bf1947aeb0f181ae4f339d48620c4226e750dc556c",
+    "bytes": 2601496,
+    "credit": "Barn Owl by vinish.dev, CC BY 4.0, https://vinish.dev/free-3d-models/"
+  },
+  "reference": {
+    "size": [
+      512,
+      512
+    ],
+    "alpha_coverage": 0.5625343322753906,
+    "alpha_bbox_pixels": [
+      62,
+      39,
+      450,
+      474
+    ]
+  },
+  "variants": [
+    {
+      "label": "juvenile-v1",
+      "pose": {
+        "action": "Idle_Armature",
+        "frame": 38,
+        "range": [
+          0.0,
+          76.80000305175781
+        ]
+      },
+      "armature_modifiers_applied": 1,
+      "config": {
+        "head": 1.22,
+        "neck": 0.82,
+        "chest": 1.12,
+        "hips": 1.1,
+        "legs": 0.76,
+        "tarsus": 0.72,
+        "wings": 0.76,
+        "tail": 0.58,
+        "global_width": 1.18,
+        "head_extra": 0.1,
+        "body_extra": 0.08,
+        "global_depth": 1.1,
+        "head_depth_extra": 0.08,
+        "body_depth_extra": 0.06,
+        "outer_wing_tuck": 0.1,
+        "global_height": 0.91,
+        "leg_extra_compress": 0.1,
+        "head_drop": 0.012,
+        "texture_blur": 1.1,
+        "normal_keep": 0.4
+      },
+      "deform": {
+        "bounds_before": [
+          [
+            -0.9510578513145447,
+            -0.9999999403953552,
+            -1.0
+          ],
+          [
+            0.9510578513145447,
+            0.9999999403953552,
+            1.0
+          ]
+        ],
+        "extent_before": [
+          1.9021157026290894,
+          1.9999998807907104,
+          2.0
+        ]
+      },
+      "bounds_after": [
+        [
+          -1.0784995555877686,
+          -0.9999999403953552,
+          -1.144444465637207
+        ],
+        [
+          1.0784995555877686,
+          0.7959999442100525,
+          1.144444465637207
+        ]
+      ],
+      "textures": [
+        {
+          "image": "feather",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/feather_run463.png"
+        },
+        {
+          "image": "feather_normal",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/feather_normal_run463.png"
+        },
+        {
+          "image": "leg",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/leg_run463.png"
+        },
+        {
+          "image": "leg_normal",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/leg_normal_run463.png"
+        },
+        {
+          "image": "plume",
+          "size": [
+            512,
+            512
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/plume_run463.png"
+        },
+        {
+          "image": "plume_normal",
+          "size": [
+            512,
+            512
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/plume_normal_run463.png"
+        }
+      ],
+      "materials": [
+        {
+          "name": "Beak",
+          "roughness": 0.47999998927116394
+        },
+        {
+          "name": "Claw",
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Eye_Dark",
+          "roughness": 0.05000000074505806
+        },
+        {
+          "name": "Eyelid",
+          "roughness": 0.6000000238418579
+        },
+        {
+          "name": "Feather",
+          "roughness": 0.9300000071525574
+        },
+        {
+          "name": "Leg",
+          "roughness": 0.8399999737739563
+        },
+        {
+          "name": "Plumage",
+          "roughness": 0.9300000071525574
+        }
+      ],
+      "file_bytes": 2766180,
+      "sha256": "253a52c082fafef48d9f97380b9c3674f8c1c5d67aede6c266bdd103cf33f472",
+      "mesh_objects": 2
+    },
+    {
+      "label": "juvenile-v2",
+      "pose": {
+        "action": "Idle_Armature",
+        "frame": 38,
+        "range": [
+          0.0,
+          76.80000305175781
+        ]
+      },
+      "armature_modifiers_applied": 1,
+      "config": {
+        "head": 1.32,
+        "neck": 0.74,
+        "chest": 1.2,
+        "hips": 1.16,
+        "legs": 0.64,
+        "tarsus": 0.6,
+        "wings": 0.64,
+        "tail": 0.42,
+        "global_width": 1.27,
+        "head_extra": 0.14,
+        "body_extra": 0.12,
+        "global_depth": 1.16,
+        "head_depth_extra": 0.11,
+        "body_depth_extra": 0.09,
+        "outer_wing_tuck": 0.18,
+        "global_height": 0.85,
+        "leg_extra_compress": 0.18,
+        "head_drop": 0.025,
+        "texture_blur": 1.7,
+        "normal_keep": 0.3
+      },
+      "deform": {
+        "bounds_before": [
+          [
+            -0.9510578513145447,
+            -0.9999999403953552,
+            -1.0
+          ],
+          [
+            0.9510578513145447,
+            0.9999999403953552,
+            1.0
+          ]
+        ],
+        "extent_before": [
+          1.9021157026290894,
+          1.9999998807907104,
+          2.0
+        ]
+      },
+      "bounds_after": [
+        [
+          -1.0840157270431519,
+          -0.9999999403953552,
+          -1.2266666889190674
+        ],
+        [
+          1.0840157270431519,
+          0.6499999761581421,
+          1.2266666889190674
+        ]
+      ],
+      "textures": [
+        {
+          "image": "feather",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/feather_run463.png"
+        },
+        {
+          "image": "feather_normal",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/feather_normal_run463.png"
+        },
+        {
+          "image": "leg",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/leg_run463.png"
+        },
+        {
+          "image": "leg_normal",
+          "size": [
+            256,
+            256
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/leg_normal_run463.png"
+        },
+        {
+          "image": "plume",
+          "size": [
+            512,
+            512
+          ],
+          "operation": "cream_down_recolor",
+          "saved": "qa-out/textures/plume_run463.png"
+        },
+        {
+          "image": "plume_normal",
+          "size": [
+            512,
+            512
+          ],
+          "operation": "normal_softened",
+          "saved": "qa-out/textures/plume_normal_run463.png"
+        }
+      ],
+      "materials": [
+        {
+          "name": "Beak",
+          "roughness": 0.47999998927116394
+        },
+        {
+          "name": "Claw",
+          "roughness": 0.30000001192092896
+        },
+        {
+          "name": "Eye_Dark",
+          "roughness": 0.05000000074505806
+        },
+        {
+          "name": "Eyelid",
+          "roughness": 0.6000000238418579
+        },
+        {
+          "name": "Feather",
+          "roughness": 0.9300000071525574
+        },
+        {
+          "name": "Leg",
+          "roughness": 0.8399999737739563
+        },
+        {
+          "name": "Plumage",
+          "roughness": 0.9300000071525574
+        }
+      ],
+      "file_bytes": 2673400,
+      "sha256": "cb86718b04f04e75bea8ec3b0464a5ef468041ac6842bf6dc191e436eaf71898",
+      "mesh_objects": 2
+    }
+  ],
+  "release_status": "PENDING_VISUAL_REVIEW_NOT_FOR_RELEASE"
+}

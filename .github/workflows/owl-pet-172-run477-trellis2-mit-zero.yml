@@ -1,0 +1,176 @@
+name: "Owl #172 Run477 - TRELLIS.2 MIT ZeroGPU textured GLB"
+on:
+  push:
+    branches:
+      - "research/owl172-run477-trellis2-mit-zero"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run477-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run477-trellis2-mit-zero
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run477-trellis2-mit-zero
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run477-trellis2-mit-zero.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install free ZeroGPU client and mesh audit tools
+        shell: bash
+        run: |
+          set +e
+          mkdir -p qa-out/run477
+          python -m pip install --disable-pip-version-check "gradio_client==2.7.2" pillow numpy trimesh networkx > qa-out/run477/pip-install.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/run477/pip-install-exit-code.txt
+          exit 0
+      - name: Generate TRELLIS.2 shape and PBR texture, export GLB
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -c "import gradio_client, PIL, numpy, trimesh, networkx" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py > qa-out/run477/trellis2-generation.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run477/generation-exit-code.txt
+          else
+            echo "Required free Python packages unavailable; generation skipped." > qa-out/run477/generation-skipped.txt
+            printf '{"run":"477","status":"DEPENDENCY_INSTALL_FAILED","release":"ART_UNAPPROVED_NO_RELEASE"}\n' > qa-out/run477/status.json
+          fi
+      - name: Blender eight-view geometry and material audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run477/trellis2-textured-mobile.glb ]; then
+            set +e
+            sudo apt-get update > qa-out/run477/apt-update.log 2>&1
+            apt_rc=$?
+            if [ "$apt_rc" -eq 0 ]; then sudo apt-get install -y blender > qa-out/run477/apt-install.log 2>&1; apt_rc=$?; fi
+            set -e
+            echo "$apt_rc" > qa-out/run477/blender-install-exit-code.txt
+            if [ "$apt_rc" -eq 0 ] && command -v blender >/dev/null 2>&1; then
+              blender --version > qa-out/run477/blender-version.txt
+              set +e
+              blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run477_render_audit.py > qa-out/run477/blender-render.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run477/blender-render-exit-code.txt
+              python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run477")
+          for axis in ("yup","zup"):
+              names=[root/f"{axis}_{v}.png" for v in ("front","quarter","side","back")]
+              tiles=[]
+              for p in names:
+                  if p.exists():
+                      im=Image.open(p).convert("RGB").resize((384,384))
+                      tile=Image.new("RGB",(384,414),(245,241,233));tile.paste(im,(0,30))
+                      ImageDraw.Draw(tile).text((12,8),p.stem,fill=(65,55,45));tiles.append(tile)
+              if tiles:
+                  sheet=Image.new("RGB",(768,828),(245,241,233))
+                  for i,im in enumerate(tiles):sheet.paste(im,((i%2)*384,(i//2)*414))
+                  sheet.save(root/f"{axis}-contact.jpg",quality=92)
+          PY
+            else
+              echo "Blender install failed; render audit skipped." > qa-out/run477/blender-render.log
+            fi
+          else
+            echo "No GLB retrieved; Blender audit skipped." > qa-out/run477/blender-render.log
+          fi
+      - name: Trimesh topology, UV and PBR audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run477/trellis2-textured-mobile.glb ] && python -c "import trimesh, networkx, numpy" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trimesh_audit.py > qa-out/run477/trimesh-audit.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run477/trimesh-audit-exit-code.txt
+          else
+            echo "No GLB or topology dependencies; Trimesh audit skipped." > qa-out/run477/trimesh-audit.log
+          fi
+      - name: Three.js WebGL2 desktop and phone-size audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run477/trellis2-textured-mobile.glb ]; then
+            mkdir -p qa-out/viewer477
+            set +e
+            cd qa-out/viewer477
+            npm init -y > ../run477/npm-init.log 2>&1
+            npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../run477/npm-install.log 2>&1
+            npm_rc=$?
+            if [ "$npm_rc" -eq 0 ]; then npx playwright install chromium > ../run477/playwright-install.log 2>&1; pw_rc=$?; else pw_rc=1; fi
+            cd "$GITHUB_WORKSPACE"
+            set -e
+            if [ "$npm_rc" -eq 0 ] && [ "$pw_rc" -eq 0 ]; then
+              cp owl-pet/3d-experiments/172-tyto-castanops/tools/run477_webgl_qa.mjs qa-out/viewer477/
+              set +e
+              node qa-out/viewer477/run477_webgl_qa.mjs > qa-out/run477/webgl-run.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run477/webgl-exit-code.txt
+            else
+              echo "Three.js or Playwright installation failed; WebGL audit skipped." > qa-out/run477/webgl-run.log
+            fi
+          else
+            echo "No GLB retrieved; WebGL2 audit skipped." > qa-out/run477/webgl-run.log
+          fi
+      - name: Archive Run477 evidence on isolated branch only
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run477-TRELLIS2-MIT-ZEROGPU-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE"
+          if [ -d qa-out/run477 ]; then cp -a qa-out/run477/. "$ARCHIVE/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run477 - TRELLIS.2 MIT ZeroGPU image-to-3D and PBR GLB
+
+          Research-only. ART_UNAPPROVED / NO_RELEASE until independent visual, technical, mobile and rights gates pass.
+
+          - Provider: official public Hugging Face Space microsoft/TRELLIS.2, running on ZeroGPU; no paid endpoint, account token or credits.
+          - Model/Space license: MIT. This does not automatically relicense third-party dependencies or source concept art.
+          - API: /image_to_3d then /extract_glb in the same Gradio session, preserving latent state.
+          - Input: pinned #172 rightmost chick crop. Preprocessing mirrors official alpha threshold, square crop and alpha-premultiplied RGB.
+          - Generation resolution 512; fixed seed 477; official default sampler settings; GLB target 30,000 faces and 2048 texture.
+          - Blender renders Y-up and Z-up hypotheses, each with front, quarter, side and back views.
+          - Trimesh audits connected components, degenerates, UV and PBR slots.
+          - Three.js tests WebGL2 at 1280x800 and 390x844. SwiftShader is software rendering, not physical phone GPU/FPS/memory/thermal certification.
+          - The source is single-view; unseen side/back anatomy still requires human visual review. A GLB or attractive front view is not an art pass.
+
+          This branch is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.
+          EOF
+          find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run477 TRELLIS.2 MIT ZeroGPU textured GLB probe and QA"
+            git push origin HEAD:research/owl172-run477-trellis2-mit-zero
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run477-trellis2-mit-zerogpu
+          path: owl-pet/3d-experiments/172-tyto-castanops/run477-TRELLIS2-MIT-ZEROGPU-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

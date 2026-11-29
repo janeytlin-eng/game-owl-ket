@@ -238,6 +238,7 @@ def setup_render(scene, objs, center, size, variant):
 def build_variant(source_obj, spec, mats):
     bpy.ops.object.select_all(action="DESELECT")
     body=source_obj.copy(); body.data=source_obj.data.copy()
+    body.hide_render=False; body.hide_viewport=False
     bpy.context.scene.collection.objects.link(body)
     body.name="plush_body_"+spec["name"]
     # Compact the rear silhouette and gently broaden the chick without distorting the face.
@@ -325,6 +326,7 @@ bpy.context.view_layer.objects.active=max(mesh_objs,key=lambda o:len(o.data.poly
 bpy.ops.object.join()
 source_obj=bpy.context.view_layer.objects.active
 source_obj.name="Hunyuan_generated_owl_chick_shape_source"
+source_obj.hide_render=True; source_obj.hide_viewport=True
 source_obj.data.calc_loop_triangles()
 src_lo,src_hi,src_dims,src_center=world_bounds(source_obj)
 (ROOT/"source_mesh_audit.json").write_text(json.dumps({

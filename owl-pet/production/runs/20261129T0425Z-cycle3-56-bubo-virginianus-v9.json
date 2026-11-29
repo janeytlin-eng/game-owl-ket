@@ -5,7 +5,7 @@
   "target": "56-bubo-virginianus-v9",
   "action": "NEW_VERSION_REBUILD",
   "started_at": "2026-11-29T04:25:49Z",
-  "ended_at": "2026-11-29T04:39:45Z",
+  "ended_at": "2026-11-29T04:44:00Z",
   "stages": [
     {
       "stage": "STARTED",
@@ -116,5 +116,9 @@
     "platform_timeout_telemetry": false,
     "notes": "ImageGen call wait and exact research boundary were not instrumented; no platform timeout was observed. Local file mtimes anchor generated-output times."
   },
-  "next_action": "Retry exact-byte GitHub image upload through a supported binary route; only after original and concept paths are read back and all manifests/run evidence verified may cycle 3 be credited."
+  "next_action": "Retry exact-byte GitHub image upload through a supported binary route; only after original and concept paths are read back and all manifests/run evidence verified may cycle 3 be credited.",
+  "lease_released_at": "2026-11-29T04:44:00Z",
+  "status": "PARTIAL",
+  "archive_blocked": true,
+  "credited": false
 }

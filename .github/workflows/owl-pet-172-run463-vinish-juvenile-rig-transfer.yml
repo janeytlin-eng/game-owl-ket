@@ -1,4 +1,4 @@
-name: "Owl #172 Run463 — rig-driven juvenile transfer from Barn Owl donor (isolated)"
+name: "Owl #172 Run464 — Blender Python dependency repair and juvenile rig transfer (isolated)"
 on:
   push:
     branches:
@@ -32,14 +32,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install free Blender and inspect runtime
+      - name: Install free Blender and its bundled Python dependency
         run: |
           set +e
-          sudo apt-get update > /tmp/apt-update.log 2>&1
-          sudo apt-get install -y blender > /tmp/apt-blender.log 2>&1
+          mkdir -p qa-out
+          sudo apt-get update > qa-out/apt-update.log 2>&1
+          sudo apt-get install -y blender > qa-out/apt-blender.log 2>&1
           rc=$?
-          echo "$rc" > blender-install.exit
-          if [ "$rc" -eq 0 ]; then blender --version | head -n 2 > blender-version.txt; else echo "Blender apt installation failed" > STOP_REASON.txt; fi
+          echo "$rc" > qa-out/blender-install.exit
+          if [ "$rc" -eq 0 ]; then
+            blender --version > qa-out/blender-version.txt
+            export BLENDER_SITE="$RUNNER_TEMP/blender-python-site"
+            mkdir -p "$BLENDER_SITE"
+            blender -b --python-expr "import sys, subprocess, os; subprocess.check_call([sys.executable, '-m', 'ensurepip', '--upgrade', '--user']); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check', '--target', os.environ['BLENDER_SITE'], 'numpy']); sys.path.insert(0, os.environ['BLENDER_SITE']); import numpy; print('Blender Python:', sys.version); print('NumPy:', numpy.__version__)" > qa-out/blender-python-deps.log 2>&1
+            pyrc=$?
+            echo "$pyrc" > qa-out/blender-python-deps.exit
+            if [ "$pyrc" -ne 0 ]; then echo "Could not install NumPy into Blender's bundled Python" > qa-out/STOP_REASON.txt; fi
+            echo "PYTHONPATH=$BLENDER_SITE:${PYTHONPATH:-}" >> "$GITHUB_ENV"
+            export PYTHONPATH="$BLENDER_SITE${PYTHONPATH:+:$PYTHONPATH}"
+          else
+            echo "Blender apt installation failed" > qa-out/STOP_REASON.txt
+          fi
           exit 0
       - name: Recover Run462 artifact and fetch pinned owner reference
         env:
@@ -59,6 +72,7 @@ jobs:
             unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-mZ.png > qa-out/run462-recovery/idle-mid-back.png
             unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-pX.png > qa-out/run462-recovery/idle-mid-side.png
             sha256sum qa-out/barn-owl.glb > qa-out/run462-recovery/SHA256SUMS.txt
+            rm -f qa-out/run462-artifact.zip
           else
             echo "Run462 artifact recovery failed; source donor unavailable" > qa-out/STOP_REASON.txt
           fi
@@ -76,13 +90,15 @@ jobs:
         if: always()
         run: |
           set +e
-          if [ ! -s qa-out/barn-owl.glb ] || [ ! -s qa-out/input/rightmost_baby_owl_512_rgba.png ] || ! command -v blender >/dev/null 2>&1; then
-            echo "Skipped: donor, reference, or Blender unavailable" > qa-out/blender-skipped.txt
+          if [ ! -s qa-out/barn-owl.glb ] || [ ! -s qa-out/input/rightmost_baby_owl_512_rgba.png ] || ! command -v blender >/dev/null 2>&1 || [ -s qa-out/STOP_REASON.txt ]; then
+            echo "Skipped: donor, reference, Blender, or Blender NumPy dependency unavailable" > qa-out/blender-skipped.txt
             exit 0
           fi
           blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run463_vinish_juvenile_rig_transfer.py -- --source qa-out/barn-owl.glb --reference qa-out/input/rightmost_baby_owl_512_rgba.png --outdir qa-out > qa-out/blender-build.log 2>&1
           rc=$?; echo "$rc" > qa-out/blender-build.exit
-          if [ "$rc" -ne 0 ]; then echo "Blender juvenile transfer script failed" > qa-out/STOP_REASON.txt; fi
+          if [ "$rc" -ne 0 ] || [ ! -s qa-out/juvenile-v1.glb ] || [ ! -s qa-out/juvenile-v2.glb ] || [ ! -s qa-out/blender-transfer-metrics.json ]; then
+            echo "Blender did not produce both juvenile GLBs and transfer metrics; inspect blender-build.log" > qa-out/STOP_REASON.txt
+          fi
           exit 0
       - name: Independent GLB topology, material and size audit
         if: always()
@@ -207,6 +223,7 @@ jobs:
         if: always()
         run: |
           set +e
+          rm -rf qa-out/viewer/node_modules
           python - <<'PY'
           from pathlib import Path
           from PIL import Image,ImageDraw
@@ -244,7 +261,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: owl172-run463-vinish-juvenile-rig-transfer
+          name: owl172-run464-blender-numpy-repair-juvenile-rig-transfer
           path: qa-out/
           if-no-files-found: warn
           retention-days: 14
@@ -252,13 +269,15 @@ jobs:
         if: always()
         run: |
           set +e
-          DEST="owl-pet/3d-experiments/172-tyto-castanops/run463-VINISH-JUVENILE-RIG-TRANSFER-NO_RELEASE"
+          DEST="owl-pet/3d-experiments/172-tyto-castanops/run464-BLENDER-NUMPY-REPAIR-NO_RELEASE"
           mkdir -p "$DEST"
           cp -a qa-out/. "$DEST/"
           cat > "$DEST/README.md" <<'EOF'
-          # Run463 — rig-driven juvenile transfer from the CC BY Barn Owl donor
+          # Run464 — Blender Python dependency repair and rig-driven juvenile transfer
 
           **Research only. Visual verdict pending independent review; not a release.**
+
+          Run463 recovered the donor and owner reference successfully but Blender 4.0.2 exited after a missing NumPy module. The previous workflow installed NumPy only into the system Python, not Blender's bundled Python. Run464 installs NumPy into a dedicated temporary site directory using Blender's own Python and exports that directory through PYTHONPATH; it also checks for both GLBs and the metrics file rather than trusting Blender's process exit code alone.
 
           The donor is the adult Barn Owl by vinish.dev, CC BY 4.0. This experiment uses its actual 52-joint skeleton, folded Idle pose, six original animations and 52,276-triangle mesh as a same-genus anatomical donor. It does not claim the donor is a juvenile or that hidden-side plumage is scientifically verified.
 

@@ -27,3 +27,13 @@
 44种计数差集/全库科学审查与40资料缺口未完，251范围未改变，不暂停生产或修改其他任务。
 
 [六原图、研究、完整提示、实际检查、逐轮SHA与时间](production/batches/20261129T0128Z-six-cycle-review.md) · [账本](production/BATCH_STATE.json) · [来源索引](research/SOURCE_INDEX.md)
+
+
+## 2026-11-29 14:03 +08 — #56 v11 recovery (PARTIAL / ARCHIVE_BLOCKED)
+
+- Continued oldest PARTIAL batch `20261129T0128Z`, still 2/6, next_cycle=3; other PARTIAL batches 0; unique species 207/251. #56 remains a revision/duplicate of #14, not a new species.
+- Rebuilt a local #56 v11 candidate because the v10 local image was unavailable in this run. Selected raw PNG: `/mnt/data/56-bubo-virginianus-v11.png`, 1536×1024, 3,448,523 bytes, SHA-256 `3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab`. Full plate and three crops opened; visual PASS_WITH_LIMITATIONS; scientific verification remains false.
+- Freshly re-read Frank & Lutz 1997 pp.185–187 and Brooks & Arnold 2005 pp.498–501. Corrected the Frank & Lutz mass result: Table 1 p.186 is p=0.003 (female n=6 for mass), not p=0.057. Additive correction: `research/SOURCE_CORRECTIONS.md`. New source IDs 0; re-read existing IDs 2; corrected source entries 1; Mikkola source ID reused from prior text extraction.
+- Mikkola guide page-image read failed internally in this run; prior text extraction for printed pp.262–264 is reused. No fresh page-image inspection claimed.
+- Exact image upload remains blocked: `fal.upload_attachment` returned `BLOCKED_FILE_REFERENCE`; no GitHub image blob, manifest update or remote byte readback. Canonical `BATCH_STATE.json` fetch returned empty content; it was not overwritten. Sidecar checkpoint is evidence only, not a replacement.
+- Run: `production/runs/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json` · [research](research/species/56-bubo-virginianus-v11.md) · [review](research/reviews/56-bubo-virginianus-v11-review.md) · [correction](research/SOURCE_CORRECTIONS.md) · [report](production/batches/20261129T055537Z-cycle3-56-bubo-virginianus-v11-report.md) · [checkpoint](production/checkpoints/20261129T055537Z-cycle3-56-bubo-virginianus-v11-state-patch.json)

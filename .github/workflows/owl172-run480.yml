@@ -3,7 +3,7 @@ name: owl172 Run480 original SDF sculpt
 on:
   push:
     branches:
-      - "research/owl172-run480-original-sdf-down-groom-native-qa"
+      - "research/owl172-run480b-native-sculpt-clean"
     paths:
       - ".github/workflows/owl172-run480.yml"
   pull_request:
@@ -37,7 +37,8 @@ jobs:
           set -euo pipefail
           RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
           mkdir -p "$RUN"
-          cp "owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" "$RUN/source-juvenile.png"
+          curl -fL --retry 3 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/00bd678b1ee8c386fe3d0df779bfa5194b1584bd/owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" -o "$RUN/source-juvenile.png"
+          echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
           echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/viewer.html" "$RUN/viewer.html"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"

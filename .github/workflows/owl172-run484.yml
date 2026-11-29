@@ -1,4 +1,4 @@
-name: Owl #172 Run484 heart-island cream down
+name: "Owl #172 Run484 heart-island cream down"
 on:
   push:
     branches: ["research/owl172-run484-heart-island-cream-down"]
@@ -113,7 +113,7 @@ jobs:
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
           cat > "$RUN/status.json" <<EOF
-          {"run":484,"attempt":4,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          {"run":484,"attempt":5,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
           EOF
           rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
           git config user.name "github-actions[bot]"

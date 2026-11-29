@@ -54,7 +54,7 @@ jobs:
           python owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py > qa-out/run479/triposr-generation.log 2>&1
           test -s qa-out/run479/triposr-raw.glb
           python -c "import json; s=json.load(open('qa-out/run479/status.json')); assert s['status']=='GENERATION_SUCCEEDED',s"
-      - name: Install Blender and matching Python 3.11 NumPy for glTF importer
+      - name: Install Blender and matching Python 3.12 NumPy for glTF importer
         run: |
           set -euo pipefail
           sudo apt-get update > qa-out/run479/apt-update.log 2>&1

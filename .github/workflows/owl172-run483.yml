@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-001"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-002"
           mkdir -p "$RUN"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005/source-juvenile.png" "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
@@ -61,6 +61,7 @@ jobs:
           test -s "$RUN_OUT/sculpt-stats.json"
           test -s "$RUN_OUT/projection.json"
           test -s "$RUN_OUT/juvenile-atlas.png"
+          test -s "$RUN_OUT/source-clean.png"
       - name: Export GLB and render four views with CPU Cycles
         id: blender
         if: steps.build.outcome == 'success'
@@ -107,7 +108,7 @@ jobs:
           TARGET_BRANCH: research/owl172-run483-photo-projection-cream-down
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-001"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-002"
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
           cat > "$RUN/status.json" <<EOF

@@ -13,11 +13,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T01:47:22.221Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T01:48:42.209Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0128Z-cycle2-20261129T0128Z-68-tyto-tenebricosa-v8.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-29上海，新0复用4。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴本轮印刷114/PDF116实读：成年下腹股部dusky/细不规则暗横斑、腿密羽至灰趾/暗强爪；一般雌重但一对反向例不是固定雌大高度，保留个体；白至灰白绒幼概括不替代分阶段资料。GSO-NSWSC-2008 NSW Scientific Committee2008《Sooty Owl Tyto tenebricos: Review...》 https://www.environment.nsw.gov.au/sites/default/files/2024-09/sc-sooty-owl-tyto-tenebricos-review-report.pdf 本轮外搜并实际PDF1 Species description14–18/Taxonomy23–27,PDF2 Habitat39–44：暗灰身/白细斑、浅腹腿灰细横斑，明显比暗型MaskedOwl灰，潮湿谷地老树洞/树蕨。旧2008合并multipunctata不改现251，限Australian nominate。STYO-OWLPAGES-2020 Deane Lewis2020-09-27 https://www.owlpages.com/owls/species.php?s=240 本轮实际Description67–70/Habitat79：腹渐浅灰棕/白斑杂纹、腿灰棕羽/灰棕裸趾/暗爪，二手共享书源。GSO-HYEM-1979-P20-22 E.L.Hyem1979 https://absa.asn.au/wp-content/uploads/2021/10/Cor-Vol-3-Pg17-25_Observations_on_Owls.pdf 仅历史实读印21/PDF5估六周幼与印22/PDF6另一个年龄未知萌羽洞幼分开复用，本轮未重读/未看照片，不标新证据。现v7成年下腹腿羽偏奶褐，本次仅限定中和为浅暗灰且保留细斑/渐浅，保留成年飞羽v7既有修正，不把成人灰色规则套中心幼鸟。Tyto tenebricosa原Strix tenebricosa Gould1845，非#207LesserSooty不改总数。仍未知幼龄/色度/飞行/羽序/精确比例，Hyem页序个体分开；Hobcroft1997线索未本轮读正文不算依据。",
   "full_prompt": "Precise-object-edit #68 Greater Sooty Owl v7, Australian nominate illustration. ONLY BOTH ADULTS lower belly, thighs and feathered tarsi: reduce the existing creamy buff/warm beige cast toward subdued pale dusky grey / greyishbrown. Keep the lower belly lighter than dark spotted breast, retain fine irregular darker barring/mottling and natural feather texture, NOT solidblack belly, NOT uniformwhite. Do notchange adult breast white spotting, darkremiges alreadycorrected, distincttailbars, pale bills/darkeyes/greyface or proportions, baretoes/claws/branchgrips. CENTRAL ageunknown grey down cavitynestling ENTIRELY UNCHANGED including emergingwing and supportedfoot/floor stance. Same oldgum hollow, treefern moistforest, naturalhistorypainterlystyle/lighting/threeowls/rolelabels. Add small blankareafooter '68 · Tyto tenebricosa v8 · CONCEPT / SCIENTIFIC CALIBRATION PENDING'. No exactage, no flightclaim, no universal sexsize ratio or taxonchange.",
   "source_ids": [
@@ -26,5 +30,18 @@
     "STYO-OWLPAGES-2020",
     "GSO-HYEM-1979-P20-22"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2773521,
+    "sha256": "24bd5bf1e769efe32bd434c1f0c57b42c3d9b059645a86af43311529a119b2e6",
+    "gitblob": "ede621dbb4737ed0e9a842760d37ac21ce4685fb",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-a7b2a800-edc7-4396-9e2d-ea0bd7779e94.png",
+  "imagegen_wait_seconds": 38.06,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

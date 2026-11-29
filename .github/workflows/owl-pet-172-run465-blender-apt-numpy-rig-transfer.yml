@@ -1,0 +1,254 @@
+name: "Owl #172 Run465 — apt NumPy in Blender Python + rig transfer (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run465-blender-apt-numpy-rig-transfer-no-release"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run465-trigger.txt"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: owl172-run465-blender-apt-numpy-rig-transfer
+  cancel-in-progress: false
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run465-blender-apt-numpy-rig-transfer.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install free Blender and Ubuntu NumPy for its matching Python ABI
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out
+          sudo apt-get update > qa-out/apt-update.log 2>&1
+          sudo apt-get install -y blender python3-numpy > qa-out/apt-install.log 2>&1
+          blender --version > qa-out/blender-version.txt
+          /usr/bin/python3 -c "import sys,numpy; print('SYSTEM_PYTHON',sys.version); print('SYSTEM_NUMPY',numpy.__version__,numpy.__file__)" > qa-out/system-numpy.txt
+          BLENDER_NUMPY_SITE="/usr/lib/python3/dist-packages"
+          BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',sys.version,numpy.__version__,numpy.__file__)" > qa-out/blender-numpy-probe.log 2>&1
+          grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
+          echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+      - name: Stage and verify the pinned donor and owner reference
+        run: |
+          set -euo pipefail
+          BASE="owl-pet/3d-experiments/172-tyto-castanops/run463-VINISH-JUVENILE-RIG-TRANSFER-NO_RELEASE"
+          mkdir -p qa-out/input
+          cp "$BASE/barn-owl.glb" qa-out/barn-owl.glb
+          cp "$BASE/input/rightmost_baby_owl_512_rgba.png" qa-out/input/rightmost_baby_owl_512_rgba.png
+          echo "1cda789a86924a707cd884bf1947aeb0f181ae4f339d48620c4226e750dc556c  qa-out/barn-owl.glb" | sha256sum -c -
+          echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  qa-out/input/rightmost_baby_owl_512_rgba.png" | sha256sum -c -
+          sha256sum qa-out/barn-owl.glb qa-out/input/rightmost_baby_owl_512_rgba.png > qa-out/input-SHA256SUMS.txt
+      - name: Run two genuine rig-driven juvenile proportion variants in Blender
+        run: |
+          set +e
+          export PYTHONPATH="$BLENDER_NUMPY_SITE${PYTHONPATH:+:$PYTHONPATH}"
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run463_vinish_juvenile_rig_transfer.py -- --source qa-out/barn-owl.glb --reference qa-out/input/rightmost_baby_owl_512_rgba.png --outdir qa-out > qa-out/blender-build.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/blender-build.exit
+          if [ "$rc" -ne 0 ] || [ ! -s qa-out/juvenile-v1.glb ] || [ ! -s qa-out/juvenile-v2.glb ] || [ ! -s qa-out/blender-transfer-metrics.json ]; then
+            echo "Blender failed to produce both GLBs and transfer metrics; inspect blender-build.log and blender-numpy-probe.log" > qa-out/STOP_REASON.txt
+          fi
+          exit 0
+      - name: Independently inspect GLB structure, topology and payload
+        if: always()
+        run: |
+          set +e
+          python -m pip install --disable-pip-version-check numpy trimesh pillow > qa-out/pip-audit.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-audit.exit
+          if [ "$rc" -ne 0 ]; then echo "Audit dependencies unavailable" > qa-out/audit-skipped.txt; exit 0; fi
+          python - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          import numpy as np,trimesh
+          root=Path("qa-out")
+          report={}
+          for name in ["juvenile-v1.glb","juvenile-v2.glb"]:
+              p=root/name
+              if not p.exists():
+                  report[name]={"available":False}
+                  continue
+              b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              scene=trimesh.load(p,force="scene",process=False)
+              meshes=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+              report[name]={"available":True,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
+                "magic_ok":magic==0x46546c67,"gltf_version":version,"declared_length_matches":length==len(b),
+                "mesh_objects":len(meshes),"vertices":sum(len(m.vertices) for m in meshes),
+                "triangles":sum(len(m.faces) for m in meshes),
+                "bounds":scene.bounds.tolist() if scene.bounds is not None else None,
+                "materials":[m.get("name") for m in doc.get("materials",[])],
+                "images":[{"name":x.get("name"),"mimeType":x.get("mimeType")} for x in doc.get("images",[])],
+                "skins":len(doc.get("skins",[])),"animations":[a.get("name") for a in doc.get("animations",[])],
+                "all_finite":all(np.isfinite(m.vertices).all() for m in meshes),
+                "degenerate_faces":sum(int(np.any(m.area_faces<1e-12)) for m in meshes)}
+          (root/"independent-glb-audit.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          exit 0
+      - name: Three.js WebGL2 desktop and phone-size four-view QA
+        if: always()
+        run: |
+          set +e
+          if [ ! -s qa-out/juvenile-v1.glb ] || [ ! -s qa-out/juvenile-v2.glb ]; then
+            echo "Skipped: one or both juvenile GLBs unavailable" > qa-out/browser-skipped.txt
+            exit 0
+          fi
+          mkdir -p qa-out/viewer/public qa-out/browser
+          cp qa-out/juvenile-v1.glb qa-out/viewer/public/
+          cp qa-out/juvenile-v2.glb qa-out/viewer/public/
+          cd qa-out/viewer
+          cat > package.json <<'JSON'
+          {"private":true,"type":"module"}
+          JSON
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+          npmrc=$?
+          if [ "$npmrc" -ne 0 ]; then echo "npm install failed" > ../browser-skipped.txt; exit 0; fi
+          npx playwright install chromium > ../playwright-install.log 2>&1
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run465 isolated juvenile GLB QA</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d8d1c6}canvas{display:block;width:100%;height:100%}#hud{position:fixed;left:8px;top:8px;padding:6px 9px;border-radius:7px;background:#fff9e8d9;color:#4b4036;font:11px system-ui;z-index:2}</style></head><body><div id="hud">RUN465 · RESEARCH ONLY · NO RELEASE</div><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          const file=new URLSearchParams(location.search).get('model')||'juvenile-v1.glb';
+          window.__qa={loaded:false,frames:0,errors:[],model:file};
+          try{
+            const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setClearColor(0xd8d1c6,1);document.body.appendChild(renderer.domElement);
+            const gl=renderer.getContext();
+            const scene=new THREE.Scene();scene.background=new THREE.Color(0xd8d1c6);
+            scene.add(new THREE.HemisphereLight(0xfff4df,0x69615a,2.1));
+            const key=new THREE.DirectionalLight(0xffe9cf,3.0);key.position.set(3,5,6);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xcbdcf0,1.15);fill.position.set(-4,2,-3);scene.add(fill);
+            const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.001,1000);
+            let center=new THREE.Vector3(),distance=2;
+            const dirs={front:new THREE.Vector3(0,0,1),back:new THREE.Vector3(0,0,-1),side:new THREE.Vector3(1,0,0),threequarter:new THREE.Vector3(1,0,1).normalize()};
+            const loader=new GLTFLoader();
+            const gltf=await loader.loadAsync('/public/'+file);
+            scene.add(gltf.scene);
+            const box=new THREE.Box3().setFromObject(gltf.scene);center=box.getCenter(new THREE.Vector3());
+            const size=box.getSize(new THREE.Vector3());distance=Math.max(size.x,size.y,size.z)*2.7;
+            const setView=name=>{const d=dirs[name];camera.up.set(0,1,0);camera.position.copy(center).addScaledVector(d,distance);camera.lookAt(center);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.render(scene,camera);window.__qa.view=name;};
+            const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};
+            addEventListener('resize',resize);
+            const triangles=()=>{renderer.info.reset();renderer.render(scene,camera);return renderer.info.render.triangles;};
+            const pixels=()=>{gl.finish();const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);let n=0;for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-216)+Math.abs(a[i+1]-209)+Math.abs(a[i+2]-198)>42)n++;}return n/(w*h);};
+            window.__qa.setView=setView;
+            window.__qa.snapshot=()=>({model:file,view:window.__qa.view,webgl2:renderer.capabilities.isWebGL2,webglVersion:gl.getParameter(gl.VERSION),renderer:String(gl.getParameter(gl.RENDERER)),triangles:triangles(),glError:gl.getError(),visiblePixelFraction:pixels(),canvas:[gl.drawingBufferWidth,gl.drawingBufferHeight],frames:window.__qa.frames});
+            setView('front');window.__qa.loaded=true;
+            const tick=()=>{renderer.render(scene,camera);window.__qa.frames++;requestAnimationFrame(tick);};tick();
+          }catch(e){window.__qa.errors.push(String(e));window.__qa.loaded=false;}
+          JS
+          cat > smoke.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+          const results=[];
+          for(const model of ['juvenile-v1.glb','juvenile-v2.glb']){
+            for(const viewport of [{name:'desktop',width:1280,height:800},{name:'phone',width:390,height:844}]){
+              const page=await browser.newPage({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1});
+              page.on('pageerror',e=>results.push({model,viewport:viewport.name,pageError:String(e)}));
+              await page.goto('http://127.0.0.1:4173/?model='+model,{waitUntil:'networkidle'});
+              await page.waitForTimeout(800);
+              const ready=await page.evaluate(()=>({loaded:!!window.__qa?.loaded,errors:window.__qa?.errors||[]}));
+              if(!ready.loaded){results.push({model,viewport:viewport.name,ready});await page.close();continue;}
+              for(const view of ['front','threequarter','side','back']){
+                await page.evaluate(v=>window.__qa.setView(v),view);
+                await page.waitForTimeout(120);
+                const metrics=await page.evaluate(()=>window.__qa.snapshot());
+                const file=path.join('../browser',model.replace('.glb','')+'-'+viewport.name+'-'+view+'.png');
+                await page.screenshot({path:file});
+                results.push({model,viewport:viewport.name,...metrics,screenshot:file});
+              }
+              await page.close();
+            }
+          }
+          await browser.close();
+          fs.writeFileSync('../browser/browser-qa.json',JSON.stringify(results,null,2));
+          const failures=results.filter(x=>x.pageError||x.ready?.loaded===false||x.glError!==0||x.webgl2===false);
+          console.log(JSON.stringify({captures:results.length,failures},null,2));
+          if(failures.length)process.exitCode=1;
+          JS
+          python -m http.server 4173 --directory . > ../viewer-server.log 2>&1 &
+          server=$!
+          sleep 2
+          node smoke.mjs
+          rc=$?
+          kill "$server" 2>/dev/null || true
+          echo "$rc" > ../browser/browser.exit
+          cd ../..
+          exit 0
+      - name: Create independent review package and commit it to the isolated branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          OUT="owl-pet/3d-experiments/172-tyto-castanops/run465-BLENDER-APT-NUMPY-RIG-TRANSFER-NO_RELEASE"
+          mkdir -p "$OUT"
+          cp -a qa-out/. "$OUT/" 2>/dev/null
+          cat > "$OUT/README.md" <<'MD'
+          # Run465 — Blender bundled-Python NumPy repair and rig-driven juvenile transfer
+
+          **Research-only / NO_RELEASE.** This run reuses the exact pinned CC BY 4.0 adult Barn Owl donor and the exact rightmost #172 v3 owner crop from Run463. It does not claim the donor is a juvenile or that one frontal reference proves the hidden side/rear anatomy.
+
+          ## Purpose
+
+          Run464 failed because ensurepip is disabled in Ubuntu's Debian-managed Python. Run465 replaces that route with Ubuntu's free python3-numpy package and explicitly exposes /usr/lib/python3/dist-packages to Blender's matching Python 3.12. A real Blender import probe must pass before the rig-transfer script runs.
+
+          ## Reproduction
+
+          - Donor: barn-owl.glb, SHA-256 1cda789a86924a707cd884bf1947aeb0f181ae4f339d48620c4226e750dc556c; CC BY 4.0, Barn Owl by vinish.dev.
+          - Owner reference: input/rightmost_baby_owl_512_rgba.png, SHA-256 e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8.
+          - Script: tools/run463_vinish_juvenile_rig_transfer.py (unchanged from the separately archived Run463 source).
+          - Blender command and dependency probe: blender-numpy-probe.log, blender-build.log.
+          - Outputs, if produced: juvenile-v1.glb, juvenile-v2.glb, blender-transfer-metrics.json, eight Cycles views, independent GLB audit and Three.js browser captures.
+
+          ## Validation limits
+
+          Browser captures use Chromium SwiftShader and phone-size viewport emulation, not a physical phone GPU. Geometry/material metrics do not prove visual quality. No release decision is made until all actual front, three-quarter, side and rear renders are opened and reviewed. If the build fails or any view is poor, retain the failure evidence and keep ART_REJECTED / NO_RELEASE.
+
+          No paid model credits, subscriptions or external generation services are used. No main-branch production files, 251-species pipeline, original concept plate, or live prototype are modified.
+          MD
+          if [ -s qa-out/STOP_REASON.txt ]; then
+            cp qa-out/STOP_REASON.txt "$OUT/STOP_REASON.txt"
+            printf "ART_REJECTED / NO_RELEASE\n" > "$OUT/RUN_REVIEW.md"
+          elif [ -s qa-out/juvenile-v1.glb ] && [ -s qa-out/juvenile-v2.glb ]; then
+            printf "Two real GLB variants were produced. Visual review is pending; no release approval is implied.\n" > "$OUT/RUN_REVIEW.md"
+          else
+            printf "No complete pair of juvenile GLBs was produced. ART_REJECTED / NO_RELEASE.\n" > "$OUT/RUN_REVIEW.md"
+          fi
+          find "$OUT" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > "$OUT/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "owl-pet: archive isolated #172 Run465 Blender rig transfer QA" || true
+          git push origin "$GITHUB_REF_NAME"
+      - name: Upload raw Run465 research outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owl172-run465-blender-apt-numpy-rig-transfer
+          path: |
+            qa-out/
+          if-no-files-found: warn
+          retention-days: 30

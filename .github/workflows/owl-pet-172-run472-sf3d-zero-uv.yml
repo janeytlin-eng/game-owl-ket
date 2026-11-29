@@ -1,0 +1,155 @@
+name: "Owl #172 Run472 — Stable Fast 3D UV-textured ZeroGPU reconstruction"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run472-sf3d-zero-uv"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run472-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owl172-run472-sf3d-zero-uv
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run472-sf3d-zero-uv
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run472-sf3d-zero-uv.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install free local audit tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update > qa-apt-update.log 2>&1
+          sudo apt-get install -y blender > qa-apt-install.log 2>&1
+          blender --version > qa-blender-version.txt
+          python -m pip install --upgrade pip > qa-pip-upgrade.log 2>&1
+          python -m pip install gradio_client pillow > qa-pip-install.log 2>&1
+
+      - name: Generate two UV-textured GLB variants on public free ZeroGPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          python owl-pet/3d-experiments/172-tyto-castanops/tools/run472_sf3d_zero.py > qa-run472-inference.log 2>&1
+          mkdir -p qa-out/run472
+          cp qa-apt-update.log qa-apt-install.log qa-blender-version.txt qa-pip-upgrade.log qa-pip-install.log qa-run472-inference.log qa-out/run472/
+
+      - name: Blender four-view render and geometry/material audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if compgen -G "qa-out/run472/*.glb" > /dev/null; then
+            set +e
+            blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run472_render_audit.py > qa-out/run472/blender-render.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run472/blender-render-exit-code.txt
+          else
+            mkdir -p qa-out/run472
+            echo "No GLB retrieved; Blender rendering skipped." > qa-out/run472/blender-render.log
+          fi
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run472")
+          for variant in ("sf3d-v1","sf3d-v2"):
+              names=[root/f"{variant}_{v}.png" for v in ("front","quarter","side","back")]
+              imgs=[]
+              for p in names:
+                  if p.exists():
+                      im=Image.open(p).convert("RGB").resize((384,384))
+                      canvas=Image.new("RGB",(384,414),(245,241,233)); canvas.paste(im,(0,30))
+                      ImageDraw.Draw(canvas).text((12,8),p.stem,fill=(65,55,45))
+                      imgs.append(canvas)
+              if imgs:
+                  sheet=Image.new("RGB",(768,828),(245,241,233))
+                  for i,im in enumerate(imgs): sheet.paste(im,((i%2)*384,(i//2)*414))
+                  sheet.save(root/f"{variant}-contact.jpg",quality=92)
+          PY
+
+      - name: Three.js desktop and phone-size WebGL2 audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if compgen -G "qa-out/run472/*.glb" > /dev/null; then
+            mkdir -p qa-out/viewer472
+            cd qa-out/viewer472
+            npm init -y > ../npm-init.log 2>&1
+            npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+            npx playwright install chromium > ../playwright-install.log 2>&1
+            cd "$GITHUB_WORKSPACE"
+            cp owl-pet/3d-experiments/172-tyto-castanops/tools/run472_webgl_qa.mjs qa-out/viewer472/
+            set +e
+            node qa-out/viewer472/run472_webgl_qa.mjs > qa-out/run472/webgl-run.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run472/webgl-exit-code.txt
+            cp qa-out/npm-init.log qa-out/npm-install.log qa-out/playwright-install.log qa-out/run472/ 2>/dev/null || true
+          else
+            echo "No GLB retrieved; WebGL audit skipped." > qa-out/run472/webgl-run.log
+          fi
+
+      - name: Write independent research archive and checksums
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run472-STABLE-FAST-3D-UV-ZEROGPU-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE"
+          if [ -d qa-out/run472 ]; then cp -a qa-out/run472/. "$ARCHIVE/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run472 — Stable Fast 3D UV-textured single-image reconstruction
+
+          Research-only sample. **ART_UNAPPROVED / NO_RELEASE** pending independent visual and license review.
+
+          - Provider: public Hugging Face stabilityai/stable-fast-3d Space, currently advertised as running on free ZeroGPU.
+          - Model: Stable Fast 3D, producing a UV-unwrapped textured GLB from the rightmost #172 v3 chick crop.
+          - Input preserves the transparent alpha channel; no second background-removal pass is requested.
+          - Two actual variants are attempted: native topology and triangle remesh targeted at 20,000 vertices.
+          - Blender renders and Three.js WebGL2 desktop/phone-size screenshots are produced only if GLB files are retrieved.
+          - The browser's phone viewport is software-emulated Chromium/SwiftShader, not physical-device GPU, FPS, memory or thermal certification.
+          - Stability AI Community License: commercial use is available subject to its registration/attribution requirements and USD 1,000,000 annual-revenue threshold; above that threshold an Enterprise License is required. Verify the actual licensee/entity and attribution obligations before any release.
+          - No paid endpoint, credits, token, subscription, or account was used. Public ZeroGPU queue availability is not guaranteed.
+
+          This is a single-view reconstruction. Side/back anatomy is inferred and must not be represented as scientifically validated. This archive is isolated from the live owl-pet prototype, original concept assets, main branch, and the 251-species production pipeline.
+          EOF
+          if [ -d "$ARCHIVE" ]; then
+            find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run472 Stable Fast 3D UV reconstruction and QA"
+            git push origin HEAD:research/owl172-run472-sf3d-zero-uv
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run472-sf3d-zero-uv
+          path: |
+            owl-pet/3d-experiments/172-tyto-castanops/run472-STABLE-FAST-3D-UV-ZEROGPU-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

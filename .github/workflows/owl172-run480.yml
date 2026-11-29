@@ -1,0 +1,124 @@
+name: owl172 Run480 original SDF sculpt
+
+on:
+  push:
+    branches:
+      - "research/owl172-run480-original-sdf-down-groom-native-qa"
+    paths:
+      - ".github/workflows/owl172-run480.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/**"
+
+permissions:
+  contents: write
+
+jobs:
+  sculpt-and-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Prepare CPU tools and immutable source
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
+          mkdir -p "$RUN"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run479-TRIPOSR-MASK-CLEANUP-ART_UNAPPROVED/attempt-006/input-original-rgba.png" "$RUN/source-juvenile.png"
+          echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-trimesh python3-pil
+          python3 - <<'PY'
+          import numpy, scipy, skimage, trimesh
+          from PIL import Image
+          import bpy
+          print("system-python packages:", numpy.__version__, scipy.__version__, skimage.__version__, trimesh.__version__)
+          PY
+          blender --version | head -n 2
+          sha256sum "$RUN/source-juvenile.png" | tee "$RUN/source-sha256.txt"
+
+      - name: Generate continuous SDF juvenile body and down groom
+        id: build
+        if: steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/build_model.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" 2>&1 | tee "$RUN_OUT/build.log"
+
+      - name: Export GLB and render four anatomical views
+        id: blender
+        if: steps.build.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender -b -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/blender_export.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
+
+      - name: Audit GLB geometry and mobile budgets
+        id: audit
+        if: steps.blender.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/audit_glb.py" "$RUN_OUT" 2>&1 | tee "$RUN_OUT/audit.log"
+
+      - name: Verify real Three.js WebGL2 loading on phone and desktop viewports
+        id: browser
+        if: steps.audit.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_OUT"
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
+          npx playwright install chromium 2>&1 | tee playwright-install.log
+          python3 -m http.server 8765 --directory "$PWD" > http-server.log 2>&1 &
+          SERVER_PID=$!
+          echo "$SERVER_PID" > http-server.pid
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          RUN_OUT="$PWD" node browser_qa.mjs 2>&1 | tee browser.log
+
+      - name: Persist complete result or failure evidence
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          BLENDER_OUTCOME: ${{ steps.blender.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+        run: |
+          set +e
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
+          mkdir -p "$RUN"
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then
+            STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"
+          else
+            STATE="PIPELINE_FAILED_OR_INCOMPLETE"
+          fi
+          cat > "$RUN/status.json" <<EOF
+          {
+            "run": 480,
+            "state": "$STATE",
+            "prepare": "$PREPARE_OUTCOME",
+            "build": "$BUILD_OUTCOME",
+            "blender_export": "$BLENDER_OUTCOME",
+            "glb_audit": "$AUDIT_OUTCOME",
+            "browser_webgl2": "$BROWSER_OUTCOME",
+            "release": "ART_UNAPPROVED_NO_RELEASE",
+            "physical_phone_gpu": "NOT_TESTED",
+            "paid_generation": false
+          }
+          EOF
+          rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json" "$RUN/http-server.pid"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run480 SDF sculpt and native WebGL QA evidence"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

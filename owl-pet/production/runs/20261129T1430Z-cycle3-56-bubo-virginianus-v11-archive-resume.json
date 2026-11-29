@@ -8,7 +8,7 @@
   "scientific_name": "Bubo virginianus",
   "historical_name": "Strix virginiana",
   "started_at": "2026-11-29T06:30:45Z",
-  "status": "STARTED",
+  "status": "PARTIAL_ARCHIVE_BLOCKED",
   "batch_progress_before": "2/6",
   "batch_progress_after": "2/6",
   "next_cycle": 3,
@@ -31,55 +31,65 @@
     "latest_archived_concept_version": "v7",
     "v8_to_v11_not_in_design_manifest": true,
     "duplicate_of_species_number": 14,
-    "unique_species_credit": 0
+    "unique_species_credit": 0,
+    "canonical_state_final_blob": "2a3104ee11367ca22f9b0c10e341684f642808cc",
+    "canonical_state_final_commit": "2d05c91e510a6066a6a888f003808de2bf5ef39d"
   },
   "lease": {
     "record": "owl-pet/production/leases/20261129T1430Z-cycle3-56-bubo-virginianus-v11-archive-resume.json",
-    "status": "ACTIVE",
-    "heartbeat_at": "2026-11-29T06:30:45Z",
-    "expires_at": "2026-11-29T06:45:45Z",
-    "canonical_state_persisted": false
+    "status": "RELEASED",
+    "heartbeat_at": "2026-11-29T06:46:21Z",
+    "expires_at": "2026-11-29T07:01:21Z",
+    "released_at": "2026-11-29T06:49:10.020Z",
+    "canonical_state_persisted": true
   },
   "stages": [
     {
       "stage": "RESEARCH_READY",
-      "status": "IN_PROGRESS",
-      "at": "2026-11-29T06:30:45Z",
-      "notes": "Reused v11's already committed research; this resume newly read Cornell Lab Bird Cams FAQ lines 187-189, 230-232, 275-279, 282-285 and confirmed Mikkola searchable extraction for printed pp.262-264. Mikkola page-image read again failed internally."
+      "status": "COMPLETE",
+      "at": "2026-11-29T06:43:00Z",
+      "notes": "New Cornell Lab Bird Cams FAQ actually read and added to SOURCE_INDEX; six existing source IDs reused; Mikkola extracted text reused and page-image read attempted again but failed internally.",
+      "source_index": "owl-pet/research/SOURCE_INDEX.md",
+      "source_index_commit": "e44763c168b4690a799f7968162729fd87117d80",
+      "new_sources": 1,
+      "reused_source_ids": 6,
+      "corrected_source_ids": [
+        "GHO-FRANK-LUTZ-1997"
+      ]
     },
     {
       "stage": "IMAGE_GENERATED",
       "status": "REUSED_FROM_PRIOR_RUN",
       "at": "2026-11-29T06:30:45Z",
       "source_run": "20261129T055537Z-cycle3-56-bubo-virginianus-v11",
-      "path": "/mnt/data/56-bubo-virginianus-v11.png",
+      "selected_raw_path": "/mnt/data/56-bubo-virginianus-v11.png",
       "bytes": 3448523,
       "sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
-      "dimensions": "1536x1024",
+      "width": 1536,
+      "height": 1024,
       "generation_id": "134530a6-952c-4124-9139-5e240d674a6e"
     },
     {
       "stage": "REVIEWED",
-      "status": "RECHECKED_THIS_RUN",
-      "at": "2026-11-29T06:30:45Z",
+      "status": "COMPLETE",
+      "at": "2026-11-29T06:34:00Z",
       "result": "PASS_WITH_LIMITATIONS",
-      "full_plate_opened": true,
-      "independent_crops_opened": [
-        "male",
-        "juvenile",
-        "female"
-      ],
+      "notes": "Full plate and three independent crops were opened this run; no edit indicated.",
+      "review_record": "owl-pet/research/reviews/56-bubo-virginianus-v11-review.md",
+      "review_commit": "4fa61d964ae89272e2e2571abb4523973282d5a8",
       "scientifically_verified": false
     },
     {
       "stage": "ARCHIVED",
-      "status": "PENDING",
-      "at": null
+      "status": "BLOCKED",
+      "at": "2026-11-29T06:46:00Z",
+      "error": "fal.upload_attachment returned BLOCKED_FILE_REFERENCE for file_00000000def8820689deaed8653ffac0. The GitHub connector exposes create_blob(base64) but no local-path binary upload. The file-read image pointer is a sediment reference and not the original byte stream; no image blob or manifest entry was created."
     },
     {
       "stage": "VERIFIED",
-      "status": "PENDING",
-      "at": null
+      "status": "BLOCKED",
+      "at": "2026-11-29T06:49:10Z",
+      "error": "No GitHub image blob exists, so exact remote PNG byte/hash/size readback cannot be performed. Cycle credit withheld."
     }
   ],
   "prompt_record": {
@@ -87,7 +97,7 @@
     "text": "Create a warm, museum-quality natural-history field-guide plate in the project's approved parchment, fine double-border, watercolor/colored-pencil style. Show exactly three Great Horned Owls (Bubo virginianus) on one continuous natural branch: adult male on the left, age-unknown older juvenile in the center, adult female on the right. Preserve yellow irises, prominent ear tufts, dark hooked bill, pale throat, mottled brown upperparts, barred underparts, feathered tarsi and strong talons. Adult male and female have the same adult plumage; show the female subtly but visibly fuller/larger, without a numeric ratio or exaggerated dimorphism. The juvenile has buff residual down plus partly formed barred wing feathers and less conspicuous ear tufts; label the age exactly AGE UNKNOWN and do not assign months, sex, or first-flight status. All six feet visibly grip the branch with plausible balance. Use an open woodland edge; branch is a perch, not a nest. Keep exactly three birds, clean readable labels, and the footer CONCEPT PLATE · SCIENCE PENDING."
   },
   "research": {
-    "source_index": "owl-pet/research/SOURCE_INDEX.md",
+    "source_index_path": "owl-pet/research/SOURCE_INDEX.md",
     "new_source_ids": [
       "GHO-CORNELL-BIRDCAMS-FAQ-2022"
     ],
@@ -102,19 +112,27 @@
     "corrected_source_ids": [
       "GHO-FRANK-LUTZ-1997"
     ],
-    "mikkola_access": "Searchable extracted text for printed pp.262-264 available; page-image rendering at PDF pp.264-266 failed internally.",
-    "index_write_pending": true
+    "source_index_commit": "e44763c168b4690a799f7968162729fd87117d80",
+    "source_index_blob": "f2784c592a5728128df441e384ad29d0c5a7321e",
+    "research_record_commit": "206851ab0c986946af3dfa1dba7f6621ad7fd758",
+    "review_record_commit": "4fa61d964ae89272e2e2571abb4523973282d5a8",
+    "mikkola_access": "Library search returned extracted text for printed pp.262-264; PDF page-image read at pages 264-266 failed internally again. No fresh page-image inspection claimed."
   },
   "review": {
     "result": "PASS_WITH_LIMITATIONS",
     "scientifically_verified": false,
-    "visual_observations": [
-      "species diagnostic head/eye/ear-tuft pattern coherent",
-      "adult plumage shared",
-      "female subtly fuller/larger, no numeric scale implied",
-      "juvenile retains buff residual down with formed barred wing feathers and less conspicuous tufts",
-      "all six feet supported on branch",
-      "branch treated as perch, not nest"
+    "full_plate_reopened": true,
+    "independent_crops_opened": [
+      "male",
+      "juvenile",
+      "female"
+    ],
+    "issues_found": [
+      "exact binary archive remains unavailable",
+      "Mikkola PDF page-image rendering failed"
+    ],
+    "issues_corrected_or_rejected": [
+      "no visual edit indicated; preserved AGE UNKNOWN, perch-not-nest and evidence-bounded female fullness"
     ],
     "unknowns": [
       "exact juvenile age",
@@ -124,7 +142,8 @@
       "precise adult pair size ratio",
       "nest location",
       "juvenile iris chronology"
-    ]
+    ],
+    "recheck": "Full plate and three independent crops checked; species marks, same adult plumage, subtle female fullness, residual down plus formed juvenile wing feathers and all six supported feet pass with limitations."
   },
   "image_files": [
     {
@@ -137,15 +156,41 @@
     }
   ],
   "timing": {
-    "state_read_and_reconciliation_seconds": null,
-    "research_read_seconds": null,
+    "elapsed_seconds": 1105,
     "image_generation_seconds": 0,
-    "image_reuse": true,
-    "visual_recheck_seconds": null,
-    "archive_seconds": null,
+    "image_reused": true,
+    "exact_stage_boundaries": "Research and review timings are approximate/derived from log boundaries; archive and state operations recorded at the times above.",
     "platform_timeout_telemetry": false
   },
   "completed": false,
   "credited": false,
-  "next_action": "Persist the newly read Cornell source in the source index, then attempt exact-byte GitHub binary archival and canonical ledger update. Do not advance cycle 4."
+  "next_action": "Retry exact-byte GitHub image upload using a supported binary file-transfer route. Do not start cycle 4 until the original PNG is committed, read back with exact byte count/SHA-256, manifests are updated, and BATCH_STATE is credited.",
+  "ended_at": "2026-11-29T06:49:10.020Z",
+  "archive": {
+    "status": "BLOCKED",
+    "github_image_blob_created": false,
+    "manifest_updated": false,
+    "exact_remote_readback": false,
+    "attempted_methods": [
+      "fal.upload_attachment",
+      "GitHub create_blob path assessment"
+    ],
+    "errors": [
+      "BLOCKED_FILE_REFERENCE: this file is unavailable for connector egress",
+      "No supported local-path binary upload action; create_blob requires complete base64 bytes unavailable to the connector runtime."
+    ]
+  },
+  "state_persistence": {
+    "lease_acquired_commit": "a2a9470685d155a225fc51410a1710c68b90f790",
+    "final_state_commit": "2d05c91e510a6066a6a888f003808de2bf5ef39d",
+    "final_state_blob": "2a3104ee11367ca22f9b0c10e341684f642808cc",
+    "lease_release_commit": "2fb8d03b4fd0f0c87edb704039269daa08f99f18",
+    "canonical_state_updated": true,
+    "batch_progress": "2/6",
+    "next_cycle": 3
+  },
+  "credit": {
+    "cycle_credited": false,
+    "reason": "ARCHIVED and VERIFIED are blocked; exact original PNG bytes are not in main. Batch remains 2/6, next_cycle=3."
+  }
 }

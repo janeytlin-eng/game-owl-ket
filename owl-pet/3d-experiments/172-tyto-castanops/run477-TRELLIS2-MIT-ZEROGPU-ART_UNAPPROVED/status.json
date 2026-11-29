@@ -1,0 +1,51 @@
+{
+  "run": "477",
+  "provider": "official public Hugging Face Space microsoft/TRELLIS.2",
+  "hardware": "public ZeroGPU; no paid endpoint, token, account or credits",
+  "model_license": "MIT; dependency licenses remain separate",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessed_sha256": "137363e224ed43445f627b65249b86d91d662a717026f21e7d6d2fa0d0d37a59",
+  "preprocessing": "alpha threshold >204, square crop, RGB premultiplied by alpha on black to match official Space",
+  "method": "image_to_3d then extract_glb in the same Gradio client session",
+  "parameters": {
+    "seed": 477,
+    "resolution": "512",
+    "sparse_structure": [
+      7.5,
+      0.7,
+      12,
+      5.0
+    ],
+    "shape_slat": [
+      7.5,
+      0.5,
+      12,
+      3.0
+    ],
+    "texture_slat": [
+      1.0,
+      0.0,
+      12,
+      3.0
+    ],
+    "decimation_target": 30000,
+    "texture_size": 2048
+  },
+  "variants": [],
+  "status": "GENERATION_OR_EXPORT_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "named_endpoints": [
+    "/start_session",
+    "/preprocess_image",
+    "/get_seed",
+    "/lambda",
+    "/image_to_3d",
+    "/lambda_1",
+    "/extract_glb"
+  ],
+  "generation_elapsed_seconds": 24.0,
+  "error_type": "RuntimeError",
+  "error": "Unexpected generation result '\\n    <div class=\"previewer-container\">\\n        <div class=\"tips-wrapper\">\\n            <div class=\"tips-icon\">💡Tips</div>\\n            <div class=\"tips-text\">\\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\\n            </div>\\n        </div>\\n        \\n        <!-- Row 1: Viewport containing 48 static <img> tags -->\\n        <div class=\"display-row\">\\n            \\n                <img id=\"view-m0-s0\" \\n                     class=\"previewer-main-image \" \\n                     src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py\", line 111, in <module>\n    if not isinstance(generated,(list,tuple)) or len(generated)<2:raise RuntimeError(\"Unexpected generation result \"+repr(brief(generated)))\n                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unexpected generation result '\\n    <div class=\"previewer-container\">\\n        <div class=\"tips-wrapper\">\\n            <div class=\"tips-icon\">💡Tips</div>\\n            <div class=\"tips-text\">\\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\\n            </div>\\n        </div>\\n        \\n        <!-- Row 1: Viewport containing 48 static <img> tags -->\\n        <div class=\"display-row\">\\n            \\n                <img id=\"view-m0-s0\" \\n                     class=\"previewer-main-image \" \\n                     src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'\n"
+}

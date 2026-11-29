@@ -1,0 +1,122 @@
+Loaded as API: https://microsoft-trellis-2.hf.space
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 7
+
+ - predict(api_name="/start_session") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(input, api_name="/preprocess_image") -> image_prompt
+    Parameters:
+     - [Image] input: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) (required)  (For input, either path or url must be provided. For output, path is always provided.) 
+    Returns:
+     - [Image] image_prompt: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) 
+
+ - predict(randomize_seed, seed, api_name="/get_seed") -> seed
+    Parameters:
+     - [Checkbox] randomize_seed: bool (not required, defaults to:   True)  
+     - [Slider] seed: float (not required, defaults to:   0)  
+    Returns:
+     - [Slider] seed: float (numeric value between 0 and 2147483647) 
+
+ - predict(api_name="/lambda") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(image, seed, resolution, ss_guidance_strength, ss_guidance_rescale, ss_sampling_steps, ss_rescale_t, shape_slat_guidance_strength, shape_slat_guidance_rescale, shape_slat_sampling_steps, shape_slat_rescale_t, tex_slat_guidance_strength, tex_slat_guidance_rescale, tex_slat_sampling_steps, tex_slat_rescale_t, api_name="/image_to_3d") -> 3d_asset_preview
+    Parameters:
+     - [Image] image: dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any)) (required)  (For input, either path or url must be provided. For output, path is always provided.) 
+     - [Slider] seed: float (not required, defaults to:   0)  
+     - [Radio] resolution: Literal['512', '1024', '1536'] (not required, defaults to:   1024)  
+     - [Slider] ss_guidance_strength: float (not required, defaults to:   7.5)  
+     - [Slider] ss_guidance_rescale: float (not required, defaults to:   0.7)  
+     - [Slider] ss_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] ss_rescale_t: float (not required, defaults to:   5.0)  
+     - [Slider] shape_slat_guidance_strength: float (not required, defaults to:   7.5)  
+     - [Slider] shape_slat_guidance_rescale: float (not required, defaults to:   0.5)  
+     - [Slider] shape_slat_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] shape_slat_rescale_t: float (not required, defaults to:   3.0)  
+     - [Slider] tex_slat_guidance_strength: float (not required, defaults to:   1.0)  
+     - [Slider] tex_slat_guidance_rescale: float (not required, defaults to:   0.0)  
+     - [Slider] tex_slat_sampling_steps: float (not required, defaults to:   12)  
+     - [Slider] tex_slat_rescale_t: float (not required, defaults to:   3.0)  
+    Returns:
+     - [Html] 3d_asset_preview: str 
+
+ - predict(api_name="/lambda_1") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(decimation_target, texture_size, api_name="/extract_glb") -> (extracted_glb, download_glb)
+    Parameters:
+     - [Slider] decimation_target: float (not required, defaults to:   300000)  
+     - [Slider] texture_size: float (not required, defaults to:   2048)  
+    Returns:
+     - [Model3d] extracted_glb: filepath 
+     - [Downloadbutton] download_glb: filepath 
+
+TRELLIS2_IMAGE_TO_3D ELAPSED 15 STATUS StatusUpdate(code=<Status.PROGRESS: 'PROGRESS'>, rank=None, queue_size=None, eta=None, success=None, time=datetime.datetime(2026, 11, 29, 13, 22, 11, 30935), progress_data=[ProgressUnit(index=0, length=8, unit='steps', progress=None, desc='Rendering')], log=None, type='status')
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 111, in <module>
+    if not isinstance(generated,(list,tuple)) or len(generated)<2:raise RuntimeError("Unexpected generation result "+repr(brief(generated)))
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unexpected generation result '\n    <div class="previewer-container">\n        <div class="tips-wrapper">\n            <div class="tips-icon">💡Tips</div>\n            <div class="tips-text">\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\n            </div>\n        </div>\n        \n        <!-- Row 1: Viewport containing 48 static <img> tags -->\n        <div class="display-row">\n            \n                <img id="view-m0-s0" \n                     class="previewer-main-image " \n                     src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'
+
+{
+  "run": "477",
+  "provider": "official public Hugging Face Space microsoft/TRELLIS.2",
+  "hardware": "public ZeroGPU; no paid endpoint, token, account or credits",
+  "model_license": "MIT; dependency licenses remain separate",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessed_sha256": "137363e224ed43445f627b65249b86d91d662a717026f21e7d6d2fa0d0d37a59",
+  "preprocessing": "alpha threshold >204, square crop, RGB premultiplied by alpha on black to match official Space",
+  "method": "image_to_3d then extract_glb in the same Gradio client session",
+  "parameters": {
+    "seed": 477,
+    "resolution": "512",
+    "sparse_structure": [
+      7.5,
+      0.7,
+      12,
+      5.0
+    ],
+    "shape_slat": [
+      7.5,
+      0.5,
+      12,
+      3.0
+    ],
+    "texture_slat": [
+      1.0,
+      0.0,
+      12,
+      3.0
+    ],
+    "decimation_target": 30000,
+    "texture_size": 2048
+  },
+  "variants": [],
+  "status": "GENERATION_OR_EXPORT_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "named_endpoints": [
+    "/start_session",
+    "/preprocess_image",
+    "/get_seed",
+    "/lambda",
+    "/image_to_3d",
+    "/lambda_1",
+    "/extract_glb"
+  ],
+  "generation_elapsed_seconds": 24.0,
+  "error_type": "RuntimeError",
+  "error": "Unexpected generation result '\\n    <div class=\"previewer-container\">\\n        <div class=\"tips-wrapper\">\\n            <div class=\"tips-icon\">💡Tips</div>\\n            <div class=\"tips-text\">\\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\\n            </div>\\n        </div>\\n        \\n        <!-- Row 1: Viewport containing 48 static <img> tags -->\\n        <div class=\"display-row\">\\n            \\n                <img id=\"view-m0-s0\" \\n                     class=\"previewer-main-image \" \\n                     src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py\", line 111, in <module>\n    if not isinstance(generated,(list,tuple)) or len(generated)<2:raise RuntimeError(\"Unexpected generation result \"+repr(brief(generated)))\n                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Unexpected generation result '\\n    <div class=\"previewer-container\">\\n        <div class=\"tips-wrapper\">\\n            <div class=\"tips-icon\">💡Tips</div>\\n            <div class=\"tips-text\">\\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\\n            </div>\\n        </div>\\n        \\n        <!-- Row 1: Viewport containing 48 static <img> tags -->\\n        <div class=\"display-row\">\\n            \\n                <img id=\"view-m0-s0\" \\n                     class=\"previewer-main-image \" \\n                     src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'\n"
+}

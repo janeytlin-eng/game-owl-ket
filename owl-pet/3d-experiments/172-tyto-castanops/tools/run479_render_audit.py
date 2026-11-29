@@ -35,7 +35,7 @@ if ratio<1.0:
   bpy.ops.object.modifier_apply(modifier=mod.name);obj.select_set(False)
 mobile_triangles=sum(len(o.data.polygons) for o in meshes)
 if mobile_triangles>50000: raise RuntimeError(f"Mobile triangle budget exceeded: {mobile_triangles}")
-bpy.ops.export_scene.gltf(filepath=str(MODEL),export_format="GLB",export_apply=True,export_materials="EXPORT",export_texcoords=True,export_normals=True,export_image_format="AUTO")
+bpy.ops.export_scene.gltf(filepath=str(MODEL),export_format="GLB",export_apply=True,export_materials="EXPORT",export_texcoords=True,export_normals=True,export_colors=True,export_image_format="AUTO")
 if not MODEL.exists() or MODEL.stat().st_size<1024: raise RuntimeError("Mobile GLB export failed")
 pts=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
 lo=Vector(tuple(min(p[i] for p in pts) for i in range(3)));hi=Vector(tuple(max(p[i] for p in pts) for i in range(3)))

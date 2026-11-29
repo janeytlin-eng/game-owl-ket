@@ -1,0 +1,300 @@
+name: "Owl #172 Run459 — IS-Net cutout + TripoSR foreground ablation (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run459-shapestudio-isnet-alpha-tripodsr-no-release"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run459-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run459-isnet-triposr
+  cancel-in-progress: true
+jobs:
+  isnet-and-triposr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            owl-pet/3d-experiments/172-tyto-castanops/run459-trigger.txt
+            owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        id: model-cache
+        with:
+          path: ~/.local/share/shapestudio/models
+          key: shapestudio-models-ubuntu-triposr-isnet-v1
+      - name: Install free Shape Studio and produce a verified IS-Net cutout
+        run: |
+          set -uo pipefail
+          mkdir -p qa-out/input qa-out/export-085 qa-out/export-075 qa-out/browser qa-out/viewer/public
+          INPUT=qa-out/input/rightmost_baby_owl_512_rgba.png
+          WHEEL=qa-out/presidium_shapestudio-0.1.7-py3-none-any.whl
+          CUTOUT=qa-out/input/cutout-isnet.png
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run106-sf3d-alpha-juvenile-qa/owl-pet/3d-experiments/172-tyto-castanops/research-evidence-run106-SF3D-RGBA-ART_UNAPPROVED/rightmost_baby_owl_512_rgba.png" -o "$INPUT" >qa-out/input-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/input-download.exit
+          if [ "$rc" -ne 0 ]; then echo "Pinned source crop could not be retrieved" > qa-out/STOP_REASON.txt; exit 0; fi
+          ACTUAL_INPUT_BLOB="$(git hash-object "$INPUT")"
+          echo "$ACTUAL_INPUT_BLOB" > qa-out/input-git-blob-sha1.txt
+          if [ "$ACTUAL_INPUT_BLOB" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then echo "Source crop Git blob SHA mismatch" > qa-out/STOP_REASON.txt; exit 0; fi
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 "https://github.com/senacula/senacula-shapestudio/releases/download/v0.1.7/presidium_shapestudio-0.1.7-py3-none-any.whl" -o "$WHEEL" >qa-out/wheel-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/wheel-download.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio wheel retrieval failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          echo "11222ee67e338bdcb08ded061562b266fdf41df247a78eb445f14233f0543b17  $WHEEL" | sha256sum -c - >qa-out/wheel-sha256.log 2>&1
+          rc=$?; echo "$rc" > qa-out/wheel-hash.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio wheel SHA mismatch" > qa-out/STOP_REASON.txt; exit 0; fi
+          python -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple "$WHEEL" >qa-out/pip-install.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio / CPU PyTorch installation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/pip install --disable-pip-version-check trimesh >qa-out/pip-trimesh.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-trimesh.exit
+          if [ "$rc" -ne 0 ]; then echo "Trimesh installation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio doctor --json >qa-out/doctor.json 2>qa-out/doctor.stderr
+          rc=$?; echo "$rc" > qa-out/doctor.exit
+          if [ "$rc" -ne 0 ]; then echo "Shape Studio doctor failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio plan --model triposr --preset best --json >qa-out/plan.json 2>qa-out/plan.stderr
+          rc=$?; echo "$rc" > qa-out/plan.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR CPU plan refused" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio download-model triposr --yes >qa-out/model-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/model-download.exit
+          if [ "$rc" -ne 0 ]; then echo "Pinned TripoSR weights download failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          import json
+          import numpy as np
+          from PIL import Image
+          from shapestudio.config import Settings
+          from shapestudio.registry import TOOL_MODELS
+          from shapestudio.engine.background import BackgroundEngine, BackgroundSpec
+          src=Path("qa-out/input/rightmost_baby_owl_512_rgba.png")
+          im=Image.open(src)
+          rgba=im.convert("RGBA")
+          a=np.asarray(rgba)[...,3]
+          before={"mode":im.mode,"size":list(im.size),"alpha_min":int(a.min()),"alpha_max":int(a.max()),
+                  "fraction_alpha_lt_255":float((a<255).mean()),"fraction_alpha_lt_128":float((a<128).mean()),
+                  "fraction_alpha_gt_0":float((a>0).mean())}
+          Path("qa-out/input-alpha-stats.json").write_text(json.dumps(before,indent=2))
+          if before["alpha_min"]<255:
+              cut=rgba
+              source="existing_alpha_cutout"
+          else:
+              tool=TOOL_MODELS["isnet-general-use"]
+              model=Settings.load().models_dir / tool.file.filename
+              if not model.exists(): raise RuntimeError("IS-Net model file missing after download")
+              out=Path("qa-out/input/cutout-isnet.png")
+              BackgroundEngine().remove_background(BackgroundSpec(src,out,model,"isnet-general-use",feather=1))
+              cut=Image.open(out).convert("RGBA")
+              source="IS-Net general-use 1024px, Apache-2.0, feather=1"
+          alpha=np.asarray(cut)[...,3]
+          ys,xs=np.where(alpha>16)
+          if len(ys)==0: raise RuntimeError("cutout mask is empty")
+          stats={"source":source,"size":list(cut.size),"alpha_min":int(alpha.min()),"alpha_max":int(alpha.max()),
+                 "coverage_alpha_gt_0":float((alpha>0).mean()),"coverage_alpha_gt_16":float((alpha>16).mean()),
+                 "coverage_alpha_gt_128":float((alpha>128).mean()),
+                 "bbox_alpha_gt_16":[int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)]}
+          Path("qa-out/cutout-mask-stats.json").write_text(json.dumps(stats,indent=2))
+          white=Image.new("RGBA",cut.size,(248,246,239,255))
+          grey=Image.new("RGBA",cut.size,(128,132,136,255))
+          Image.alpha_composite(white,cut).convert("RGB").save("qa-out/cutout-preview-white.jpg",quality=95)
+          Image.alpha_composite(grey,cut).convert("RGB").save("qa-out/cutout-preview-grey.jpg",quality=95)
+          cut.save("qa-out/candidate-cutout.png")
+          print(json.dumps({"input":before,"mask":stats},indent=2))
+          PY
+          rc=$?; echo "$rc" > qa-out/cutout-prep.exit
+          if [ "$rc" -ne 0 ]; then echo "Alpha audit or IS-Net cutout preparation failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          .venv/bin/shapestudio reconstruct qa-out/candidate-cutout.png --model triposr --preset best --foreground 0.85 --no-remove-bg --threads 4 --out qa-out/export-085 >qa-out/reconstruct-085.log 2>&1
+          rc=$?; echo "$rc" > qa-out/reconstruct-085.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR foreground 0.85 reconstruction failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          GLB="$(find qa-out/export-085 -maxdepth 1 -type f -name '*.glb' | head -n 1)"
+          if [ -z "$GLB" ]; then echo "No 0.85 GLB was exported" > qa-out/STOP_REASON.txt; exit 0; fi
+          cp "$GLB" qa-out/candidate_085.glb
+          .venv/bin/shapestudio reconstruct qa-out/candidate-cutout.png --model triposr --preset best --foreground 0.75 --no-remove-bg --threads 4 --out qa-out/export-075 >qa-out/reconstruct-075.log 2>&1
+          rc=$?; echo "$rc" > qa-out/reconstruct-075.exit
+          if [ "$rc" -ne 0 ]; then echo "TripoSR foreground 0.75 reconstruction failed" > qa-out/STOP_REASON.txt; exit 0; fi
+          GLB="$(find qa-out/export-075 -maxdepth 1 -type f -name '*.glb' | head -n 1)"
+          if [ -z "$GLB" ]; then echo "No 0.75 GLB was exported" > qa-out/STOP_REASON.txt; exit 0; fi
+          cp "$GLB" qa-out/candidate_075.glb
+          .venv/bin/python - <<'PY'
+          import hashlib,json,struct
+          from pathlib import Path
+          import numpy as np,trimesh
+          result={}
+          for label in ("085","075"):
+              p=Path("qa-out/candidate_"+label+".glb");b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12);doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              scene=trimesh.load(p,force="scene",process=False)
+              geoms=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh)]
+              mesh=trimesh.util.concatenate(geoms) if geoms else None
+              if mesh is None: raise RuntimeError("no triangle mesh in "+label)
+              tri=mesh.vertices[mesh.faces];twice=np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)
+              result[label]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"gltf_version":version,
+                "declared_length_matches":length==len(b),"vertices":int(len(mesh.vertices)),"triangles":int(len(mesh.faces)),
+                "bounds":mesh.bounds.tolist(),"extents":mesh.extents.tolist(),"watertight":bool(mesh.is_watertight),
+                "winding_consistent":bool(mesh.is_winding_consistent),"is_volume":bool(mesh.is_volume),
+                "components":int(len(mesh.split(only_watertight=False))),"degenerate_faces_lt_1e-12":int((twice<1e-12).sum()),
+                "materials":doc.get("materials",[]),"has_vertex_colors":any("COLOR_0" in q.get("attributes",{}) for m in doc.get("meshes",[]) for q in m.get("primitives",[]))}
+          Path("qa-out/mesh-audit.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          PY
+          sha256sum qa-out/candidate_085.glb qa-out/candidate_075.glb qa-out/candidate-cutout.png > qa-out/model-sha256.txt
+      - uses: actions/setup-node@v4
+        if: always()
+        with:
+          node-version: "22"
+      - name: Desktop and phone-size WebGL2 multiview QA for both variants
+        if: always()
+        run: |
+          set -uo pipefail
+          if [ ! -s qa-out/candidate_085.glb ] || [ ! -s qa-out/candidate_075.glb ]; then echo "Skipped: both GLB variants are not available" > qa-out/browser-skipped.txt; exit 0; fi
+          cd qa-out/viewer
+          cat > package.json <<'JSON'
+          {"private":true,"type":"module"}
+          JSON
+          npm install --no-save --silent three@0.181 vite@7.2 playwright@1.56 > ../npm-install.log 2>&1
+          rc=$?; echo "$rc" > ../npm-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Viewer dependencies failed" > ../browser-skipped.txt; exit 0; fi
+          npx playwright install --with-deps chromium > ../playwright-install.log 2>&1
+          rc=$?; echo "$rc" > ../playwright-install.exit
+          if [ "$rc" -ne 0 ]; then echo "Chromium install failed" > ../browser-skipped.txt; exit 0; fi
+          cp ../candidate_085.glb public/variant_085.glb
+          cp ../candidate_075.glb public/variant_075.glb
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run459 GLB QA</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20272e}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:fixed;left:8px;top:8px;color:#f5eee3;background:#10161ccc;padding:6px 9px;border-radius:7px;font:11px system-ui;z-index:2}</style></head><body><div id="hud">UNAPPROVED · IS-Net / TripoSR</div><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+          const modelFile=new URLSearchParams(location.search).get('model')||'variant_085.glb';
+          window.__qa={loaded:false,frames:0,errors:[],triangles:0,meshCount:0,glError:null,modelFile};
+          try{
+            const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0x20272e,1);document.body.appendChild(renderer.domElement);
+            const gl=renderer.getContext();window.__qa.webglVersion=gl.getParameter(gl.VERSION);window.__qa.renderer=String(gl.getParameter(gl.RENDERER));
+            const scene=new THREE.Scene();scene.background=new THREE.Color(0x20272e);scene.add(new THREE.HemisphereLight(0xfff1dd,0x5d6872,2));
+            const key=new THREE.DirectionalLight(0xffe9d2,3);key.position.set(3,5,6);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xc5d8ee,1.2);fill.position.set(-4,2,-3);scene.add(fill);
+            const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.001,1000);
+            const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.enablePan=false;
+            let center=new THREE.Vector3(),distance=3;
+            const dirs={"+X":new THREE.Vector3(1,0,0),"-X":new THREE.Vector3(-1,0,0),"+Y":new THREE.Vector3(0,1,0),"-Y":new THREE.Vector3(0,-1,0),"+Z":new THREE.Vector3(0,0,1),"-Z":new THREE.Vector3(0,0,-1),"diag+X+Z":new THREE.Vector3(1,0,1).normalize(),"diag-X+Z":new THREE.Vector3(-1,0,1).normalize()};
+            window.__qa.setView=(name)=>{const d=dirs[name];camera.up=(Math.abs(d.y)>.95)?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0);camera.position.copy(center).addScaledVector(d,distance);camera.lookAt(center);controls.target.copy(center);controls.update();window.__qa.view=name;};
+            new GLTFLoader().load('/'+modelFile,gltf=>{
+              const root=gltf.scene;scene.add(root);root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root);if(box.isEmpty())throw new Error('empty bounds');
+              center.copy(box.getCenter(new THREE.Vector3()));const size=box.getSize(new THREE.Vector3());
+              const tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)*.5),th=tv*(innerWidth/innerHeight);
+              distance=Math.max(size.x/(2*th*.72),size.y/(2*tv*.72),size.z/(2*tv*.72))*1.12;
+              camera.near=Math.max(.0005,distance*.001);camera.far=Math.max(100,distance*100);camera.updateProjectionMatrix();
+              root.traverse(o=>{if(o.isMesh){window.__qa.meshCount++;window.__qa.triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;}});
+              window.__qa.bounds=size.toArray();window.__qa.loaded=true;window.__qa.setView('+Z');
+            },undefined,e=>window.__qa.errors.push(String(e)));
+            function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera);window.__qa.frames++;window.__qa.glError=gl.getError();window.__qa.camera=camera.position.toArray();}
+            frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+          }catch(e){window.__qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import fs from 'node:fs';
+          import {chromium,devices} from 'playwright';
+          const output='../browser';fs.mkdirSync(output,{recursive:true});
+          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox','--enable-webgl','--disable-dev-shm-usage']});
+          const result={runner:'GitHub Ubuntu Chromium SwiftShader; iPhone-size emulation, not physical phone',checkedAt:new Date().toISOString(),cases:[]};
+          const views=['+X','-X','+Y','-Y','+Z','-Z','diag+X+Z','diag-X+Z'];
+          for(const variant of ['variant_085.glb','variant_075.glb']){
+            for(const setting of [{name:'desktop',viewport:{width:1280,height:720},mobile:false},{name:'phone390x844',viewport:{width:390,height:844},mobile:true}]){
+              const ctx=await browser.newContext(setting.mobile?{viewport:setting.viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2,userAgent:devices['iPhone 13'].userAgent}:{viewport:setting.viewport});
+              const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+              const one={variant,device:setting.name,views:[]};
+              try{
+                await page.goto('http://127.0.0.1:4173/?model='+variant,{waitUntil:'networkidle',timeout:60000});
+                await page.waitForFunction(()=>window.__qa?.loaded||window.__qa?.errors?.length>0,null,{timeout:60000});await page.waitForTimeout(600);
+                for(const view of views){
+                  await page.evaluate(v=>window.__qa.setView(v),view);await page.waitForTimeout(220);
+                  const state=await page.evaluate(()=>({loaded:window.__qa.loaded,frames:window.__qa.frames,triangles:window.__qa.triangles,meshCount:window.__qa.meshCount,glError:window.__qa.glError,webglVersion:window.__qa.webglVersion,renderer:window.__qa.renderer,bounds:window.__qa.bounds,camera:window.__qa.camera}));
+                  const file=variant.replace('.glb','')+'-'+setting.name+'-'+view.replaceAll('+','p').replaceAll('-','m')+'.png';
+                  await page.screenshot({path:output+'/'+file});one.views.push({view,file,...state});
+                }
+                const before=await page.evaluate(()=>window.__qa.camera);const x=setting.viewport.width*.35,y=setting.viewport.height*.45;
+                await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+setting.viewport.width*.18,y+12,{steps:12});await page.mouse.up();await page.waitForTimeout(300);
+                const after=await page.evaluate(()=>window.__qa.camera);one.orbitCameraChanged=JSON.stringify(before)!==JSON.stringify(after);
+              }catch(e){one.error=String(e);}
+              one.pageErrors=errors;result.cases.push(one);await ctx.close();
+            }
+          }
+          await browser.close();fs.writeFileSync(output+'/browser_qa.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+          const bad=result.cases.some(c=>c.error||c.pageErrors?.length||!c.orbitCameraChanged||c.views?.some(v=>!v.loaded||v.triangles<=0||v.glError!==0||!String(v.webglVersion).includes('WebGL 2')));
+          if(bad)process.exitCode=2;
+          JS
+          npx vite --host 127.0.0.1 --port 4173 > ../vite.log 2>&1 &
+          echo $! > ../vite.pid
+          sleep 5
+          node smoke.mjs > ../browser-smoke.log 2>&1
+          rc=$?; echo "$rc" > ../browser-smoke.exit
+          exit 0
+      - name: Pixel QA and contact sheets
+        if: always()
+        run: |
+          if ! compgen -G "qa-out/browser/*.png" >/dev/null; then echo '{"screenshots":[]}' > qa-out/pixel-visibility.json; exit 0; fi
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          import json
+          from PIL import Image,ImageDraw
+          import numpy as np
+          root=Path("qa-out/browser");report={"screenshots":[]}
+          for p in sorted(root.glob("*.png")):
+              im=Image.open(p).convert("RGB");a=np.asarray(im,dtype=np.int16);bg=np.array([32,39,46],dtype=np.int16)
+              report["screenshots"].append({"file":p.name,"size":list(im.size),"non_background_fraction":round(float((np.max(np.abs(a-bg),axis=2)>18).mean()),5)})
+          Path("qa-out/pixel-visibility.json").write_text(json.dumps(report,indent=2))
+          for variant in ("variant_085","variant_075"):
+              files=sorted(root.glob(variant+"-*.png"));tiles=[]
+              for p in files:
+                  im=Image.open(p).convert("RGB");im.thumbnail((240,240));tile=Image.new("RGB",(250,270),(235,232,224))
+                  tile.paste(im,((250-im.width)//2,20));ImageDraw.Draw(tile).text((8,4),p.stem,fill=(35,35,35));tiles.append(tile)
+              if tiles:
+                  cols=4;rows=(len(tiles)+cols-1)//cols;sheet=Image.new("RGB",(cols*250,rows*270),(235,232,224))
+                  for i,t in enumerate(tiles):sheet.paste(t,((i%cols)*250,(i//cols)*270))
+                  sheet.save("qa-out/contact-"+variant+".jpg",quality=90)
+          PY
+      - name: Archive Run459 evidence on isolated branch
+        if: always()
+        run: |
+          set -euo pipefail
+          D=owl-pet/3d-experiments/172-tyto-castanops/run459-SHAPESTUDIO-ISNET-ALPHA-TRIPOSR-NO_RELEASE
+          mkdir -p "$D"
+          rsync -a --exclude=node_modules qa-out/ "$D/" 2>/dev/null || true
+          cat > "$D/README.md" <<'EOF'
+          # Run459 — IS-Net 1024px cutout + TripoSR foreground-ratio ablation — NO_RELEASE
+
+          Run458 produced a genuine 189,536-triangle GLB and passed emulated WebGL2 loading, but visual review of all cardinal views and the contact sheet rejected it: a dark rectangular cuboid dominated the volume, with the chick's face/down visible on only one face. This is not a pet. The leading cause is that Run458 supplied an opaque black-background crop while explicitly disabling background removal; the next step audits the alpha channel rather than assuming the filename RGBA means a real cutout.
+
+          This run uses the same free Apache-2.0 Shape Studio 0.1.7 and MIT TripoSR CPU model. It records the input alpha statistics; when no real alpha cutout exists, it runs the Apache-2.0 IS-Net general-use 1024px segmentation model with a one-pixel feather, saves white/grey cutout previews and mask coverage/bounds, then feeds that verified RGBA cutout to TripoSR with background removal disabled. Two controlled foreground ratios (0.85 and 0.75) are generated from the same mask. No paid API or credits are used. The TripoSR and IS-Net model files are cached for future free runs.
+
+          Both native GLBs receive mesh/material/topology audits and eight real WebGL2 views on desktop and iPhone-size emulation, including orbit interaction and GL error checks. The emulated phone is not a physical device. A successful mesh export or browser load is not visual approval; rear geometry remains a single-view hypothesis.
+
+          Release decision: NO_RELEASE pending human visual gate. No main, production, 251-species pipeline, original concept or live deployment changes.
+          EOF
+          if [ -f qa-out/mesh-audit.json ]; then printf '\n## Mesh audit\n\n~~~json\n' >> "$D/README.md"; cat qa-out/mesh-audit.json >> "$D/README.md"; printf '\n~~~\n' >> "$D/README.md"; fi
+          if [ -f qa-out/cutout-mask-stats.json ]; then printf '\n## Cutout mask audit\n\n~~~json\n' >> "$D/README.md"; cat qa-out/cutout-mask-stats.json >> "$D/README.md"; printf '\n~~~\n' >> "$D/README.md"; fi
+          if [ -f qa-out/browser/browser_qa.json ]; then printf '\n## Browser QA\n\n~~~json\n' >> "$D/README.md"; cat qa-out/browser/browser_qa.json >> "$D/README.md"; printf '\n~~~\n' >> "$D/README.md"; fi
+          if [ -f qa-out/STOP_REASON.txt ]; then printf '\n## Stop reason\n\n' >> "$D/README.md"; cat qa-out/STOP_REASON.txt >> "$D/README.md"; fi
+          find "$D" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$D/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D"
+          if ! git diff --cached --quiet; then git commit -m "owl172 Run459: archive IS-Net alpha cutout and TripoSR ablation"; git push origin "HEAD:$GITHUB_REF"; fi
+      - name: Upload Run459 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owl172-run459-isnet-triposr-QA
+          path: qa-out/
+          if-no-files-found: warn
+          retention-days: 14

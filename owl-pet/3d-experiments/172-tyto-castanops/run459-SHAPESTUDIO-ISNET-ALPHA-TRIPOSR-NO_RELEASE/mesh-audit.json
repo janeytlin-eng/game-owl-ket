@@ -1,0 +1,96 @@
+{
+  "085": {
+    "bytes": 5687224,
+    "sha256": "eadebf680daf26f6f7223a2611da64bb5c4dd3f2ffbb9bcf9a485c2d85eb31b9",
+    "gltf_version": 2,
+    "declared_length_matches": true,
+    "vertices": 94766,
+    "triangles": 189536,
+    "bounds": [
+      [
+        -0.3161202073097229,
+        -0.4463694989681244,
+        -0.473713219165802
+      ],
+      [
+        0.3649327754974365,
+        0.4116784334182739,
+        0.4672790765762329
+      ]
+    ],
+    "extents": [
+      0.6810529828071594,
+      0.8580479323863983,
+      0.9409922957420349
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "components": 8,
+    "degenerate_faces_lt_1e-12": 4,
+    "materials": [
+      {
+        "name": "vertex-colours",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallicFactor": 0.0,
+          "roughnessFactor": 0.9
+        },
+        "doubleSided": true
+      }
+    ],
+    "has_vertex_colors": true
+  },
+  "075": {
+    "bytes": 5527688,
+    "sha256": "b36ece052821649d1e2e0473abd57c426fdf561bdc1f495920682bb85d2ecea0",
+    "gltf_version": 2,
+    "declared_length_matches": true,
+    "vertices": 92111,
+    "triangles": 184206,
+    "bounds": [
+      [
+        -0.2777783274650574,
+        -0.47085267305374146,
+        -0.5010944604873657
+      ],
+      [
+        0.31678855419158936,
+        0.43772971630096436,
+        0.4989433288574219
+      ]
+    ],
+    "extents": [
+      0.5945668816566467,
+      0.9085823893547058,
+      1.0000377893447876
+    ],
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "components": 8,
+    "degenerate_faces_lt_1e-12": 5,
+    "materials": [
+      {
+        "name": "vertex-colours",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallicFactor": 0.0,
+          "roughnessFactor": 0.9
+        },
+        "doubleSided": true
+      }
+    ],
+    "has_vertex_colors": true
+  }
+}

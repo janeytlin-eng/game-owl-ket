@@ -1,0 +1,504 @@
+{
+  "studio_version": "0.1.7",
+  "policy": {
+    "default_preset": "best",
+    "default_model": "triposr",
+    "quality": "Quality is a setting, never a consequence: 'best' is the finest surface grid on the strongest permissively licensed model that fits this machine; the machine decides how long it takes. Nothing downgrades silently; when the automatic choice is not the top tier, fit_note says why.",
+    "faster_only_with_consent": "'balanced' and 'fast' trade surface detail for extraction time and must be chosen explicitly; each preset states its trade-off.",
+    "licences": "Permissive only (MIT, Apache-2.0, BSD). Non-commercial and revenue-gated weights are excluded by policy and listed as such.",
+    "network": "Models and the GPU runtime download once, each after explicit consent; reconstruction is fully offline.",
+    "measured": "Every timing comes from this machine's own runs; until the first run, estimates are labelled 'not measured yet'."
+  },
+  "hardware": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpu_name": "Intel(R) Xeon(R) 6975P-C",
+    "physical_cores": 2,
+    "logical_cores": 4,
+    "ram_total_bytes": 16464277504,
+    "ram_available_bytes": 15450570752,
+    "gpus": [
+      {
+        "name": "Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)",
+        "vram_bytes": null,
+        "kind": "integrated",
+        "shared_memory": true,
+        "vram_gib": null
+      },
+      {
+        "name": "Amazon.com, Inc. Device 1111",
+        "vram_bytes": null,
+        "kind": "unknown",
+        "shared_memory": false,
+        "vram_gib": null
+      }
+    ],
+    "ram_total_gib": 15.3,
+    "ram_available_gib": 14.4
+  },
+  "runtime": {
+    "torch": {
+      "installed": true,
+      "version": "2.15.0+cpu",
+      "cuda_available": false,
+      "cuda_version": null,
+      "device_name": null,
+      "device_vram_gib": null,
+      "flavor": "cpu",
+      "location": "/home/runner/work/game-owl-ket/game-owl-ket/.venv/lib/python3.11/site-packages/torch",
+      "error": null,
+      "from_runtime_dir": false
+    },
+    "pinned_version": "2.14.1",
+    "cuda_label": "cu130",
+    "frozen_app": false,
+    "runtime_dir": "/home/runner/.local/share/shapestudio/runtime",
+    "runtime_installed": null,
+    "override": {
+      "state": "none"
+    },
+    "cuda_install": {
+      "possible": true,
+      "method": "pip",
+      "command": [
+        "/home/runner/work/game-owl-ket/game-owl-ket/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--upgrade",
+        "torch==2.14.1",
+        "--index-url",
+        "https://download.pytorch.org/whl/cu130"
+      ],
+      "bytes": 554621169,
+      "gib": 0.52,
+      "note": "pip resolves the cu130 build of torch 2.14.1 for this interpreter. On Linux the wheel is about 0.5 GiB and pulls roughly 2.5 GiB of nvidia-* library wheels; on Windows the single wheel is about 1.9 GiB.",
+      "steps": [
+        "pip replaces the CPU build of torch in this Python environment",
+        "restart the studio so the new build is imported",
+        "reconstruct: the planner picks the GPU when the model fits its memory"
+      ]
+    },
+    "python": "3.11"
+  },
+  "engines": {
+    "triposr": {
+      "name": "triposr",
+      "available": true,
+      "version": "torch 2.15.0+cpu (cpu)"
+    },
+    "trellis": {
+      "name": "trellis",
+      "available": false,
+      "version": null,
+      "status": {
+        "integrated": false,
+        "reason": "not integrated yet: TRELLIS needs a CUDA-only runtime stack (spconv, xformers or flash-attention, nvdiffrast) and the DINOv2 ViT-L/14 encoder that this build does not package. The weights can be downloaded and hash-verified now; the engine will be enabled once it has been run on a machine with an NVIDIA GPU of 16 GB or more.",
+        "needs": [
+          "dinov2_vitl14_reg (torch hub)",
+          "spconv",
+          "xformers or flash-attn",
+          "nvdiffrast"
+        ],
+        "cuda_available": false,
+        "device": null
+      }
+    }
+  },
+  "background_engine": {
+    "name": "onnxruntime",
+    "available": true,
+    "version": "onnxruntime 1.32.0",
+    "models": [
+      {
+        "name": "isnet-general-use",
+        "display_name": "IS-Net general use",
+        "licence": "Apache-2.0",
+        "size_mb": 170,
+        "installed": false,
+        "default": true,
+        "note": "Dichotomous image segmentation at 1024 px: clean edges on hair and thin structures; the cutout TripoSR sees. 170 MB."
+      },
+      {
+        "name": "u2net",
+        "display_name": "U\u00b2-Net",
+        "licence": "Apache-2.0",
+        "size_mb": 168,
+        "installed": false,
+        "default": false,
+        "note": "Classic salient-object model at 320 px: faster, softer edges. 168 MB."
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "trellis-image-large",
+      "display_name": "TRELLIS image-large",
+      "tier": "best",
+      "licence": "MIT",
+      "quality_rank": 0,
+      "description": "Microsoft's structured-latent 3D generator: a sparse voxel structure is sampled from the image with a flow transformer, refined into structured latents and decoded to a textured mesh. Clearly higher fidelity than TripoSR, and a discrete NVIDIA GPU with 16 GB of memory or more is required (the authors' figure); it has no CPU path.",
+      "homepage": "https://huggingface.co/microsoft/TRELLIS-image-large",
+      "note": "3.1 GiB download plus the DINOv2 ViT-L/14 encoder (about 1.2 GiB, torch hub) and a CUDA-only runtime stack (spconv, flash-attention or xformers, nvdiffrast) that is not packaged yet.",
+      "verified": "not run yet: catalogue entry, fit check and planner tier only; the engine refuses honestly until it has been verified on a GPU machine",
+      "installed": false,
+      "download_gib": 3.07,
+      "engine": "trellis",
+      "engine_available": false,
+      "engine_status": {
+        "integrated": false,
+        "reason": "not integrated yet: TRELLIS needs a CUDA-only runtime stack (spconv, xformers or flash-attention, nvdiffrast) and the DINOv2 ViT-L/14 encoder that this build does not package. The weights can be downloaded and hash-verified now; the engine will be enabled once it has been run on a machine with an NVIDIA GPU of 16 GB or more.",
+        "needs": [
+          "dinov2_vitl14_reg (torch hub)",
+          "spconv",
+          "xformers or flash-attn",
+          "nvdiffrast"
+        ],
+        "cuda_available": false,
+        "device": null
+      },
+      "fits_this_machine": false,
+      "device": "cuda",
+      "fit_note": "needs an NVIDIA GPU and this machine has none",
+      "recommended": false,
+      "requirements": {
+        "min_ram_gib": 16,
+        "rec_ram_gib": 32,
+        "min_vram_gib": 16,
+        "rec_vram_gib": 24,
+        "cpu_ok": false,
+        "gpu_required": true,
+        "summary": "Needs a discrete NVIDIA GPU with 16 GiB of memory or more (24 GiB recommended) and the CUDA build of PyTorch. There is no CPU path."
+      },
+      "requirements_met": {
+        "rows": [
+          {
+            "what": "RAM",
+            "have": "15.3 GiB",
+            "minimum": "16 GiB",
+            "recommended": "32 GiB",
+            "grade": "below"
+          },
+          {
+            "what": "NVIDIA GPU memory",
+            "have": "no NVIDIA GPU",
+            "minimum": "16 GiB",
+            "recommended": "24 GiB",
+            "grade": "below"
+          },
+          {
+            "what": "CUDA build of PyTorch",
+            "have": "not installed",
+            "minimum": "required",
+            "recommended": "no NVIDIA GPU here",
+            "grade": "below"
+          }
+        ],
+        "overall": "below",
+        "summary": "Needs a discrete NVIDIA GPU with 16 GiB of memory or more (24 GiB recommended) and the CUDA build of PyTorch. There is no CPU path."
+      },
+      "max_resolution_fits": 64,
+      "measured_runs": 0,
+      "cpu": {
+        "possible": false,
+        "fits": false,
+        "needs_gib_at_256": 5.6,
+        "budget_gib": 13.3,
+        "reason": "has no CPU path"
+      },
+      "cuda": {
+        "fits": false,
+        "needs_gib_at_256": 5.6,
+        "budget_gib": 0.0,
+        "min_vram_gib": 16.0,
+        "reason": "needs an NVIDIA GPU and this machine has none"
+      },
+      "presets": [
+        {
+          "preset": "best",
+          "tradeoff": "TRELLIS's full pipeline: 25 sparse-structure steps, 25 latent steps, mesh decoder at 256.",
+          "error": "TRELLIS image-large needs an NVIDIA GPU and this machine has none. Choose the standard tier (TripoSR), which runs on a CPU."
+        },
+        {
+          "preset": "balanced",
+          "tradeoff": "Same pipeline; the studio does not lower TRELLIS's steps yet (not measured).",
+          "error": "TRELLIS image-large needs an NVIDIA GPU and this machine has none. Choose the standard tier (TripoSR), which runs on a CPU."
+        },
+        {
+          "preset": "fast",
+          "tradeoff": "Same pipeline; the studio does not lower TRELLIS's steps yet (not measured).",
+          "error": "TRELLIS image-large needs an NVIDIA GPU and this machine has none. Choose the standard tier (TripoSR), which runs on a CPU."
+        }
+      ]
+    },
+    {
+      "name": "triposr",
+      "display_name": "TripoSR",
+      "tier": "standard",
+      "licence": "MIT",
+      "quality_rank": 1,
+      "description": "Feed-forward single-image reconstruction (LRM family) by Stability AI and Tripo AI: a DINO ViT reads the picture, a transformer writes a triplane, a small NeRF MLP is queried on a grid and marching cubes turns it into a mesh with vertex colours. One network pass per object; runs on a CPU.",
+      "homepage": "https://huggingface.co/stabilityai/TripoSR",
+      "note": "1.56 GiB download. The reconstruction code is vendored under engine/tsr (MIT).",
+      "verified": "runs end to end in this project's tests; the first real run with the downloaded weights on your machine is what makes the estimates measured",
+      "installed": false,
+      "download_gib": 1.56,
+      "engine": "triposr",
+      "engine_available": true,
+      "engine_status": null,
+      "fits_this_machine": true,
+      "device": "cpu",
+      "fit_note": null,
+      "recommended": true,
+      "requirements": {
+        "min_ram_gib": 8,
+        "rec_ram_gib": 16,
+        "min_vram_gib": 4,
+        "rec_vram_gib": 6,
+        "cpu_ok": true,
+        "gpu_required": false,
+        "summary": "Any 64-bit PC with 8 GiB of RAM runs it on the CPU; 16 GiB keeps the best preset out of swap. An NVIDIA GPU with 4 GiB or more makes it much faster."
+      },
+      "requirements_met": {
+        "rows": [
+          {
+            "what": "RAM",
+            "have": "15.3 GiB",
+            "minimum": "8 GiB",
+            "recommended": "16 GiB",
+            "grade": "minimum"
+          },
+          {
+            "what": "NVIDIA GPU memory",
+            "have": "no NVIDIA GPU",
+            "minimum": "4 GiB (optional, for speed)",
+            "recommended": "6 GiB",
+            "grade": "optional"
+          },
+          {
+            "what": "CUDA build of PyTorch",
+            "have": "not installed",
+            "minimum": "optional, for speed",
+            "recommended": "no NVIDIA GPU here",
+            "grade": "optional"
+          }
+        ],
+        "overall": "minimum",
+        "summary": "Any 64-bit PC with 8 GiB of RAM runs it on the CPU; 16 GiB keeps the best preset out of swap. An NVIDIA GPU with 4 GiB or more makes it much faster."
+      },
+      "max_resolution_fits": 416,
+      "measured_runs": 0,
+      "cpu": {
+        "possible": true,
+        "fits": true,
+        "needs_gib_at_256": 4.1,
+        "budget_gib": 13.3,
+        "reason": null
+      },
+      "cuda": {
+        "fits": false,
+        "needs_gib_at_256": 3.3,
+        "budget_gib": 0.0,
+        "min_vram_gib": 4.0,
+        "reason": "needs an NVIDIA GPU and this machine has none"
+      },
+      "presets": [
+        {
+          "preset": "best",
+          "resolution": 256,
+          "device": "cpu",
+          "tradeoff": "Marching cubes on a 256\u00b3 grid: the finest surface TripoSR's field resolves. The most triangles and the longest extraction; the network pass is identical.",
+          "expected_time": {
+            "seconds": 382.2154637006073,
+            "calibrated": false,
+            "basis": "not measured yet: a heuristic from the core count (the first real run on this machine replaces it)",
+            "human": "6 min 22 s"
+          },
+          "installed": false,
+          "load": {
+            "score": 30,
+            "label": "comfortable",
+            "device": "cpu",
+            "required_gib": 4.1,
+            "budget_gib": 13.3,
+            "available_gib": 14.4,
+            "meaning": "fits in free memory with room to spare"
+          }
+        },
+        {
+          "preset": "balanced",
+          "resolution": 192,
+          "device": "cpu",
+          "tradeoff": "192\u00b3 grid: about half the extraction work, slightly softer small details.",
+          "expected_time": {
+            "seconds": 304.6208397006073,
+            "calibrated": false,
+            "basis": "not measured yet: a heuristic from the core count (the first real run on this machine replaces it)",
+            "human": "5 min 05 s"
+          },
+          "installed": false,
+          "load": {
+            "score": 20,
+            "label": "comfortable",
+            "device": "cpu",
+            "required_gib": 2.6,
+            "budget_gib": 13.3,
+            "available_gib": 14.4,
+            "meaning": "fits in free memory with room to spare"
+          }
+        },
+        {
+          "preset": "fast",
+          "resolution": 128,
+          "device": "cpu",
+          "tradeoff": "128\u00b3 grid: a preview-grade surface in a fraction of the extraction time; thin parts may break up.",
+          "expected_time": {
+            "seconds": 264.7749517006073,
+            "calibrated": false,
+            "basis": "not measured yet: a heuristic from the core count (the first real run on this machine replaces it)",
+            "human": "4 min 25 s"
+          },
+          "installed": false,
+          "load": {
+            "score": 14,
+            "label": "comfortable",
+            "device": "cpu",
+            "required_gib": 1.9,
+            "budget_gib": 13.3,
+            "available_gib": 14.4,
+            "meaning": "fits in free memory with room to spare"
+          }
+        }
+      ]
+    }
+  ],
+  "recommended_model": "triposr",
+  "setup": {
+    "ready": false,
+    "recommended_model": "triposr",
+    "missing": [
+      {
+        "name": "triposr",
+        "display_name": "TripoSR",
+        "kind": "model",
+        "bytes": 1677247729,
+        "licence": "MIT"
+      },
+      {
+        "name": "isnet-general-use",
+        "display_name": "IS-Net general use",
+        "kind": "tool",
+        "bytes": 178648008,
+        "licence": "Apache-2.0"
+      }
+    ],
+    "missing_bytes": 1855895737,
+    "torch_ok": true,
+    "first_run_done": false,
+    "measured": false
+  },
+  "samples": [
+    {
+      "name": "sphere",
+      "description": "a shaded sphere: the benchmark object, the easiest case"
+    },
+    {
+      "name": "box",
+      "description": "a shaded box seen from a corner: flat faces and straight edges"
+    },
+    {
+      "name": "mug",
+      "description": "a mug with a handle: a hole and a thin part, where meshes break first"
+    }
+  ],
+  "excluded_by_policy": [
+    {
+      "model": "Hunyuan3D 2.x (Tencent)",
+      "reason": "Tencent Hunyuan Non-Commercial License: non-commercial use only, with territorial restrictions (not licensed in the EU, UK and South Korea)"
+    },
+    {
+      "model": "Stable Fast 3D / SF3D (Stability AI)",
+      "reason": "Stability AI Community License: free only below a revenue threshold"
+    },
+    {
+      "model": "Stable Zero123 and Stable Point Aware 3D",
+      "reason": "Stability AI Community License: free only below a revenue threshold"
+    }
+  ],
+  "licences": [
+    {
+      "component": "Presidium Shape Studio",
+      "licence": "Apache-2.0"
+    },
+    {
+      "component": "TripoSR weights (stabilityai/TripoSR)",
+      "licence": "MIT"
+    },
+    {
+      "component": "TripoSR code (vendored, VAST-AI-Research/TripoSR)",
+      "licence": "MIT"
+    },
+    {
+      "component": "Attention blocks derived from Hugging Face diffusers",
+      "licence": "Apache-2.0"
+    },
+    {
+      "component": "DINO ViT-B/16 architecture (Facebook Research)",
+      "licence": "Apache-2.0"
+    },
+    {
+      "component": "TRELLIS image-large weights (microsoft/TRELLIS-image-large)",
+      "licence": "MIT"
+    },
+    {
+      "component": "PyTorch",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "component": "scikit-image (marching cubes)",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "component": "IS-Net and U\u00b2-Net background models",
+      "licence": "Apache-2.0"
+    },
+    {
+      "component": "ONNX Runtime",
+      "licence": "MIT"
+    },
+    {
+      "component": "model-viewer web component (Google)",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "paths": {
+    "data_dir": "/home/runner/.local/share/shapestudio",
+    "models_dir": "/home/runner/.local/share/shapestudio/models",
+    "out_dir": "/home/runner/.local/share/shapestudio/out",
+    "runtime_dir": "/home/runner/.local/share/shapestudio/runtime"
+  },
+  "profile": null,
+  "config": {
+    "allow_over_budget": false,
+    "allow_over_budget_from_env": false,
+    "max_memory_gib": null,
+    "memory_budget_gib": 13.3,
+    "memory_budget_auto_gib": 13.3,
+    "device": "auto",
+    "default_threads": null,
+    "paused": false,
+    "current_project": null,
+    "runtime": "cpu",
+    "check_updates": null
+  },
+  "queue": {
+    "running": null,
+    "queued": 0,
+    "worker_in_this_process": false,
+    "paused": false,
+    "worker_pid": null,
+    "worker_version": null,
+    "worker_started_at": null,
+    "worker_outdated": false
+  }
+}

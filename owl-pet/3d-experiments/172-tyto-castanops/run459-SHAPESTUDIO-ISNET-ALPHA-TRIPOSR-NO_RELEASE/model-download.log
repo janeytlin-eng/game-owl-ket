@@ -1,0 +1,12 @@
+TripoSR (MIT): 1.56 GiB download. The reconstruction code is vendored under engine/tsr (MIT).
+Status: runs end to end in this project's tests; the first real run with the downloaded weights on your machine is what makes the estimates measured
+  need  triposr/model.ckpt  1.562 GiB  sha256 429e2c6b22a09239…  from stabilityai/TripoSR (Hugging Face, LFS object id)
+  need  triposr/config.yaml  0.000 GiB  sha256 74ca708ce086bf68…  from stabilityai/TripoSR (Hugging Face)
+Download: TripoSR (MIT): model.ckpt, config.yaml
+Size: 1.56 GiB. Nothing else will be fetched.
+Approved with --yes.
+
+  model.ckpt:   0.00/  1.56 GiB (  0.1%)  model.ckpt:   0.23/  1.56 GiB ( 14.7%)  model.ckpt:   0.45/  1.56 GiB ( 29.0%)  model.ckpt:   0.60/  1.56 GiB ( 38.3%)  model.ckpt:   0.84/  1.56 GiB ( 53.5%)  model.ckpt:   1.08/  1.56 GiB ( 68.8%)  model.ckpt:   1.31/  1.56 GiB ( 83.9%)  model.ckpt:   1.53/  1.56 GiB ( 98.2%)  model.ckpt:   1.56/  1.56 GiB (100.0%)
+
+  config.yaml:    0.0/   0.0 MiB (100.0%)
+TripoSR installed.

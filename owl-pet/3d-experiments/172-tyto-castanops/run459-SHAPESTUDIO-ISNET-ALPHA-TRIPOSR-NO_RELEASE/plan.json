@@ -1,0 +1,33 @@
+{
+  "model": "triposr",
+  "display_name": "TripoSR",
+  "tier": "standard",
+  "preset": "best",
+  "device": "cpu",
+  "resolution": 256,
+  "foreground_ratio": 0.85,
+  "remove_background": true,
+  "estimate": {
+    "seconds": 382.2154637006073,
+    "calibrated": false,
+    "basis": "not measured yet: a heuristic from the core count (the first real run on this machine replaces it)",
+    "human": "6 min 22 s"
+  },
+  "fit_note": null,
+  "installed": false,
+  "warnings": [],
+  "load": {
+    "score": 30,
+    "label": "comfortable",
+    "device": "cpu",
+    "required_gib": 4.1,
+    "budget_gib": 13.3,
+    "available_gib": 14.4,
+    "meaning": "fits in free memory with room to spare"
+  },
+  "over_budget": false,
+  "verified": "runs end to end in this project's tests; the first real run with the downloaded weights on your machine is what makes the estimates measured",
+  "hints": {
+    "install_model": "triposr"
+  }
+}

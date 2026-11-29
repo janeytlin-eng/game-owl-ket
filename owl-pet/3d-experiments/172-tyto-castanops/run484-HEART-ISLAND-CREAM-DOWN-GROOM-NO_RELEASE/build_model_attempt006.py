@@ -169,7 +169,8 @@ def main():
     # Blend the measured alpha contour with a rounded juvenile ellipsoid profile.
     # The analytic component prevents a nearly cylindrical, box-like torso while
     # retaining the reference's shoulder and rump proportions.
-    ellipse = np.sqrt(np.clip(1.0 - ((ys - 0.02) / 0.86) ** 2, 0.0, 1.0))
+    u = np.clip((ys - py0) / (py1 - py0), 0.0, 1.0)
+    ellipse = np.sin(np.pi * u)
     analytic_w = 0.70 * np.power(ellipse, 0.72)
     analytic_w *= 1.0 + 0.105 * np.exp(-((ys - 0.46) / 0.25) ** 2)
     wy = (0.42 * source_w + 0.58 * analytic_w).astype(np.float32)

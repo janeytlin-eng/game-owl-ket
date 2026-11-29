@@ -16,10 +16,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout isolated research branch
+        id: checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: true
-          ref: \${{ github.ref_name }}
+          ref: research/owl172-run483-photo-projection-cream-down
           fetch-depth: 1
           sparse-checkout: |
             .github/workflows/owl172-run483.yml
@@ -95,15 +96,15 @@ jobs:
           RUN_OUT="$PWD" node browser_qa.mjs 2>&1 | tee browser.log
           test -s "$RUN_OUT/browser-qa.json"
       - name: Persist complete or failed evidence
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         shell: bash
         env:
-          PREPARE_OUTCOME: \${{ steps.prepare.outcome }}
-          BUILD_OUTCOME: \${{ steps.build.outcome }}
-          BLENDER_OUTCOME: \${{ steps.blender.outcome }}
-          AUDIT_OUTCOME: \${{ steps.audit.outcome }}
-          BROWSER_OUTCOME: \${{ steps.browser.outcome }}
-          TARGET_BRANCH: \${{ github.ref_name }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          BLENDER_OUTCOME: ${{ steps.blender.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+          TARGET_BRANCH: research/owl172-run483-photo-projection-cream-down
         run: |
           set +e
           RUN="owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-001"

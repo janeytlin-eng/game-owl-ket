@@ -9,7 +9,7 @@ on:
 permissions: { contents: write }
 concurrency:
   group: owl172-run482-source-silhouette-sculpt
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   sculpt-and-qa:
     runs-on: ubuntu-24.04
@@ -20,6 +20,12 @@ jobs:
         with:
           persist-credentials: true
           ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows/owl172-run482.yml
+            owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005/source-juvenile.png
+            owl-pet/3d-experiments/172-tyto-castanops/run482-SOURCE-SILHOUETTE-CONFORMAL-DOWN-SCULPT-NO_RELEASE/
+          sparse-checkout-cone-mode: false
       - name: Prepare CPU-only tools and immutable reference
         id: prepare
         shell: bash

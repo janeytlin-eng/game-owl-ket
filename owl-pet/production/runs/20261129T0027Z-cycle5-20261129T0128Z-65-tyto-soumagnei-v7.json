@@ -33,11 +33,15 @@
     {
       "stage": "REVIEWED",
       "at": "2026-11-29T01:41:52.321Z"
+    },
+    {
+      "stage": "ARCHIVED",
+      "at": "2026-11-29T01:41:57.214Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle5-20261129T0128Z-65-tyto-soumagnei-v7.json",
-  "stage": "REVIEWED",
+  "stage": "ARCHIVED",
   "research": "访问2026-11-29上海；新增1 MRO-OWLPAGES-2020：Deane Lewis《Madagascar Red Owl》2020-11-11更新，https://www.owlpages.com/owls/species.php?s=100 ，本轮针对性网络发现并实读Description58–60/Habitat69、Breeding67：adult白面盘、眼下至浅灰喙基棕洗色、棕缘/黑眼、smoky-grey足；仅二手综合，与Mikkola共享书目，不作独立发育实测。首个误用URL?s=70不可访问，后按检索正确100恢复，实际错误保留。复用WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮印刷98–99/PDF100–101实读：无性别尺寸数据，成年赭黄红、淡黄白盘及下眼至喙棕洗、暗眼浅灰喙、烟灰趾强灰黑爪；白出生绒/一月面盘概括不能定画中日龄。复用MRO-RAMAMONJISOA-2014-P56-57-75-77，Juliot Carl Ramamonjisoa2014 Université d’Antananarivo博士论文 https://protectedareas.mg/content/documents/ff1f419c-05a9-4910-88d5-22fde787ce37/f49d347156d2438f97d2c6b8df277bc1.pdf 历史已核验III.4.4印刷76/PDF89：绒羽幼鸟不能逃离，不提供精确颜色/龄日，本轮未重读/未看照片，不宣称新鲜证据。当前Tyto soumagnei/原Heliodilus soumagnei对应保留65，不改总名录。设计成人眼下到喙基很浅棕洗/柔棕盘缘可见，不改未知幼鸟；保留原图内DOWN/BAREPART COLOURS PROVISIONAL。新来源只支持成年定性色区，幼鸟稀有种裸部/初绒色/脚/眼/日龄/飞行仍未知，避免再猜。",
   "full_prompt": "Precise-object-edit #65 Madagascar Red Owl v6. Change ONLY BOTH ADULTS facial feather nuance: add a soft restrained brownish wash in the small feather region between the lower edges of dark eyes and the base of palegrey bill, blending gently into yellowish-white facial discs. Keep the rest of each heart face pale, not a darkmask, no eyeliner stripe. Facial outerrim natural soft brown, not brighterorange. Preserve adult blackeyes/lightgreybills, reddishochreplumage/fineblackdots/greybaretoes/darkclaws and body proportions, no invented sexsize. CENTRAL DOWNY NESTLING ENTIRELY UNCHANGED, including provisionalcolour note, supported belly/feet floor contact, downcovered wings/no visible maturetail. Same cavity/forest/warm naturalhistory style. Add small '65 · Tyto soumagnei v7' in blank upper area. Keep all existing evidence-status text legible, no new exactage/flight claims.",
   "source_ids": [
@@ -61,6 +65,6 @@
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "实际v7成人眼下至浅灰喙基棕洗可见，脸盘大部仍淡黄白、外缘棕色未成黑面罩，黑眼/灰喙/赭红细斑身羽/烟灰裸趾和抓枝保持。幼鸟全形/绒羽覆盖/腹足洞底支撑/无成熟翼尾及原provisional色彩说明不变。局部PWL；成年色区的方向有二手来源与图鉴支持，色度未测；幼鸟色/裸部/实际龄日/羽序/首飞/比例仍科学待定。新1 MRO-OWLPAGES-2020为二手非独立发育实测，复用2；初URL?s70不可访问后发现正确100并实读，未引用错误种资料。原论文仅历史复用且无新照片。问题—来源—修改—复查：adult浅脸缺细棕洗→限定眼下喙基加淡洗→可见局部色差，但不因此宣称幼鸟科学改善；#64相似色区不等于两个物种同一脸色/性别模式。",
   "reviewed_at": "2026-11-29T01:41:52.294Z",
-  "archived_at": "2026-11-29T01:41:09.024Z",
+  "archived_at": "2026-11-29T01:41:57.197Z",
   "archive_commit": "21864b45e02e935d507146cefe678402a6e7c87e"
 }

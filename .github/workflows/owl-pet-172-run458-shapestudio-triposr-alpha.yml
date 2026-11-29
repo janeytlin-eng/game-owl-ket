@@ -33,8 +33,10 @@ jobs:
             -o "$INPUT" >qa-out/input-download.log 2>&1
           rc=$?; echo "$rc" > qa-out/input-download.exit
           if [ "$rc" -ne 0 ]; then echo "Input retrieval failed" > qa-out/STOP_REASON.txt; exit 0; fi
-          echo "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534  $INPUT" | sha256sum -c - >qa-out/input-sha256.log 2>&1
-          rc=$?; echo "$rc" > qa-out/input-hash.exit
+          ACTUAL_INPUT_BLOB="$(git hash-object "$INPUT")"
+          echo "$ACTUAL_INPUT_BLOB" > qa-out/input-git-blob-sha1.txt
+          if [ "$ACTUAL_INPUT_BLOB" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then echo "Input Git blob SHA mismatch; no inference" > qa-out/STOP_REASON.txt; exit 0; fi
+          echo "0" > qa-out/input-hash.exit
           if [ "$rc" -ne 0 ]; then echo "Input SHA mismatch; no inference" > qa-out/STOP_REASON.txt; exit 0; fi
           curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 \
             "https://github.com/senacula/senacula-shapestudio/releases/download/v0.1.7/presidium_shapestudio-0.1.7-py3-none-any.whl" \

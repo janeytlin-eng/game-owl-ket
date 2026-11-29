@@ -1,16 +1,38 @@
 import bpy,json,hashlib
 from pathlib import Path
 from mathutils import Vector
-ROOT=Path("qa-out/run477"); MODEL=ROOT/"trellis2-textured-mobile.glb"
-if not MODEL.exists() or MODEL.stat().st_size<1024:raise RuntimeError("Missing TRELLIS.2 GLB")
-bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(MODEL))
+ROOT=Path("qa-out/run477");RAW=ROOT/"trellis2-textured-raw.glb";MODEL=ROOT/"trellis2-textured-mobile.glb"
+if not RAW.exists() or RAW.stat().st_size<1024:raise RuntimeError("Missing raw TRELLIS.2 GLB")
+raw_sha=hashlib.sha256(RAW.read_bytes()).hexdigest()
+bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(RAW))
 meshes=[o for o in bpy.context.scene.objects if o.type=="MESH" and len(o.data.polygons)]
-if not meshes:raise RuntimeError("No mesh imported")
-pts=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
-lo=Vector(tuple(min(p[i] for p in pts) for i in range(3)));hi=Vector(tuple(max(p[i] for p in pts) for i in range(3)))
+if not meshes:raise RuntimeError("No mesh imported from raw GLB")
+raw_triangles=sum(len(o.data.polygons) for o in meshes)
+target=45000
+ratio=min(1.0,target/max(raw_triangles,1)*0.96)
+if ratio<1.0:
+ for obj in meshes:
+  mod=obj.modifiers.new("Run477_Mobile_Decimate","DECIMATE");mod.ratio=ratio
+  bpy.context.view_layer.objects.active=obj;obj.select_set(True)
+  bpy.ops.object.modifier_apply(modifier=mod.name);obj.select_set(False)
+mobile_triangles=sum(len(o.data.polygons) for o in meshes)
+# A second conservative pass handles multi-object rounding without dropping the material/UV pipeline.
+if mobile_triangles>50000:
+ ratio2=45000/mobile_triangles*0.96
+ for obj in meshes:
+  mod=obj.modifiers.new("Run477_Mobile_Decimate_2","DECIMATE");mod.ratio=ratio2
+  bpy.context.view_layer.objects.active=obj;obj.select_set(True)
+  bpy.ops.object.modifier_apply(modifier=mod.name);obj.select_set(False)
+ mobile_triangles=sum(len(o.data.polygons) for o in meshes)
+bpy.ops.export_scene.gltf(filepath=str(MODEL),export_format="GLB",export_apply=True,export_materials="EXPORT",export_texcoords=True,export_normals=True,export_image_format="AUTO")
+if not MODEL.exists() or MODEL.stat().st_size<1024:raise RuntimeError("Blender mobile GLB export failed")
+points=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
+lo=Vector(tuple(min(p[i] for p in points) for i in range(3)));hi=Vector(tuple(max(p[i] for p in points) for i in range(3)))
 dims=hi-lo;center=(lo+hi)*.5;size=max(dims);scene=bpy.context.scene
-report={"bytes":MODEL.stat().st_size,"sha256":hashlib.sha256(MODEL.read_bytes()).hexdigest(),"mesh_objects":len(meshes),
-"vertices":sum(len(o.data.vertices) for o in meshes),"triangles":sum(len(o.data.polygons) for o in meshes),
+report={"raw_bytes":RAW.stat().st_size,"raw_sha256":raw_sha,"raw_triangles":raw_triangles,
+"mobile_bytes":MODEL.stat().st_size,"mobile_sha256":hashlib.sha256(MODEL.read_bytes()).hexdigest(),
+"mobile_triangles":mobile_triangles,"mobile_triangle_budget_50k":mobile_triangles<=50000,
+"decimation_ratio_initial":ratio,"mesh_objects":len(meshes),"vertices":sum(len(o.data.vertices) for o in meshes),
 "materials":sorted({m.name for o in meshes for m in o.data.materials if m}),"uv_layers":sum(len(o.data.uv_layers) for o in meshes),
 "file_images":sorted({im.name for im in bpy.data.images if im.source=="FILE"}),"dimensions":[float(v) for v in dims]}
 scene.render.engine="CYCLES";scene.cycles.samples=24;scene.render.resolution_x=768;scene.render.resolution_y=768
@@ -31,4 +53,13 @@ y=[("front",Vector((0,0,1))),("quarter",Vector((1,0,1)).normalized()),("side",Ve
 z=[("front",Vector((0,-1,0))),("quarter",Vector((1,-1,0)).normalized()),("side",Vector((1,0,0))),("back",Vector((0,1,0)))]
 render_axis("yup",y,"Y");render_axis("zup",z,"Z")
 report["axis_hypotheses"]={"y_up":[f"yup_{n}.png" for n,_ in y],"z_up":[f"zup_{n}.png" for n,_ in z]}
-(ROOT/"blender-render-audit.json").write_text(json.dumps(report,indent=2),encoding="utf-8");print(json.dumps(report,indent=2),flush=True)
+(ROOT/"blender-render-audit.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+sp=ROOT/"status.json"
+if sp.exists():
+ st=json.loads(sp.read_text(encoding="utf-8"))
+ st["mobile_optimized_glb"]={"name":MODEL.name,"bytes":MODEL.stat().st_size,"sha256":report["mobile_sha256"],"triangles":mobile_triangles}
+ st["raw_glb"]={"name":RAW.name,"bytes":RAW.stat().st_size,"sha256":raw_sha,"triangles":raw_triangles}
+ st["mobile_triangle_budget_50k"]=mobile_triangles<=50000
+ st["status"]="RAW_PBR_GLB_EXPORTED_AND_MOBILE_OPTIMIZED"
+ sp.write_text(json.dumps(st,ensure_ascii=False,indent=2),encoding="utf-8")
+print(json.dumps(report,indent=2),flush=True)

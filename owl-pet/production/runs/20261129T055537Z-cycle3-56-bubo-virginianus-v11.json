@@ -8,42 +8,168 @@
   "scientific_name": "Bubo virginianus",
   "historical_name": "Strix virginiana",
   "started_at": "2026-11-29T05:55:37Z",
-  "status": "IN_PROGRESS",
+  "ended_at": "2026-11-29T06:03:25Z",
+  "status": "PARTIAL_ARCHIVE_BLOCKED",
   "batch_progress_before": "2/6",
   "batch_progress_after": "2/6",
   "next_cycle": 3,
   "unique_species_before": 207,
   "unique_species_after": 207,
   "total_species": 251,
-  "recovery": {
+  "repository_reconciliation": {
     "prior_v10_run": "owl-pet/production/runs/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
     "prior_v10_lease": "owl-pet/production/leases/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
     "prior_v10_lease_status": "BLOCKED/RELEASED; no active lease",
     "prior_v10_image_local_path_unavailable": true,
-    "available_reference": "/mnt/data/56-bubo-virginianus-v9.png",
-    "canonical_batch_state_content_unavailable": true,
-    "no_cycle_credit_until_exact_image_archive_and_readback": true
+    "latest_remote_archived_version": "v7",
+    "v8_v9_v10_paths_absent_from_current_manifests": true,
+    "canonical_batch_state_blob_sha": "cbd434a23b76a3c2ab38fcd7f9f20eae079f269d",
+    "canonical_batch_state_fetch_content_returned": false,
+    "canonical_batch_state_update": "NOT_ATTEMPTED_UNSAFE_TO_REPLACE",
+    "duplicate_of_species_number": 14,
+    "new_unique_species_credit": 0
   },
   "stages": [
     {
       "stage": "RESEARCH_READY",
-      "status": "IN_PROGRESS"
+      "status": "COMPLETE",
+      "at": null,
+      "notes": "Freshly read Frank & Lutz 1997 pp.185-187 and Brooks & Arnold 2005 pp.498-501; reused Mikkola prior text extraction; attempted current Library page-image read but files__read failed internally.",
+      "source_index": "owl-pet/research/SOURCE_INDEX.md",
+      "new_sources": 0,
+      "re_read_sources": 2,
+      "reused_sources": 1,
+      "corrected_sources": 1,
+      "correction_addendum": "owl-pet/research/SOURCE_CORRECTIONS.md"
     },
     {
       "stage": "IMAGE_GENERATED",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "at": null,
+      "notes": "Four ImageGen calls: selected #56 candidate gen_id 134530a6-952c-4124-9139-5e240d674a6e; two #56 variants with unsupported month labels rejected; one wrong-species #57 output rejected.",
+      "selected_raw_path": "/mnt/data/56-bubo-virginianus-v11.png",
+      "selected_raw_bytes": 3448523,
+      "selected_raw_sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+      "width": 1536,
+      "height": 1024
     },
     {
       "stage": "REVIEWED",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "at": "2026-11-29T06:03:25Z",
+      "notes": "Opened full plate and male/juvenile/female crops. PASS_WITH_LIMITATIONS; female subtly fuller/larger with same plumage; juvenile AGE UNKNOWN, residual down plus partly formed barred wing feathers; all six feet supported.",
+      "review_record": "owl-pet/research/reviews/56-bubo-virginianus-v11-review.md"
     },
     {
       "stage": "ARCHIVED",
-      "status": "PENDING"
+      "status": "BLOCKED",
+      "at": "2026-11-29T06:03:25Z",
+      "error": "fal.upload_attachment returned BLOCKED_FILE_REFERENCE for the current ImageGen attachment and selected file reference. GitHub binary path requires complete base64 content; no local-path binary upload action is exposed. No image blob or manifest entry created."
     },
     {
       "stage": "VERIFIED",
-      "status": "PENDING"
+      "status": "BLOCKED",
+      "at": "2026-11-29T06:03:25Z",
+      "error": "No GitHub image blob exists, so exact remote byte/hash/size readback is impossible. Canonical BATCH_STATE.json content was not returned by fetch_file and was not safely overwritten."
     }
-  ]
+  ],
+  "prompt_record": {
+    "status": "RECONSTRUCTED_NOT_VERBATIM",
+    "text": "Create a warm, museum-quality natural-history field-guide plate in the project's approved parchment, fine double-border, watercolor/colored-pencil style. Show exactly three Great Horned Owls (Bubo virginianus) on one continuous natural branch: adult male on the left, age-unknown older juvenile in the center, adult female on the right. Preserve yellow irises, prominent ear tufts, dark hooked bill, pale throat, mottled brown upperparts, barred underparts, feathered tarsi and strong talons. Adult male and female have the same adult plumage; show the female subtly but visibly fuller/larger, without a numeric ratio or exaggerated dimorphism. The juvenile has buff residual down plus partly formed barred wing feathers and less conspicuous ear tufts; label the age exactly AGE UNKNOWN and do not assign months, sex, or first-flight status. All six feet visibly grip the branch with plausible balance. Use an open woodland edge; branch is a perch, not a nest. Keep exactly three birds, clean readable labels, and the footer CONCEPT PLATE · SCIENCE PENDING.",
+    "reason": "ImageGen tool metadata did not expose a retrievable verbatim prompt string."
+  },
+  "image_files": [
+    {
+      "role": "selected_raw_imagegen_output",
+      "path": "/mnt/data/56-bubo-virginianus-v11.png",
+      "bytes": 3448523,
+      "sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "role": "male_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v11-male-review.png",
+      "bytes": 764743,
+      "sha256": "df479edd855d44946e7c998055c958278384198bb6a6643b4481da3944f1ea1d"
+    },
+    {
+      "role": "juvenile_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v11-juvenile-review.png",
+      "bytes": 633137,
+      "sha256": "c595a776c43e57d060e1162530dfabb33881d0db2712a272753651078e5b5cdd"
+    },
+    {
+      "role": "female_review_crop",
+      "path": "/mnt/data/56-bubo-virginianus-v11-female-review.png",
+      "bytes": 760212,
+      "sha256": "4bbcda3203dbf6eb752a6846829935d9865fef63be4151fcbc4a35f0be29e5d3"
+    }
+  ],
+  "research": {
+    "source_index_path": "owl-pet/research/SOURCE_INDEX.md",
+    "new_source_ids": [],
+    "re_read_source_ids": [
+      "GHO-FRANK-LUTZ-1997",
+      "GHO-BROOKS-ARNOLD-2005"
+    ],
+    "reused_source_ids": [
+      "WHSO-MIKKOLA-2013"
+    ],
+    "corrected_source_ids": [
+      "GHO-FRANK-LUTZ-1997"
+    ],
+    "correction_addendum": "owl-pet/research/SOURCE_CORRECTIONS.md",
+    "mikkola_access": "Library search found two copies; pages 264-266 read with images failed internally; prior extracted text reused, no fresh page-image inspection."
+  },
+  "review": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "scientifically_verified": false,
+    "issues_found": [
+      "v9/v10 archive recovery incomplete; v10 local file unavailable",
+      "some generated variants invented unsupported juvenile month labels",
+      "one generated output drifted to wrong species #57"
+    ],
+    "issues_corrected_or_rejected": [
+      "selected v11 candidate retains AGE UNKNOWN; unsupported month-label variants rejected; wrong-species #57 output rejected"
+    ],
+    "recheck": "full plate and three crops reopened; species identity, adult same-plumage, subtle female-larger cue, juvenile down/formed-wing transition, six supported feet and perch-not-nest framing reviewed",
+    "unknowns": [
+      "exact juvenile age",
+      "juvenile sex",
+      "first-flight timing",
+      "subspecies",
+      "precise adult size ratio",
+      "nest location"
+    ]
+  },
+  "archive": {
+    "status": "BLOCKED",
+    "github_image_blob_created": false,
+    "manifest_updated": false,
+    "exact_remote_readback": false,
+    "errors": [
+      "fal.upload_attachment: BLOCKED_FILE_REFERENCE: this file is unavailable for connector egress",
+      "GitHub connector binary write requires base64 payload; no local-path binary upload action exposed"
+    ]
+  },
+  "lease": {
+    "record": "owl-pet/production/leases/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json",
+    "status": "RELEASED",
+    "heartbeat_at": "2026-11-29T06:03:25Z",
+    "expires_at": "2026-11-29T06:18:25Z",
+    "released_at": "2026-11-29T06:03:25Z"
+  },
+  "durable_commit_shas": {
+    "source_corrections": "aca52ca70dd4b06b48c87ab32af1d57a8241625a",
+    "species_record": "e7c67c1a2efd3be9847f01d9ea2c6d86182925f2",
+    "visual_review": "8876bdffd520cf9b8c47159b83eba6bd4d8407e2",
+    "batch_report": "04391aa210da3fd07f41b462d69a1db03f136d0c",
+    "state_patch": "d8d1eb47cf30d244d34af8763c59b9cd439e682c"
+  },
+  "credit": {
+    "cycle_credited": false,
+    "reason": "ARCHIVED and VERIFIED stages incomplete; exact PNG bytes are not in main and canonical BATCH_STATE was not updated."
+  },
+  "next_action": "Recover exact-byte image upload/readback and safely retrieve/update canonical BATCH_STATE.json. Keep batch 20261129T0128Z at 2/6, next_cycle=3; do not start cycle 4."
 }

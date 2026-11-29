@@ -1,6 +1,6 @@
 # Run463 — rig-driven juvenile transfer: dependency failure, no model produced
 
-<badge>ART_REJECTED / NO_RELEASE</badge>
+**ART_REJECTED / NO_RELEASE**
 
 Run463 successfully recovered the licensed adult Barn Owl donor and the pinned owner reference crop, but **did not produce either juvenile GLB**. It is retained as a failed, independently archived experiment; it is not a visual sample.
 

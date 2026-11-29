@@ -1,5 +1,11 @@
 Traceback (most recent call last):
-  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 111, in <module>
-    if not isinstance(generated,(list,tuple)) or len(generated)<2:raise RuntimeError("Unexpected generation result "+repr(brief(generated)))
-                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-RuntimeError: Unexpected generation result '\n    <div class="previewer-container">\n        <div class="tips-wrapper">\n            <div class="tips-icon">💡Tips</div>\n            <div class="tips-text">\n                <p>● <b>Render Mode</b> - Click on the circular buttons to switch between different render modes.</p>\n                <p>● <b>View Angle</b> - Drag the slider to change the view angle.</p>\n            </div>\n        </div>\n        \n        <!-- Row 1: Viewport containing 48 static <img> tags -->\n        <div class="display-row">\n            \n                <img id="view-m0-s0" \n                     class="previewer-main-image " \n                     src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAQABAADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEB'
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 112, in <module>
+    status["preview_files"]=save_previews(generated)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run477_trellis2_mit_zerogpu.py", line 80, in save_previews
+    raw=base64.b64decode(payload)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Invalid base64-encoded string: number of data characters (473) cannot be 1 more than a multiple of 4

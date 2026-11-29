@@ -7,3 +7,5 @@ Run479 attempt 3: use Ubuntu python3-numpy for Blender's Python 3.12 (not a cp31
 Run479 attempt 4: disable Cycles denoising because Ubuntu Blender build has no OpenImageDenoiser; explicitly export vertex colors with Blender 4.0 export_colors=True; verify the mobile GLB retains COLOR_0 before WebGL QA.
 
 Run479 attempt 5: disable Cycles denoising in Blender 4.0.2 (the package lacks OpenImageDenoiser), then require eight renders, topology/color audit and desktop/phone WebGL2 checks before marking the technical gate complete.
+
+Run479 attempt 6: correct the Blender Cycles denoising assignment syntax (explicit semicolon before render resolution), rerun eight renders, mobile GLB topology and desktop/phone WebGL2 checks. Preserve attempt-005 as failed history.

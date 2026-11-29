@@ -118,7 +118,7 @@ jobs:
               root.traverse(o=>{if(o.isMesh){window.__qa.meshCount++;window.__qa.triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;}});
               window.__qa.animations=gltf.animations.map(a=>a.name);window.__qa.bounds=size.toArray();window.__qa.loaded=true;window.__qa.setView('+Z');
             },undefined,e=>window.__qa.errors.push(String(e)));
-            function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera);window.__qa.frames++;window.__qa.glError=gl.getError();}
+            function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera);window.__qa.frames++;window.__qa.glError=gl.getError();window.__qa.camera=camera.position.toArray();}
             frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
           }catch(e){window.__qa.errors.push(String(e));}
           EOF
@@ -142,9 +142,9 @@ jobs:
                 const file='barn-owl-'+setting.name+'-'+view.replaceAll('+','p').replaceAll('-','m')+'.png';
                 await page.screenshot({path:output+'/'+file});one.views.push({view,file,...state});
               }
-              const before=await page.evaluate(()=>window.__qa.view);const x=setting.viewport.width*.35,y=setting.viewport.height*.45;
+              const before=await page.evaluate(()=>window.__qa.camera);const x=setting.viewport.width*.35,y=setting.viewport.height*.45;
               await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+setting.viewport.width*.18,y+12,{steps:12});await page.mouse.up();await page.waitForTimeout(300);
-              const after=await page.evaluate(()=>window.__qa.view);one.orbitCameraChanged=before!==after;
+              const after=await page.evaluate(()=>window.__qa.camera);one.orbitCameraChanged=JSON.stringify(before)!==JSON.stringify(after);
             }catch(e){one.error=String(e);}
             one.pageErrors=errors;result.cases.push(one);await ctx.close();
           }
@@ -204,7 +204,7 @@ jobs:
             echo "# Run461 execution result"
             echo
             echo "- branch: research/owl172-run461-vinish-barn-owl-donor-audit-no-release"
-            echo "- workflow run: 462..."
+            echo "- workflow run: ${{ github.run_id }}"
             echo "- completed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "- release decision: NO_RELEASE pending visual review"
             echo "- source: https://vinish.dev/free-3d-models/birds"

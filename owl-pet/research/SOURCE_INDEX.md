@@ -9924,3 +9924,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0128Z 56-bubo-virginianus-v7
 2026-11-29上海，新0复用2。GHO-IOC-AGECHART-2017：International Owl Center《Great Horned Owl Age Chart》，出版年未注明（2013/14/17为样本年），https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf ，本轮定向网络检索、原PDF1/14文字及缓存原页14照片实际重看：指名亚种3窝圈养理想食物、血检性别，38/42/44/48天个体已有形成翼羽同时残留弥散绒羽，不是胸腹规则长蕨叶/发辫。年龄不直接赋给概念个体，不证明其飞行。WHSO-MIKKOLA-2013，Heimo Mikkola2013上传图鉴印刷262/PDF264本轮实读：雌平均质量更大但同羽色、个体地域变化；juvenile浅褐/暗黄绒、腹部模糊斑、小耳羽，足羽密。当前Bubo virginianus（旧Strix virginiana），旧文virgininianus拼写笔误已更正历史，不改#56/#14同种计数。新设计假设：不再逐丝去卷而把胸腹整体羽面表示改为短散羽片、弥散色块，保留已形成翼和受支持静姿；低对比纹理由照片定性约束，无定量羽片尺寸/灰度。#44上轮降线描仅减对比未解，不能宣称本次已有效。精确日龄/性别/亚种/首飞/姿态比例仍未知。
 [Research/prompt](species/56-bubo-virginianus-v7.md) · [Review](reviews/56-bubo-virginianus-v7-review.md)
+
+
+## 20261129T0128Z 64-tyto-glaucops-v7
+2026-11-29上海，新0复用3。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷95/PDF97实读：灰心脸橙褐边/暗眼，黄褐细纹上体、箭斑下体、灰褐裸趾黑褐爪；雌大文字与配对照近等外观不作高度比。喙蓝白与专家黄角色冲突未解，本轮保留原喙。AFO-OWLPAGES-2020 Deane Lewis2020-11-11，https://www.owlpages.com/owls/species.php?s=40 本轮定向检索并实读Description64–67/Habitat76：眼下缘有淡棕洗色、灰心盘与明显橙褐边；其Breeding74未知概括不能覆盖2018原始记录。AFO-CURTI-2018 Marta Curti/Christine D.Hayes/Thomas I.Hayes/Misael Calcaño Silven2018 J.Caribbean Ornithology31:17–19，https://www.birdscaribbean.org/wp-content/uploads/2023/05/Curti_et_al-JCO-Ashy-faced-Owl.pdf ，本轮恢复原PDF实际正文17–18/PDF2–3：2017 Palmchat巢内幼鸟，5月1日大部buff绒/翼羽萌出，后更成熟，6月12–13日巢外棕榈叶乞食，6月14日推断离巢非首飞实测。物种巢位不再称完全未知；这是对旧专家概括适用范围澄清1，非新文献，访问恢复1。该事件不与旧2008松林幼鸟照片混同，本图松枝自然支撑非Palmchat巢复刻。Tyto glaucops Kaup1852/旧广义Tyto alba关联不改变251。设计：成人眼下微弱棕洗色限定范围；幼鸟标年龄未知/较大幼阶段，形成翼保持。日龄/飞行/亚种/分性别尺寸/喙色冲突均仍未知。
+[Research/prompt](species/64-tyto-glaucops-v7.md) · [Review](reviews/64-tyto-glaucops-v7-review.md)

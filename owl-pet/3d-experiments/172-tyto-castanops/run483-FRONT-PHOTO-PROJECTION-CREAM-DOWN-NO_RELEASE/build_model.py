@@ -4,16 +4,28 @@ import argparse, hashlib, json, math
 from pathlib import Path
 import numpy as np, trimesh
 from PIL import Image
-from scipy.ndimage import gaussian_filter, gaussian_filter1d, zoom
+from scipy.ndimage import binary_propagation, gaussian_filter, gaussian_filter1d, zoom
 from skimage.measure import marching_cubes
 
 SEED = 483
 RNG = np.random.default_rng(SEED)
 CREAM = np.array([0.945, 0.914, 0.842], dtype=np.float32)
 
+def clean_rgba(path):
+    arr = np.asarray(Image.open(path).convert("RGBA")).copy()
+    rgb = arr[:, :, :3].astype(np.float32) / 255.0
+    alpha = arr[:, :, 3]
+    lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
+    dark = (lum < 0.14) & (alpha > 16)
+    seeds = np.zeros(dark.shape, dtype=bool)
+    seeds[0, :] = dark[0, :]; seeds[-1, :] = dark[-1, :]
+    seeds[:, 0] = dark[:, 0]; seeds[:, -1] = dark[:, -1]
+    border_background = binary_propagation(seeds, mask=dark)
+    arr[:, :, 3][border_background] = 0
+    return arr, int(border_background.sum())
+
 def silhouette(path):
-    im = Image.open(path).convert("RGBA")
-    arr = np.asarray(im)
+    arr, _ = clean_rgba(path)
     mask = arr[:, :, 3] > 16
     rows = np.where(mask.any(axis=1))[0]
     if len(rows) == 0:
@@ -54,8 +66,9 @@ def silhouette(path):
     }
 
 def make_atlas(source, out):
-    im = Image.open(source).convert("RGBA")
-    arr = np.asarray(im).astype(np.float32) / 255.0
+    cleaned, removed = clean_rgba(source)
+    Image.fromarray(cleaned, "RGBA").save(out / "source-clean.png")
+    arr = cleaned.astype(np.float32) / 255.0
     rgb, alpha = arr[:, :, :3], arr[:, :, 3:4]
     lum = rgb[:, :, 0:1] * 0.2126 + rgb[:, :, 1:2] * 0.7152 + rgb[:, :, 2:3] * 0.0722
     # Preserve dark eyes and the heart rim; lift only cream down and the face interior.
@@ -69,7 +82,7 @@ def make_atlas(source, out):
     atlas.paste(left, (0, 0))
     atlas.paste(Image.fromarray(right_arr, "RGB"), (512, 0))
     atlas.save(out / "juvenile-atlas.png", optimize=True)
-    return {"atlas": "juvenile-atlas.png", "size": [1024, 512], "front": "photo projection", "rear": "solid warm cream"}
+    return {"atlas": "juvenile-atlas.png", "size": [1024, 512], "front": "photo projection", "rear": "solid warm cream", "border_connected_dark_pixels_removed": removed}
 
 def main():
     ap = argparse.ArgumentParser()

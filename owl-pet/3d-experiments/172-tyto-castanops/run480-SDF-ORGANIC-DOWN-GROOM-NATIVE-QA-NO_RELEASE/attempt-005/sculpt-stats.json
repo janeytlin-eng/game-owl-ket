@@ -1,0 +1,39 @@
+{
+  "run": 481,
+  "method": "rounder implicit juvenile sculpt + 2,200 downward-biased tapered mesoptile filaments",
+  "provider": "local CPU / Blender / NumPy / scikit-image; no paid endpoint or external model",
+  "seed": 481,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "down_strands": 2200,
+  "down_sides": 3,
+  "source_reference": "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-005/source-juvenile.png",
+  "source_image_size": [
+    512,
+    512
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "grid": [
+    152,
+    168,
+    128
+  ],
+  "bounds": [
+    -0.72,
+    0.72,
+    -0.92,
+    0.92,
+    -0.62,
+    0.62
+  ],
+  "heart_disc": "extruded 2D heart SDF, smooth-unioned into crown",
+  "surface_relief": "anisotropic low-amplitude stochastic displacement",
+  "body_vertices": 76614,
+  "body_triangles": 153224,
+  "down_vertices": 19800,
+  "down_triangles": 26400,
+  "body_watertight": true,
+  "body_winding_consistent": true,
+  "body_bytes": 3218037,
+  "down_bytes": 660300,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

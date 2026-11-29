@@ -1,0 +1,279 @@
+name: "Owl #172 Run463 — rig-driven juvenile transfer from Barn Owl donor (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run463-vinish-juvenile-rig-transfer-no-release"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run463-trigger.txt"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: owl172-run463-vinish-juvenile-rig-transfer
+  cancel-in-progress: false
+jobs:
+  juvenile-transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+          persist-credentials: true
+          filter: blob:none
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run463-vinish-juvenile-rig-transfer.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install free Blender and inspect runtime
+        run: |
+          set +e
+          sudo apt-get update > /tmp/apt-update.log 2>&1
+          sudo apt-get install -y blender > /tmp/apt-blender.log 2>&1
+          rc=$?
+          echo "$rc" > blender-install.exit
+          if [ "$rc" -eq 0 ]; then blender --version | head -n 2 > blender-version.txt; else echo "Blender apt installation failed" > STOP_REASON.txt; fi
+          exit 0
+      - name: Recover Run462 artifact and fetch pinned owner reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          mkdir -p qa-out/run462-recovery qa-out/input
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 240 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/15295347321/zip" -o qa-out/run462-artifact.zip > qa-out/run462-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/run462-download.exit
+          if [ "$rc" -eq 0 ]; then
+            unzip -p qa-out/run462-artifact.zip barn-owl.glb > qa-out/barn-owl.glb
+            unzip -p qa-out/run462-artifact.zip mesh-audit.json > qa-out/run462-recovery/mesh-audit.json
+            unzip -p qa-out/run462-artifact.zip browser/browser_qa.json > qa-out/run462-recovery/browser_qa.json
+            unzip -p qa-out/run462-artifact.zip browser/barn-owl-rest-desktop-contact.jpg > qa-out/run462-recovery/rest-desktop-contact.jpg
+            unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-contact.jpg > qa-out/run462-recovery/idle-mid-desktop-contact.jpg
+            unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-pZ.png > qa-out/run462-recovery/idle-mid-front.png
+            unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-mZ.png > qa-out/run462-recovery/idle-mid-back.png
+            unzip -p qa-out/run462-artifact.zip browser/barn-owl-idle-mid-desktop-pX.png > qa-out/run462-recovery/idle-mid-side.png
+            sha256sum qa-out/barn-owl.glb > qa-out/run462-recovery/SHA256SUMS.txt
+          else
+            echo "Run462 artifact recovery failed; source donor unavailable" > qa-out/STOP_REASON.txt
+          fi
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 120 "https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run106-sf3d-alpha-juvenile-qa/owl-pet/3d-experiments/172-tyto-castanops/research-evidence-run106-SF3D-RGBA-ART_UNAPPROVED/rightmost_baby_owl_512_rgba.png" -o qa-out/input/rightmost_baby_owl_512_rgba.png > qa-out/reference-download.log 2>&1
+          rc=$?; echo "$rc" > qa-out/reference-download.exit
+          if [ "$rc" -eq 0 ]; then
+            ACTUAL="$(git hash-object qa-out/input/rightmost_baby_owl_512_rgba.png)"
+            echo "$ACTUAL" > qa-out/reference-git-blob-sha1.txt
+            if [ "$ACTUAL" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then echo "Reference crop SHA mismatch" > qa-out/STOP_REASON.txt; fi
+          else
+            echo "Pinned owner crop download failed" > qa-out/STOP_REASON.txt
+          fi
+          exit 0
+      - name: Build real rig-driven juvenile mesh variants in Blender
+        if: always()
+        run: |
+          set +e
+          if [ ! -s qa-out/barn-owl.glb ] || [ ! -s qa-out/input/rightmost_baby_owl_512_rgba.png ] || ! command -v blender >/dev/null 2>&1; then
+            echo "Skipped: donor, reference, or Blender unavailable" > qa-out/blender-skipped.txt
+            exit 0
+          fi
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run463_vinish_juvenile_rig_transfer.py -- --source qa-out/barn-owl.glb --reference qa-out/input/rightmost_baby_owl_512_rgba.png --outdir qa-out > qa-out/blender-build.log 2>&1
+          rc=$?; echo "$rc" > qa-out/blender-build.exit
+          if [ "$rc" -ne 0 ]; then echo "Blender juvenile transfer script failed" > qa-out/STOP_REASON.txt; fi
+          exit 0
+      - name: Independent GLB topology, material and size audit
+        if: always()
+        run: |
+          set +e
+          python -m pip install --disable-pip-version-check numpy trimesh pillow > qa-out/pip-audit.log 2>&1
+          rc=$?; echo "$rc" > qa-out/pip-audit.exit
+          if [ "$rc" -ne 0 ]; then echo "Audit dependencies unavailable" > qa-out/audit-skipped.txt; exit 0; fi
+          python - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          import numpy as np,trimesh
+          root=Path("qa-out")
+          report={}
+          for name in ["juvenile-v1.glb","juvenile-v2.glb"]:
+              p=root/name
+              if not p.exists():
+                  report[name]={"available":False}
+                  continue
+              b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              scene=trimesh.load(p,force="scene",process=False)
+              meshes=[g for g in scene.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+              vertices=sum(len(m.vertices) for m in meshes)
+              faces=sum(len(m.faces) for m in meshes)
+              report[name]={"available":True,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),
+                "magic_ok":magic==0x46546c67,"gltf_version":version,"declared_length_matches":length==len(b),
+                "mesh_objects":len(meshes),"vertices":vertices,"triangles":faces,
+                "bounds":scene.bounds.tolist() if scene.bounds is not None else None,
+                "materials":[m.get("name") for m in doc.get("materials",[])],
+                "images":[{"name":x.get("name"),"mimeType":x.get("mimeType")} for x in doc.get("images",[])],
+                "skins":len(doc.get("skins",[])),"animations":[a.get("name") for a in doc.get("animations",[])],
+                "all_finite":all(np.isfinite(m.vertices).all() for m in meshes),
+                "degenerate_faces":sum(int(np.any(m.area_faces<1e-12)) for m in meshes)}
+          (root/"independent-glb-audit.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          exit 0
+      - name: Three.js WebGL2 desktop and phone-size multiview QA
+        if: always()
+        run: |
+          set +e
+          if [ ! -s qa-out/juvenile-v1.glb ] || [ ! -s qa-out/juvenile-v2.glb ]; then echo "Skipped: juvenile GLBs unavailable" > qa-out/browser-skipped.txt; exit 0; fi
+          mkdir -p qa-out/viewer/public qa-out/browser
+          cp qa-out/juvenile-v1.glb qa-out/viewer/public/juvenile-v1.glb
+          cp qa-out/juvenile-v2.glb qa-out/viewer/public/juvenile-v2.glb
+          cd qa-out/viewer
+          cat > package.json <<'JSON'
+          {"private":true,"type":"module"}
+          JSON
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run463 Juvenile GLB QA</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d9d3c8}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:fixed;left:8px;top:8px;color:#4c4035;background:#fff9e9d9;padding:6px 9px;border-radius:7px;font:11px system-ui;z-index:2}</style></head><body><div id="hud">RUN463 · RESEARCH ONLY · NO RELEASE</div><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';
+          import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+          const modelFile=new URLSearchParams(location.search).get('model')||'juvenile-v1.glb';
+          window.__qa={loaded:false,frames:0,errors:[],triangles:0,meshCount:0,glError:null,modelFile};
+          try{
+            const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
+            renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0xd9d3c8,1);document.body.appendChild(renderer.domElement);
+            const gl=renderer.getContext();window.__qa.webglVersion=gl.getParameter(gl.VERSION);window.__qa.renderer=String(gl.getParameter(gl.RENDERER));
+            const scene=new THREE.Scene();scene.background=new THREE.Color(0xd9d3c8);scene.add(new THREE.HemisphereLight(0xfff4df,0x68615a,2.0));
+            const key=new THREE.DirectionalLight(0xffebd1,3.1);key.position.set(3,5,6);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xcbdcf0,1.2);fill.position.set(-4,2,-3);scene.add(fill);
+            const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.001,1000);
+            const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.enablePan=false;
+            let center=new THREE.Vector3(),distance=3;
+            const dirs={"front":new THREE.Vector3(0,0,1),"back":new THREE.Vector3(0,0,-1),"side":new THREE.Vector3(1,0,0),"threequarter":new THREE.Vector3(1,0,1).normalize()};
+            window.__qa.setView=name=>{const d=dirs[name];camera.up.set(0,1,0);camera.position.copy(center).addScaledVector(d,distance);camera.lookAt(center);controls.target.copy(center);controls.update();window.__qa.view=name;};
+            new GLTFLoader().load('/'+modelFile,gltf=>{
+              const root=gltf.scene;scene.add(root);root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root);if(box.isEmpty())throw new Error('empty bounds');
+              center.copy(box.getCenter(new THREE.Vector3()));const size=box.getSize(new THREE.Vector3());const tv=Math.tan(THREE.MathUtils.degToRad(camera.fov)*.5),th=tv*(innerWidth/innerHeight);
+              distance=Math.max(size.x/(2*th*.72),size.y/(2*tv*.72),size.z/(2*tv*.72))*1.18;
+              camera.near=Math.max(.0005,distance*.001);camera.far=Math.max(100,distance*100);camera.updateProjectionMatrix();
+              root.traverse(o=>{if(o.isMesh){window.__qa.meshCount++;window.__qa.triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;}});
+              window.__qa.animations=gltf.animations.map(a=>a.name);window.__qa.bounds=size.toArray();window.__qa.loaded=true;window.__qa.setView('front');
+            },undefined,e=>window.__qa.errors.push(String(e)));
+            function frame(){requestAnimationFrame(frame);controls.update();renderer.render(scene,camera);window.__qa.frames++;window.__qa.glError=gl.getError();}
+            frame();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+          }catch(e){window.__qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import fs from 'node:fs';
+          import {chromium,devices} from 'playwright';
+          const out='../browser';fs.mkdirSync(out,{recursive:true});
+          const browser=await chromium.launch({headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--disable-gpu-sandbox','--enable-webgl','--disable-dev-shm-usage']});
+          const result={runner:'Ubuntu Chromium SwiftShader WebGL2; phone-size emulation only, not physical device',checkedAt:new Date().toISOString(),cases:[]};
+          for(const model of ['juvenile-v1.glb','juvenile-v2.glb']){
+            for(const setting of [{name:'desktop',viewport:{width:1280,height:720},mobile:false},{name:'phone390x844',viewport:{width:390,height:844},mobile:true}]){
+              const ctx=await browser.newContext(setting.mobile?{viewport:setting.viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2,userAgent:devices['iPhone 13'].userAgent}:{viewport:setting.viewport});
+              const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+              const one={model,device:setting.name,views:[]};
+              try{
+                await page.goto('http://127.0.0.1:4173/?model='+model,{waitUntil:'networkidle',timeout:60000});
+                await page.waitForFunction(()=>window.__qa?.loaded||window.__qa?.errors?.length>0,null,{timeout:60000});await page.waitForTimeout(500);
+                for(const view of ['front','threequarter','side','back']){
+                  await page.evaluate(v=>window.__qa.setView(v),view);await page.waitForTimeout(250);
+                  const state=await page.evaluate(()=>({loaded:window.__qa.loaded,frames:window.__qa.frames,triangles:window.__qa.triangles,meshCount:window.__qa.meshCount,glError:window.__qa.glError,webglVersion:window.__qa.webglVersion,renderer:window.__qa.renderer,bounds:window.__qa.bounds}));
+                  const file=model.replace('.glb','')+'-'+setting.name+'-'+view+'.png';await page.screenshot({path:out+'/'+file});one.views.push({view,file,...state});
+                }
+                const before=await page.evaluate(()=>window.__qa.bounds);const x=setting.viewport.width*.35,y=setting.viewport.height*.45;
+                await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+setting.viewport.width*.15,y+12,{steps:10});await page.mouse.up();await page.waitForTimeout(250);
+                one.orbitTested=true;
+              }catch(e){one.error=String(e);}
+              one.pageErrors=errors;result.cases.push(one);await ctx.close();
+            }
+          }
+          await browser.close();fs.writeFileSync(out+'/browser_qa.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+          const bad=result.cases.some(c=>c.error||c.pageErrors?.length||c.views?.some(v=>!v.loaded||v.triangles<=0||v.glError!==0||!String(v.webglVersion).includes('WebGL 2')));
+          if(bad)process.exitCode=2;
+          JS
+          npm install --no-save --silent three@0.181 vite@7.2 playwright@1.56 > ../npm-install.log 2>&1
+          rc=$?; echo "$rc" > ../npm-install.exit
+          if [ "$rc" -eq 0 ]; then npx playwright install --with-deps chromium > ../playwright-install.log 2>&1; rc=$?; echo "$rc" > ../playwright-install.exit; fi
+          if [ "$rc" -eq 0 ]; then npx vite --host 127.0.0.1 --port 4173 > ../vite.log 2>&1 & sleep 5; node smoke.mjs > ../browser-smoke.log 2>&1; rc=$?; echo "$rc" > ../browser-smoke.exit; fi
+          exit 0
+      - name: Make actual multi-view contact sheets and pending-review report
+        if: always()
+        run: |
+          set +e
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          import json,hashlib
+          root=Path("qa-out");browser=root/"browser"
+          views=["front","threequarter","side","back"]
+          for model in ["juvenile-v1","juvenile-v2"]:
+              imgs=[]
+              for view in views:
+                  p=browser/f"{model}-desktop-{view}.png"
+                  if p.exists():
+                      im=Image.open(p).convert("RGB");im.thumbnail((360,360));imgs.append((view,im.copy()))
+              if imgs:
+                  sheet=Image.new("RGB",(4*380,420),(245,241,231));d=ImageDraw.Draw(sheet)
+                  for i,(label,im) in enumerate(imgs):
+                      x=i*380+10;y=42+(360-im.height)//2;sheet.paste(im,(x,y));d.text((x+4,12),label,fill=(45,40,34))
+                  sheet.save(root/f"{model}-desktop-contact.jpg",quality=94)
+          if (root/"input/rightmost_baby_owl_512_rgba.png").exists() and (root/"browser/juvenile-v1-desktop-front.png").exists():
+              ref=Image.open(root/"input/rightmost_baby_owl_512_rgba.png").convert("RGBA")
+              bg=Image.new("RGBA",ref.size,(245,241,231,255));bg.alpha_composite(ref);ref=bg.convert("RGB")
+              front=Image.open(root/"browser/juvenile-v1-desktop-front.png").convert("RGB")
+              front.thumbnail((512,512));ref.thumbnail((512,512))
+              comp=Image.new("RGB",(1024,540),(245,241,231));comp.paste(ref,(0,20));comp.paste(front,(512,20))
+              ImageDraw.Draw(comp).text((12,5),"OWNER FRONT REFERENCE",fill=(40,35,30));ImageDraw.Draw(comp).text((524,5),"JUVENILE V1 FRONT RENDER",fill=(40,35,30))
+              comp.save(root/"reference-vs-juvenile-v1.jpg",quality=94)
+          files=[]
+          for p in sorted(root.rglob("*")):
+              if p.is_file() and p.name!="SHA256SUMS.json" and p.suffix not in [".zip"]:
+                  files.append({"path":str(p.relative_to(root)),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+          (root/"SHA256SUMS.json").write_text(json.dumps(files,indent=2))
+          print("contact sheets and SHA256 manifest generated",len(files))
+          PY
+          exit 0
+      - name: Upload research artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owl172-run463-vinish-juvenile-rig-transfer
+          path: qa-out/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Archive outputs and Run462 recovery to isolated research branch
+        if: always()
+        run: |
+          set +e
+          DEST="owl-pet/3d-experiments/172-tyto-castanops/run463-VINISH-JUVENILE-RIG-TRANSFER-NO_RELEASE"
+          mkdir -p "$DEST"
+          cp -a qa-out/. "$DEST/"
+          cat > "$DEST/README.md" <<'EOF'
+          # Run463 — rig-driven juvenile transfer from the CC BY Barn Owl donor
+
+          **Research only. Visual verdict pending independent review; not a release.**
+
+          The donor is the adult Barn Owl by vinish.dev, CC BY 4.0. This experiment uses its actual 52-joint skeleton, folded Idle pose, six original animations and 52,276-triangle mesh as a same-genus anatomical donor. It does not claim the donor is a juvenile or that hidden-side plumage is scientifically verified.
+
+          The target is the owner’s rightmost cream age-unknown mesoptile in the #172 v3 concept crop. The source image is one front view; no exact age or true side/back chick anatomy is asserted.
+
+          This run attempts two rig-driven juvenile proportion variants, soft cream recolouring and a low-contrast micro-down material. It also recovers selected Run462 output files because the previous archive job stopped at a grep/head SIGPIPE under pipefail; the prior Actions artifact itself had succeeded.
+
+          All original and derived models, Cycles renders, browser screenshots, machine audits, scripts/logs and checksums are retained here. WebGL screenshots use Ubuntu Chromium SwiftShader and phone-size emulation only, not a physical mobile GPU. No paid generation, credits or services were used.
+
+          **Do not release until front, three-quarter, strict side and rear visual review passes the user’s gates.**
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$DEST"
+          git commit -m "research: archive #172 Run463 rig-driven juvenile transfer evidence" > qa-out/archive-commit.log 2>&1
+          rc=$?; echo "$rc" > qa-out/archive-commit.exit
+          if [ "$rc" -eq 0 ]; then git push origin "HEAD:${GITHUB_REF_NAME}" > qa-out/archive-push.log 2>&1; rc=$?; echo "$rc" > qa-out/archive-push.exit; fi
+          exit 0

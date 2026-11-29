@@ -9919,3 +9919,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 
 ### 20261129T0027Z：来源去重与访问范围
 本次新增0、复用13个稳定ID，UROW-MIKKOLA-2013/WHSO-MIKKOLA-2013/TFO-MIKKOLA-2013同为Mikkola2013图鉴，合并计1本，实际不同出版物/机构文档11。来源事实更正0；TFO-SPNP-NPUST-2026-L8-20本轮导航恢复原正文8–20，访问范围升级1非新文献；BFOW-BESG-NEST-2016直接open等待验证墙、BEOW-FOLEY-2013-P34-37直接open超时，均历史证据复用不称新看照片。#60/#62的40天/27天改为来源估龄而画中年龄未测，为设计归因修正2非原文纠错。图鉴六页均实际重读，#44原PDF55图3E缓存实际像素重看，未复制第三方整页入仓。#44二编仍环纹未解；5项成年局部PWL不等于全图科学通过。[本次原图/研究/实际错误/逐阶段SHA](../production/batches/20261129T0027Z-six-cycle-review.md)。
+
+
+## 20261129T0128Z 56-bubo-virginianus-v7
+2026-11-29上海，新0复用2。GHO-IOC-AGECHART-2017：International Owl Center《Great Horned Owl Age Chart》，出版年未注明（2013/14/17为样本年），https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf ，本轮定向网络检索、原PDF1/14文字及缓存原页14照片实际重看：指名亚种3窝圈养理想食物、血检性别，38/42/44/48天个体已有形成翼羽同时残留弥散绒羽，不是胸腹规则长蕨叶/发辫。年龄不直接赋给概念个体，不证明其飞行。WHSO-MIKKOLA-2013，Heimo Mikkola2013上传图鉴印刷262/PDF264本轮实读：雌平均质量更大但同羽色、个体地域变化；juvenile浅褐/暗黄绒、腹部模糊斑、小耳羽，足羽密。当前Bubo virginianus（旧Strix virginiana），旧文virgininianus拼写笔误已更正历史，不改#56/#14同种计数。新设计假设：不再逐丝去卷而把胸腹整体羽面表示改为短散羽片、弥散色块，保留已形成翼和受支持静姿；低对比纹理由照片定性约束，无定量羽片尺寸/灰度。#44上轮降线描仅减对比未解，不能宣称本次已有效。精确日龄/性别/亚种/首飞/姿态比例仍未知。
+[Research/prompt](species/56-bubo-virginianus-v7.md) · [Review](reviews/56-bubo-virginianus-v7-review.md)

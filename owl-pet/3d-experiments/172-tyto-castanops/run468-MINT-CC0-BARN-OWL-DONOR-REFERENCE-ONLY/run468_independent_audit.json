@@ -1,0 +1,69 @@
+{
+  "run": "468",
+  "source": "https://mint.gg/free-3d-models/barn-owl",
+  "direct_glb": "https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53",
+  "license": "CC0 1.0 Universal, as stated by source page",
+  "published": "2026-11-24",
+  "source_file": {
+    "bytes": 1857216,
+    "sha256": "d8cb600b65b0be40eb93d50de0fe4c3f68ba2460c5008db63b8e831a12863aa2",
+    "glb_header_valid": true,
+    "mesh_count": 1,
+    "material_count": 1,
+    "image_count": 3,
+    "texture_count": 3,
+    "source_page_reported_textures": 4,
+    "note": "The source page reports four textures; the downloaded GLB header contains three images and three textures."
+  },
+  "blender_import": {
+    "version": "4.0.2",
+    "mesh_objects": 1,
+    "vertices": 13857,
+    "triangles": 19966,
+    "dimensions_after_glTF_Y_up_to_Blender_Z_up": [
+      0.8098617196083069,
+      1.5579572916030884,
+      1.8984134197235107
+    ],
+    "materials": [
+      "Dots Stroke",
+      "Material",
+      "Material_0"
+    ],
+    "texture_images": [
+      "diffuse",
+      "normal",
+      "orm"
+    ],
+    "roundtrip_bytes": 1738424,
+    "roundtrip_sha256": "fe43db8c8250aab233da0132787bac2e842fbb269e8aed140215a600a0795f03"
+  },
+  "browser_qa": {
+    "captures": 8,
+    "webgl2_pass": 8,
+    "gl_error_zero": 8,
+    "desktop": "1280x800",
+    "phone": "390x844",
+    "renderer": "WebKit WebGL",
+    "physical_phone_gpu_test": false,
+    "fps_memory_thermal_test": false
+  },
+  "visual_review": {
+    "status": "REFERENCE_ONLY",
+    "positive": "Recognizable adult Tyto facial disc, dark eyes, pale bill, wing and foot structure; useful as a broad anatomical donor.",
+    "blockers": [
+      "Adult Barn Owl, not Tyto castanops and not a chick.",
+      "Perching stand and perch are included.",
+      "Body is elongated and relatively smooth, not compact and fluffy.",
+      "Long tail and adult wing silhouette conflict with the age-unknown mesoptile target.",
+      "No cream-white down coat."
+    ]
+  },
+  "audit_limitations": {
+    "independent_trimesh_audit": "Not completed. The pip install step failed because pip attempted to uninstall apt-managed NumPy 1.26.4 and reported that its RECORD file was missing.",
+    "blender_cycles_views": "Four renders exist, but the script used the wrong camera up-axis after Blender converted the glTF Y-up model to Blender Z-up. Treat browser captures as the authoritative orientation views.",
+    "next_fix": "Use Blender's bundled Python/bmesh for topology and component analysis, and render with Z-up camera in Blender."
+  },
+  "paid_generation": false,
+  "final_status": "ART_REJECTED_AS_FINAL; KEEP_AS_CC0_DONOR_REFERENCE_ONLY"
+}

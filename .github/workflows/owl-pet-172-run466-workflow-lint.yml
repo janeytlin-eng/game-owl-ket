@@ -1,0 +1,26 @@
+name: "Run466 workflow syntax diagnostic"
+
+'on':
+  push:
+    branches:
+      - "research/owl172-run466-hunyuan21-zerogpu-probe"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run466-lint-trigger.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run466-hunyuan21-zerogpu-probe
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Lint the Run466 workflow
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@latest
+          "$(go env GOPATH)/bin/actionlint" .github/workflows/owl-pet-172-run466-hunyuan21-zerogpu-probe.yml

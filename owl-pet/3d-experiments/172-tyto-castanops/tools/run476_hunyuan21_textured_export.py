@@ -69,12 +69,17 @@ def copy_file(obj,dst):
     if not p.is_file(): raise RuntimeError("Returned local file is missing: "+candidate)
     shutil.copy2(p,dst)
     return str(p)
-def find_glb(obj):
+def find_file_refs(obj):
     candidates=[]
     def walk(x):
         if isinstance(x,str):
-            if x.lower().split("?")[0].endswith(".glb"): candidates.append(x)
+            if x.startswith(("https://","http://","/")) or Path(x).is_file():
+                candidates.append(x)
         elif isinstance(x,dict):
+            for k in ("path","url","value"):
+                v=x.get(k)
+                if isinstance(v,str) and (v.startswith(("https://","http://","/")) or Path(v).is_file()):
+                    candidates.append(v)
             for v in x.values(): walk(v)
         elif isinstance(x,(list,tuple)):
             for v in x: walk(v)
@@ -85,19 +90,21 @@ def find_glb(obj):
     walk(obj)
     return list(dict.fromkeys(candidates))
 def copy_glb(obj,dst):
+    candidates=find_file_refs(obj)
     errors=[]
-    for c in find_glb(obj):
+    for c in candidates:
         try:
             if c.startswith(("https://","http://")):
                 with urllib.request.urlopen(c,timeout=180) as response: data=response.read()
-                if len(data)>1024 and data[:4]==b"glTF": dst.write_bytes(data); return c
             else:
                 p=Path(c)
-                if p.is_file():
-                    data=p.read_bytes()
-                    if len(data)>1024 and data[:4]==b"glTF": shutil.copy2(p,dst); return c
+                if not p.is_file(): continue
+                data=p.read_bytes()
+            if len(data)>1024 and data[:4]==b"glTF":
+                dst.write_bytes(data)
+                return c
         except Exception as e: errors.append(c+": "+repr(e))
-    raise RuntimeError("No valid GLB found. candidates="+repr(find_glb(obj))+" errors="+repr(errors)+" output="+repr(obj)[:5000])
+    raise RuntimeError("No valid GLB found. file_refs="+repr(candidates)+" errors="+repr(errors)+" output="+repr(obj)[:5000])
 
 save_status()
 try:

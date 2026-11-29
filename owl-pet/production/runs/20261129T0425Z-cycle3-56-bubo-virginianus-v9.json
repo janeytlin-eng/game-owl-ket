@@ -1,0 +1,120 @@
+{
+  "run_id": "20261129T0425Z-56-bubo-virginianus-v9",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v9",
+  "action": "NEW_VERSION_REBUILD",
+  "started_at": "2026-11-29T04:25:49Z",
+  "ended_at": "2026-11-29T04:39:45Z",
+  "stages": [
+    {
+      "stage": "STARTED",
+      "at": "2026-11-29T04:25:49Z",
+      "persisted_at": "2026-11-29T04:33:40Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "recorded_at": "2026-11-29T04:39:45Z",
+      "time_precision": "Exact research-stage boundary not separately instrumented; completed before the selected image output at 04:32:18.999Z."
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T04:32:18.999Z",
+      "evidence": "Local file mtime; four ImageGen calls returned five candidates; selected generation 9c5705f0-12f3-4a20-ac2d-eb2ed497ad29."
+    },
+    {
+      "stage": "REVIEWED",
+      "recorded_at": "2026-11-29T04:39:45Z",
+      "evidence": "Final 1536x1024 candidate reopened and checked against the saved review checklist."
+    },
+    {
+      "stage": "ARCHIVE_BLOCKED",
+      "recorded_at": "2026-11-29T04:39:45Z",
+      "error": "No GitHub local-path binary upload action is exposed; create_blob requires a base64 text payload. Exact 2,930,049-byte PNG was not transferred; no placeholder blob was created."
+    },
+    {
+      "stage": "VERIFICATION_BLOCKED",
+      "recorded_at": "2026-11-29T04:39:45Z",
+      "error": "No remote image blob exists to read back; cycle credit withheld."
+    }
+  ],
+  "scientifically_verified": false,
+  "credit_eligible": false,
+  "completed": false,
+  "source_ids": [
+    "WHSO-MIKKOLA-2013",
+    "GHO-HOFFMEISTER-SETZER-1947",
+    "GHO-IOC-AGECHART-2017",
+    "GHO-USFWS-FLEDGLING-2021-11-26"
+  ],
+  "new_sources": 1,
+  "reused_sources": 3,
+  "corrected_sources": 0,
+  "unverified_leads": 2,
+  "research_record": "owl-pet/research/species/56-bubo-virginianus-v9.md",
+  "review_record": "owl-pet/research/reviews/56-bubo-virginianus-v9-review.md",
+  "source_index": "owl-pet/research/SOURCE_INDEX.md",
+  "generation_prompt": "A softly rendered, landscape-format natural history field guide plate depicts three Great Horned Owls at different life stages, framed by a cream parchment border and set against a blurred green woodland backdrop. Titled “#56 GREAT HORNED OWL” with “Bubo virginianus” beneath, it shows an adult male, an older juvenile, and an adult female perched on a lichen-covered branch, with labeled captions and a centered footer reading “CONCEPT PLATE · SCIENCE PENDING.”",
+  "post_generation_annotation": "Added a small AGE UNKNOWN sublabel below OLDER JUVENILE; typography only, no bird pixels altered.",
+  "generation_attempts": [
+    {
+      "gen_id": "03660567-2df5-46bf-a66b-28f6e7ea32c3",
+      "selected": false,
+      "file": "/mnt/data/a_vintage_illustrated_field_guide_style_poster_pla.png",
+      "bytes": 3421371,
+      "sha256": "6c1de4d98e5f7f81c43f0c5ac03b5efb92e1aff45eac911cc63e73f2d20d329a"
+    },
+    {
+      "gen_id": "71c14d43-8d5e-499f-8773-fcf73381e60e",
+      "selected": false,
+      "file": "/mnt/data/a_detailed_illustrated_nature_plate_a_vintage_ha.png",
+      "bytes": 3609597,
+      "sha256": "016ba4bf76ef9f5fdade37e67b7adab592e97c5c4c1df603c2e35b2ea537d884"
+    },
+    {
+      "gen_id": "9c5705f0-12f3-4a20-ac2d-eb2ed497ad29",
+      "selected": true,
+      "file": "/mnt/data/56-bubo-virginianus-v9-generated.png",
+      "bytes": 3240637,
+      "sha256": "334d52046ef3976591b74cd8b92f95865b418d8f9cabe8c6065482341b46d29f"
+    },
+    {
+      "gen_id": "af743bc0-fb70-41b6-9cd0-d02135737f8e",
+      "selected": false,
+      "file": "/mnt/data/a_detailed_naturalistic_wildlife_illustration_pho.png",
+      "bytes": 3246250,
+      "sha256": "c3167a5aa67bb956a828f5c6f8026b9b23aca11247e13a6aa9cff21fdb904514"
+    },
+    {
+      "gen_id": "8e08a466-c28a-4d68-aaf3-017ca6197073",
+      "selected": false,
+      "file": "/mnt/data/a_detailed_wildlife_illustration_field_guide_style.png",
+      "bytes": 3318981,
+      "sha256": "1f1e9c2d048a530eb1e20c4d0027599513c735de217a63c1a050d6f2a10feb00"
+    }
+  ],
+  "image_metadata": {
+    "path": "/mnt/data/56-bubo-virginianus-v9.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGB",
+    "bytes": 2930049,
+    "sha256": "7b4115d8aedac1c19ac29292fe47bbef7f0b7f0f350a8485d81c669971fffac2"
+  },
+  "review_result": "PASS_WITH_LIMITATIONS",
+  "archive_commit": null,
+  "verification_commit": null,
+  "batch_progress_before": "2/6",
+  "batch_progress_after": "2/6",
+  "next_cycle": 3,
+  "unique_species_before": 207,
+  "unique_species_after": 207,
+  "timing": {
+    "imagegen_wait_seconds": null,
+    "editing_wait_seconds": null,
+    "archive_wait_seconds": null,
+    "platform_timeout_telemetry": false,
+    "notes": "ImageGen call wait and exact research boundary were not instrumented; no platform timeout was observed. Local file mtimes anchor generated-output times."
+  },
+  "next_action": "Retry exact-byte GitHub image upload through a supported binary route; only after original and concept paths are read back and all manifests/run evidence verified may cycle 3 be credited."
+}

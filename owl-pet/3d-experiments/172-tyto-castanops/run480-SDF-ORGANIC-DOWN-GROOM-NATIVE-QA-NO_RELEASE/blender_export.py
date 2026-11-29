@@ -134,7 +134,7 @@ down_mat = make_vertex_material("Ivory_soft_down_vertex_PBR", down, 0.95)
 # Keep a mobile-safe triangle budget while retaining the separately sampled
 # fine groom. The continuous sculpt is simplified first, not the eye/face.
 body_faces_before = len(body.data.polygons)
-target_body_faces = 30000
+target_body_faces = 26000
 if body_faces_before > target_body_faces:
     mod = body.modifiers.new("Mobile_body_LOD", "DECIMATE")
     mod.ratio = target_body_faces / float(body_faces_before)

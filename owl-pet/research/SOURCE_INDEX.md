@@ -9949,3 +9949,24 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0128Z 68-tyto-tenebricosa-v8
 访问2026-11-29上海，新0复用4。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴本轮印刷114/PDF116实读：成年下腹股部dusky/细不规则暗横斑、腿密羽至灰趾/暗强爪；一般雌重但一对反向例不是固定雌大高度，保留个体；白至灰白绒幼概括不替代分阶段资料。GSO-NSWSC-2008 NSW Scientific Committee2008《Sooty Owl Tyto tenebricos: Review...》 https://www.environment.nsw.gov.au/sites/default/files/2024-09/sc-sooty-owl-tyto-tenebricos-review-report.pdf 本轮外搜并实际PDF1 Species description14–18/Taxonomy23–27,PDF2 Habitat39–44：暗灰身/白细斑、浅腹腿灰细横斑，明显比暗型MaskedOwl灰，潮湿谷地老树洞/树蕨。旧2008合并multipunctata不改现251，限Australian nominate。STYO-OWLPAGES-2020 Deane Lewis2020-09-27 https://www.owlpages.com/owls/species.php?s=240 本轮实际Description67–70/Habitat79：腹渐浅灰棕/白斑杂纹、腿灰棕羽/灰棕裸趾/暗爪，二手共享书源。GSO-HYEM-1979-P20-22 E.L.Hyem1979 https://absa.asn.au/wp-content/uploads/2021/10/Cor-Vol-3-Pg17-25_Observations_on_Owls.pdf 仅历史实读印21/PDF5估六周幼与印22/PDF6另一个年龄未知萌羽洞幼分开复用，本轮未重读/未看照片，不标新证据。现v7成年下腹腿羽偏奶褐，本次仅限定中和为浅暗灰且保留细斑/渐浅，保留成年飞羽v7既有修正，不把成人灰色规则套中心幼鸟。Tyto tenebricosa原Strix tenebricosa Gould1845，非#207LesserSooty不改总数。仍未知幼龄/色度/飞行/羽序/精确比例，Hyem页序个体分开；Hobcroft1997线索未本轮读正文不算依据。
 [Research/prompt](species/68-tyto-tenebricosa-v8.md) · [Review](reviews/68-tyto-tenebricosa-v8-review.md)
+
+
+## 20261129T0128Z 来源去重与主题映射
+
+新增1稳定ID、复用13不同ID；14不同来源ID，11本次实读文本、3仅历史原始研究复用。书WHSO只算1，19轮次引用不当19新增来源。Curti原文访问恢复1、旧繁殖未知范围澄清1；本次没有科学全通过。已存在来源仅增加使用/局限，不复制为新来源。完整6版与修订SHA见[本次交付](../production/batches/20261129T0128Z-six-cycle-review.md)。
+
+### MRO-OWLPAGES-2020 — 新增规范条目
+- 标题：Madagascar Red Owl (Tyto soumagnei) — Information, Pictures；作者Deane Lewis；更新2020-11-11。
+- 原始URL：https://www.owlpages.com/owls/species.php?s=100 ；访问2026-11-29（上海）。类型：物种专页/二手综合；适用Tyto soumagnei（旧Heliodilus soumagnei），adult形态，非稀有种初生实测。
+- 实际读取定位Description58–60、Habitat69、Breeding67；成年淡盘、眼下喙基柔棕洗、棕缘/黑眼浅灰喙/烟灰足，林地；发育概括无个体龄日证据。
+- 局限：共享Mikkola等图鉴参考，不独立重复证实；初绒/眼/脚颜色和精确日龄仍未知，不能科学批准；首次?s=70访问错误已更正，不借其事实。成年定性色区可信度中，精确色度/初生细节不足。
+- 设计推断：只在成人眼下至喙基加柔棕，不改中心幼鸟；实际[65v7研究与完整提示](species/65-tyto-soumagnei-v7.md)、[检查](reviews/65-tyto-soumagnei-v7-review.md)、[图片](../design/concepts/65-tyto-soumagnei-v7.png)。VERIFIED `4000162a7b97616f1fd3d4471667c80171904d2a`；仅局部PWL，sciencefalse。
+
+|规范学名|本次主题|来源ID/使用边界|
+|---|---|---|
+|bubo virginianus|幼绒负例/发育|GHO-IOC-AGECHART-2017;WHSO-MIKKOLA-2013|
+|tyto glaucops|局部成年色区/保留幼体边界|WHSO-MIKKOLA-2013;AFO-OWLPAGES-2020;AFO-CURTI-2018|
+|tyto soumagnei|局部成年色区/保留幼体边界|MRO-OWLPAGES-2020;WHSO-MIKKOLA-2013;MRO-RAMAMONJISOA-2014-P56-57-75-77|
+|tyto capensis|局部成年色区/保留幼体边界|WHSO-MIKKOLA-2013;AGO-OWLPAGES-2020;AGO-BLSA-RDB-2025|
+|pulsatrix perspicillata|局部成年色区/保留幼体边界|WHSO-MIKKOLA-2013;SPO-OWLPAGES-CURRENT;SPO-PEREGRINE-ACCOUNT-2026;SPO-GOMES-ETAL-2011-P4-5|
+|tyto tenebricosa|局部成年色区/保留幼体边界|WHSO-MIKKOLA-2013;GSO-NSWSC-2008;STYO-OWLPAGES-2020;GSO-HYEM-1979-P20-22|

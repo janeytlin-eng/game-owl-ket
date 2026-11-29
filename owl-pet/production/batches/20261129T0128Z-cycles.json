@@ -1,0 +1,495 @@
+{
+  "owner": "20261129T0128Z",
+  "cycles": [
+    {
+      "run_id": "20261129T0128Z-56-bubo-virginianus-v7",
+      "batch_id": "20261129T0027Z",
+      "cycle": 3,
+      "target": "56-bubo-virginianus-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:30:47.756Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:30:47.803Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:31:28.870Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:32:55.974Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:33:00.443Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:33:05.391Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:33:24.426Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle3-20261129T0128Z-56-bubo-virginianus-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29上海，新0复用2。GHO-IOC-AGECHART-2017：International Owl Center《Great Horned Owl Age Chart》，出版年未注明（2013/14/17为样本年），https://www.internationalowlcenter.org/uploads/1/0/3/1/103197186/great_horned_owl_age_chart.pdf ，本轮定向网络检索、原PDF1/14文字及缓存原页14照片实际重看：指名亚种3窝圈养理想食物、血检性别，38/42/44/48天个体已有形成翼羽同时残留弥散绒羽，不是胸腹规则长蕨叶/发辫。年龄不直接赋给概念个体，不证明其飞行。WHSO-MIKKOLA-2013，Heimo Mikkola2013上传图鉴印刷262/PDF264本轮实读：雌平均质量更大但同羽色、个体地域变化；juvenile浅褐/暗黄绒、腹部模糊斑、小耳羽，足羽密。当前Bubo virginianus（旧Strix virginiana），旧文virgininianus拼写笔误已更正历史，不改#56/#14同种计数。新设计假设：不再逐丝去卷而把胸腹整体羽面表示改为短散羽片、弥散色块，保留已形成翼和受支持静姿；低对比纹理由照片定性约束，无定量羽片尺寸/灰度。#44上轮降线描仅减对比未解，不能宣称本次已有效。精确日龄/性别/亚种/首飞/姿态比例仍未知。",
+      "full_prompt": "Use case precise-object-edit. Edit target #56 v6 RIGHT older juvenile only, specifically breast/belly residual down. REPLACE the existing long layered fern-frond / combed hair feather pattern with a compact diffuse coat of short unordered soft feather tufts. Use broad soft buff-grey tonal masses with tiny broken granular feather tips, no internal drawn filaments. Reference image2 lower 48-day actual owl shows formed wing feathers coexisting with fuzzy unstructured belly; use texture principle only, NOT exact age/pose or captive background. Keep juvenile developed barred CLOSED wing entirely unchanged, all wing feather lengths, head/yelloweyes/darkbill/smalltufts, shorttail and twofeet gripping branch, silhouette and same calm supported pose. Never repaint it as white hatchling or adultbarredbreast. Preserve bothadult entirely, all habitat/nestbranch/labels. Change v6 to v7 only, maintain AGE UNKNOWN and SCIENCE PENDING/FLIGHT UNVERIFIED. Same illustration style but belly down softly diffuse, NOT outline rings, ropelocks, long fronds, curls, regular feather rows or adultbreast bars. This is a texture-representation experiment, no scientific-approval claim.",
+      "source_ids": [
+        "GHO-IOC-AGECHART-2017",
+        "WHSO-MIKKOLA-2013"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2955227,
+        "sha256": "976af537c09c177fde69a7bcc58a488da1c67e21ca371826336d425e2cece6cc",
+        "gitblob": "6567abc5b78f95c719b0338731b01b8ad1d7892b",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-640a6121-54d6-4c2c-b13f-61348e34f9b5.png",
+      "imagegen_wait_seconds": 38.745,
+      "editing_wait_seconds": 0,
+      "review_result": "NEEDS_REVISION",
+      "review": "实际查看v7与v6：幼鸟胸腹长蕨叶状轮廓减少，绒羽变细且对比低，但腹部仍有规则下垂细丝/小弧环，并未达到p14真实照片的弥散羽面；NEEDS_REVISION。形成的闭合横斑翼/短尾、黄眼灰喙小耳羽和两足抓斜枝保持，成年眼/喙/条纹/白喉/足羽及尺寸保留，科学待定标签不变。问题—证据—改动—复查：原照弥散绒→整体短散羽片表征→细丝减弱而旧轮廓先验残留，策略未证明解决，停止同配方重复。#44/#58最近负例记录回查，未实际改它们不计成果；本轮不是原照片精确48日龄重现。年龄/性别/亚种/首飞/比例/羽序未知。新0复用2，原图鉴页262和IOC页1/14/像素实际读看。",
+      "reviewed_at": "2026-11-29T01:33:00.429Z",
+      "archived_at": "2026-11-29T01:33:05.374Z",
+      "archive_commit": "9a8fe531c6f479e41e004437344634429809c4fd",
+      "ended_at": "2026-11-29T01:33:24.397Z",
+      "verification_exit_code": 0,
+      "commit_sha": "09b2a3a241e4d240ad824e789d94dbcef6b2988d",
+      "credit_commit": "7c83131d53ae2c3270604755c02bbc1eb31aacc7"
+    },
+    {
+      "run_id": "20261129T0128Z-64-tyto-glaucops-v7",
+      "batch_id": "20261129T0027Z",
+      "cycle": 4,
+      "target": "64-tyto-glaucops-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:33:34.386Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:33:34.437Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:34:16.389Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:35:52.476Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:35:58.102Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:36:03.359Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:36:25.073Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle4-20261129T0128Z-64-tyto-glaucops-v7.json",
+      "stage": "VERIFIED",
+      "research": "2026-11-29上海，新0复用3。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷95/PDF97实读：灰心脸橙褐边/暗眼，黄褐细纹上体、箭斑下体、灰褐裸趾黑褐爪；雌大文字与配对照近等外观不作高度比。喙蓝白与专家黄角色冲突未解，本轮保留原喙。AFO-OWLPAGES-2020 Deane Lewis2020-11-11，https://www.owlpages.com/owls/species.php?s=40 本轮定向检索并实读Description64–67/Habitat76：眼下缘有淡棕洗色、灰心盘与明显橙褐边；其Breeding74未知概括不能覆盖2018原始记录。AFO-CURTI-2018 Marta Curti/Christine D.Hayes/Thomas I.Hayes/Misael Calcaño Silven2018 J.Caribbean Ornithology31:17–19，https://www.birdscaribbean.org/wp-content/uploads/2023/05/Curti_et_al-JCO-Ashy-faced-Owl.pdf ，本轮恢复原PDF实际正文17–18/PDF2–3：2017 Palmchat巢内幼鸟，5月1日大部buff绒/翼羽萌出，后更成熟，6月12–13日巢外棕榈叶乞食，6月14日推断离巢非首飞实测。物种巢位不再称完全未知；这是对旧专家概括适用范围澄清1，非新文献，访问恢复1。该事件不与旧2008松林幼鸟照片混同，本图松枝自然支撑非Palmchat巢复刻。Tyto glaucops Kaup1852/旧广义Tyto alba关联不改变251。设计：成人眼下微弱棕洗色限定范围；幼鸟标年龄未知/较大幼阶段，形成翼保持。日龄/飞行/亚种/分性别尺寸/喙色冲突均仍未知。",
+      "full_prompt": "Precise-object-edit #64 Ashy-faced Owl v6. BOTH ADULTS only: add an extremely faint warm brownish wash on facial feathers immediately under the LOWER edge of each eye, softly blended into the ashy-grey heart-shaped facial disc. Specialist description specifies faint brown wash below eyes. Do NOT turn face tawny, no eye makeup hard patches, do not change orangebrown outerrim, dark eyes, original hornbill, body fine vermiculation/arrowspots, feet or proportions. Juvenile entirely unchanged anatomically, including formed folded wing, residual down and secure twofeet pinebranch support. Replace its vague 'Young' label with 'Older juvenile · age unknown'. Add small footer '64 · Tyto glaucops v7 · CONCEPT / SCIENTIFIC CALIBRATION PENDING'. Preserve title/sexlabels, all threebirds, pineforest/style/lighting. No inferred precise age or flight claim, no new nest copied from a separate Palmchat case.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "AFO-OWLPAGES-2020",
+        "AFO-CURTI-2018"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2850470,
+        "sha256": "1e48d8254531b476d4827637c22c83d19a225d4c44dab33619620c5f15d12664",
+        "gitblob": "c6e30e9cd7a4723cae994565f3745dd795c42dde",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-de766bd2-ce9b-4210-a338-6b94e2ff3283.png",
+      "imagegen_wait_seconds": 47.09,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际查看v7：成人眼下缘极淡棕洗色可见但幅度微小，灰心脸和橙褐边未变暖面罩，暗眼/原喙/细纹上体/箭斑下体/灰褐趾抓枝保留。幼鸟残绒/形成闭翼/较短尾与双足松枝支撑完整；Older juvenile age unknown与科学待定页脚清楚。局部PWL，仅小羽区色调+证据标签；色度/喙色冲突/年龄/飞行/比例未解。Curti2018原文恢复说明具体巢位已知，OwlPages未知繁殖为过宽旧概括，适用范围澄清1/访问恢复1，无新出版物。不能把2017棕榈叶乞食事件当本图松林鸟年龄/巢位证据，未画掌巢也不称首次飞行。新0复用3；#56绒纹规则不迁移成年脸，未对比不声称幼鸟科学改善。",
+      "reviewed_at": "2026-11-29T01:35:58.087Z",
+      "archived_at": "2026-11-29T01:36:03.344Z",
+      "archive_commit": "902c4ed9dad0b6d29fc5ef06f53b7dba20772440",
+      "ended_at": "2026-11-29T01:36:25.054Z",
+      "verification_exit_code": 0,
+      "commit_sha": "fa2589939efea9b2cdc05e2f0de767f367edeb78",
+      "credit_commit": "31136acdc3efdaa5a6653b2cc2ec5be18cea6478"
+    },
+    {
+      "run_id": "20261129T0128Z-65-tyto-soumagnei-v7",
+      "batch_id": "20261129T0027Z",
+      "cycle": 5,
+      "target": "65-tyto-soumagnei-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:36:35.673Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:36:35.723Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:37:24.692Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:38:53.202Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:38:58.511Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:41:09.039Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:41:46.613Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:41:52.321Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:41:57.214Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:42:33.682Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle5-20261129T0128Z-65-tyto-soumagnei-v7.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海；新增1 MRO-OWLPAGES-2020：Deane Lewis《Madagascar Red Owl》2020-11-11更新，https://www.owlpages.com/owls/species.php?s=100 ，本轮针对性网络发现并实读Description58–60/Habitat69、Breeding67：adult白面盘、眼下至浅灰喙基棕洗色、棕缘/黑眼、smoky-grey足；仅二手综合，与Mikkola共享书目，不作独立发育实测。首个误用URL?s=70不可访问，后按检索正确100恢复，实际错误保留。复用WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴，本轮印刷98–99/PDF100–101实读：无性别尺寸数据，成年赭黄红、淡黄白盘及下眼至喙棕洗、暗眼浅灰喙、烟灰趾强灰黑爪；白出生绒/一月面盘概括不能定画中日龄。复用MRO-RAMAMONJISOA-2014-P56-57-75-77，Juliot Carl Ramamonjisoa2014 Université d’Antananarivo博士论文 https://protectedareas.mg/content/documents/ff1f419c-05a9-4910-88d5-22fde787ce37/f49d347156d2438f97d2c6b8df277bc1.pdf 历史已核验III.4.4印刷76/PDF89：绒羽幼鸟不能逃离，不提供精确颜色/龄日，本轮未重读/未看照片，不宣称新鲜证据。当前Tyto soumagnei/原Heliodilus soumagnei对应保留65，不改总名录。设计成人眼下到喙基很浅棕洗/柔棕盘缘可见，不改未知幼鸟；保留原图内DOWN/BAREPART COLOURS PROVISIONAL。新来源只支持成年定性色区，幼鸟稀有种裸部/初绒色/脚/眼/日龄/飞行仍未知，避免再猜。",
+      "full_prompt": "Precise-object-edit #65 Madagascar Red Owl v6. Change ONLY BOTH ADULTS facial feather nuance: add a soft restrained brownish wash in the small feather region between the lower edges of dark eyes and the base of palegrey bill, blending gently into yellowish-white facial discs. Keep the rest of each heart face pale, not a darkmask, no eyeliner stripe. Facial outerrim natural soft brown, not brighterorange. Preserve adult blackeyes/lightgreybills, reddishochreplumage/fineblackdots/greybaretoes/darkclaws and body proportions, no invented sexsize. CENTRAL DOWNY NESTLING ENTIRELY UNCHANGED, including provisionalcolour note, supported belly/feet floor contact, downcovered wings/no visible maturetail. Same cavity/forest/warm naturalhistory style. Add small '65 · Tyto soumagnei v7' in blank upper area. Keep all existing evidence-status text legible, no new exactage/flight claims.",
+      "source_ids": [
+        "MRO-OWLPAGES-2020",
+        "WHSO-MIKKOLA-2013",
+        "MRO-RAMAMONJISOA-2014-P56-57-75-77"
+      ],
+      "new_sources": 1,
+      "image_metadata": {
+        "bytes": 2738638,
+        "sha256": "c918345d82f9be2e358bfb1d1cf31627355367604db921c4b759d70b4ec7b4fa",
+        "gitblob": "217ae02972217a6b1e14f7fb80f0c81ab89c67b7",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-6b44ce16-6d26-4686-a124-e7296b3ec0ad.png",
+      "imagegen_wait_seconds": 36.869,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际v7成人眼下至浅灰喙基棕洗可见，脸盘大部仍淡黄白、外缘棕色未成黑面罩，黑眼/灰喙/赭红细斑身羽/烟灰裸趾和抓枝保持。幼鸟全形/绒羽覆盖/腹足洞底支撑/无成熟翼尾及原provisional色彩说明不变。局部PWL；成年色区的方向有二手来源与图鉴支持，色度未测；幼鸟色/裸部/实际龄日/羽序/首飞/比例仍科学待定。新1 MRO-OWLPAGES-2020为二手非独立发育实测，复用2；初URL?s70不可访问后发现正确100并实读，未引用错误种资料。原论文仅历史复用且无新照片。问题—来源—修改—复查：adult浅脸缺细棕洗→限定眼下喙基加淡洗→可见局部色差，但不因此宣称幼鸟科学改善；#64相似色区不等于两个物种同一脸色/性别模式。",
+      "reviewed_at": "2026-11-29T01:41:52.294Z",
+      "archived_at": "2026-11-29T01:41:57.197Z",
+      "archive_commit": "3441125ad927ae1bfcfc8fd1cd6ea481f92b1f4b",
+      "ended_at": "2026-11-29T01:42:33.660Z",
+      "verification_exit_code": 0,
+      "commit_sha": "4000162a7b97616f1fd3d4471667c80171904d2a",
+      "credit_commit": "8e657489d7fe9b1b93440d6f8280ec32a1ab0110"
+    },
+    {
+      "run_id": "20261129T0128Z-66-tyto-capensis-v7",
+      "batch_id": "20261129T0027Z",
+      "cycle": 6,
+      "target": "66-tyto-capensis-v7",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:42:44.310Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:42:44.361Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:42:50.058Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:44:12.344Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:44:17.376Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:44:23.643Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:44:55.259Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle6-20261129T0128Z-66-tyto-capensis-v7.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海，新0复用3。WHSO-MIKKOLA-2013 Heimo Mikkola2013本轮印刷104/PDF106实读：白腿羽、黄灰裸趾黑爪，雌雄羽似/旧性别质量未知不推翻后来区域研究；初绒白/次绒金黄概括不用于本已离巢样幼鸟定龄。AGO-OWLPAGES-2020 Deane Lewis2020-11-12 https://www.owlpages.com/owls/species.php?s=210 本轮定向外搜、实际Description58–60/Breeding67–68/Habitat69读：下三分之一跗跖与趾稀疏刚毛淡黄灰，暗灰棕黑爪；共享图鉴的二手非独立测量。AGO-BLSA-RDB-2025 Craig Whittington-Jones评估/Cassie Carstens复核2025 BirdLifeSouthAfrica https://www.birdlife.org.za/red-data-book/red-list/african-grass-owl/ 本轮实际Identification128–130/Ecology140–143：灰足，幼离巢更暗无背白斑，rufous脸繁殖成鸟存在不作年龄/性别专属键，湿长草地通道平台。书中黄灰/机构灰在定性范围相容，无定量色值；现图adult趾偏粉紫，限定去粉紫转低饱和黄灰。不改66-v6已校对上体细白点，幼鸟全保留。SEO-OSTRICH-RSD-2008/AGO-WHITTINGTON-2012旧记录存在而本轮未重读，非新增/不列本轮读源数；保留原雌鸟体量不杜撰高度。Tyto capensis旧与T.longimembris合并历史保留，现分别不改251。未知幼鸟精确年龄/飞行、色度、地区性别比例；局部裸部校对不是科学全通过。",
+      "full_prompt": "Precise-object-edit #66 African Grass Owl v6: ONLY BOTH ADULTS exposed lower tarsi and toes. Correct the present pink/lilac cast toward muted pale yellowish-grey, with sparse short bristles, NOT dense toe feather socks. Keep existing dark brown-black curved claws and exact toe-ground contacts. Preserve feathered upperlegs, longleg length, joint geometry, all upperparts finewhitespots on sootyolivebrown ground, separate palebarred flightfeathers, cream male and warmbuff female face (rufous breedingadult variation documented), dark eyes/palebills. CENTRAL recent fledgling entirely unchanged, darker unspottedback, supportedgroundpose. Same damp tallgrass runway and naturalhistory style. Add small '66 · Tyto capensis v7 · CONCEPT / SCIENTIFIC CALIBRATION PENDING' in blank area. No new age, flight claim or sexheight ratio, no extra limbs. Scientific age unknown label retained.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "AGO-OWLPAGES-2020",
+        "AGO-BLSA-RDB-2025"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2788260,
+        "sha256": "48858583eaa9f0d13734e067aa370d7d100afd116bed9ea5e450b2bf6ccdd480",
+        "gitblob": "9756a93e317505a38b83815578d64ab271ce43fb",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-2214b5e1-f835-4171-b26a-ca236f554f4a.png",
+      "imagegen_wait_seconds": 39.566,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际查看v7：两成年下跗跖/裸趾粉紫减少转低饱和灰黄，暗爪/趾骨走向/草地接触保持；上腿羽边界稍显硬，稀疏刚毛在缩图不宜量化。成年细白点深背、浅色横斑飞羽、不同暖脸、暗眼浅喙保留，幼鸟暗无白点背/长腿地面支撑保持，未加成熟幼背斑。PWL局部颜色，不称科学全通过。新增0复用3；图鉴与专家共享源不算独立三份实测，BLSA灰足与淡黄灰相容但无校准色值。色区证据应用可见，尚未证明定量还原；不迁移#65未知幼裸部或统一雌雄尺寸。精确年龄/羽序/飞行/比例未知，页脚和ageunknown可读。",
+      "reviewed_at": "2026-11-29T01:44:17.359Z",
+      "archived_at": "2026-11-29T01:44:23.622Z",
+      "archive_commit": "13e20bfe2699d13e5e795010b84d6df687e12d7f",
+      "ended_at": "2026-11-29T01:44:55.236Z",
+      "verification_exit_code": 0,
+      "commit_sha": "c968acc898a7c21ad5dad1cb335e932b743318d9",
+      "credit_commit": "c523182cbf573eafcd01e8af7250b53dffef2aa6"
+    },
+    {
+      "run_id": "20261129T0128Z-67-pulsatrix-perspicillata-v8",
+      "batch_id": "20261129T0128Z",
+      "cycle": 1,
+      "target": "67-pulsatrix-perspicillata-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:45:04.861Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:45:04.925Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:45:09.436Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:46:24.782Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:46:29.464Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:46:34.005Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:47:07.881Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0128Z-cycle1-20261129T0128Z-67-pulsatrix-perspicillata-v8.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海，新0复用4。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴本轮印刷310/PDF312实读：成年黑颏与白喉半领须分开、暗胸带/素黄腹，暗上体/飞尾横斑，乳黄趾羽/裸趾淡灰，幼白绒暗脸/褐横斑翼；雌质量较重不等于固定站高。SPO-OWLPAGES-CURRENT Deane Lewis2020-10-28 https://www.owlpages.com/owls/species.php?s=1470 本轮针对性检索实际Description64–67/Habitat76/原描述84读：black chin/white throat semicollar明确同图鉴但共享源二手。SPO-PEREGRINE-ACCOUNT-2026 The Peregrine Fund发布日未显示 https://peregrinefund.org/explore-raptors-species/owls/spectacled-owl 本轮实际WhereTheyLive38–43/WhatTheyDo45–48：成熟热带林/暗脸黄眼白喉暗胸/白幼暗心脸，仅机构综合不精确羽图。SPO-GOMES-ETAL-2011-P4-5 Gomes等2011 https://www.academia.edu/3209097/Acompanhamento_do_desenvolvimento_de_ninhego_de_Pulsatrix_perspicillata_Strigiformes_Strigidae_durante_processo_de_supress%C3%A3o_de_vegeta%C3%A7%C3%A3o_em_aproveitamento_hidrel%C3%A9trico 仅历史已核验洞幼伸翼不离地记录复用，p4–5与p6–8定位冲突仍未解，本轮未读原文/照片，不能假称新证据。实际v7成年喙下白羽连入白喉，限定小颏区补黑，不改整个喉半领，不触幼鸟已形成翼或把白绒概括当幼体全无飞羽。Pulsatrix perspicillata旧Strix perspicillata Latham1790对照保留，不强定亚种，不改251。未知精确年龄/飞行/比例/羽序；本次小色区分区不是科学全通过，幼绒纹理仍需原始影像而不宣称已改善。",
+      "full_prompt": "Precise-object-edit #67 Spectacled Owl v7. BOTH ADULTS only, very small chin feather patch immediately beneath bill: it is currently swallowed into pale throat ruff; make that small central CHIN dark blackish-brown, joining dark face. Keep broad WHITE THROAT semicollar below chin and all white spectacles/cheekstreaks clearly intact. Do not blacken the wholethroat or erase pale semicollar. Adult hornbills yelloweyes/darkplain upperwingcoverts/barred remiges andtail/unmarkedbuffbelly/creamyfeatheredtoes/darkclaws/proportions/grips unchanged. CENTRAL white-down cavityjuvenile ENTIRELY UNCHANGED, including darkface, raised barred formedwing/oppositebarredcoverts and twofootfloor support; no age/flight claim. Same naturalhistory illustration/forest/cavity/lighting. Add tiny blankareafooter '67 · Pulsatrix perspicillata v8 · CONCEPT / SCIENTIFIC CALIBRATION PENDING'. Retain ageunknown label. Exactthreeowls.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "SPO-OWLPAGES-CURRENT",
+        "SPO-PEREGRINE-ACCOUNT-2026",
+        "SPO-GOMES-ETAL-2011-P4-5"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2530659,
+        "sha256": "b05f4cf8e74baf564901efd62f59ec92953e8b07b1bb9e11c519ef4dca5daf02",
+        "gitblob": "38eb97a76679e3a3a8a6163eeec817150daccc22",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-f9c57a49-1169-4772-9b5e-d19b6de97396.png",
+      "imagegen_wait_seconds": 35.257,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际看v8，两成年喙下中央小黑颏可见，下面白喉半领未涂黑，白眉颊须/黄眼角色喙/暗胸素腹/暗素覆羽及横斑飞尾/乳黄足羽和暗爪抓枝均保留。幼鸟白绒暗脸、抬起的有横斑形成翼/对侧覆羽及足底洞床支撑不变；精确龄/飞行仍未知，既有幼绒笔触未科学校准。PWL仅成年颏喉分区；问题原颏混入白喉→书与专家blackchin/whitethroat→小中央黑区→实际分界可见。没有新的独立实测或幼体改良，新增0复用4（其中Gomes仅历史，页定位冲突未解决）。经验规则限定物种和羽区，不把别种白喉黑颏当通用模板、不将幼体伸翼视为会飞。",
+      "reviewed_at": "2026-11-29T01:46:29.449Z",
+      "archived_at": "2026-11-29T01:46:33.988Z",
+      "archive_commit": "7dbc4448cff2fc15d9a2fc4feba672f918fdc226",
+      "ended_at": "2026-11-29T01:47:07.857Z",
+      "verification_exit_code": 0,
+      "commit_sha": "aa78fe2d53448173dbf4fd3d6e50f49ff4907d63",
+      "credit_commit": "52601727a7b7fe8090f9395cb7b51279faf1ef9b"
+    },
+    {
+      "run_id": "20261129T0128Z-68-tyto-tenebricosa-v8",
+      "batch_id": "20261129T0128Z",
+      "cycle": 2,
+      "target": "68-tyto-tenebricosa-v8",
+      "action": "REVISION",
+      "started_at": "2026-11-29T01:47:17.593Z",
+      "stages": [
+        {
+          "stage": "STARTED",
+          "at": "2026-11-29T01:47:17.642Z"
+        },
+        {
+          "stage": "RESEARCH_READY",
+          "at": "2026-11-29T01:47:22.221Z"
+        },
+        {
+          "stage": "IMAGE_GENERATED",
+          "at": "2026-11-29T01:48:42.209Z"
+        },
+        {
+          "stage": "REVIEWED",
+          "at": "2026-11-29T01:48:47.424Z"
+        },
+        {
+          "stage": "ARCHIVED",
+          "at": "2026-11-29T01:48:52.107Z"
+        },
+        {
+          "stage": "VERIFIED",
+          "at": "2026-11-29T01:49:10.290Z"
+        }
+      ],
+      "scientifically_verified": false,
+      "run_record": "owl-pet/production/runs/20261129T0128Z-cycle2-20261129T0128Z-68-tyto-tenebricosa-v8.json",
+      "stage": "VERIFIED",
+      "research": "访问2026-11-29上海，新0复用4。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴本轮印刷114/PDF116实读：成年下腹股部dusky/细不规则暗横斑、腿密羽至灰趾/暗强爪；一般雌重但一对反向例不是固定雌大高度，保留个体；白至灰白绒幼概括不替代分阶段资料。GSO-NSWSC-2008 NSW Scientific Committee2008《Sooty Owl Tyto tenebricos: Review...》 https://www.environment.nsw.gov.au/sites/default/files/2024-09/sc-sooty-owl-tyto-tenebricos-review-report.pdf 本轮外搜并实际PDF1 Species description14–18/Taxonomy23–27,PDF2 Habitat39–44：暗灰身/白细斑、浅腹腿灰细横斑，明显比暗型MaskedOwl灰，潮湿谷地老树洞/树蕨。旧2008合并multipunctata不改现251，限Australian nominate。STYO-OWLPAGES-2020 Deane Lewis2020-09-27 https://www.owlpages.com/owls/species.php?s=240 本轮实际Description67–70/Habitat79：腹渐浅灰棕/白斑杂纹、腿灰棕羽/灰棕裸趾/暗爪，二手共享书源。GSO-HYEM-1979-P20-22 E.L.Hyem1979 https://absa.asn.au/wp-content/uploads/2021/10/Cor-Vol-3-Pg17-25_Observations_on_Owls.pdf 仅历史实读印21/PDF5估六周幼与印22/PDF6另一个年龄未知萌羽洞幼分开复用，本轮未重读/未看照片，不标新证据。现v7成年下腹腿羽偏奶褐，本次仅限定中和为浅暗灰且保留细斑/渐浅，保留成年飞羽v7既有修正，不把成人灰色规则套中心幼鸟。Tyto tenebricosa原Strix tenebricosa Gould1845，非#207LesserSooty不改总数。仍未知幼龄/色度/飞行/羽序/精确比例，Hyem页序个体分开；Hobcroft1997线索未本轮读正文不算依据。",
+      "full_prompt": "Precise-object-edit #68 Greater Sooty Owl v7, Australian nominate illustration. ONLY BOTH ADULTS lower belly, thighs and feathered tarsi: reduce the existing creamy buff/warm beige cast toward subdued pale dusky grey / greyishbrown. Keep the lower belly lighter than dark spotted breast, retain fine irregular darker barring/mottling and natural feather texture, NOT solidblack belly, NOT uniformwhite. Do notchange adult breast white spotting, darkremiges alreadycorrected, distincttailbars, pale bills/darkeyes/greyface or proportions, baretoes/claws/branchgrips. CENTRAL ageunknown grey down cavitynestling ENTIRELY UNCHANGED including emergingwing and supportedfoot/floor stance. Same oldgum hollow, treefern moistforest, naturalhistorypainterlystyle/lighting/threeowls/rolelabels. Add small blankareafooter '68 · Tyto tenebricosa v8 · CONCEPT / SCIENTIFIC CALIBRATION PENDING'. No exactage, no flightclaim, no universal sexsize ratio or taxonchange.",
+      "source_ids": [
+        "WHSO-MIKKOLA-2013",
+        "GSO-NSWSC-2008",
+        "STYO-OWLPAGES-2020",
+        "GSO-HYEM-1979-P20-22"
+      ],
+      "new_sources": 0,
+      "image_metadata": {
+        "bytes": 2773521,
+        "sha256": "24bd5bf1e769efe32bd434c1f0c57b42c3d9b059645a86af43311529a119b2e6",
+        "gitblob": "ede621dbb4737ed0e9a842760d37ac21ce4685fb",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-a7b2a800-edc7-4396-9e2d-ea0bd7779e94.png",
+      "imagegen_wait_seconds": 38.06,
+      "editing_wait_seconds": 0,
+      "review_result": "PASS_WITH_LIMITATIONS",
+      "review": "实际看v8：成年下腹/股部/腿羽奶黄色减少呈低饱和灰棕，较暗白点胸仍渐浅，细暗横斑杂纹和羽边保留，非涂成黑腹；原深飞羽/较显尾横斑/暗脸眼浅喙/灰裸趾暗爪抓枝未动。幼鸟灰绒/萌羽/洞底足支撑和unknownage标签完整，未套成年灰腹细纹。局部PWL，仅色向不定量科学校准。新0复用4（Hyem仅历史）；未读取新发育影像，仍未知幼龄/羽序/飞行/比例/色度。问题偏奶褐→NSW灰腹腿条纹+书dusky→中和保留条纹→实际可见，经验只应用此Australian nominate成人；不把2008合并分类用来改251，也不抹掉naturallybarredvariation。",
+      "reviewed_at": "2026-11-29T01:48:47.408Z",
+      "archived_at": "2026-11-29T01:48:52.088Z",
+      "archive_commit": "7daaa51b06a9fa7feabf75cb86bafbececbfaa2a",
+      "ended_at": "2026-11-29T01:49:10.265Z",
+      "verification_exit_code": 0,
+      "commit_sha": "977c017430aefebb8795e30cddaedd4e0918c53e",
+      "credit_commit": "267a3f19b88eeb64b0ce36cec731462e1993e575"
+    }
+  ],
+  "stage_durations": [
+    {
+      "target": "56-bubo-virginianus-v7",
+      "started_at": "2026-11-29T01:30:47.756Z",
+      "ended_at": "2026-11-29T01:33:24.397Z",
+      "research_window_seconds": 41.067,
+      "generation_to_persist_window_seconds": 87.104,
+      "imagegen_wait_seconds": 38.745,
+      "review_persist_window_seconds": 4.469,
+      "archive_window_seconds": 4.948,
+      "readback_and_verified_window_seconds": 19.035,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    },
+    {
+      "target": "64-tyto-glaucops-v7",
+      "started_at": "2026-11-29T01:33:34.386Z",
+      "ended_at": "2026-11-29T01:36:25.054Z",
+      "research_window_seconds": 41.952,
+      "generation_to_persist_window_seconds": 96.087,
+      "imagegen_wait_seconds": 47.09,
+      "review_persist_window_seconds": 5.626,
+      "archive_window_seconds": 5.257,
+      "readback_and_verified_window_seconds": 21.714,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    },
+    {
+      "target": "65-tyto-soumagnei-v7",
+      "started_at": "2026-11-29T01:36:35.673Z",
+      "ended_at": "2026-11-29T01:42:33.660Z",
+      "research_window_seconds": 48.969,
+      "generation_to_persist_window_seconds": 88.51,
+      "imagegen_wait_seconds": 36.869,
+      "review_persist_window_seconds": 5.309,
+      "archive_window_seconds": 130.528,
+      "readback_and_verified_window_seconds": 84.643,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    },
+    {
+      "target": "66-tyto-capensis-v7",
+      "started_at": "2026-11-29T01:42:44.310Z",
+      "ended_at": "2026-11-29T01:44:55.236Z",
+      "research_window_seconds": 5.697,
+      "generation_to_persist_window_seconds": 82.286,
+      "imagegen_wait_seconds": 39.566,
+      "review_persist_window_seconds": 5.032,
+      "archive_window_seconds": 6.267,
+      "readback_and_verified_window_seconds": 31.616,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    },
+    {
+      "target": "67-pulsatrix-perspicillata-v8",
+      "started_at": "2026-11-29T01:45:04.861Z",
+      "ended_at": "2026-11-29T01:47:07.857Z",
+      "research_window_seconds": 4.511,
+      "generation_to_persist_window_seconds": 75.346,
+      "imagegen_wait_seconds": 35.257,
+      "review_persist_window_seconds": 4.682,
+      "archive_window_seconds": 4.541,
+      "readback_and_verified_window_seconds": 33.876,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    },
+    {
+      "target": "68-tyto-tenebricosa-v8",
+      "started_at": "2026-11-29T01:47:17.593Z",
+      "ended_at": "2026-11-29T01:49:10.265Z",
+      "research_window_seconds": 4.579,
+      "generation_to_persist_window_seconds": 79.988,
+      "imagegen_wait_seconds": 38.06,
+      "review_persist_window_seconds": 5.215,
+      "archive_window_seconds": 4.683,
+      "readback_and_verified_window_seconds": 18.183,
+      "editing_wait_seconds": 0,
+      "limits": "阶段窗口包含文字准备/查看/提交开销，不是独立上传计时；开始前的初始资料读取不在STARTED窗口。"
+    }
+  ],
+  "limits": "阶段时间是窗口不是纯上传计时。65有重复持久化历史但同图只生成一次、credit唯一；校验器由末5精确相等修正为按序必需阶段。"
+}

@@ -59257,7 +59257,7 @@
     "2026-11-06T06:49:00+08:00: cycle4 #87 Bubo ascalaphus v5 VERIFIED after one evidence-led edit; manifests 709/708/699; unique176/251; science false; batch4/6 next5; lease released.",
     "2026-11-07T01:44:35+08:00: cycle 1 revised and verified #138 Otus mentawi v4 after two juvenile wing-tail edits; archive commit 4b15e2924d3bbc7a6e7adf148ee7fcecd2ed6221, verification commit 928734acfc4c105e942605761b75e6b84213e5da; unique species remains 176/251; batch advances to 1/6, next_cycle 2; science false; lease released."
   ],
-  "updated_at": "2026-11-29T00:52:42.879Z",
+  "updated_at": "2026-11-29T01:54:26.424Z",
   "recovery_notes": [
     "2026-10-24 21:56 +0800: batch cycle 1 revised and verified #98 Strix chacoensis v4; yellowish bill/cere and feathering over tarsi plus basal half of toes were applied, with an older fluffy juvenile kept age-uncertain. Historical v3 was restored after collision detection. Archive commit 336aaf1970f09c84e9c9b18147a93809f0213765, new v4 Git blob ed6b0b56834b11908dbef0e32420634fae3c43cf; unique species remains 157/251.",
     "2026-10-25 02:45 +0800: batch cycle 5 revised and verified #128 Megascops marshalli v7; broad pale forehead arc removed through evidence-bounded full rebuild while dark irises, adult identity, age-unknown older immature and natural support were retained. Archive commit 504f92d317afc040f5a12172e75638abe65b7712, Git blob a3317737c2a42efe57af302fad2ebd224f3839c4. Unique species remains 157/251; batch advances to 5/6, next_cycle 6.",
@@ -59289,7 +59289,7 @@
     }
   ],
   "active_lease": null,
-  "last_updated_at": "2026-11-29T00:52:42.879Z",
+  "last_updated_at": "2026-11-29T01:54:26.424Z",
   "audit_notes": [
     "2026-10-26 21:02 +0800: batch cycle 4 revised and verified #52 Strix hylophila v2 after one juvenile-wing edit. The first 3,103,170-byte binary transfer was detected truncated and superseded before credit by complete 722,261-byte blob 3cbc698bd929dd05fb41b73aed038f0445d334d0 in correction commit e1af257bff72a89176c4990b77e3ca517377a4ff; verification commit 0515cf857249647b1dc441dff99352ccb4b9a239. Unique species remains 159/251; batch advances to 4/6, next_cycle 5.",
     "2026-10-26 23:49 +0800: batch cycle 5 revised and verified #61 Ketupa ketupu v2; first render passed original-resolution review. A detected binary-transfer mismatch in initial commit 290ff699 was superseded before credit by complete 779,205-byte blob 3dc82943f74da20e5cb493988a08ba014e35a8a0 in archive commit c22d9a5b1040bdb45047083d37fbadad01a67bd8; verification commit b6657bbf97d525c170e75f5252677283547c5022. Unique species remains unchanged; batch advances to 5/6, next_cycle 6.",
@@ -60151,19 +60151,19 @@
     "scientifically_verified": false
   },
   "last_checkpoint": {
-    "run_id": "20261128T0030Z",
-    "at": "2026-11-28T00:51:47.751Z",
+    "run_id": "20261129T0128Z",
+    "at": "2026-11-29T01:54:26.424Z",
     "completed_cycles_this_invocation": 6,
     "new_species": 0,
     "revised_versions": 6,
     "revised_species": 6,
     "unique_species": 207,
     "total_species": 251,
-    "current_batch_id": "20261128T0030Z",
-    "current_batch_completed": 4,
-    "next_cycle": 5,
+    "current_batch_id": "20261129T0128Z",
+    "current_batch_completed": 2,
+    "next_cycle": 3,
     "other_partial_batches": 0,
-    "report": "owl-pet/production/batches/20261128T0030Z-six-cycle-review.md",
+    "report": "owl-pet/production/batches/20261129T0128Z-six-cycle-review.md",
     "scientifically_verified": false
   },
   "history": [
@@ -61456,7 +61456,7 @@
       "lease_expires_at": "2026-11-07T21:08:00+08:00"
     }
   ],
-  "last_updated": "2026-11-29T00:52:42.879Z",
+  "last_updated": "2026-11-29T01:54:26.424Z",
   "audit_log": [
     {
       "at": "2026-10-31T18:36:48+08:00",
@@ -66739,7 +66739,7 @@
       }
     }
   ],
-  "active_batch_id": "20261129T0027Z",
+  "active_batch_id": "20261129T0128Z",
   "active_cycle": 3,
   "current_stage": "IDLE",
   "next_cycle": 3,
@@ -77407,8 +77407,8 @@
       "evidence": "OriginalPNG 2484838bytes SHA256fb50c11a2a2157124b52c7276330726e69a8c7b80e13c6e8b7068b7374027c7e; generation 2026-11-23T16:53:18.078Z → 2026-11-23T16:53:54.400Z; edits1; conceptpass limited. Immutable readback pending."
     }
   ],
-  "last_completed_batch_id": "20261128T2326Z",
-  "active_batch": "20261129T0027Z",
+  "last_completed_batch_id": "20261129T0027Z",
+  "active_batch": "20261129T0128Z",
   "events": [
     {
       "batch_id": "20261105T183434+0800",
@@ -86824,24 +86824,24 @@
     }
   ],
   "ledger_credit_pending": false,
-  "last_verified_commit": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+  "last_verified_commit": "977c017430aefebb8795e30cddaedd4e0918c53e",
   "completed_cycles": [
     {
       "cycle": 1,
-      "species": "62-ketupa-sumatrana-v8",
-      "commit_sha": "94608bb0e4a14e449426846ddafe0554da073207",
-      "archive_commit": "8bdd005ae7dc1d6d67986d94c7add8489fe6ecbc",
-      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json"
+      "species": "67-pulsatrix-perspicillata-v8",
+      "commit_sha": "aa78fe2d53448173dbf4fd3d6e50f49ff4907d63",
+      "archive_commit": "7dbc4448cff2fc15d9a2fc4feba672f918fdc226",
+      "run_record": "owl-pet/production/runs/20261129T0128Z-cycle1-20261129T0128Z-67-pulsatrix-perspicillata-v8.json"
     },
     {
       "cycle": 2,
-      "species": "63-scotopelia-peli-v7",
-      "commit_sha": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
-      "archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
-      "run_record": "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json"
+      "species": "68-tyto-tenebricosa-v8",
+      "commit_sha": "977c017430aefebb8795e30cddaedd4e0918c53e",
+      "archive_commit": "7daaa51b06a9fa7feabf75cb86bafbececbfaa2a",
+      "run_record": "owl-pet/production/runs/20261129T0128Z-cycle2-20261129T0128Z-68-tyto-tenebricosa-v8.json"
     }
   ],
-  "updated": "2026-11-29T00:52:42.879Z",
+  "updated": "2026-11-29T01:54:26.424Z",
   "stage": "IDLE",
   "stage_evidence": {
     "stage": "IDLE",
@@ -86853,7 +86853,7 @@
     "old_concept_blobs_preserved": 1584,
     "at": "2026-11-29T00:52:42.879Z"
   },
-  "last_verification_commit": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+  "last_verification_commit": "977c017430aefebb8795e30cddaedd4e0918c53e",
   "timestamps": {
     "RESEARCH_READY": "2026-11-08T03:43:01+08:00",
     "IMAGE_GENERATED": "2026-11-08T03:44:43+08:00",
@@ -88027,7 +88027,7 @@
       }
     }
   ],
-  "last_archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
+  "last_archive_commit": "7daaa51b06a9fa7feabf75cb86bafbececbfaa2a",
   "active": false,
   "phase_events": [
     {
@@ -88941,11 +88941,11 @@
     }
   ],
   "unique_species": 207,
-  "last_verified_species_id": "63-scotopelia-peli-v7",
-  "last_verified_species": "63-scotopelia-peli-v7",
+  "last_verified_species_id": 68,
+  "last_verified_species": "68-tyto-tenebricosa-v8",
   "active_species": null,
   "last_completed_cycle": 2,
-  "last_verified": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+  "last_verified": "977c017430aefebb8795e30cddaedd4e0918c53e",
   "unique_species_count_recomputed": 207,
   "unique_species_count_recomputed_basis": {
     "head": "c827ff24004c5a48dc81b728a67382657eedbd1e",
@@ -88958,49 +88958,49 @@
     },
     "rule": "first two scientific name fields; revisions/duplicateIDs/subspecies not new species"
   },
-  "next_action": "Continue batch20261129T0027Z cycle3/6 from latest main/lease; prioritize44/56/58 juvenile feather texture with new evidence/representation,40 evidence gap and44 missing taxa; do not repeat25 archive or unvalidated texture recipe.",
+  "next_action": "先读main/有效lease/run，接续20261129T0128Z第3/6；优先有证据的绒纹待修项目，未解科学项保留。",
   "last_invocation": {
-    "owner": "20261129T0027Z",
-    "started_at": "2026-11-29T00:27:19Z",
-    "ended_at": "2026-11-29T00:52:42.879Z",
+    "owner": "20261129T0128Z",
+    "started_at": "2026-11-29T01:28:21Z",
+    "ended_at": "2026-11-29T01:54:26.424Z",
     "completed_cycles": 6,
     "new_species": 0,
     "revised_species": 6,
-    "versions": 1590,
+    "versions": 1596,
     "scientifically_verified": 0,
     "new_user_confirmations": 0,
-    "new_sources": 0,
+    "new_sources": 1,
     "reused_distinct_source_ids": 13,
-    "reused_distinct_publications": 11,
-    "source_factual_corrections": 0,
+    "distinct_source_ids": 14,
     "source_access_upgrades": 1,
-    "design_age_attribution_corrections": 2,
+    "source_scope_clarifications": 1,
+    "manifest_duplicate_rows_removed": 1,
     "local_pass_with_limitations": 5,
     "needs_revision": [
-      "44-strix-uralensis-v12"
+      "56-bubo-virginianus-v7"
     ],
     "run_records": [
-      "owl-pet/production/runs/20261128T2326Z-cycle3-20261129T0027Z-44-strix-uralensis-v12.json",
-      "owl-pet/production/runs/20261128T2326Z-cycle4-20261129T0027Z-59-ketupa-zeylonensis-v8.json",
-      "owl-pet/production/runs/20261128T2326Z-cycle5-20261129T0027Z-60-ketupa-flavipes-v8.json",
-      "owl-pet/production/runs/20261128T2326Z-cycle6-20261129T0027Z-61-ketupa-ketupu-v7.json",
-      "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json",
-      "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json"
+      "owl-pet/production/runs/20261129T0027Z-cycle3-20261129T0128Z-56-bubo-virginianus-v7.json",
+      "owl-pet/production/runs/20261129T0027Z-cycle4-20261129T0128Z-64-tyto-glaucops-v7.json",
+      "owl-pet/production/runs/20261129T0027Z-cycle5-20261129T0128Z-65-tyto-soumagnei-v7.json",
+      "owl-pet/production/runs/20261129T0027Z-cycle6-20261129T0128Z-66-tyto-capensis-v7.json",
+      "owl-pet/production/runs/20261129T0128Z-cycle1-20261129T0128Z-67-pulsatrix-perspicillata-v8.json",
+      "owl-pet/production/runs/20261129T0128Z-cycle2-20261129T0128Z-68-tyto-tenebricosa-v8.json"
     ]
   },
-  "latest_delivery": "owl-pet/production/batches/20261129T0027Z-six-cycle-review.md",
-  "final_readback_at": "2026-11-29T00:52:00Z",
+  "latest_delivery": "owl-pet/production/batches/20261129T0128Z-six-cycle-review.md",
+  "final_readback_at": "2026-11-29T01:52:19.658111+00:00",
   "last_delivery": {
-    "run_id": "20261129T0027Z",
+    "run_id": "20261129T0128Z",
     "production_cycles": 6,
     "status": "PARTIAL_SCIENTIFIC",
-    "evidence_head": "15e4aee5ba164d6c738cffb86748d51f7b8c9ea1",
-    "report": "owl-pet/production/batches/20261129T0027Z-six-cycle-review.md",
+    "evidence_head": "0fb7b781b907f6de99213dcbbbd8e97e8fc45ef5",
+    "report": "owl-pet/production/batches/20261129T0128Z-six-cycle-review.md",
     "local_pass": 5,
     "needs_revision": [
-      "44-strix-uralensis-v12"
+      "56-bubo-virginianus-v7"
     ],
-    "next_batch": "20261129T0027Z",
+    "next_batch": "20261129T0128Z",
     "next_cycle": 3
   },
   "legacy_top_level_completed_cycles_before_20261128T1929Z": [
@@ -89376,5 +89376,97 @@
       "next_batch": "20261128T2326Z",
       "next_cycle": 3
     }
+  },
+  "legacy_top_level_checkpoint_before_20261129T0128Z": {
+    "active_batch_id": "20261129T0027Z",
+    "active_cycle": 3,
+    "current_stage": "IDLE",
+    "next_cycle": 3,
+    "active_batch": "20261129T0027Z",
+    "active": false,
+    "stage": "IDLE",
+    "last_checkpoint": {
+      "run_id": "20261128T0030Z",
+      "at": "2026-11-28T00:51:47.751Z",
+      "completed_cycles_this_invocation": 6,
+      "new_species": 0,
+      "revised_versions": 6,
+      "revised_species": 6,
+      "unique_species": 207,
+      "total_species": 251,
+      "current_batch_id": "20261128T0030Z",
+      "current_batch_completed": 4,
+      "next_cycle": 5,
+      "other_partial_batches": 0,
+      "report": "owl-pet/production/batches/20261128T0030Z-six-cycle-review.md",
+      "scientifically_verified": false
+    },
+    "completed_cycles": [
+      {
+        "cycle": 1,
+        "species": "62-ketupa-sumatrana-v8",
+        "commit_sha": "94608bb0e4a14e449426846ddafe0554da073207",
+        "archive_commit": "8bdd005ae7dc1d6d67986d94c7add8489fe6ecbc",
+        "run_record": "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json"
+      },
+      {
+        "cycle": 2,
+        "species": "63-scotopelia-peli-v7",
+        "commit_sha": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+        "archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
+        "run_record": "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json"
+      }
+    ],
+    "last_verified": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+    "last_delivery": {
+      "run_id": "20261129T0027Z",
+      "production_cycles": 6,
+      "status": "PARTIAL_SCIENTIFIC",
+      "evidence_head": "15e4aee5ba164d6c738cffb86748d51f7b8c9ea1",
+      "report": "owl-pet/production/batches/20261129T0027Z-six-cycle-review.md",
+      "local_pass": 5,
+      "needs_revision": [
+        "44-strix-uralensis-v12"
+      ],
+      "next_batch": "20261129T0027Z",
+      "next_cycle": 3
+    },
+    "last_invocation": {
+      "owner": "20261129T0027Z",
+      "started_at": "2026-11-29T00:27:19Z",
+      "ended_at": "2026-11-29T00:52:42.879Z",
+      "completed_cycles": 6,
+      "new_species": 0,
+      "revised_species": 6,
+      "versions": 1590,
+      "scientifically_verified": 0,
+      "new_user_confirmations": 0,
+      "new_sources": 0,
+      "reused_distinct_source_ids": 13,
+      "reused_distinct_publications": 11,
+      "source_factual_corrections": 0,
+      "source_access_upgrades": 1,
+      "design_age_attribution_corrections": 2,
+      "local_pass_with_limitations": 5,
+      "needs_revision": [
+        "44-strix-uralensis-v12"
+      ],
+      "run_records": [
+        "owl-pet/production/runs/20261128T2326Z-cycle3-20261129T0027Z-44-strix-uralensis-v12.json",
+        "owl-pet/production/runs/20261128T2326Z-cycle4-20261129T0027Z-59-ketupa-zeylonensis-v8.json",
+        "owl-pet/production/runs/20261128T2326Z-cycle5-20261129T0027Z-60-ketupa-flavipes-v8.json",
+        "owl-pet/production/runs/20261128T2326Z-cycle6-20261129T0027Z-61-ketupa-ketupu-v7.json",
+        "owl-pet/production/runs/20261129T0027Z-cycle1-20261129T0027Z-62-ketupa-sumatrana-v8.json",
+        "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json"
+      ]
+    },
+    "latest_delivery": "owl-pet/production/batches/20261129T0027Z-six-cycle-review.md",
+    "last_verified_commit": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+    "last_verification_commit": "d81cd8eabdc8b7c2f1136f474be3fbc7fcb6235e",
+    "last_archive_commit": "7088bf87489118fdb63a68f0185c97bcb47b52d3",
+    "last_completed_batch_id": "20261128T2326Z",
+    "active_species": null,
+    "last_verified_species": "63-scotopelia-peli-v7",
+    "last_completed_cycle": 2
   }
 }

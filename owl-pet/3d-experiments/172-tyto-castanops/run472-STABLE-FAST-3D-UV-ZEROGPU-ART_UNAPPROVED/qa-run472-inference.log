@@ -1,0 +1,59 @@
+Connecting to public Stable Fast 3D ZeroGPU Space
+Loaded as API: https://stabilityai-stable-fast-3d.hf.space
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 4
+
+ - predict(fr, api_name="/update_foreground_ratio") -> preview_background_removal
+    Parameters:
+     - [Slider] fr: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+
+ - predict(x, api_name="/lambda") -> 3d_model
+    Parameters:
+     - [File] x: filepath (required)  
+    Returns:
+     - [Litmodel3d] 3d_model: filepath 
+
+ - predict(image, fr, api_name="/requires_bg_remove") -> (preview_background_removal, 3d_model)
+    Parameters:
+     - [Image] image: filepath (required)  
+     - [Slider] fr: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+     - [Litmodel3d] 3d_model: filepath 
+
+ - predict(input_image, foreground_ratio, remesh_option, vertex_count, texture_size, api_name="/run_button") -> (preview_background_removal, 3d_model)
+    Parameters:
+     - [Image] input_image: filepath (required)  
+     - [Slider] foreground_ratio: float (not required, defaults to:   0.85)  (numeric value between 0.5 and 1.0) 
+     - [Radio] remesh_option: Literal['None', 'Triangle', 'Quad'] (not required, defaults to:   None)  
+     - [Slider] vertex_count: float (not required, defaults to:   -1)  (numeric value between -1 and 20000) 
+     - [Slider] texture_size: float (not required, defaults to:   1024)  (numeric value between 512 and 2048) 
+    Returns:
+     - [Image] preview_background_removal: filepath 
+     - [Litmodel3d] 3d_model: filepath 
+
+NAMED_ENDPOINTS ['/update_foreground_ratio', '/lambda', '/requires_bg_remove', '/run_button']
+CALL prepare-transparent-input api=/requires_bg_remove args=[{'path': 'qa-out/run472/rightmost_baby_owl_512_rgba.png', 'meta': {'_type': 'gradio.FileData'}, 'orig_name': 'rightmost_baby_owl_512_rgba.png'}, 0.85]
+RESULT prepare-transparent-input: ({'visible': True, 'value': '/tmp/gradio/d26f599d4f83a9be009c8ad8eac4f48f6342629df4587418cfcd2c3b7424633e/image.webp', '__type__': 'update'}, {'visible': False, '__type__': 'update'})
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run472_sf3d_zero.py", line 96, in <module>
+    raise RuntimeError("Unexpected preprocessing result; expected background state at output index 2: "+repr(prep)[:3000])
+RuntimeError: Unexpected preprocessing result; expected background state at output index 2: ({'visible': True, 'value': '/tmp/gradio/d26f599d4f83a9be009c8ad8eac4f48f6342629df4587418cfcd2c3b7424633e/image.webp', '__type__': 'update'}, {'visible': False, '__type__': 'update'})
+
+{
+  "run": "472",
+  "provider": "Hugging Face public Space stabilityai/stable-fast-3d",
+  "hardware": "public ZeroGPU; anonymous Gradio client; no token",
+  "model": "stabilityai/stable-fast-3d",
+  "license": "Stability AI Community License; commercial use is permitted subject to registration/attribution and the USD 1M annual revenue threshold; verify entity eligibility before release",
+  "input": "qa-out/run472/rightmost_baby_owl_512_rgba.png",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "variants": [],
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "error": "RuntimeError(\"Unexpected preprocessing result; expected background state at output index 2: ({'visible': True, 'value': '/tmp/gradio/d26f599d4f83a9be009c8ad8eac4f48f6342629df4587418cfcd2c3b7424633e/image.webp', '__type__': 'update'}, {'visible': False, '__type__': 'update'})\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run472_sf3d_zero.py\", line 96, in <module>\n    raise RuntimeError(\"Unexpected preprocessing result; expected background state at output index 2: \"+repr(prep)[:3000])\nRuntimeError: Unexpected preprocessing result; expected background state at output index 2: ({'visible': True, 'value': '/tmp/gradio/d26f599d4f83a9be009c8ad8eac4f48f6342629df4587418cfcd2c3b7424633e/image.webp', '__type__': 'update'}, {'visible': False, '__type__': 'update'})\n"
+}

@@ -1,3 +1,5 @@
 Run479: fix the source alpha matte by removing only edge-connected near-black background components; rerun MIT TripoSR CPU inference; install NumPy into Blender's matching Python 3.11 target; require real mobile GLB, eight renders, topology audit and Three.js WebGL2 desktop/phone QA. No paid services, no main, no 251-species pipeline changes.
 
 Retry Run479 after changing the matte guard to reject only edge-connected dark background, not isolated dark eyes or claws. Preserve previous failed attempt in archive.
+
+Run479 attempt 3: use Ubuntu python3-numpy for Blender's Python 3.12 (not a cp311 wheel), preserve prior attempts under distinct attempt directories, then inspect multi-view renders, topology and WebGL2.

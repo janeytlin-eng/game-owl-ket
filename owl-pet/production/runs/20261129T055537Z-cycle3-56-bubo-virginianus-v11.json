@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "20261129T055537Z-cycle3-56-bubo-virginianus-v11",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "target": "56-bubo-virginianus-v11-recovery",
+  "species_number": 56,
+  "scientific_name": "Bubo virginianus",
+  "historical_name": "Strix virginiana",
+  "started_at": "2026-11-29T05:55:37Z",
+  "status": "IN_PROGRESS",
+  "batch_progress_before": "2/6",
+  "batch_progress_after": "2/6",
+  "next_cycle": 3,
+  "unique_species_before": 207,
+  "unique_species_after": 207,
+  "total_species": 251,
+  "recovery": {
+    "prior_v10_run": "owl-pet/production/runs/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
+    "prior_v10_lease": "owl-pet/production/leases/20261129T054225Z-cycle3-56-bubo-virginianus-v10.json",
+    "prior_v10_lease_status": "BLOCKED/RELEASED; no active lease",
+    "prior_v10_image_local_path_unavailable": true,
+    "available_reference": "/mnt/data/56-bubo-virginianus-v9.png",
+    "canonical_batch_state_content_unavailable": true,
+    "no_cycle_credit_until_exact_image_archive_and_readback": true
+  },
+  "stages": [
+    {
+      "stage": "RESEARCH_READY",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "status": "PENDING"
+    },
+    {
+      "stage": "REVIEWED",
+      "status": "PENDING"
+    },
+    {
+      "stage": "ARCHIVED",
+      "status": "PENDING"
+    },
+    {
+      "stage": "VERIFIED",
+      "status": "PENDING"
+    }
+  ]
+}

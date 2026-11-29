@@ -1,0 +1,225 @@
+name: "Owl #172 Run468 — Mint CC0 Barn Owl donor asset audit (isolated)"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run468-mint-cc0-donor-audit"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run468-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owl172-run468-mint-cc0-donor-audit
+  cancel-in-progress: false
+
+jobs:
+  donor-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run468-mint-cc0-donor-audit
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run468-mint-cc0-donor-audit.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download exact CC0 donor GLB from published source
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/run468
+          URL="https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53"
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 180 "$URL" -o qa-out/run468/mint-barn-owl-cc0.glb
+          test "$(stat -c %s qa-out/run468/mint-barn-owl-cc0.glb)" -eq 1857216
+          python - <<'PY'
+          from pathlib import Path
+          import struct,hashlib,json
+          p=Path("qa-out/run468/mint-barn-owl-cc0.glb")
+          b=p.read_bytes()
+          magic,version,length=struct.unpack_from("<III",b,0)
+          if magic!=0x46546c67 or version!=2 or length!=len(b): raise SystemExit("GLB header/length invalid")
+          jlen,jtype=struct.unpack_from("<II",b,12)
+          doc=json.loads(b[20:20+jlen].decode("utf-8"))
+          result={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"magic_ok":True,"version":version,
+                  "asset":doc.get("asset"),"meshes":len(doc.get("meshes",[])),"materials":len(doc.get("materials",[])),
+                  "images":len(doc.get("images",[])),"textures":len(doc.get("textures",[]))}
+          Path("qa-out/run468/source-glb-header.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+          sha256sum qa-out/run468/mint-barn-owl-cc0.glb > qa-out/run468/SHA256SUMS.txt
+
+      - name: Install free Blender and matching NumPy
+        run: |
+          set -euo pipefail
+          sudo apt-get update 2>&1 | tee qa-out/apt-update.log
+          sudo apt-get install -y blender python3-numpy 2>&1 | tee qa-out/apt-install.log
+          blender --version | tee qa-out/blender-version.txt
+          BLENDER_NUMPY_SITE="/usr/lib/python3/dist-packages"
+          BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',sys.version,numpy.__version__)" > qa-out/blender-numpy-probe.log 2>&1
+          grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
+          echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+
+      - name: Blender native four-view PBR render and GLB roundtrip
+        run: |
+          set -euo pipefail
+          cat > qa-out/run468/render_donor.py <<'PY'
+          import bpy,json,hashlib
+          from pathlib import Path
+          from mathutils import Vector
+          from math import radians,sin,cos
+          root=Path("qa-out/run468")
+          model=root/"mint-barn-owl-cc0.glb"
+          bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+          bpy.ops.import_scene.gltf(filepath=str(model))
+          meshes=[o for o in bpy.context.scene.objects if o.type=="MESH" and len(o.data.polygons)]
+          if not meshes: raise RuntimeError("No donor mesh imported")
+          bounds=[o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+          lo=Vector((min(v[i] for v in bounds) for i in range(3))); hi=Vector((max(v[i] for v in bounds) for i in range(3)))
+          center=(lo+hi)/2; dims=hi-lo; size=max(dims)
+          scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.samples=32; scene.cycles.use_denoising=False
+          scene.render.resolution_x=768; scene.render.resolution_y=768; scene.render.resolution_percentage=100
+          scene.world.color=(0.23,0.23,0.23)
+          def area(name,xyz,power,scale):
+              d=bpy.data.lights.new(name,type="AREA"); d.energy=power; d.shape="DISK"; d.size=scale*size
+              o=bpy.data.objects.new(name,d); scene.collection.objects.link(o); o.location=center+Vector(xyz)*size
+              o.rotation_euler=(center-o.location).to_track_quat("-Z","Y").to_euler()
+          area("soft_key",(-2.5,3.2,3.0),520,4.5); area("soft_fill",(2.8,1.2,-2.5),260,3.5)
+          cd=bpy.data.cameras.new("RUN468_Y_UP_CAMERA"); cam=bpy.data.objects.new("RUN468_Y_UP_CAMERA",cd); scene.collection.objects.link(cam); scene.camera=cam
+          cd.type="ORTHO"; cd.ortho_scale=1.45*size
+          views=[("front",0),("quarter",45),("side",90),("back",180)]
+          for name,deg in views:
+              a=radians(deg); cam.location=center+Vector((4*sin(a),1.35,4*cos(a)))*size
+              cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+              scene.render.filepath=str(root/f"run468_{name}.png"); bpy.ops.render.render(write_still=True)
+          out=root/"mint-barn-owl-roundtrip.glb"
+          bpy.ops.export_scene.gltf(filepath=str(out),export_format="GLB")
+          report={"blender":bpy.app.version_string,"mesh_objects":len(meshes),"vertices":sum(len(o.data.vertices) for o in meshes),
+                  "triangles":sum(len(o.data.polygons) for o in meshes),"bounds_min":list(lo),"bounds_max":list(hi),
+                  "dimensions":list(dims),"rendered_views":[x[0] for x in views],"roundtrip_bytes":out.stat().st_size,
+                  "roundtrip_sha256":hashlib.sha256(out.read_bytes()).hexdigest(),
+                  "materials":[m.name for m in bpy.data.materials],"texture_images":[i.name for i in bpy.data.images]}
+          (root/"blender-donor-metrics.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          export PYTHONPATH="$BLENDER_NUMPY_SITE${PYTHONPATH:+:$PYTHONPATH}"
+          blender -b -t 2 -P qa-out/run468/render_donor.py > qa-out/run468/blender-render.log 2>&1
+          python -m pip install --disable-pip-version-check pillow==12.3.0 numpy==2.3.5 trimesh==4.11.1 > qa-out/pip-audit.log 2>&1
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          import json,hashlib,numpy as np,trimesh,struct
+          root=Path("qa-out/run468")
+          names=["front","quarter","side","back"]
+          sheet=Image.new("RGB",(1536,1536),(244,240,232)); draw=ImageDraw.Draw(sheet)
+          for i,n in enumerate(names):
+              p=root/f"run468_{n}.png"
+              if not p.exists(): raise SystemExit(f"Missing render {p}")
+              im=Image.open(p).convert("RGB").resize((768,768)); x=(i%2)*768; y=(i//2)*768
+              sheet.paste(im,(x,y)); draw.text((x+14,y+12),n.upper(),fill=(30,25,20))
+          sheet.save(root/"run468_four_views.jpg",quality=90)
+          p=root/"mint-barn-owl-cc0.glb"; b=p.read_bytes(); magic,version,length=struct.unpack_from("<III",b,0)
+          s=trimesh.load(p,force="scene",process=False); ms=[g for g in s.geometry.values() if isinstance(g,trimesh.Trimesh) and len(g.faces)]
+          audit={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"glb_header_valid":magic==0x46546c67 and version==2 and length==len(b),
+                 "mesh_objects":len(ms),"vertices":sum(len(m.vertices) for m in ms),"triangles":sum(len(m.faces) for m in ms),
+                 "bounds":s.bounds.tolist(),"finite":all(np.isfinite(m.vertices).all() for m in ms),
+                 "degenerate_faces":sum(int(np.any(m.area_faces<1e-12)) for m in ms),"watertight":all(m.is_watertight for m in ms)}
+          (root/"independent-glb-audit.json").write_text(json.dumps(audit,indent=2)); print(json.dumps(audit,indent=2))
+          PY
+
+      - name: Three.js WebGL2 desktop and phone-size donor smoke test
+        if: always()
+        run: |
+          set +e
+          mkdir -p qa-out/viewer/public qa-out/run468/browser
+          cp qa-out/run468/mint-barn-owl-cc0.glb qa-out/viewer/public/model.glb 2>/dev/null
+          if [ ! -s qa-out/viewer/public/model.glb ]; then echo "No donor GLB" > qa-out/run468/browser-skipped.txt; exit 0; fi
+          cd qa-out/viewer
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+          if [ "$?" -ne 0 ]; then echo "npm install failed" > ../run468/browser-skipped.txt; exit 0; fi
+          npx playwright install chromium > ../playwright-install.log 2>&1
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eee8dc}canvas{display:block;width:100%;height:100%}</style></head><body><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          window.qa={loaded:false,errors:[]};
+          try{const r=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+          const gl=r.getContext(),s=new THREE.Scene();s.background=new THREE.Color(0xeee8dc);s.add(new THREE.HemisphereLight(0xfff4e5,0x62594f,2));
+          const l=new THREE.DirectionalLight(0xffe8ca,3);l.position.set(3,5,6);s.add(l);const c=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.001,100);
+          const g=await new GLTFLoader().loadAsync('/public/model.glb');s.add(g.scene);const b=new THREE.Box3().setFromObject(g.scene),center=b.getCenter(new THREE.Vector3()),size=b.getSize(new THREE.Vector3());
+          const dirs={front:new THREE.Vector3(0,0,1),quarter:new THREE.Vector3(1,0,1).normalize(),side:new THREE.Vector3(1,0,0),back:new THREE.Vector3(0,0,-1)};
+          window.qa.view=n=>{c.up.set(0,1,0);c.position.copy(center).addScaledVector(dirs[n],Math.max(size.x,size.y,size.z)*2.8);c.lookAt(center);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.render(s,c);window.qa.current=n;};
+          window.qa.snapshot=()=>({webgl2:r.capabilities.isWebGL2,renderer:String(gl.getParameter(gl.RENDERER)),triangles:r.info.render.triangles,glError:gl.getError(),view:window.qa.current});
+          window.qa.loaded=true;window.qa.view('front');}catch(e){window.qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import {chromium} from 'playwright';import fs from 'node:fs';import path from 'node:path';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const out=[];
+          for(const vp of [{name:'desktop',width:1280,height:800},{name:'phone',width:390,height:844}]){const p=await browser.newPage({viewport:{width:vp.width,height:vp.height}});
+          p.on('pageerror',e=>out.push({viewport:vp.name,error:String(e)}));await p.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:90000});await p.waitForTimeout(300);
+          const ready=await p.evaluate(()=>({loaded:!!window.qa?.loaded,errors:window.qa?.errors||[]}));if(!ready.loaded){out.push({viewport:vp.name,ready});await p.close();continue;}
+          for(const v of ['front','quarter','side','back']){await p.evaluate(x=>window.qa.view(x),v);await p.waitForTimeout(80);const m=await p.evaluate(()=>window.qa.snapshot());const f=path.join('../run468/browser',vp.name+'-'+v+'.png');await p.screenshot({path:f});out.push({viewport:vp.name,...m,screenshot:f});}await p.close();}
+          await browser.close();fs.writeFileSync('../run468/browser/browser-qa.json',JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));
+          JS
+          python -m http.server 4173 --directory . > ../viewer-server.log 2>&1 & server=$!; sleep 2; node smoke.mjs; rc=$?; kill "$server" 2>/dev/null || true; echo "$rc" > ../run468/browser/browser.exit
+          cd ../..
+          exit 0
+
+      - name: Archive CC0 donor and independent evidence on isolated branch
+        if: always()
+        run: |
+          set +e
+          OUT="owl-pet/3d-experiments/172-tyto-castanops/run468-MINT-CC0-BARN-OWL-DONOR-REFERENCE-ONLY"
+          mkdir -p "$OUT"
+          cp -a qa-out/run468/. "$OUT/" 2>/dev/null
+          cp qa-out/apt-update.log qa-out/apt-install.log qa-out/blender-version.txt qa-out/blender-numpy-probe.log qa-out/pip-audit.log "$OUT/" 2>/dev/null
+          cat > "$OUT/README.md" <<'MD'
+          # Run468 — Mint CC0 Barn Owl donor asset audit
+
+          **Reference only; not a juvenile and not an approved #172 pet.**
+
+          Source: https://mint.gg/free-3d-models/barn-owl
+          Direct GLB: https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53
+          License: CC0 1.0 Universal, as stated by the source page.
+          Published: 2026-11-24. Source reports 19,966 triangles, one mesh, one material, four textures, 1,857,216 bytes, Y-up.
+
+          This asset is an adult Barn Owl standing on a display stand. It is not Tyto castanops and not a chick. It may be considered only as a donor/reference for broad Tyto facial-disc, bill, foot and feather anatomy. Any derivative must be independently reshaped and reviewed against the #172 age-unknown mesoptile design boundary. The source license is CC0, but species substitution is not scientific evidence.
+
+          Four native Blender Cycles views, independent GLB audit and Three.js Chromium SwiftShader desktop/phone-size smoke results are included. Software rendering is not a physical phone GPU/performance test. Do not release this donor as the requested character and do not modify the 251-species production pipeline or live pet prototype.
+          MD
+          find "$OUT" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$OUT/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run468 CC0 Barn Owl donor asset audit"
+            git push origin "HEAD:research/owl172-run468-mint-cc0-donor-audit"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run468-mint-cc0-donor-audit
+          path: |
+            qa-out/run468
+            qa-out/apt-update.log
+            qa-out/apt-install.log
+            qa-out/blender-version.txt
+            qa-out/blender-numpy-probe.log
+            qa-out/pip-audit.log
+          if-no-files-found: warn
+          retention-days: 30

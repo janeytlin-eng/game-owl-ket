@@ -82,8 +82,7 @@ def soften_and_recolor_images(outdir, cfg):
                 n[:,:,2]=np.maximum(n[:,:,2],0.05)
                 lens=np.linalg.norm(n,axis=2,keepdims=True)
                 n/=np.maximum(lens,1e-6)
-                rgb2=np.clip(n*0.5+0.5,0.0,1.0)
-                raw[:,:,:3]=rgb2
+                raw[:,:,:3]=np.clip(n*0.5+0.5,0.0,1.0)
                 kind="normal_softened"
             else:
                 sigma=cfg["texture_blur"]*(0.8 if "leg" in name else 1.0)
@@ -101,14 +100,13 @@ def soften_and_recolor_images(outdir, cfg):
                     low=np.array([0.72,0.63,0.50],dtype=np.float32)
                     high=np.array([0.99,0.96,0.88],dtype=np.float32)
                 noise=rng.normal(0.0,0.004,(h,w,1)).astype(np.float32)
-                recolored=low[None,None,:]+t[:,:,None]*(high-low)[None,None,:]+noise
-                raw[:,:,:3]=np.clip(recolored,0.0,1.0)
+                raw[:,:,:3]=np.clip(low[None,None,:]+t[:,:,None]*(high-low)[None,None,:]+noise,0.0,1.0)
                 kind="cream_down_recolor"
             img.pixels[:]=raw.reshape(-1).tolist()
             img.update()
+            Path(outdir,"textures").mkdir(parents=True,exist_ok=True)
             img.filepath_raw=str(Path(outdir)/"textures"/(Path(img.name).stem+"_run463.png"))
             img.file_format="PNG"
-            Path(outdir,"textures").mkdir(parents=True,exist_ok=True)
             img.save()
             img.pack()
             changed.append({"image":img.name,"size":[int(w),int(h)],"operation":kind,"saved":img.filepath_raw})
@@ -116,7 +114,7 @@ def soften_and_recolor_images(outdir, cfg):
             changed.append({"image":img.name,"error":str(e)})
     return changed
 
-def soften_materials(cfg):
+def soften_materials():
     mats=[]
     for mat in bpy.data.materials:
         if not mat.use_nodes:
@@ -131,7 +129,6 @@ def soften_materials(cfg):
             spec=bsdf.inputs.get("Specular IOR Level")
             if spec is not None:
                 spec.default_value=0.18
-            # Add a very low-amplitude micro-down normal over the softened feather normal.
             nodes=mat.node_tree.nodes
             links=mat.node_tree.links
             old_normal=None
@@ -184,6 +181,8 @@ def pose_from_idle(arm):
         bpy.context.scene.frame_set(mid)
         bpy.context.view_layer.update()
         saved={pb.name:pb.matrix_basis.copy() for pb in arm.pose.bones}
+        for track in arm.animation_data.nla_tracks:
+            track.mute=True
         arm.animation_data.action=None
         for name,matrix in saved.items():
             arm.pose.bones[name].matrix_basis=matrix
@@ -198,14 +197,11 @@ def scale_bone(pb, sx=1.0, sy=1.0, sz=1.0):
 
 def apply_rig_proportions(arm,cfg):
     bones=arm.pose.bones
-    # Enlarge the cranium and compress the two neck segments to remove the adult long-neck profile.
     scale_bone(bones.get("Head"),cfg["head"],cfg["head"],cfg["head"])
     scale_bone(bones.get("Neck1"),1.0,cfg["neck"],1.0)
     scale_bone(bones.get("Neck2"),1.0,cfg["neck"],1.0)
-    # Broaden the trunk while keeping its vertical length compact.
     scale_bone(bones.get("Chest"),cfg["chest"],0.96,cfg["chest"])
     scale_bone(bones.get("Hips"),cfg["hips"],0.94,cfg["hips"])
-    # Shorten the leg chain and tuck the tail beneath the body.
     for side in ["L","R"]:
         scale_bone(bones.get("Thigh_"+side),1.0,cfg["legs"],1.0)
         scale_bone(bones.get("Shin_"+side),1.0,cfg["legs"],1.0)
@@ -224,7 +220,8 @@ def apply_rig_proportions(arm,cfg):
     bpy.context.view_layer.update()
 
 def bake_armature(mesh_objects,arm):
-    bpy.context.object.mode_set(mode="OBJECT") if bpy.context.object and bpy.context.object.mode!="OBJECT" else None
+    if bpy.context.object and bpy.context.object.mode!="OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
     applied=0
     for obj in mesh_objects:
         if obj.data.users>1:
@@ -263,7 +260,6 @@ def deform_compact_body(mesh_objects,cfg):
             legs=1.0-smoothstep(0.02,0.27,h)
             sx=cfg["global_width"]+cfg["head_extra"]*head+cfg["body_extra"]*body
             sz=cfg["global_depth"]+cfg["head_depth_extra"]*head+cfg["body_depth_extra"]*body
-            # Bring folded outer wing tips closer to the body; the rig has already shortened them.
             outer=min(1.0,max(0.0,(abs(p.x-cx)/max(extent[0]*0.5,1e-5)-0.42)/0.5))
             sx*=1.0-cfg["outer_wing_tuck"]*outer*(1.0-head)
             yscale=cfg["global_height"]*(1.0-cfg["leg_extra_compress"]*legs)
@@ -353,12 +349,12 @@ def run_variant(source,reference,outdir,label,cfg):
     deform=deform_compact_body(mesh_objects,cfg)
     recalc_normals(mesh_objects)
     texture_changes=soften_and_recolor_images(outdir,cfg)
-    material_changes=soften_materials(cfg)
+    material_changes=soften_materials()
     render_views(mesh_objects,outdir,label)
     export_path=Path(outdir)/(label+".glb")
     export_mesh(mesh_objects,export_path)
     bounds_min,bounds_max=bounds_of(mesh_objects)
-    return {"label":label,"pose":pose,"armature_modifiers_applied":applied,"bone_count":52,
+    return {"label":label,"pose":pose,"armature_modifiers_applied":applied,
         "config":cfg,"deform":deform,"bounds_after":[bounds_min.tolist(),bounds_max.tolist()],
         "textures":texture_changes,"materials":material_changes,"file_bytes":export_path.stat().st_size,
         "sha256":sha256(export_path),"mesh_objects":len(mesh_objects)}

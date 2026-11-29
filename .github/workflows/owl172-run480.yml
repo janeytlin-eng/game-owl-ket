@@ -6,7 +6,10 @@ on:
       - "research/owl172-run480-original-sdf-down-groom-native-qa"
     paths:
       - ".github/workflows/owl172-run480.yml"
-      - "owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/**"
+
+concurrency:
+  group: owl172-run480-native-sculpt
+  cancel-in-progress: true
 
 permissions:
   contents: write

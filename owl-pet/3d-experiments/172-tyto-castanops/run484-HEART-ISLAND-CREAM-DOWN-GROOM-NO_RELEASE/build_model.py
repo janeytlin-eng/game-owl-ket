@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run484 attempt 2: alpha-validated face atlas, preserved juvenile silhouette and soft down geometry."""
+"""Run484 attempt 3: centerline-aligned heart face, rounded juvenile SDF and soft cream down."""
 import argparse, hashlib, json, math
 from pathlib import Path
 import numpy as np, trimesh
@@ -76,8 +76,8 @@ def make_atlas(source, out):
     # Keep only the actual heart-shaped facial disc from the reference.
     # The surrounding juvenile down is reconstructed as a continuous cream coat,
     # preventing dark side/background pixels from wrapping around the body.
-    xn = (xx - 256.0) / 132.0
-    yn = (164.0 - yy) / 112.0
+    xn = (xx - 256.0) / 124.0
+    yn = (164.0 - yy) / 108.0
     hq = xn * xn + yn * yn - 1.0
     heart_f = hq ** 3 - xn * xn * yn ** 3
     heart_gx = 6.0 * xn * hq ** 2 - 2.0 * xn * yn ** 3
@@ -88,6 +88,11 @@ def make_atlas(source, out):
     alpha = source_alpha * face_mask  # source_alpha is already normalized to [0, 1]
 
     lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
+    # The source cutout contains a dark background remnant in the upper-right
+    # outside the facial rim. Remove only that corner; preserve both eyes and bill.
+    dark_corner = (lum < 0.12) & (xx > 350) & (yy < 150)
+    alpha[dark_corner] = 0.0
+    dark_corner_pixels_removed = int(dark_corner.sum())
     # Lift pale facial down while retaining the dark heart rim, eyes and beak.
     lift = np.clip((lum - 0.18) / 0.62, 0.0, 1.0) * 0.42
     graded = np.clip(rgb * (1.0 - lift[:, :, None]) + CREAM[None, None, :] * lift[:, :, None], 0, 1)
@@ -114,6 +119,7 @@ def make_atlas(source, out):
         "edge_feather_width_px": 10,
         "face_texture_alpha_coverage": face_alpha_coverage,
         "face_texture_alpha_max": float(alpha.max()),
+        "dark_corner_pixels_removed": dark_corner_pixels_removed,
     }
 
 def main():
@@ -137,8 +143,8 @@ def main():
     zs = np.linspace(zmin, zmax, nz, dtype=np.float32)
     py0, py1 = float(s["y"][0]), float(s["y"][-1])
     t = np.clip((ys - py0) / (py1 - py0), 0, 1)
-    # The source contour already narrows naturally; a global sine taper
-    # incorrectly turns the rounded crown into a pointed egg.
+    # Keep the measured contour and use a smooth SDF intersection at the crown/rump;
+    # this avoids both the pointed egg and the flat cut planes from attempt 2.
     wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002), 0.002).astype(np.float32)
     head_factor = 1.0 + 0.080 * np.exp(-((ys - 0.42) / 0.22) ** 2)
     neck_factor = 1.0 - 0.050 * np.exp(-((ys - 0.08) / 0.12) ** 2)
@@ -153,14 +159,21 @@ def main():
     radial = np.sqrt(((X - C) / W) ** 2 + (Z / D) ** 2)
     field = ((radial - 1) * np.minimum(W, D)).astype(np.float32)
     vertical = np.maximum(py0 - Y, Y - py1).astype(np.float32)
-    field = np.maximum(field, vertical)
+    # Polynomial smooth-max rounds the vertical clipping planes into a natural crown and rump.
+    smooth_k = 0.045
+    h = np.maximum(smooth_k - np.abs(field - vertical), 0.0) / smooth_k
+    field = np.maximum(field, vertical) + (h ** 3) * smooth_k / 6.0
 
     # The source alpha silhouette already contains the juvenile shoulder/wing outline.
     # Do not add detached ellipsoidal wing lobes: they widened Run483 and destabilised connectivity.
 
-    # Shallow heart-shaped facial relief is sculpted into the continuous front surface.
-    FACE_RX, FACE_RY, FACE_CY = 0.39, 0.43, 0.37
-    xn = X / FACE_RX
+    # Align the heart relief to the measured source face centre, not the body origin.
+    # The source body centreline is offset at face height; attempt 2 left the disc
+    # displaced and clipped one eye. Derive face dimensions from the source mask.
+    FACE_CY = 0.86 - (164.0 - float(s["crop"][0])) * float(s["sy"])
+    FACE_CX = float(np.interp(FACE_CY, s["y"], s["cx"]))
+    FACE_RX, FACE_RY = 124.0 * float(s["sx"]), 108.0 * float(s["sy"])
+    xn = (X - FACE_CX) / FACE_RX
     yn = (Y - FACE_CY) / FACE_RY
     hq = xn * xn + yn * yn - 1.0
     heart_f = hq ** 3 - xn * xn * yn ** 3
@@ -170,11 +183,14 @@ def main():
     heart_fill = np.clip((0.045 - heart_dist) / 0.09, 0.0, 1.0)
     heart_rim = np.exp(-((heart_dist / 0.018) ** 2))
     front_surface = np.exp(-(((Z + D) / 0.055) ** 2))
+    eye_y = 0.86 - (150.0 - float(s["crop"][0])) * float(s["sy"])
+    eye_dx = 51.0 * float(s["sx"])
     eye_dents = 0.012 * (
-        np.exp(-(((X - 0.16) / 0.044) ** 2) - (((Y - 0.42) / 0.050) ** 2)) +
-        np.exp(-(((X + 0.16) / 0.044) ** 2) - (((Y - 0.42) / 0.050) ** 2))
+        np.exp(-(((X - (FACE_CX + eye_dx)) / 0.044) ** 2) - (((Y - eye_y) / 0.050) ** 2)) +
+        np.exp(-(((X - (FACE_CX - eye_dx)) / 0.044) ** 2) - (((Y - eye_y) / 0.050) ** 2))
     )
-    bill_bump = 0.020 * np.exp(-((X / 0.042) ** 2) - (((Y - 0.24) / 0.066) ** 2))
+    bill_y = 0.86 - (214.0 - float(s["crop"][0])) * float(s["sy"])
+    bill_bump = 0.020 * np.exp(-(((X - FACE_CX) / 0.042) ** 2) - (((Y - bill_y) / 0.066) ** 2))
     field += (eye_dents - 0.010 * heart_fill - 0.014 * heart_rim - bill_bump) * front_surface
 
     coarse = RNG.normal(0, 1, (22, 26, 20)).astype(np.float32)
@@ -214,7 +230,7 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 6500
+    wanted = 4500
     for _ in range(24):
         if len(selected) >= wanted:
             break
@@ -248,8 +264,8 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.97 + n * 0.12
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.009, 0.013))
-        width = float(RNG.uniform(0.0026, 0.0034))
+        length = float(RNG.uniform(0.011, 0.016))
+        width = float(RNG.uniform(0.0030, 0.0040))
         base = p + n * 0.001
         tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)
@@ -284,9 +300,10 @@ def main():
         "y0": 0.86 * SCALE_Y,
         "center_y": (s["y"] * SCALE_Y).tolist(),
         "center_x": (s["cx"] * SCALE_X).tolist(),
-        "face_rx": 0.39 * SCALE_X,
-        "face_ry": 0.43 * SCALE_Y,
-        "face_cy": 0.37 * SCALE_Y,
+        "face_cx": FACE_CX * SCALE_X,
+        "face_rx": FACE_RX * SCALE_X,
+        "face_ry": FACE_RY * SCALE_Y,
+        "face_cy": FACE_CY * SCALE_Y,
         "body_scale": [SCALE_X, SCALE_Y, SCALE_Z],
         "atlas": atlas
     }
@@ -298,7 +315,7 @@ def main():
         "source_foreground_fraction":s["fraction"],"body_scale":[SCALE_X,SCALE_Y,SCALE_Z],
         "depth_profile":"slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
         "front_relief":"scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
-        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"6,500 short broad closed four-sided mesoptile tufts",
+        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"4,500 broad closed four-sided ivory mesoptile tufts",
         "discarded_small_component_faces":int(discarded_faces),
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),

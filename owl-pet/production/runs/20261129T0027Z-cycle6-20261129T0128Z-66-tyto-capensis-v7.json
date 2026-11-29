@@ -21,11 +21,15 @@
     {
       "stage": "REVIEWED",
       "at": "2026-11-29T01:44:17.376Z"
+    },
+    {
+      "stage": "ARCHIVED",
+      "at": "2026-11-29T01:44:23.643Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle6-20261129T0128Z-66-tyto-capensis-v7.json",
-  "stage": "REVIEWED",
+  "stage": "ARCHIVED",
   "research": "访问2026-11-29上海，新0复用3。WHSO-MIKKOLA-2013 Heimo Mikkola2013本轮印刷104/PDF106实读：白腿羽、黄灰裸趾黑爪，雌雄羽似/旧性别质量未知不推翻后来区域研究；初绒白/次绒金黄概括不用于本已离巢样幼鸟定龄。AGO-OWLPAGES-2020 Deane Lewis2020-11-12 https://www.owlpages.com/owls/species.php?s=210 本轮定向外搜、实际Description58–60/Breeding67–68/Habitat69读：下三分之一跗跖与趾稀疏刚毛淡黄灰，暗灰棕黑爪；共享图鉴的二手非独立测量。AGO-BLSA-RDB-2025 Craig Whittington-Jones评估/Cassie Carstens复核2025 BirdLifeSouthAfrica https://www.birdlife.org.za/red-data-book/red-list/african-grass-owl/ 本轮实际Identification128–130/Ecology140–143：灰足，幼离巢更暗无背白斑，rufous脸繁殖成鸟存在不作年龄/性别专属键，湿长草地通道平台。书中黄灰/机构灰在定性范围相容，无定量色值；现图adult趾偏粉紫，限定去粉紫转低饱和黄灰。不改66-v6已校对上体细白点，幼鸟全保留。SEO-OSTRICH-RSD-2008/AGO-WHITTINGTON-2012旧记录存在而本轮未重读，非新增/不列本轮读源数；保留原雌鸟体量不杜撰高度。Tyto capensis旧与T.longimembris合并历史保留，现分别不改251。未知幼鸟精确年龄/飞行、色度、地区性别比例；局部裸部校对不是科学全通过。",
   "full_prompt": "Precise-object-edit #66 African Grass Owl v6: ONLY BOTH ADULTS exposed lower tarsi and toes. Correct the present pink/lilac cast toward muted pale yellowish-grey, with sparse short bristles, NOT dense toe feather socks. Keep existing dark brown-black curved claws and exact toe-ground contacts. Preserve feathered upperlegs, longleg length, joint geometry, all upperparts finewhitespots on sootyolivebrown ground, separate palebarred flightfeathers, cream male and warmbuff female face (rufous breedingadult variation documented), dark eyes/palebills. CENTRAL recent fledgling entirely unchanged, darker unspottedback, supportedgroundpose. Same damp tallgrass runway and naturalhistory style. Add small '66 · Tyto capensis v7 · CONCEPT / SCIENTIFIC CALIBRATION PENDING' in blank area. No new age, flight claim or sexheight ratio, no extra limbs. Scientific age unknown label retained.",
   "source_ids": [
@@ -48,5 +52,6 @@
   "editing_wait_seconds": 0,
   "review_result": "PASS_WITH_LIMITATIONS",
   "review": "实际查看v7：两成年下跗跖/裸趾粉紫减少转低饱和灰黄，暗爪/趾骨走向/草地接触保持；上腿羽边界稍显硬，稀疏刚毛在缩图不宜量化。成年细白点深背、浅色横斑飞羽、不同暖脸、暗眼浅喙保留，幼鸟暗无白点背/长腿地面支撑保持，未加成熟幼背斑。PWL局部颜色，不称科学全通过。新增0复用3；图鉴与专家共享源不算独立三份实测，BLSA灰足与淡黄灰相容但无校准色值。色区证据应用可见，尚未证明定量还原；不迁移#65未知幼裸部或统一雌雄尺寸。精确年龄/羽序/飞行/比例未知，页脚和ageunknown可读。",
-  "reviewed_at": "2026-11-29T01:44:17.359Z"
+  "reviewed_at": "2026-11-29T01:44:17.359Z",
+  "archived_at": "2026-11-29T01:44:23.622Z"
 }

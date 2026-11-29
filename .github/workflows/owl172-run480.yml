@@ -6,6 +6,11 @@ on:
       - "research/owl172-run480-original-sdf-down-groom-native-qa"
     paths:
       - ".github/workflows/owl172-run480.yml"
+  pull_request:
+    branches:
+      - "main"
+    paths:
+      - ".github/workflows/owl172-run480.yml"
 
 concurrency:
   group: owl172-run480-native-sculpt
@@ -23,6 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Prepare CPU tools and immutable source
         id: prepare
@@ -95,6 +101,7 @@ jobs:
           BLENDER_OUTCOME: ${{ steps.blender.outcome }}
           AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set +e
           RUN="owl-pet/3d-experiments/172-tyto-castanops/run480-SDF-ORGANIC-DOWN-GROOM-NATIVE-QA-NO_RELEASE/attempt-001"
@@ -124,5 +131,5 @@ jobs:
           git add "$RUN"
           if ! git diff --cached --quiet; then
             git commit -m "Archive Run480 SDF sculpt and native WebGL QA evidence"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            git push origin "HEAD:${TARGET_BRANCH}"
           fi

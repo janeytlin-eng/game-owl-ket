@@ -8,6 +8,7 @@ Isolated research branch. Main, owl-pet/prototype/index.html, the 251-species pr
 - Read owl-pet/AGENTS.md, README.md, STATUS.md, the #172 v3 research boundary and the current prototype.
 - The production prototype is still the unrelated cat canvas pet; it is not being replaced.
 - Run482 attempt-002 produced a valid 1.606 MB continuous-body GLB (47,464 triangles, one watertight body component, PBR vertex colour) and four Cycles renders. The actual images show a plump cream egg silhouette, barely readable face, no wing/shoulder definition and a blank rear with sparse prickly fibres. Browser QA timed out before the GLB request.
+- Run483 attempt-001 completed the source silhouette build: 56,208 body vertices, 112,412 body triangles, one watertight component, plus 3,000 short fibres. Blender stopped before export because Blender 4.0.2 uses the enum `AgX - Medium High Contrast`, not `Medium High Contrast`. Visual inspection of the atlas also exposed a border-connected black background patch; attempt-002 removes border-connected near-black background pixels before both silhouette and atlas generation.
 - The source is the rightmost age-unknown mesoptile from the existing v3 concept. It has a clearly developed heart mask and real eye/beak detail. No exact age or unseen rear plumage is inferred.
 
 ## New experiment

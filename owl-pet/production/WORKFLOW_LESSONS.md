@@ -1624,3 +1624,7 @@ Actualv8 adultdistaljoints visiblebare/scalygray-brown horn, proximalfeathersrem
 
 ## 20261129T0128Z 68-tyto-tenebricosa-v8
 实际看v8：成年下腹/股部/腿羽奶黄色减少呈低饱和灰棕，较暗白点胸仍渐浅，细暗横斑杂纹和羽边保留，非涂成黑腹；原深飞羽/较显尾横斑/暗脸眼浅喙/灰裸趾暗爪抓枝未动。幼鸟灰绒/萌羽/洞底足支撑和unknownage标签完整，未套成年灰腹细纹。局部PWL，仅色向不定量科学校准。新0复用4（Hyem仅历史）；未读取新发育影像，仍未知幼龄/羽序/飞行/比例/色度。问题偏奶褐→NSW灰腹腿条纹+书dusky→中和保留条纹→实际可见，经验只应用此Australian nominate成人；不把2008合并分类用来改251，也不抹掉naturallybarredvariation。
+
+
+## 20261129T0128Z 归档恢复幂等纠错
+本次#65相同id/path/hash的manifest行在恢复归档时重复登记一次，终查发现后只去掉完全相同的重复行，不删图片/旧提交/旧研究或确认；物种数和完成轮数从未以行数增加。后续恢复先读远端run/ref/manifest，写行按id+path幂等，不仅凭会话阶段判断上一步没执行。此规则已在本次去重应用，尚未做崩溃注入测试，不声称通用恢复已验证。

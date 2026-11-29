@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run483 Blender export with front-photo UV projection and mobile LOD."""
+"""Run484 attempt 3 Blender export with centerline-aligned heart photo projection and mobile LOD."""
 import bpy, json, math, os, sys, numpy as np
 from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
@@ -61,7 +61,7 @@ for poly in body.data.polygons:
         vb = .20 + .60*clamp((y+.72)/1.58)
         # Only the heart-shaped facial disc receives the source photograph.
         # Outside it, including all side and rear surfaces, use the cream coat atlas.
-        xn = float(v.co.x) / projection["face_rx"]
+        xn = (float(v.co.x) - projection["face_cx"]) / projection["face_rx"]
         yn = (y - projection["face_cy"]) / projection["face_ry"]
         hq = xn*xn + yn*yn - 1.0
         hf = hq**3 - xn*xn*yn**3
@@ -69,23 +69,21 @@ for poly in body.data.polygons:
         gy = 6.0*yn*hq*hq - 3.0*xn*xn*yn*yn
         hd = hf / max(math.sqrt((gx/projection["face_rx"])**2 + (gy/projection["face_ry"])**2), 1e-5)
         face = clamp((0.055 - hd) / 0.11); face = face*face*(3.0-2.0*face)
-        front = clamp((-float(v.normal.z) - 0.18) / 0.52); front = front*front*(3.0-2.0*front)
+        front = clamp((-float(v.co.z) - 0.03) / 0.18); front = front*front*(3.0-2.0*front)
         photo = face * front
         w = 1.0 - photo
         uv.data[li].uv = (uf*(1-w)+ub*w,vf*(1-w)+vb*w)
 
 down_mat = bpy.data.materials.new("Ivory_short_down_fibres_PBR"); down_mat.use_nodes = True
 dbs = down_mat.node_tree.nodes.get("Principled BSDF"); dbs.inputs["Roughness"].default_value = .98
+if "Base Color" in dbs.inputs: dbs.inputs["Base Color"].default_value = (0.965,0.945,0.885,1.0)
 for key in ("Sheen Weight","Sheen"):
     if key in dbs.inputs: dbs.inputs[key].default_value = .95; break
-attrs = getattr(down.data,"color_attributes",None); layer = attrs[0].name if attrs and len(attrs) else "Col"
-vc = down_mat.node_tree.nodes.new("ShaderNodeVertexColor"); vc.layer_name = layer
-down_mat.node_tree.links.new(vc.outputs["Color"],dbs.inputs["Base Color"])
 down.data.materials.clear(); down.data.materials.append(down_mat)
 
 body.data = body.data.copy(); body_before = len(body.data.polygons)
-if body_before > 8500:
-    mod = body.modifiers.new("Mobile_body_LOD","DECIMATE"); mod.ratio = 8500/float(body_before)
+if body_before > 11000:
+    mod = body.modifiers.new("Mobile_body_LOD","DECIMATE"); mod.ratio = 11000/float(body_before)
     bpy.context.view_layer.objects.active = body; body.select_set(True); bpy.ops.object.modifier_apply(modifier=mod.name)
 
 feet_mat = mat("Warm_gray_feathered_feet",(.43,.36,.28),.78)
@@ -111,7 +109,7 @@ def foot(x,side):
         curve("Claw_"+side+"_"+str(i+1),[p[-1],(p[-1][0],p[-1][1]-.008,p[-1][2]-.014)],[.60,.03],claw_mat,.0042,2)
 foot(-.19,"L"); foot(.19,"R")
 
-scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=24; scene.cycles.use_denoising=False
+scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=48; scene.cycles.use_denoising=False
 scene.render.threads_mode="FIXED"; scene.render.threads=4
 scene.render.resolution_x=640; scene.render.resolution_y=640; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format="PNG"; scene.render.film_transparent=False

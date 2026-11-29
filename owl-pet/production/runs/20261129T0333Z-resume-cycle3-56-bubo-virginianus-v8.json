@@ -46,18 +46,9 @@
       "evidence": "No remote PNG blob/path exists to read back; cycle credit prohibited."
     }
   ],
-  "lease": {
-    "owner": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
-    "run_id": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
-    "heartbeat_at": "2026-11-29T03:45:05.223Z",
-    "expires_at": "2026-11-29T04:00:05.223Z",
-    "batch_id": "20261129T0128Z",
-    "cycle": 3,
-    "target": "56-bubo-virginianus-v8",
-    "status": "ACTIVE"
-  },
+  "lease": null,
   "scientifically_verified": false,
-  "stage": "PARTIAL_ARCHIVE_BLOCKED",
+  "stage": "IDLE",
   "resume_from": "owl-pet/production/runs/20261129T0236Z-cycle3-56-bubo-virginianus-v8.json",
   "pending_steps": [
     "Find a supported binary upload handoff for exact local PNG",
@@ -66,7 +57,7 @@
     "Only then mark VERIFIED and advance batch cycle 3"
   ],
   "status": "PARTIAL_ARCHIVE_BLOCKED",
-  "ended_at": "2026-11-29T03:45:05.223Z",
+  "ended_at": "2026-11-29T03:46:53.474Z",
   "research": {
     "source_index": "owl-pet/research/SOURCE_INDEX.md",
     "new_source_ids": 0,
@@ -95,5 +86,8 @@
     "remote_blob_sha": null,
     "reason": "No supported binary path transfer from mounted container file into GitHub create_blob; no placeholder or false image archive created."
   },
-  "finished_at": "2026-11-29T03:45:05.223Z"
+  "finished_at": "2026-11-29T03:46:53.474Z",
+  "lease_released_at": "2026-11-29T03:46:53.474Z",
+  "evidence_commit": "70ec76292d3342e374b2ca78fd3d270cc49ff993",
+  "report": "owl-pet/production/batches/20261129T0333Z-resume-cycle3-report.md"
 }

@@ -1,0 +1,8 @@
+file:///home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-004/browser_qa.mjs:19
+ if(!ready)throw new Error(label+' viewer failed: '+await page.evaluate(()=>window.__qa.error));
+                 ^
+
+Error: phone viewer failed: Uncaught TypeError: Failed to resolve module specifier "three". Relative references must start with either "/", "./", or "../".
+    at file:///home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-004/browser_qa.mjs:19:18
+
+Node.js v22.23.5

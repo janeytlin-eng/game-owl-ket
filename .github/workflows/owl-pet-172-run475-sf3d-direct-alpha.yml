@@ -1,0 +1,176 @@
+name: "Owl #172 Run475 — Stable Fast 3D direct alpha endpoint"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run475-sf3d-direct-alpha"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run475-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owl172-run475-sf3d-direct-alpha
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run475-sf3d-direct-alpha
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run475-sf3d-direct-alpha.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install free Gradio client
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gradio_client pillow
+
+      - name: Call Stable Fast 3D direct alpha-preserving /lambda endpoint once
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/run475
+          set +e
+          python owl-pet/3d-experiments/172-tyto-castanops/tools/run475_sf3d_direct_alpha.py > qa-out/run475/direct-endpoint.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > qa-out/run475/generation-exit-code.txt
+          test -s qa-out/run475/status.json || printf '{"run":"475","status":"SCRIPT_DID_NOT_WRITE_STATUS","release":"ART_UNAPPROVED_NO_RELEASE"}\n' > qa-out/run475/status.json
+
+      - name: Blender four-view geometry and material audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run475/sf3d-direct.glb ]; then
+            set +e
+            sudo apt-get update > qa-out/run475/apt-update.log 2>&1
+            apt_rc=$?
+            if [ "$apt_rc" -eq 0 ]; then
+              sudo apt-get install -y blender > qa-out/run475/apt-install.log 2>&1
+              apt_rc=$?
+            fi
+            set -e
+            echo "$apt_rc" > qa-out/run475/blender-install-exit-code.txt
+            if [ "$apt_rc" -eq 0 ] && command -v blender >/dev/null 2>&1; then
+              blender --version > qa-out/run475/blender-version.txt
+              set +e
+              blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run475_render_audit.py > qa-out/run475/blender-render.log 2>&1
+              render_rc=$?
+              set -e
+              echo "$render_rc" > qa-out/run475/blender-render-exit-code.txt
+              python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run475")
+          names=[root/f"sf3d-direct_{v}.png" for v in ("front","quarter","side","back")]
+          tiles=[]
+          for p in names:
+              if p.exists():
+                  im=Image.open(p).convert("RGB").resize((384,384))
+                  tile=Image.new("RGB",(384,414),(245,241,233))
+                  tile.paste(im,(0,30))
+                  ImageDraw.Draw(tile).text((12,8),p.stem,fill=(65,55,45))
+                  tiles.append(tile)
+          if tiles:
+              sheet=Image.new("RGB",(768,828),(245,241,233))
+              for i,im in enumerate(tiles): sheet.paste(im,((i%2)*384,(i//2)*414))
+              sheet.save(root/"sf3d-direct-contact.jpg",quality=92)
+          PY
+            else
+              echo "Blender install failed; GLB render audit skipped." > qa-out/run475/blender-render.log
+            fi
+          else
+            echo "No GLB retrieved; Blender audit skipped." > qa-out/run475/blender-render.log
+          fi
+
+      - name: Three.js WebGL2 desktop and phone-size audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run475/sf3d-direct.glb ]; then
+            mkdir -p qa-out/viewer475
+            set +e
+            cd qa-out/viewer475
+            npm init -y > ../run475/npm-init.log 2>&1
+            npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../run475/npm-install.log 2>&1
+            npm_rc=$?
+            if [ "$npm_rc" -eq 0 ]; then
+              npx playwright install chromium > ../run475/playwright-install.log 2>&1
+              pw_rc=$?
+            else
+              pw_rc=1
+            fi
+            cd "$GITHUB_WORKSPACE"
+            set -e
+            if [ "$npm_rc" -eq 0 ] && [ "$pw_rc" -eq 0 ]; then
+              cp owl-pet/3d-experiments/172-tyto-castanops/tools/run475_webgl_qa.mjs qa-out/viewer475/
+              set +e
+              node qa-out/viewer475/run475_webgl_qa.mjs > qa-out/run475/webgl-run.log 2>&1
+              webgl_rc=$?
+              set -e
+              echo "$webgl_rc" > qa-out/run475/webgl-exit-code.txt
+            else
+              echo "Three.js or Playwright installation failed; WebGL audit skipped." > qa-out/run475/webgl-run.log
+            fi
+          else
+            echo "No GLB retrieved; WebGL2 audit skipped." > qa-out/run475/webgl-run.log
+          fi
+
+      - name: Archive Run475 evidence without touching production assets
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run475-STABLE-FAST-3D-DIRECT-ALPHA-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE"
+          if [ -d qa-out/run475 ]; then cp -a qa-out/run475/. "$ARCHIVE/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run475 — Stable Fast 3D direct alpha-preserving endpoint
+
+          Research-only. ART_UNAPPROVED / NO_RELEASE until visual, technical and license gates pass.
+
+          - Provider: public Hugging Face Space stabilityai/stable-fast-3d, advertised as free ZeroGPU.
+          - New route: call the public /lambda File to LitModel3D endpoint directly, once.
+          - Why: Runs472–474 repeatedly entered the failing /requires_bg_remove and /run_button callback path even though the source already carries alpha. Run475 bypasses those callbacks rather than retrying them.
+          - Input: pinned rightmost #172 v3 chick crop; SHA-256 is recorded and checked before submission.
+          - If a GLB is returned, Blender renders front/quarter/side/back and records mesh/material/UV metrics; Three.js checks WebGL2 on desktop and 390×844 phone-size emulation.
+          - SwiftShader is software rendering, not physical mobile GPU/FPS/memory/thermal certification.
+          - Stability AI Community License applies. Registration, attribution and entity revenue eligibility must be verified before any release.
+          - No paid endpoint, credits, token, subscription or account is used.
+
+          Single-view reconstruction cannot prove hidden-side anatomy. This archive is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.
+          EOF
+          find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run475 direct alpha Stable Fast 3D probe and QA"
+            git push origin HEAD:research/owl172-run475-sf3d-direct-alpha
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run475-sf3d-direct-alpha
+          path: owl-pet/3d-experiments/172-tyto-castanops/run475-STABLE-FAST-3D-DIRECT-ALPHA-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

@@ -103,6 +103,26 @@ jobs:
           cp owl-pet/3d-experiments/172-tyto-castanops/tools/run479_webgl_qa.mjs qa-out/viewer479/
           node qa-out/viewer479/run479_webgl_qa.mjs > qa-out/run479/webgl-run.log 2>&1
           test -s qa-out/run479/browser-qa.json
+      - name: Enforce technical completeness and WebGL gate
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("qa-out/run479")
+          status=json.loads((root/"status.json").read_text())
+          tri=json.loads((root/"trimesh-audit.json").read_text())
+          browser=json.loads((root/"browser-qa.json").read_text())
+          assert status["status"]=="RAW_TRIPOSR_GLB_AND_MOBILE_DERIVATIVE_EXPORTED", status["status"]
+          assert status["mobile_optimized_glb"]["triangles"]<=50000, status["mobile_optimized_glb"]
+          assert tri["triangles"]<=50000 and tri["vertex_color_count"]>0 and tri["degenerate_faces"]==0, tri
+          assert len(browser)==8, len(browser)
+          assert all(x.get("webgl2") is True and x.get("glError")==0 for x in browser), browser
+          assert all(not x.get("errors") and not x.get("pageError") for x in browser), browser
+          assert all(x.get("visiblePixelFraction",0)>0.01 for x in browser), browser
+          assert len(list(root.glob("yup_*.png")))==4 and len(list(root.glob("zup_*.png")))==4
+          print("TECHNICAL_GATE=PASS; ARTISTIC_REVIEW=REQUIRED")
+          PY
       - name: Archive Run479 evidence on isolated branch only
         if: always()
         run: |

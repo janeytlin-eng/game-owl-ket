@@ -8,7 +8,7 @@
   "heartbeat_at": "2026-11-29T06:46:21Z",
   "expires_at": "2026-11-29T07:01:21Z",
   "duration_minutes": 15,
-  "status": "ACTIVE",
+  "status": "RELEASED",
   "canonical_state_read": {
     "path": "owl-pet/production/BATCH_STATE.json",
     "blob_sha": "cbd434a23b76a3c2ab38fcd7f9f20eae079f269d",
@@ -18,5 +18,9 @@
     "next_cycle": 3,
     "active_lease": null
   },
-  "renewal_count": 1
+  "renewal_count": 1,
+  "released_at": "2026-11-29T06:49:10.020Z",
+  "release_reason": "Exact PNG binary upload/readback is blocked. Canonical BATCH_STATE was updated to ARCHIVE_BLOCKED and the lease released; batch remains 2/6, next_cycle=3.",
+  "canonical_state_persisted": true,
+  "canonical_state_commit": "2d05c91e510a6066a6a888f003808de2bf5ef39d"
 }

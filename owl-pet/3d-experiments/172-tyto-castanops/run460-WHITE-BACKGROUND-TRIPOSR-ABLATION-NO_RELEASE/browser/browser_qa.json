@@ -1,0 +1,710 @@
+{
+  "runner": "GitHub Ubuntu Chromium SwiftShader; iPhone-size emulation, not physical phone",
+  "checkedAt": "2026-11-29T04:16:08.523Z",
+  "cases": [
+    {
+      "variant": "variant_085.glb",
+      "device": "desktop",
+      "views": [
+        {
+          "view": "+X",
+          "file": "variant_085-desktop-pX.png",
+          "loaded": true,
+          "frames": 48,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            2.232034108280128,
+            -0.0069441497325895855,
+            -0.0008948296308516094
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "variant_085-desktop-mX.png",
+          "loaded": true,
+          "frames": 84,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            -2.2149133297194896,
+            -0.0069441497325895855,
+            -0.0008948296308516094
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "variant_085-desktop-pY.png",
+          "loaded": true,
+          "frames": 117,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            2.2165295692661062,
+            -0.0008926061571327462
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "variant_085-desktop-mY.png",
+          "loaded": true,
+          "frames": 149,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            -2.2304178687312857,
+            -0.0008926061571321631
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "variant_085-desktop-pZ.png",
+          "loaded": true,
+          "frames": 184,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            -0.0069441497325895855,
+            2.222578889368957
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "variant_085-desktop-mZ.png",
+          "loaded": true,
+          "frames": 218,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319486,
+            -0.0069441497325895855,
+            -2.2243685486306606
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "variant_085-desktop-diagpXpZ.png",
+          "loaded": true,
+          "frames": 251,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            1.5807937337751556,
+            -0.0069441497325895855,
+            1.571338514863985
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "variant_085-desktop-diagmXpZ.png",
+          "loaded": true,
+          "frames": 282,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            -1.5636729552145172,
+            -0.0069441497325895855,
+            1.571338514863985
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    },
+    {
+      "variant": "variant_085.glb",
+      "device": "phone390x844",
+      "views": [
+        {
+          "view": "+X",
+          "file": "variant_085-phone390x844-pX.png",
+          "loaded": true,
+          "frames": 47,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            3.2733059945026906,
+            -0.006944149732589522,
+            -0.0008948296308515457
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "variant_085-phone390x844-mX.png",
+          "loaded": true,
+          "frames": 81,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            -3.256185215942052,
+            -0.006944149732589522,
+            -0.0008948296308515457
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "variant_085-phone390x844-pY.png",
+          "loaded": true,
+          "frames": 118,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            3.257801455488149,
+            -0.0008915647401308561
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "variant_085-phone390x844-mY.png",
+          "loaded": true,
+          "frames": 149,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            -3.2716897549533286,
+            -0.0008915647401313525
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "variant_085-phone390x844-pZ.png",
+          "loaded": true,
+          "frames": 177,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319214,
+            -0.006944149732589522,
+            3.2638507755915196
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "variant_085-phone390x844-mZ.png",
+          "loaded": true,
+          "frames": 208,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            0.008560389280319613,
+            -0.006944149732589522,
+            -3.265640434853223
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "variant_085-phone390x844-diagpXpZ.png",
+          "loaded": true,
+          "frames": 239,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            2.317084145582037,
+            -0.006944149732589522,
+            2.3076289266708665
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "variant_085-phone390x844-diagmXpZ.png",
+          "loaded": true,
+          "frames": 271,
+          "triangles": 194524,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6302197575569153,
+            0.8904940485954285,
+            0.9288648068904877
+          ],
+          "camera": [
+            -2.2999633670213986,
+            -0.006944149732589522,
+            2.3076289266708665
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    },
+    {
+      "variant": "variant_075.glb",
+      "device": "desktop",
+      "views": [
+        {
+          "view": "+X",
+          "file": "variant_075-desktop-pX.png",
+          "loaded": true,
+          "frames": 51,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            2.2399116794162697,
+            -0.007044494152068956,
+            -0.0032625049352644517
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "variant_075-desktop-mX.png",
+          "loaded": true,
+          "frames": 82,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            -2.1996478478008217,
+            -0.007044494152068956,
+            -0.0032625049352644517
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "variant_075-desktop-pY.png",
+          "loaded": true,
+          "frames": 114,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            2.212735269455367,
+            -0.003260285155500979
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "variant_075-desktop-mY.png",
+          "loaded": true,
+          "frames": 147,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            -2.226824257759505,
+            -0.003260285155500397
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "variant_075-desktop-pZ.png",
+          "loaded": true,
+          "frames": 180,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            -0.007044494152068956,
+            2.216517258673281
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "variant_075-desktop-mZ.png",
+          "loaded": true,
+          "frames": 215,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.02013191580772427,
+            -0.007044494152068956,
+            -2.2230422685438103
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "variant_075-desktop-diagpXpZ.png",
+          "loaded": true,
+          "frames": 247,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            1.5897532393959977,
+            -0.007044494152068956,
+            1.5663588186530093
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "variant_075-desktop-diagmXpZ.png",
+          "loaded": true,
+          "frames": 279,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            -1.5494894077805497,
+            -0.007044494152068956,
+            1.5663588186530093
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    },
+    {
+      "variant": "variant_075.glb",
+      "device": "phone390x844",
+      "views": [
+        {
+          "view": "+X",
+          "file": "variant_075-phone390x844-pX.png",
+          "loaded": true,
+          "frames": 45,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            3.1541732413414625,
+            -0.0070444941520689,
+            -0.0032625049352643953
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "variant_075-phone390x844-mX.png",
+          "loaded": true,
+          "frames": 76,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            -3.1139094097260145,
+            -0.0070444941520689,
+            -0.0032625049352643953
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "variant_075-phone390x844-pY.png",
+          "loaded": true,
+          "frames": 108,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            3.126996831380101,
+            -0.003259370893939054
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "variant_075-phone390x844-mY.png",
+          "loaded": true,
+          "frames": 136,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            -3.141085819684239,
+            -0.003259370754633577
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "variant_075-phone390x844-pZ.png",
+          "loaded": true,
+          "frames": 170,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724,
+            -0.0070444941520689,
+            3.130778820598474
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "variant_075-phone390x844-mZ.png",
+          "loaded": true,
+          "frames": 207,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            0.020131915807724384,
+            -0.0070444941520689,
+            -3.137303830469003
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "variant_075-phone390x844-diagpXpZ.png",
+          "loaded": true,
+          "frames": 243,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            2.236233789611506,
+            -0.0070444941520689,
+            2.2128393688685177
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "variant_075-phone390x844-diagmXpZ.png",
+          "loaded": true,
+          "frames": 277,
+          "triangles": 174258,
+          "meshCount": 1,
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.6049888730049133,
+            0.8931199312210083,
+            0.9273216426372528
+          ],
+          "camera": [
+            -2.195969957996058,
+            -0.0070444941520689,
+            2.2128393688685177
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    }
+  ]
+}

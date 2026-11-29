@@ -9,9 +9,21 @@
     {
       "stage": "STARTED",
       "at": "2026-11-29T00:37:09.282Z"
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-29T00:37:48.065Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2326Z-cycle5-20261129T0027Z-60-ketupa-flavipes-v8.json",
-  "stage": "STARTED"
+  "stage": "RESEARCH_READY",
+  "research": "访问2026-11-29上海；新增0复用3：TFO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷302/PDF304本轮实读：成年面盘淡、眉/眼先/前额白衬托，喉白、暗蓝喙黄眼，腿半羽半裸/绿灰黄足、灰角色爪；无称重分性别样本，不能定高度比。幼鸟细浅纵纹并绒腹，非成熟羽被校准。TFO-NTM-TMAV0148-2026，国立台湾博物馆未注明发布日期物种标本正文 https://collections.culture.tw/ntm_collectionsweb/EN/Collection?GID=04MRMA0WMB 本轮定向检索并实读description70–72：眼先/喉白、黄褐腹粗纵纹、幼鸟纹细浅，裸部泛黄色；标本尺寸字段单位异常，未用于比例或活体颜色定标。TFO-SPNP-NPUST-2026-L8-20，雪霸国家公园/屏科大2026年机构野外观察 https://www.spnp.gov.tw/ch/specialreport/latest-news/3717 ，本轮open首次恢复实际正文8–20而非导航：武陵活乌心石中空Y分叉腐植蕨类，约40/30日龄是野外团队估计、非画中个体孵化日；离巢预计是预测非已证实首飞。访问范围恢复1不算新出版物。旧Bubo flavipes对应Ketupa flavipes，单型；v7成人额眼先偏橙，局部显露白色眉/眼先/前额，不漂白整冠；同时将幼鸟40日龄标签归因到来源而非画中实测，保留形态/支撑。未知羽龄/飞行和绝对尺度；现洞景并非精确复刻武陵活树Y巢。",
+  "full_prompt": "Precise-object-edit #60 Tawny Fish Owl. Two bounded corrections only: (1) BOTH ADULTS, reveal modest off-white feathering on lores directly beside bill and small central forehead above bill connecting softly to existing pale eyebrow bases. Face remains poorly defined and mostly pale warm buff; do NOT bleach orange crown or create a big snowy face/disc mask. Guide p302 and TaiwanMuseum species account specify white lores/forehead/eyebrows and throat. Preserve existing white throat patch, darkbluebill, yellowiris, adult body streaks WITHOUT crossbars, greyolive-yellow bare feet/hornclaws/half feather legs. (2) Replace juvenile label with 'JUVENILE · AGE UNMEASURED · NEST-SUPPORTED'. Add subtle footer 'FIELD SOURCE: APPROX. 40 DAYS · CONCEPT AGE/FLIGHT UNVERIFIED'. Keep juvenile anatomy/plumage/feet/pose/formedfoldedwing and tree support untouched. Source's 40-day fieldestimate does not age the concept. Same exactthreebird layout/stream/hollow/fernforest style, title add v8. No new sex height rule, no flight assertion.",
+  "source_ids": [
+    "TFO-MIKKOLA-2013",
+    "TFO-NTM-TMAV0148-2026",
+    "TFO-SPNP-NPUST-2026-L8-20"
+  ],
+  "new_sources": 0
 }

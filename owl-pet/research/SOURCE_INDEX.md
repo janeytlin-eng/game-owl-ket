@@ -9895,3 +9895,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0027Z 59-ketupa-zeylonensis-v8
 2026-11-29上海访问。复用2来源新增0：WHSO-MIKKOLA-2013，Heimo Mikkola2013《Owls of the World》用户上传PDF，本轮实读印刷298/PDF300：成年淡绿灰喙、黄灰裸腿足、horn-brown爪，雌平均质量较大不意味着固定立姿高度；幼鸟较浅/窄轴纹，勿套新生白绒。BFOW-HKBWS-AVIFAUNA-2026，香港观鸟会The Avifauna of Hong Kong物种正文，未注明网页发布日期，https://avifauna.hkbws.org.hk/species/0190/027400 ，本轮定向网络检索并实读Identification11–22/Habitat45/Breeding58–60：裸长腿/灰喙/细交叉横斑+纵轴纹、幼鸟较浅短耳簇且虹膜受光线影响；巢位多样不必统一洞巢，日历首飞日期不是本图精确日龄依据。Ketupa zeylonensis/旧Bubo zeylonensis；香港orientalis资料不自动涵盖全亚种。本轮v7实际图左右成年爪全冷黑灰，图鉴horn-brown支持局部低饱和角褐近端而保留自然暗尖设计（深浅光影非实测色标）。不改腿羽边界、既有大幼鸟形成翼、步态与支撑。幼鸟日龄/首飞/分性别尺寸仍未知。上轮细波状腹纹保留，不能套#60无横斑。
 [Research/prompt](species/59-ketupa-zeylonensis-v8.md) · [Review](reviews/59-ketupa-zeylonensis-v8-review.md)
+
+
+## 20261129T0027Z 60-ketupa-flavipes-v8
+访问2026-11-29上海；新增0复用3：TFO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷302/PDF304本轮实读：成年面盘淡、眉/眼先/前额白衬托，喉白、暗蓝喙黄眼，腿半羽半裸/绿灰黄足、灰角色爪；无称重分性别样本，不能定高度比。幼鸟细浅纵纹并绒腹，非成熟羽被校准。TFO-NTM-TMAV0148-2026，国立台湾博物馆未注明发布日期物种标本正文 https://collections.culture.tw/ntm_collectionsweb/EN/Collection?GID=04MRMA0WMB 本轮定向检索并实读description70–72：眼先/喉白、黄褐腹粗纵纹、幼鸟纹细浅，裸部泛黄色；标本尺寸字段单位异常，未用于比例或活体颜色定标。TFO-SPNP-NPUST-2026-L8-20，雪霸国家公园/屏科大2026年机构野外观察 https://www.spnp.gov.tw/ch/specialreport/latest-news/3717 ，本轮open首次恢复实际正文8–20而非导航：武陵活乌心石中空Y分叉腐植蕨类，约40/30日龄是野外团队估计、非画中个体孵化日；离巢预计是预测非已证实首飞。访问范围恢复1不算新出版物。旧Bubo flavipes对应Ketupa flavipes，单型；v7成人额眼先偏橙，局部显露白色眉/眼先/前额，不漂白整冠；同时将幼鸟40日龄标签归因到来源而非画中实测，保留形态/支撑。未知羽龄/飞行和绝对尺度；现洞景并非精确复刻武陵活树Y巢。
+[Research/prompt](species/60-ketupa-flavipes-v8.md) · [Review](reviews/60-ketupa-flavipes-v8-review.md)

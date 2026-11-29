@@ -1,0 +1,97 @@
+{
+  "source": "Run474 space-after-run.html window.gradio_config",
+  "components": {
+    "1": "hidden State",
+    "2": "hidden State",
+    "7": "Input Image",
+    "8": "Preview Background Removal",
+    "9": "Foreground Ratio",
+    "13": "Run button",
+    "16": "3D Model",
+    "20": "HDR Env Map file"
+  },
+  "dependencies": [
+    {
+      "id": 0,
+      "target": [
+        9,
+        "change"
+      ],
+      "api_name": "/update_foreground_ratio",
+      "inputs": [
+        1,
+        9
+      ],
+      "outputs": [
+        2,
+        8
+      ]
+    },
+    {
+      "id": 2,
+      "target": [
+        20,
+        "change"
+      ],
+      "api_name": "/lambda",
+      "inputs": [
+        20
+      ],
+      "outputs": [
+        16
+      ],
+      "meaning": "HDR environment-map file callback; not generation"
+    },
+    {
+      "id": 4,
+      "target": [
+        7,
+        "change"
+      ],
+      "api_name": "/requires_bg_remove",
+      "inputs": [
+        7,
+        9
+      ],
+      "outputs": [
+        13,
+        1,
+        2,
+        8,
+        16,
+        17
+      ]
+    },
+    {
+      "id": 5,
+      "target": [
+        13,
+        "click"
+      ],
+      "api_name": "/run_button",
+      "inputs": [
+        13,
+        7,
+        2,
+        9,
+        10,
+        11,
+        12
+      ],
+      "outputs": [
+        13,
+        1,
+        2,
+        8,
+        16,
+        17
+      ]
+    }
+  ],
+  "generation_endpoint": "/run_button",
+  "required_hidden_state": [
+    1,
+    2
+  ],
+  "status": "Run474 browser UI reached Error; Run475 called the wrong /lambda env-map callback and produced no GLB"
+}

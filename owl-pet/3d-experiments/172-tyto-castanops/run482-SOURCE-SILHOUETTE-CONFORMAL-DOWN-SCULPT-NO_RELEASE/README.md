@@ -2,23 +2,23 @@
 
 Status: IN PROGRESS / ART_UNAPPROVED / NO_RELEASE.
 
-This isolated #172 experiment does not modify main, owl-pet/prototype/index.html, or the 251-species concept-production workflow.
+Isolated #172 experiment. Main, owl-pet/prototype/index.html and the 251-species concept-production workflow remain untouched.
 
-## Prior attempts
-- Run479 TripoSR CPU produced a real GLB but failed visually: chunky ridges, poor face orientation and disconnected geometry.
-- Run480/481 produced a continuous CPU implicit sculpt, tapered surface filaments and a 1.65 MB GLB. Four actual renders showed an egg-shaped silhouette, a heart plate protruding in side view, a featureless back and sparse dark fibre marks. Run481's EEVEE step exited non-zero with EGL_BAD_MATCH after producing its GLB/renders, so audit and browser QA were skipped.
-- Run482 changes to CPU Cycles, disables denoising, and fixes the face to the same continuous surface as the body.
+## Prior-attempt review
+- Run479 TripoSR CPU generated a real GLB but failed visually: chunky ridges, poor face orientation and disconnected geometry.
+- Run480/481 generated a continuous SDF sculpt and four-sided-down experiments. Run481's four renders showed an egg-shaped body, a protruding heart plate, a featureless rear and sparse dark fibre marks. The EEVEE render step exited non-zero with EGL_BAD_MATCH after writing the GLB/renders, so audit/browser QA did not run.
+- Run482 attempt-001 successfully built the source-alpha silhouette loft and 2,200 four-sided fibres, but Blender stopped at the Decimate modifier because the imported mesh datablock had multiple users. The pre-Blender body audit also showed the implicit volume was not watertight at its end caps.
+- Attempt-002 fixes both issues: taper the silhouette to a closed cap inside the grid, keep the cap outside the noise displacement, fail early if the body is not one watertight component, copy Blender mesh data before applying modifiers, and derive eye/bill depths from the actual front-surface profile.
 
-## New method
-Use the alpha silhouette of the rightmost age-unknown mesoptile in design/concepts/172-tyto-castanops-v3.png to define the front profile, then create rounded elliptical depth cross-sections. The heart-shaped facial disc is a conformal colour/edge region on the body surface, not an extruded plate. Add small recessed eyes, a short hooked bill, short supported feet and curved four-sided mesoptile fibres.
+## Run482 method
+The rightmost age-unknown mesoptile alpha silhouette in design/concepts/172-tyto-castanops-v3.png drives the front profile. Elliptical X/Z cross-sections provide true depth. The heart facial disc is a conformal colour/feather-edge region on the same continuous surface; no separate extruded plate. Surface-sampled curved down fibres and small anatomical details are exported to GLB.
 
 ## Acceptance
-- True continuous 3D body, no SVG or image plane.
-- Cream-white down, readable conformal heart face, juvenile proportions.
-- Coherent quarter, side and rear views.
-- GLB <= 50,000 triangles and <= 8 MiB; valid glTF vertex colour or base-colour texture.
+- Cream-white juvenile down and readable heart face.
+- Coherent front, quarter, side and rear.
+- True continuous 3D, no SVG or image plane.
+- GLB <= 50,000 triangles and <= 8 MiB, with valid glTF colour or PBR texture payload.
 - Three.js WebGL2 at 390x844 and 1280x800, four views plus drag orbit.
-- SwiftShader is compatibility evidence, not a physical phone GPU test.
-- Any visual miss remains ART_REJECTED / NO_RELEASE. No production promotion.
-
+- SwiftShader is compatibility evidence only; physical phone GPU remains untested.
+- Any visual miss stays ART_REJECTED / NO_RELEASE; no production promotion.
 No paid generation service or quota is used.

@@ -1,0 +1,50 @@
+{
+  "run": 482,
+  "attempt": 2,
+  "method": "alpha-silhouette cross-section loft + conformal heart face + 2200 curved down fibres",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image; no paid endpoint",
+  "seed": 482,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    418
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "depth_to_width_ratio": 0.79,
+  "heart_face": "conformal colour/feather-edge region on continuous body",
+  "down_strands": 2200,
+  "down_sides": 4,
+  "body_vertices": 63654,
+  "body_triangles": 127304,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 26400,
+  "down_triangles": 35200,
+  "facial_anchors": {
+    "eyes": [
+      {
+        "side": "L",
+        "x": -0.175,
+        "y": 0.405,
+        "z_surface": -0.344145489600068
+      },
+      {
+        "side": "R",
+        "x": 0.175,
+        "y": 0.405,
+        "z_surface": -0.4167184000887427
+      }
+    ],
+    "bill": {
+      "start_z": -0.49919305103640516,
+      "mid_z": -0.5164938601923784,
+      "tip_z": -0.5335776077550163
+    }
+  },
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

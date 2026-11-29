@@ -9900,3 +9900,8 @@ MOWL-ELA-FACTFILE-2012定位更正：既有单页说法改为2PDF页的折页原
 ## 20261129T0027Z 60-ketupa-flavipes-v8
 访问2026-11-29上海；新增0复用3：TFO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷302/PDF304本轮实读：成年面盘淡、眉/眼先/前额白衬托，喉白、暗蓝喙黄眼，腿半羽半裸/绿灰黄足、灰角色爪；无称重分性别样本，不能定高度比。幼鸟细浅纵纹并绒腹，非成熟羽被校准。TFO-NTM-TMAV0148-2026，国立台湾博物馆未注明发布日期物种标本正文 https://collections.culture.tw/ntm_collectionsweb/EN/Collection?GID=04MRMA0WMB 本轮定向检索并实读description70–72：眼先/喉白、黄褐腹粗纵纹、幼鸟纹细浅，裸部泛黄色；标本尺寸字段单位异常，未用于比例或活体颜色定标。TFO-SPNP-NPUST-2026-L8-20，雪霸国家公园/屏科大2026年机构野外观察 https://www.spnp.gov.tw/ch/specialreport/latest-news/3717 ，本轮open首次恢复实际正文8–20而非导航：武陵活乌心石中空Y分叉腐植蕨类，约40/30日龄是野外团队估计、非画中个体孵化日；离巢预计是预测非已证实首飞。访问范围恢复1不算新出版物。旧Bubo flavipes对应Ketupa flavipes，单型；v7成人额眼先偏橙，局部显露白色眉/眼先/前额，不漂白整冠；同时将幼鸟40日龄标签归因到来源而非画中实测，保留形态/支撑。未知羽龄/飞行和绝对尺度；现洞景并非精确复刻武陵活树Y巢。
 [Research/prompt](species/60-ketupa-flavipes-v8.md) · [Review](reviews/60-ketupa-flavipes-v8-review.md)
+
+
+## 20261129T0027Z 61-ketupa-ketupu-v7
+2026-11-29上海。本轮新增0复用3：BFOW-SHARMA-JHA-JAIN-2015，Manoj Sharma/Soma Jha/Atul Jain，2015-04-30，Buffy Fish Owl breeding in Sundarbans Tiger Reserve, India，Indian BIRDS10(1):27–28，https://indianbirds.in/pdfs/IB_10_1_Sharma_BuffyFishOwl.pdf ，本轮定向外部检索并实读原PDF28成人辨识段126–137：喙上白新月/眉白、黄虹膜黑喙、无条纹暖棕脸/向侧耳簇、下腹纵纹减弱、裸跗；这是印度成鸟不能当新加坡幼鸟发育序列。WHSO-MIKKOLA-2013 Heimo Mikkola2013上传图鉴印刷300/PDF302实读：白额/黄眼黑睑/灰黑喙、裸长跗黄灰趾、暗角爪；白绒幼鸟不套成年纹。该书雌大/疑性别色差断言缺本图分性别测量，不以立姿差做已核验。BFOW-BESG-NEST-2016，YC Wee/Harry Geno-Oehlers，2016-05-03，https://besgroup.org/2016/05/03/buffy-fish-owl-nesting-in-a-birds-nest-fern/ ，本轮搜索可见完整索引正文但直接open只验证等待墙，故原文历史复用，非新鲜照片/正文访问：蕨巢小白绒休息幼鸟、偶尔挪位，孵化日推定。旧Strix ketupu/Bubo ketupu对应Ketupa ketupu。本轮仅成年喙上小白新月显露，保留warmbrown面盘/下腹淡纹、脚与小幼鸟自然蕨巢腹支撑。精确幼龄/虹膜时序/飞行和量化性二型未知，不能把成人白新月给幼鸟。
+[Research/prompt](species/61-ketupa-ketupu-v7.md) · [Review](reviews/61-ketupa-ketupu-v7-review.md)

@@ -1,0 +1,17 @@
+{
+  "run": "475",
+  "original_status": "GENERATION_FAILED",
+  "corrected_interpretation": "API_DISCOVERY_ONLY_NO_GENERATION",
+  "endpoint_called": "/lambda",
+  "endpoint_input_label": "HDR Env Map",
+  "endpoint_event": "component 20 file change",
+  "response": "env_map update; no GLB",
+  "actual_generation_endpoint": "/run_button",
+  "hidden_state_components": [
+    1,
+    2
+  ],
+  "no_model_generated": true,
+  "no_paid_resources": true,
+  "release": "NO_RELEASE"
+}

@@ -120,16 +120,13 @@ jobs:
           data["physical_phone_gpu_test"]=False
           data["note"]="A 3D file is not an art pass. WebGL and physical phone tests are deferred unless shape review is promising."
           status.write_text(json.dumps(data,ensure_ascii=False,indent=2))
-          readme="""# Run466 — Hunyuan3D-2.1 public ZeroGPU shape probe
-
-Research-only, no release. This is a new model-version test, not a retry of Hunyuan3D-2.0 or the earlier SF3D CPU route. The input is the pinned #172 rightmost 512×512 chick crop. The alpha silhouette is composited over neutral warm gray and provider-native background removal is enabled.
-
-No HF token, login, paid GPU, API credit, paid fallback or subscription is used. If public ZeroGPU quota blocks the request, the failure is archived rather than bypassed.
-
-The warm matte material in Blender is only a geometry-inspection clay, not a finished down texture. The single front concept image cannot prove biological side/back anatomy. Tencent Hunyuan 3D 2.1 has a Community License with territory/distribution conditions; no global release is authorized by this research run.
-
-See run466_status.json, run466_blender_metrics.json, run466_four_views_ART_UNAPPROVED.jpg and logs. No 251-species production, existing pet prototype, design source, main branch or deployment is modified.
-"""
+          readme = (
+              "# Run466 — Hunyuan3D-2.1 public ZeroGPU shape probe\n\n"
+              "Research-only, no release. This is a new model-version test, not a retry of Hunyuan3D-2.0 or the earlier SF3D CPU route. The input is the pinned #172 rightmost 512×512 chick crop. The alpha silhouette is composited over neutral warm gray and provider-native background removal is enabled.\n\n"
+              "No HF token, login, paid GPU, API credit, paid fallback or subscription is used. If public ZeroGPU quota blocks the request, the failure is archived rather than bypassed.\n\n"
+              "The warm matte material in Blender is only a geometry-inspection clay, not a finished down texture. The single front concept image cannot prove biological side/back anatomy. Tencent Hunyuan 3D 2.1 has a Community License with territory/distribution conditions; no global release is authorized by this research run.\n\n"
+              "See run466_status.json, run466_blender_metrics.json, run466_four_views_ART_UNAPPROVED.jpg and logs. No 251-species production, existing pet prototype, design source, main branch or deployment is modified.\n"
+          )
           (p/"README.md").write_text(readme)
           PY
           cp qa-out/input/rightmost_baby_owl_512_rgba.png qa-out/run466/ 2>/dev/null || true

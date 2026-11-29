@@ -5,3 +5,5 @@ Retry Run479 after changing the matte guard to reject only edge-connected dark b
 Run479 attempt 3: use Ubuntu python3-numpy for Blender's Python 3.12 (not a cp311 wheel), preserve prior attempts under distinct attempt directories, then inspect multi-view renders, topology and WebGL2.
 
 Run479 attempt 4: disable Cycles denoising because Ubuntu Blender build has no OpenImageDenoiser; explicitly export vertex colors with Blender 4.0 export_colors=True; verify the mobile GLB retains COLOR_0 before WebGL QA.
+
+Run479 attempt 5: disable Cycles denoising in Blender 4.0.2 (the package lacks OpenImageDenoiser), then require eight renders, topology/color audit and desktop/phone WebGL2 checks before marking the technical gate complete.

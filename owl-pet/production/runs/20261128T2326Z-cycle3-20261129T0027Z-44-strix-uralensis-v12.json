@@ -21,11 +21,15 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T00:32:15.406Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T00:33:40.539Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261128T2326Z-cycle3-20261129T0027Z-44-strix-uralensis-v12.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "访问2026-11-29上海。本轮复用3来源，新增0：UROW-BEKMANSUROV-2014-RC29，Rinur H. Bekmansurov2014 Raptor Conservation29:52–57 DOI10.19074/1814-8654-2014-29-52-57，https://docs.sibecocenter.ru/programs/raptors/RC29/RC29.pdf ，实看缓存原PDF印刷55图3E：箱口较大幼鸟体形紧凑、灰褐杂绒，不支持v11拉长柱状身体，照片不能提供精确日龄/比例量值/飞行/性别。UROW-KAZAMA-JBBA-2005-P28-32 Tatsuo Kazama2005 JBBA18(2):28–32 DOI10.14491/jbba.AR135，https://www.jstage.jst.go.jp/article/jbba/18/2/18_AR135/_article/-char/en ，本轮定向检索并实读摘要：新潟出巢后首两周在附近枝头，不能普遍化为定龄或首次飞行。UROW-MIKKOLA-2013，Heimo Mikkola2013用户图鉴，本轮实读印刷350/PDF352，成年诊断/宽尾/雌鸟平均重等不提供固定画中高度比，幼鸟mesoptile与幼龄阶段分开。Strix uralensis/旧Syrnium uralense对应保留44。问题v11姿态细长/环绒未解决，本次不同假设：先将右鸟中躯缩短为紧凑椭圆、头脚保持；以短哑光分散羽片低微对比取代线描纤维。羽纹处理为表现方式设计推断，无实测羽片尺寸，参考只定性。保留成人、足支撑/闭翼和科学未定标签；不再用更直立姿势当生物改进。",
   "full_prompt": "Use case precise-object-edit. Target image1 #44 Ural Owl v11, reference image2 scientific original Fig3E bottom photo ONLY for compact older young silhouette and diffuse grey-brown down, not nestbox/background. Correct the right juvenile's abnormally elongated column torso: shorten its body between shoulder and feet, make compact soft oval with slight hunched shoulders, keep head and both gripping feet in natural alignment, reduce head-to-foot height by about a fifth as a DESIGN correction not measured-age claim. Keep both adults and all background unchanged. Render juvenile torso as soft matte feather masses with tiny irregular short flat brush dabs and low-contrast mottling, no drawn individual hair outlines; wings remain compact closed developing grey-brown feathers, eyes dark and bill small yellow. This is a new surface representation, NOT wool, curls, rings, contour swirls, rows, zebra bands or long fronds. Same naturalhistory illustration palette and quality. Twofeet securely grip broad branch, slight tree-side support, no flying, no mature long tail. Title v12. Preserve all science pending/age unmeasured/unsexed/flight unknown labels. Do not present anatomical precision as verified.",
   "source_ids": [
@@ -46,5 +50,17 @@
   "attempt1_review": "compactness improved, loop outlines still strong; reject texture, retry once as separate juvenile surface reconstruction",
   "imagegen_wait_seconds": 37.659,
   "second_edit_prompt": "Precise-object-edit of same #44 v12, change ONLY right juvenile torso surface. Keep its now compact silhouette, head, twofeet and folded wing. Paint OVER every white curving squiggle/spiral on juvenile chest, belly, shoulders and top of head with a soft continuous grey-brown matte down surface. Use diffuse mottled areas with a few tiny straight tapering down tips ONLY along silhouette. Inside body do not draw individual strands at all; almost no linework, low detail, softly shaded powdery plumage. Preserve faint irregular grey-brown mesoptile patches, not fur tufts or bald skin. Keep adult detailed brushwork unchanged. No loops, no curly filaments, no ornate texture and no frond leaves. Keep all labels, habitat, diagnostic darkeyes/yellowbill unchanged. This is a controlled lower-detail rendering experiment, not a verified exact-age feather map.",
-  "reason": "actualview attempt1failedlooptexture"
+  "reason": "actualview attempt1failedlooptexture",
+  "image_metadata": {
+    "bytes": 2463365,
+    "sha256": "8f6f7905c3108bd06793f94b155513f9f1f1ce96dad3b1f74d01b875801f6072",
+    "gitblob": "7691f0b5aa2d145b407cf4a223b06b33743a1dad",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-ad42a98e-84b1-4ae8-b0a5-462b73bc8a8c.png",
+  "editing_wait_seconds": 35.657,
+  "review_result": "NEEDS_REVISION"
 }

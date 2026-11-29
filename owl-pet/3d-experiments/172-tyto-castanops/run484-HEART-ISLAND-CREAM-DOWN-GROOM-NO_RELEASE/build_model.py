@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run484 attempt 3: centerline-aligned heart face, rounded juvenile SDF and soft cream down."""
+"""Run484 attempt 4: softly capped juvenile silhouette, aligned heart face and cream down."""
 import argparse, hashlib, json, math
 from pathlib import Path
 import numpy as np, trimesh
@@ -90,7 +90,7 @@ def make_atlas(source, out):
     lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
     # The source cutout contains a dark background remnant in the upper-right
     # outside the facial rim. Remove only that corner; preserve both eyes and bill.
-    dark_corner = (lum < 0.12) & (xx > 350) & (yy < 150)
+    dark_corner = (xx > 360) & (yy < 160)
     alpha[dark_corner] = 0.0
     dark_corner_pixels_removed = int(dark_corner.sum())
     # Lift pale facial down while retaining the dark heart rim, eyes and beak.
@@ -143,9 +143,13 @@ def main():
     zs = np.linspace(zmin, zmax, nz, dtype=np.float32)
     py0, py1 = float(s["y"][0]), float(s["y"][-1])
     t = np.clip((ys - py0) / (py1 - py0), 0, 1)
-    # Keep the measured contour and use a smooth SDF intersection at the crown/rump;
-    # this avoids both the pointed egg and the flat cut planes from attempt 2.
-    wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002), 0.002).astype(np.float32)
+    # Preserve the measured contour through the body, but close only the first/last
+    # 7% with a smooth cap. This removes the flat top/bottom planes without the
+    # whole-body sine taper that made attempt 1 a pointed egg.
+    cap_top = np.clip(t / 0.07, 0.0, 1.0); cap_top = cap_top * cap_top * (3.0 - 2.0 * cap_top)
+    cap_bottom = np.clip((1.0 - t) / 0.07, 0.0, 1.0); cap_bottom = cap_bottom * cap_bottom * (3.0 - 2.0 * cap_bottom)
+    silhouette_cap = np.minimum(cap_top, cap_bottom)
+    wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002) * silhouette_cap, 0.002).astype(np.float32)
     head_factor = 1.0 + 0.080 * np.exp(-((ys - 0.42) / 0.22) ** 2)
     neck_factor = 1.0 - 0.050 * np.exp(-((ys - 0.08) / 0.12) ** 2)
     shoulder_softness = 1.0 + 0.025 * np.exp(-((ys + 0.02) / 0.20) ** 2)
@@ -230,7 +234,7 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 4500
+    wanted = 3000
     for _ in range(24):
         if len(selected) >= wanted:
             break
@@ -264,8 +268,8 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.97 + n * 0.12
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.011, 0.016))
-        width = float(RNG.uniform(0.0030, 0.0040))
+        length = float(RNG.uniform(0.012, 0.018))
+        width = float(RNG.uniform(0.0035, 0.0048))
         base = p + n * 0.001
         tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)
@@ -315,7 +319,7 @@ def main():
         "source_foreground_fraction":s["fraction"],"body_scale":[SCALE_X,SCALE_Y,SCALE_Z],
         "depth_profile":"slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
         "front_relief":"scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
-        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"4,500 broad closed four-sided ivory mesoptile tufts",
+        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"3,000 broad closed four-sided soft ivory mesoptile tufts",
         "discarded_small_component_faces":int(discarded_faces),
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),

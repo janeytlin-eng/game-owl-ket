@@ -1,0 +1,152 @@
+Loaded as API: https://tencent-hunyuan3d-2-1.hf.space ✔
+Client.predict() Usage Info
+---------------------------
+Named API endpoints: 11
+
+ - predict(api_name="/lambda") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(image, mv_image_front, mv_image_back, mv_image_left, mv_image_right, steps, guidance_scale, seed, octree_resolution, check_box_rembg, num_chunks, randomize_seed, api_name="/shape_generation") -> (file, output, mesh_stats, seed)
+    Parameters:
+     - [Image] image: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_front: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_back: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_left: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_right: filepath | None (not required, defaults to:   None)  
+     - [Slider] steps: float (not required, defaults to:   30)  (numeric value between 1 and 100) 
+     - [Number] guidance_scale: float (not required, defaults to:   5.0)  
+     - [Slider] seed: float (not required, defaults to:   1234)  (numeric value between 0 and 10000000.0) 
+     - [Slider] octree_resolution: float (not required, defaults to:   256)  (numeric value between 16 and 512) 
+     - [Checkbox] check_box_rembg: bool (not required, defaults to:   True)  
+     - [Slider] num_chunks: float (not required, defaults to:   8000)  (numeric value between 1000 and 5000000) 
+     - [Checkbox] randomize_seed: bool (not required, defaults to:   True)  
+    Returns:
+     - [File] file: filepath 
+     - [Html] output: str 
+     - [Json] mesh_stats: Dict[Any, Any] (any valid json) 
+     - [Slider] seed: float (numeric value between 0 and 10000000.0) 
+
+ - predict(api_name="/lambda_1") -> (include_texture, simplify_mesh, download)
+    Parameters:
+     - None
+    Returns:
+     - [Checkbox] include_texture: bool 
+     - [Checkbox] simplify_mesh: bool 
+     - [Downloadbutton] download: filepath 
+
+ - predict(api_name="/lambda_2") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(image, mv_image_front, mv_image_back, mv_image_left, mv_image_right, steps, guidance_scale, seed, octree_resolution, check_box_rembg, num_chunks, randomize_seed, api_name="/generation_all") -> (file, file, output, mesh_stats, seed)
+    Parameters:
+     - [Image] image: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_front: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_back: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_left: filepath | None (not required, defaults to:   None)  
+     - [Image] mv_image_right: filepath | None (not required, defaults to:   None)  
+     - [Slider] steps: float (not required, defaults to:   30)  (numeric value between 1 and 100) 
+     - [Number] guidance_scale: float (not required, defaults to:   5.0)  
+     - [Slider] seed: float (not required, defaults to:   1234)  (numeric value between 0 and 10000000.0) 
+     - [Slider] octree_resolution: float (not required, defaults to:   256)  (numeric value between 16 and 512) 
+     - [Checkbox] check_box_rembg: bool (not required, defaults to:   True)  
+     - [Slider] num_chunks: float (not required, defaults to:   8000)  (numeric value between 1000 and 5000000) 
+     - [Checkbox] randomize_seed: bool (not required, defaults to:   True)  
+    Returns:
+     - [File] file: filepath 
+     - [File] file: filepath 
+     - [Html] output: str 
+     - [Json] mesh_stats: Dict[Any, Any] (any valid json) 
+     - [Slider] seed: float (numeric value between 0 and 10000000.0) 
+
+ - predict(api_name="/lambda_3") -> (include_texture, simplify_mesh, download)
+    Parameters:
+     - None
+    Returns:
+     - [Checkbox] include_texture: bool 
+     - [Checkbox] simplify_mesh: bool 
+     - [Downloadbutton] download: filepath 
+
+ - predict(api_name="/lambda_4") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(value, api_name="/on_gen_mode_change") -> inference_steps
+    Parameters:
+     - [Radio] value: Literal['Turbo', 'Fast', 'Standard'] (not required, defaults to:   Turbo)  
+    Returns:
+     - [Slider] inference_steps: float (numeric value between 1 and 100) 
+
+ - predict(value, api_name="/on_decode_mode_change") -> octree_resolution
+    Parameters:
+     - [Radio] value: Literal['Low', 'Standard', 'High'] (not required, defaults to:   Standard)  
+    Returns:
+     - [Slider] octree_resolution: float (numeric value between 16 and 512) 
+
+ - predict(api_name="/lambda_5") -> 
+    Parameters:
+     - None
+    Returns:
+     - None
+
+ - predict(file_out, file_out2, file_type, reduce_face, export_texture, target_face_num, api_name="/on_export_click") -> (output, download)
+    Parameters:
+     - [File] file_out: filepath (required)  
+     - [File] file_out2: filepath (required)  
+     - [Dropdown] file_type: Literal['glb', 'obj', 'ply', 'stl'] (not required, defaults to:   glb)  
+     - [Checkbox] reduce_face: bool (not required, defaults to:   False)  
+     - [Checkbox] export_texture: bool (not required, defaults to:   False)  
+     - [Slider] target_face_num: float (not required, defaults to:   10000)  (numeric value between 100 and 1000000) 
+    Returns:
+     - [Html] output: str 
+     - [Downloadbutton] download: filepath 
+
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run476_hunyuan21_textured_export.py", line 125, in <module>
+    generated=job.result(timeout=1200)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py", line 1539, in result
+    return super().result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 458, in result
+    raise TimeoutError()
+TimeoutError
+
+{
+  "run": "476",
+  "provider": "public Hugging Face ZeroGPU Space tencent/Hunyuan3D-2.1",
+  "hardware": "anonymous public ZeroGPU; no token, account, paid endpoint or credits",
+  "license": "Tencent Hunyuan 3D 2.1 Community License; territory and distribution conditions require review before release",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "matte_sha256": "b3aca44a017ad4ebe7e2e1bfc850802203c0661e379d30c28dc788dcae49e65d",
+  "preprocess": "RGBA alpha composited onto neutral warm gray (190,184,174), matching the proven Run466 input preparation",
+  "method": "generation_all (shape + texture) followed by on_export_click (GLB, texture included, simplified mesh)",
+  "parameters": {
+    "steps": 30,
+    "guidance_scale": 5.0,
+    "seed": 476,
+    "octree_resolution": 256,
+    "check_box_rembg": true,
+    "num_chunks": 8000,
+    "randomize_seed": false,
+    "multi_view_inputs": "all None; single front image only",
+    "file_type": "glb",
+    "reduce_face": true,
+    "export_texture": true,
+    "target_face_num": 20000
+  },
+  "variants": [],
+  "status": "GENERATION_OR_EXPORT_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "error_type": "TimeoutError",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run476_hunyuan21_textured_export.py\", line 125, in <module>\n    generated=job.result(timeout=1200)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/gradio_client/client.py\", line 1539, in result\n    return super().result(timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py\", line 458, in result\n    raise TimeoutError()\nTimeoutError\n"
+}

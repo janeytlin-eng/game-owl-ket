@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "at": "2026-11-29T06:03:25Z",
+  "run_id": "20261129T055537Z-cycle3-56-bubo-virginianus-v11",
+  "batch_id": "20261129T0128Z",
+  "cycle": 3,
+  "canonical_batch_state_path": "owl-pet/production/BATCH_STATE.json",
+  "canonical_state_blob_sha_before": "cbd434a23b76a3c2ab38fcd7f9f20eae079f269d",
+  "canonical_state_fetch": "EMPTY_CONTENT",
+  "canonical_state_update": "NOT_ATTEMPTED_UNSAFE_TO_REPLACE",
+  "authoritative_resume_before": {
+    "batch_status": "PARTIAL",
+    "completed_cycles": 2,
+    "next_cycle": 3,
+    "other_partial_batches": 0,
+    "lease": null,
+    "unique_species": 207,
+    "total_species": 251,
+    "source": "latest v10 run and released lease sidecar; canonical JSON body not returned"
+  },
+  "proposed_reconciliation": {
+    "batch_status": "PARTIAL",
+    "completed_cycles": 2,
+    "next_cycle": 3,
+    "current_stage": "ARCHIVE_BLOCKED",
+    "active_lease": null,
+    "last_run_id": "20261129T055537Z-cycle3-56-bubo-virginianus-v11",
+    "unique_species": 207,
+    "total_species": 251
+  },
+  "run_record": "owl-pet/production/runs/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json",
+  "lease_record": "owl-pet/production/leases/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json",
+  "image_candidate": {
+    "path": "/mnt/data/56-bubo-virginianus-v11.png",
+    "bytes": 3448523,
+    "sha256": "3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab",
+    "github_blob_created": false,
+    "manifest_updated": false,
+    "remote_readback": false
+  },
+  "rule": "This sidecar is not a replacement for BATCH_STATE.json. Do not credit cycle 3 or advance next_cycle until exact image bytes are archived/read back and canonical ledger can be safely reconciled."
+}

@@ -1,0 +1,199 @@
+name: "Owl #172 Run476 — Hunyuan3D-2.1 full texture and mobile GLB export"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run476-hunyuan21-textured-export"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run476-trigger.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: owl172-run476-hunyuan21-textured-export
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run476-hunyuan21-textured-export
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run476-hunyuan21-textured-export.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install free anonymous ZeroGPU and mesh audit tools
+        shell: bash
+        run: |
+          set +e
+          mkdir -p qa-out/run476
+          python -m pip install --disable-pip-version-check "gradio_client==1.7.1" pillow numpy trimesh networkx > qa-out/run476/pip-install.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/run476/pip-install-exit-code.txt
+          exit 0
+
+      - name: Run Hunyuan3D-2.1 full shape plus texture generation and simplified GLB export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/run476
+          if python -c "import gradio_client, PIL, numpy, trimesh, networkx" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run476_hunyuan21_textured_export.py > qa-out/run476/hunyuan-generation.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run476/generation-exit-code.txt
+          else
+            echo "Required free Python packages unavailable; generation skipped." > qa-out/run476/generation-skipped.txt
+            test -s qa-out/run476/status.json || printf '{"run":"476","status":"DEPENDENCY_INSTALL_FAILED","release":"ART_UNAPPROVED_NO_RELEASE"}\n' > qa-out/run476/status.json
+          fi
+
+      - name: Blender eight-view geometry, material and axis audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run476/hunyuan21-textured-mobile.glb ]; then
+            set +e
+            sudo apt-get update > qa-out/run476/apt-update.log 2>&1
+            apt_rc=$?
+            if [ "$apt_rc" -eq 0 ]; then
+              sudo apt-get install -y blender > qa-out/run476/apt-install.log 2>&1
+              apt_rc=$?
+            fi
+            set -e
+            echo "$apt_rc" > qa-out/run476/blender-install-exit-code.txt
+            if [ "$apt_rc" -eq 0 ] && command -v blender >/dev/null 2>&1; then
+              blender --version > qa-out/run476/blender-version.txt
+              set +e
+              blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run476_render_audit.py > qa-out/run476/blender-render.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run476/blender-render-exit-code.txt
+              python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          root=Path("qa-out/run476")
+          for axis in ("yup","zup"):
+              names=[root/f"{axis}_{v}.png" for v in ("front","quarter","side","back")]
+              tiles=[]
+              for p in names:
+                  if p.exists():
+                      im=Image.open(p).convert("RGB").resize((384,384))
+                      tile=Image.new("RGB",(384,414),(245,241,233))
+                      tile.paste(im,(0,30))
+                      ImageDraw.Draw(tile).text((12,8),p.stem,fill=(65,55,45))
+                      tiles.append(tile)
+              if tiles:
+                  sheet=Image.new("RGB",(768,828),(245,241,233))
+                  for i,im in enumerate(tiles): sheet.paste(im,((i%2)*384,(i//2)*414))
+                  sheet.save(root/f"{axis}-contact.jpg",quality=92)
+          PY
+            else
+              echo "Blender install failed; native render audit skipped." > qa-out/run476/blender-render.log
+            fi
+          else
+            echo "No textured GLB retrieved; Blender audit skipped." > qa-out/run476/blender-render.log
+          fi
+
+      - name: Trimesh topology, UV and PBR texture audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run476/hunyuan21-textured-mobile.glb ] && python -c "import trimesh, networkx, numpy" >/dev/null 2>&1; then
+            set +e
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run476_trimesh_audit.py > qa-out/run476/trimesh-audit.log 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > qa-out/run476/trimesh-audit-exit-code.txt
+          else
+            echo "No GLB or topology dependencies; Trimesh audit skipped." > qa-out/run476/trimesh-audit.log
+          fi
+
+      - name: Three.js WebGL2 desktop and phone-size audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -s qa-out/run476/hunyuan21-textured-mobile.glb ]; then
+            mkdir -p qa-out/viewer476
+            set +e
+            cd qa-out/viewer476
+            npm init -y > ../run476/npm-init.log 2>&1
+            npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../run476/npm-install.log 2>&1
+            npm_rc=$?
+            if [ "$npm_rc" -eq 0 ]; then
+              npx playwright install chromium > ../run476/playwright-install.log 2>&1
+              pw_rc=$?
+            else
+              pw_rc=1
+            fi
+            cd "$GITHUB_WORKSPACE"
+            set -e
+            if [ "$npm_rc" -eq 0 ] && [ "$pw_rc" -eq 0 ]; then
+              cp owl-pet/3d-experiments/172-tyto-castanops/tools/run476_webgl_qa.mjs qa-out/viewer476/
+              set +e
+              node qa-out/viewer476/run476_webgl_qa.mjs > qa-out/run476/webgl-run.log 2>&1
+              rc=$?
+              set -e
+              echo "$rc" > qa-out/run476/webgl-exit-code.txt
+            else
+              echo "Three.js or Playwright installation failed; WebGL audit skipped." > qa-out/run476/webgl-run.log
+            fi
+          else
+            echo "No textured GLB retrieved; WebGL2 audit skipped." > qa-out/run476/webgl-run.log
+          fi
+
+      - name: Archive Run476 evidence on isolated branch only
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="owl-pet/3d-experiments/172-tyto-castanops/run476-HUNYUAN21-TEXTURED-MOBILE-ART_UNAPPROVED"
+          mkdir -p "$ARCHIVE"
+          if [ -d qa-out/run476 ]; then cp -a qa-out/run476/. "$ARCHIVE/"; fi
+          cat > "$ARCHIVE/README.md" <<'EOF'
+          # Run476 — Hunyuan3D-2.1 full shape + texture and mobile GLB export
+
+          Research-only. ART_UNAPPROVED / NO_RELEASE until independent visual, technical and license gates pass.
+
+          - Provider: public Hugging Face ZeroGPU Space tencent/Hunyuan3D-2.1; anonymous, no token, account or paid credits.
+          - New path: /generation_all for shape + texture, then /on_export_click for GLB export with texture enabled and mesh simplification targeting 20,000 faces.
+          - This differs from Run466, which used /shape_generation only and produced a 943,200-triangle untextured mesh.
+          - The pinned #172 rightmost chick crop is composited onto the same neutral warm gray matte used by Run466; its RGBA and matte SHA-256 values are recorded.
+          - Blender renders both Y-up and Z-up camera hypotheses, four views each, because importer axis conventions must be checked rather than assumed.
+          - Trimesh audits watertightness, connected components, degenerate faces, UVs and PBR texture slots.
+          - Three.js tests WebGL2 at desktop 1280×800 and phone-size 390×844. SwiftShader is software rendering, not physical phone GPU/FPS/memory/thermal certification.
+          - Tencent Hunyuan3D-2.1 Community License applies; territory and distribution conditions require review before any release.
+
+          A valid GLB or attractive front view is not an art pass. The reference is single-view; hidden anatomy and side/back consistency require visual review. This branch is isolated from main, the live owl-pet prototype, source concept art and the 251-species production pipeline.
+          EOF
+          find "$ARCHIVE" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$ARCHIVE/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$ARCHIVE"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run476 Hunyuan3D-2.1 textured mobile GLB probe and QA"
+            git push origin HEAD:research/owl172-run476-hunyuan21-textured-export
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run476-hunyuan21-textured-mobile
+          path: owl-pet/3d-experiments/172-tyto-castanops/run476-HUNYUAN21-TEXTURED-MOBILE-ART_UNAPPROVED/
+          if-no-files-found: warn
+          retention-days: 30

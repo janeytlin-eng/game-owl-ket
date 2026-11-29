@@ -1,0 +1,163 @@
+name: "Owl #172 Run466 — Hunyuan3D-2.1 public ZeroGPU shape probe (isolated, no paid fallback)"
+
+on:
+  push:
+    branches:
+      - "research/owl172-run466-hunyuan21-zerogpu-probe"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run466-trigger.txt"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: owl172-run466-hunyuan21-zerogpu
+  cancel-in-progress: false
+
+jobs:
+  hunyuan21-shape:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/owl172-run466-hunyuan21-zerogpu-probe
+          fetch-depth: 1
+          persist-credentials: true
+          filter: blob:none
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run466-hunyuan21-zerogpu-probe.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install free local audit tools
+        run: |
+          set +e
+          mkdir -p qa-out/run466 qa-out/input
+          sudo apt-get update > qa-out/apt-update.log 2>&1
+          sudo apt-get install -y blender > qa-out/apt-blender.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/blender-install.exit
+          blender --version > qa-out/blender-version.txt 2>&1
+          python -m pip install --disable-pip-version-check "gradio_client==1.7.1" pillow requests > qa-out/pip-install.log 2>&1
+          echo "$?" > qa-out/pip-install.exit
+          exit 0
+
+      - name: Fetch pinned #172 rightmost RGBA chick reference
+        run: |
+          set +e
+          URL="https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/5620aa3096006046940d3fcff63a29022be17017/owl-pet/3d-experiments/172-tyto-castanops/research-evidence-run106-SF3D-RGBA-ART_UNAPPROVED/rightmost_baby_owl_512_rgba.png"
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 120 "$URL" -o qa-out/input/rightmost_baby_owl_512_rgba.png > qa-out/reference-download.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/reference-download.exit
+          if [ "$rc" -eq 0 ]; then
+            ACTUAL="$(git hash-object qa-out/input/rightmost_baby_owl_512_rgba.png)"
+            echo "$ACTUAL" > qa-out/reference-git-blob-sha1.txt
+            if [ "$ACTUAL" != "d8a969a3fe0d9a7955196e4cd8f4327cd20f8534" ]; then
+              echo "Pinned rightmost reference SHA mismatch" > qa-out/STOP_REASON.txt
+            fi
+          else
+            echo "Could not fetch pinned rightmost chick crop" > qa-out/STOP_REASON.txt
+          fi
+          exit 0
+
+      - name: Call public Hunyuan3D-2.1 ZeroGPU (shape only, anonymous, no paid fallback)
+        if: always()
+        run: |
+          set +e
+          if [ -s qa-out/STOP_REASON.txt ] || [ ! -s qa-out/input/rightmost_baby_owl_512_rgba.png ]; then
+            echo "Skipped: pinned reference unavailable" > qa-out/run466/generation-skipped.txt
+            exit 0
+          fi
+          python owl-pet/3d-experiments/172-tyto-castanops/tools/run466_hunyuan21_zerogpu_probe.py \
+            --mode generate \
+            --source qa-out/input/rightmost_baby_owl_512_rgba.png \
+            --out qa-out/run466 > qa-out/hunyuan21-generation.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/hunyuan21-generation.exit
+          if [ "$rc" -ne 0 ]; then
+            echo "Generation script exited nonzero; inspect logs/status" > qa-out/STOP_REASON.txt
+          fi
+          exit 0
+
+      - name: Blender native multiview render and real mesh audit
+        if: always()
+        run: |
+          set +e
+          MODEL="qa-out/run466/run466_hunyuan21_source_ART_UNAPPROVED.glb"
+          if [ ! -s "$MODEL" ] || ! command -v blender >/dev/null 2>&1; then
+            echo "Skipped: no validated Hunyuan3D-2.1 GLB or Blender" > qa-out/run466/native-render-skipped.txt
+            exit 0
+          fi
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run466_hunyuan21_zerogpu_probe.py -- \
+            --mode render --model "$MODEL" --out qa-out/run466 > qa-out/run466/blender-render.log 2>&1
+          rc=$?
+          echo "$rc" > qa-out/run466/blender-render.exit
+          if [ "$rc" -eq 0 ]; then
+            python owl-pet/3d-experiments/172-tyto-castanops/tools/run466_hunyuan21_zerogpu_probe.py \
+              --mode contact --out qa-out/run466 >> qa-out/run466/blender-render.log 2>&1
+          fi
+          exit 0
+
+      - name: Finalize status, integrity manifest and static report
+        if: always()
+        run: |
+          set +e
+          mkdir -p qa-out/run466
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("qa-out/run466")
+          status=p/"run466_status.json"
+          data=json.loads(status.read_text()) if status.exists() else {"run":"466","outcome":"NO_STATUS_FILE"}
+          data["native_cycles_contact"]=(p/"run466_four_views_ART_UNAPPROVED.jpg").exists()
+          data["release_gate"]="ART_UNAPPROVED_NO_RELEASE"
+          data["physical_phone_gpu_test"]=False
+          data["note"]="A 3D file is not an art pass. WebGL and physical phone tests are deferred unless shape review is promising."
+          status.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          readme="""# Run466 — Hunyuan3D-2.1 public ZeroGPU shape probe
+
+Research-only, no release. This is a new model-version test, not a retry of Hunyuan3D-2.0 or the earlier SF3D CPU route. The input is the pinned #172 rightmost 512×512 chick crop. The alpha silhouette is composited over neutral warm gray and provider-native background removal is enabled.
+
+No HF token, login, paid GPU, API credit, paid fallback or subscription is used. If public ZeroGPU quota blocks the request, the failure is archived rather than bypassed.
+
+The warm matte material in Blender is only a geometry-inspection clay, not a finished down texture. The single front concept image cannot prove biological side/back anatomy. Tencent Hunyuan 3D 2.1 has a Community License with territory/distribution conditions; no global release is authorized by this research run.
+
+See run466_status.json, run466_blender_metrics.json, run466_four_views_ART_UNAPPROVED.jpg and logs. No 251-species production, existing pet prototype, design source, main branch or deployment is modified.
+"""
+          (p/"README.md").write_text(readme)
+          PY
+          cp qa-out/input/rightmost_baby_owl_512_rgba.png qa-out/run466/ 2>/dev/null || true
+          cp qa-out/reference-git-blob-sha1.txt qa-out/run466/ 2>/dev/null || true
+          cp qa-out/hunyuan21-generation.log qa-out/run466/ 2>/dev/null || true
+          cp qa-out/apt-update.log qa-out/run466/ 2>/dev/null || true
+          cp qa-out/apt-blender.log qa-out/run466/ 2>/dev/null || true
+          cp qa-out/pip-install.log qa-out/run466/ 2>/dev/null || true
+          cp qa-out/blender-version.txt qa-out/run466/ 2>/dev/null || true
+          DEST="owl-pet/3d-experiments/172-tyto-castanops/run466-HUNYUAN21-ZEROGPU-NO_RELEASE"
+          mkdir -p "$DEST"
+          cp -a qa-out/run466/. "$DEST/"
+          find "$DEST" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$DEST/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive isolated Run466 Hunyuan3D-2.1 probe"
+            git push origin "HEAD:research/owl172-run466-hunyuan21-zerogpu-probe"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run466-hunyuan21-zeroGPU-research
+          path: |
+            qa-out/run466
+            qa-out/STOP_REASON.txt
+            qa-out/hunyuan21-generation.log
+          if-no-files-found: warn
+          retention-days: 30

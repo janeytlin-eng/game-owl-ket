@@ -199,7 +199,7 @@ def main():
     # displaced and clipped one eye. Derive face dimensions from the source mask.
     FACE_CY = 0.86 - (164.0 - float(s["crop"][0])) * float(s["sy"])
     FACE_CX = float(np.interp(FACE_CY, s["y"], s["cx"]))
-    FACE_RX, FACE_RY = 124.0 * float(s["sx"]), 108.0 * float(s["sy"])
+    FACE_RX, FACE_RY = 112.0 * float(s["sx"]), 100.0 * float(s["sy"])
     xn = (X - FACE_CX) / FACE_RX
     yn = (Y - FACE_CY) / FACE_RY
     hq = xn * xn + yn * yn - 1.0

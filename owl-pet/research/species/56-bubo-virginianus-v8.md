@@ -33,3 +33,9 @@
 - Candidate generated and visually reviewed; see `research/reviews/56-bubo-virginianus-v8-review.md`.
 - Concept archive and canonical batch credit remain blocked. v7 remains the latest repository concept; no manifest or user-confirmation record was overwritten.
 - Scientific status: `false` / conceptual plate only.
+
+## 2026-11-29 resumed access correction — #56 Bubo virginianus v8
+The previous 2026-11-29T0236Z run correctly stated that the guide had not surfaced during that run. In this later resume, the Library copy became accessible and was actually read at printed pp.262–263 / PDF pp.264–265. This is an access upgrade, not a new source ID. Reused three existing sources: WHSO-MIKKOLA-2013, GHO-HOFFMEISTER-SETZER-1947, GHO-IOC-AGECHART-2017; new source IDs 0, duplicate source records 0, corrected source facts 0.
+Fresh guide facts: female average mass can exceed male by about 700 g, while plumage is the same; individual and geographic colour variation is broad. Hatchling down is whitish; mesoptile is pale brownish to dull yellow with fluffy mantle/back and indistinct dark barring below; ear tufts are smaller or less apparent. Feet are densely feathered to the toes. Open woodland, scrub, swamps and rocky areas are supported; dense cloud forest and primary rainforest are avoided.
+Design inference: v8 adults retain the same plumage and only moderate female fullness; the age-unknown older juvenile may show a formed but folded barred wing under residual down, less obvious ear tufts, and two-foot branch support. The image does not claim a precise age, first flight or nest architecture. Mikkola's broad juvenile description is not a dated developmental sequence; age/locomotor bounds remain from the primary and institutional records. No image edit was warranted on this re-review.
+Source index: SOURCE_INDEX.md, WHSO-MIKKOLA-2013 access upgrade appended 2026-11-29. See the new resume review and run record.

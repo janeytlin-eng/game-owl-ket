@@ -11,26 +11,89 @@
       "at": "2026-11-29T03:33:00Z",
       "verified": true,
       "evidence": "Canonical BATCH_STATE confirms oldest PARTIAL 20261129T0128Z is 2/6, next_cycle=3; no active lease; reuse existing reviewed v8 candidate."
+    },
+    {
+      "stage": "RESEARCH_READY",
+      "at": "2026-11-29T03:45:05.223Z",
+      "verified": true,
+      "evidence": "Reused GHO-HOFFMEISTER-SETZER-1947 and GHO-IOC-AGECHART-2017; re-opened user Library Mikkola guide at printed pp.262–263/PDF264–265. SOURCE_INDEX access-upgrade appended; new source IDs 0, reused 3."
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T02:44:40Z",
+      "verified": true,
+      "reused": true,
+      "evidence": "Reused existing 1536x1024 v8 candidate from 20261129T0236Z; local file hash and byte count verified in this run."
+    },
+    {
+      "stage": "REVIEWED",
+      "at": "2026-11-29T03:45:05.223Z",
+      "verified": true,
+      "evidence": "Re-opened exact original; PASS_WITH_LIMITATIONS; no evidence-supported edit warranted. Review addendum persisted."
+    },
+    {
+      "stage": "ARCHIVED",
+      "at": "2026-11-29T03:45:05.223Z",
+      "verified": false,
+      "status": "BLOCKED",
+      "evidence": "GitHub binary transfer blocked: create_blob requires base64 content; Files returns an opaque asset pointer and no path-based binary upload action is exposed. Original remains local."
+    },
+    {
+      "stage": "VERIFIED",
+      "at": "2026-11-29T03:45:05.223Z",
+      "verified": false,
+      "status": "BLOCKED",
+      "evidence": "No remote PNG blob/path exists to read back; cycle credit prohibited."
     }
   ],
   "lease": {
     "owner": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
     "run_id": "20261129T0333Z-resume-cycle3-56-bubo-virginianus-v8",
-    "heartbeat_at": "2026-11-29T03:33:00Z",
-    "expires_at": "2026-11-29T03:48:00Z",
+    "heartbeat_at": "2026-11-29T03:45:05.223Z",
+    "expires_at": "2026-11-29T04:00:05.223Z",
     "batch_id": "20261129T0128Z",
     "cycle": 3,
     "target": "56-bubo-virginianus-v8",
     "status": "ACTIVE"
   },
   "scientifically_verified": false,
-  "stage": "STARTED",
+  "stage": "PARTIAL_ARCHIVE_BLOCKED",
   "resume_from": "owl-pet/production/runs/20261129T0236Z-cycle3-56-bubo-virginianus-v8.json",
   "pending_steps": [
-    "Verify local original PNG bytes/SHA-256",
-    "Archive exact original PNG bytes to design/concepts/56-bubo-virginianus-v8.png",
-    "Update image manifests without overwriting v1-v7",
-    "Commit review/research/run and reconcile BATCH_STATE only after exact remote readback"
+    "Find a supported binary upload handoff for exact local PNG",
+    "Reconcile #56 v1-v7 manifest drift before adding v8",
+    "Archive exact PNG, read back remote blob and verify size/SHA-256",
+    "Only then mark VERIFIED and advance batch cycle 3"
   ],
-  "status": "RESUMING_ARCHIVE"
+  "status": "PARTIAL_ARCHIVE_BLOCKED",
+  "ended_at": "2026-11-29T03:45:05.223Z",
+  "research": {
+    "source_index": "owl-pet/research/SOURCE_INDEX.md",
+    "new_source_ids": 0,
+    "reused_source_ids": 3,
+    "corrected_source_ids": 0,
+    "access_upgrades": 1
+  },
+  "image": {
+    "local_path": "/mnt/data/56-bubo-virginianus-v8.png",
+    "bytes": 3268198,
+    "width": 1536,
+    "height": 1024,
+    "sha256": "5346550039d1022d8311e2560e4ac78af393a9ee40729285ea564244b0f9e61e",
+    "generated_in_prior_run": true,
+    "edited_in_this_resume": false
+  },
+  "review": {
+    "result": "PASS_WITH_LIMITATIONS",
+    "scientifically_verified": false,
+    "record": "owl-pet/research/reviews/56-bubo-virginianus-v8-review-20261129-resume.md",
+    "edit_required": false
+  },
+  "archive": {
+    "status": "BLOCKED",
+    "remote_image_path": null,
+    "remote_blob_sha": null,
+    "reason": "No supported binary path transfer from mounted container file into GitHub create_blob; no placeholder or false image archive created."
+  },
+  "finished_at": "2026-11-29T03:45:05.223Z"
 }

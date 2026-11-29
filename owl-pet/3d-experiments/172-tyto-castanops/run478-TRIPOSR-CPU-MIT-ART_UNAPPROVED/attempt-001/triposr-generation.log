@@ -1,0 +1,57 @@
+/home/runner/work/game-owl-ket/game-owl-ket/third_party/TripoSR/tsr/system.py:69: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(weight_path, map_location="cpu")
+{
+  "run": "478",
+  "provider": "open-source TripoSR, local GitHub Actions CPU only",
+  "source_repo": "https://github.com/VAST-AI-Research/TripoSR",
+  "model_repo": "https://huggingface.co/stabilityai/TripoSR",
+  "license": "MIT for TripoSR code and pretrained model; upstream LICENSE included",
+  "hardware": "GitHub-hosted CPU runner, no GPU, no paid endpoint, no API token or credits",
+  "input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_input_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessing": "alpha threshold >204; crop foreground; fit to 85% square; composite neutral gray RGB 127",
+  "marching_cubes": "scikit-image CPU patch replacing torchmcubes extension",
+  "parameters": {
+    "device": "cpu",
+    "threads": 2,
+    "chunk_size": 8192,
+    "marching_cubes_resolution": 256,
+    "density_threshold": 25.0,
+    "vertex_colors": true
+  },
+  "status": "GENERATION_SUCCEEDED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "preprocessed_sha256": "789138f4d0ba8761642e3796e99b8e7b16ec0b0b0dc55779fae3763f2dead69c",
+  "marching_cubes_patch": "APPLIED",
+  "model_files": {
+    "config_bytes": 987,
+    "weights_bytes": 1677246742,
+    "weights_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
+  },
+  "model_download_seconds": 4.91,
+  "model_load_seconds": 3.75,
+  "inference_seconds": 10.49,
+  "mesh_extract_seconds": 15.32,
+  "raw_glb": {
+    "name": "triposr-raw.glb",
+    "bytes": 3903916,
+    "sha256": "5c7d5d26fd66cab1bf99b7dd1f54dd6deb7125ffc6a81f9df29f01f24347e20f",
+    "vertices": 97586,
+    "triangles": 195126,
+    "watertight": false,
+    "winding_consistent": true,
+    "vertex_color_count": 97586,
+    "bounds": [
+      [
+        -0.4802497923374176,
+        -0.44548019766807556,
+        -0.31720441579818726
+      ],
+      [
+        0.47326576709747314,
+        0.4116781949996948,
+        0.35334503650665283
+      ]
+    ]
+  }
+}

@@ -11,3 +11,6 @@
 - Browser tests use Chromium SwiftShader with desktop and phone-size viewports. They are software-rendering smoke tests, not physical-device GPU/performance certification.
 
 A valid GLB, high triangle count, successful browser load or attractive single view is not an art pass. The front concept cannot prove hidden anatomy. Do not promote this model to the owl-pet prototype or any of the 251-species production paths.
+
+
+The Blender roundtrip GLBs were generated during inspection but removed from the permanent branch archive because each expanded to approximately 75.5 MB and duplicated the original source geometry. Their exact metrics and SHA-256 values remain recorded in the per-axis JSON; the original 16.97 MB source GLB, native renders, browser captures and original Run466 artifact ZIP remain archived.

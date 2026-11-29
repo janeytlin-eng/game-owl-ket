@@ -43,7 +43,6 @@ jobs:
           BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',sys.version,numpy.__version__,numpy.__file__)" > qa-out/blender-numpy-probe.log 2>&1
           grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
           echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
-          echo "PYTHONPATH=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
       - name: Stage and verify the pinned donor and owner reference
         run: |
           set -euo pipefail
@@ -67,9 +66,11 @@ jobs:
           exit 0
       - name: Independently inspect GLB structure, topology and payload
         if: always()
+        env:
+          PYTHONPATH: ""
         run: |
           set +e
-          python -m pip install --disable-pip-version-check numpy trimesh pillow > qa-out/pip-audit.log 2>&1
+          python -m pip install --disable-pip-version-check numpy==2.3.5 trimesh==4.11.1 pillow==12.3.0 > qa-out/pip-audit.log 2>&1
           rc=$?; echo "$rc" > qa-out/pip-audit.exit
           if [ "$rc" -ne 0 ]; then echo "Audit dependencies unavailable" > qa-out/audit-skipped.txt; exit 0; fi
           python - <<'PY'

@@ -1,0 +1,58 @@
+{
+  "run": "467",
+  "source_run": "466",
+  "source_model": "run466_hunyuan21_source_ART_UNAPPROVED.glb",
+  "bytes": 16967144,
+  "sha256": "2efb88d4a77bd0ac55040f3c6c58b21c7041944776473ebdb32c25e4a4412856",
+  "glb_header_valid": true,
+  "vertices": 470623,
+  "triangles": 943200,
+  "bounds": [
+    [
+      -0.7155048847198486,
+      -0.8510857820510864,
+      -0.997302770614624
+    ],
+    [
+      0.6907044649124146,
+      0.8535663485527039,
+      0.9901074767112732
+    ]
+  ],
+  "is_watertight": false,
+  "is_winding_consistent": true,
+  "is_volume": false,
+  "euler_number": -961,
+  "connected_components": 93,
+  "largest_component_triangles": 930480,
+  "secondary_components": 92,
+  "secondary_components_under_100_triangles": 52,
+  "degenerate_faces": 47,
+  "face_area_min": 0,
+  "face_area_median": 0.00002243760769322022,
+  "face_area_max": 0.00005307072510673912,
+  "browser_qa": {
+    "captures": 16,
+    "webgl2_pass": 16,
+    "gl_error_zero": 16,
+    "desktop_viewport": "1280x800",
+    "phone_viewport": "390x844",
+    "software_browser_only": true,
+    "physical_phone_gpu_test": false,
+    "fps_memory_thermal_test": false,
+    "coordinate_convention": "Y-up is correct; the unrotated Y-up browser captures are upright. The Z-up rotation hypothesis is not the model's native convention."
+  },
+  "art_review": {
+    "status": "ART_REJECTED",
+    "reasons": [
+      "Face disc and eyes are poorly resolved; the facial surface is asymmetrical and does not read as the reference heart-shaped mask.",
+      "Body and wing surfaces are rough, with layered feather clumps rather than soft cream mesoptile down.",
+      "Long wing and tail feather forms remain exposed; the compact juvenile silhouette is not achieved.",
+      "The mesh is non-watertight and split into 93 connected components, including 47 degenerate faces.",
+      "943,200 triangles are excessive for a mobile pet candidate without a proven optimized LOD."
+    ]
+  },
+  "license": "Tencent Hunyuan 3D 2.1 Community License; territory/distribution conditions require separate review; no release authorized.",
+  "paid_generation": false,
+  "note": "Independent re-analysis of the exact Run466 GLB downloaded from the archived GitHub Actions artifact. Blender native Cycles and Three.js browser captures are separately archived. The original Run466 artifact ZIP remains for raw logs and API schema."
+}

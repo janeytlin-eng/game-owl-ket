@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
-const out=process.env.RUN_OUT||process.cwd(),errors=[],results=[];
+const out=process.cwd(),errors=[],results=[];
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
 for(const [label,viewport] of [['phone',{width:390,height:844}],['desktop',{width:1280,height:800}]]){
  const page=await browser.newPage({viewport,deviceScaleFactor:1});

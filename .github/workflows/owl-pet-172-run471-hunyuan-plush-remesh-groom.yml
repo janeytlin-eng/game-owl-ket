@@ -71,7 +71,7 @@ jobs:
       - name: Build two true 3D plush chick variants in Blender
         run: |
           set -euo pipefail
-          export PYTHONPATH="$BLENDER_NUMPY_SITE:$PYTHONPATH"
+          export PYTHONPATH="$BLENDER_NUMPY_SITE:${PYTHONPATH:-}"
           blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run471_hunyuan_plush_remesh_groom.py > qa-out/blender-build.log 2>&1
           test -s qa-out/run471/chick-v1.glb
           test -s qa-out/run471/chick-v2.glb

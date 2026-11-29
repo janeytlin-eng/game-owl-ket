@@ -4,7 +4,7 @@ import argparse, hashlib, json, math
 from pathlib import Path
 import numpy as np, trimesh
 from PIL import Image
-from scipy.ndimage import binary_propagation, gaussian_filter, gaussian_filter1d, zoom
+from scipy.ndimage import binary_propagation, distance_transform_edt, gaussian_filter, gaussian_filter1d, zoom
 from skimage.measure import marching_cubes
 
 SEED = 483
@@ -69,7 +69,12 @@ def make_atlas(source, out):
     cleaned, removed = clean_rgba(source)
     Image.fromarray(cleaned, "RGBA").save(out / "source-clean.png")
     arr = cleaned.astype(np.float32) / 255.0
-    rgb, alpha = arr[:, :, :3], arr[:, :, 3:4]
+    rgb = arr[:, :, :3]
+    alpha = arr[:, :, 3:4]
+    distance = distance_transform_edt(cleaned[:, :, 3] > 16).astype(np.float32)
+    edge = np.clip(distance / 10.0, 0.0, 1.0)
+    edge = edge * edge * (3.0 - 2.0 * edge)
+    alpha = alpha * edge[:, :, None]
     lum = rgb[:, :, 0:1] * 0.2126 + rgb[:, :, 1:2] * 0.7152 + rgb[:, :, 2:3] * 0.0722
     # Preserve dark eyes and the heart rim; lift only cream down and the face interior.
     lift = np.clip((lum - 0.16) / 0.66, 0, 1) * 0.43
@@ -82,7 +87,7 @@ def make_atlas(source, out):
     atlas.paste(left, (0, 0))
     atlas.paste(Image.fromarray(right_arr, "RGB"), (512, 0))
     atlas.save(out / "juvenile-atlas.png", optimize=True)
-    return {"atlas": "juvenile-atlas.png", "size": [1024, 512], "front": "photo projection", "rear": "solid warm cream", "border_connected_dark_pixels_removed": removed}
+    return {"atlas": "juvenile-atlas.png", "size": [1024, 512], "front": "photo projection", "rear": "solid warm cream", "border_connected_dark_pixels_removed": removed, "edge_feather_width_px": 10}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -127,11 +132,11 @@ def main():
         return b * (1.0 - h) + a * h - k * h * (1.0 - h)
 
     for sign in (-1.0, 1.0):
-        qwing = np.sqrt(((X - sign * 0.52) / 0.22) ** 2 +
+        qwing = np.sqrt(((X - sign * 0.52) / 0.24) ** 2 +
                         ((Y + 0.10) / 0.40) ** 2 +
-                        ((Z - 0.015) / 0.22) ** 2)
-        wing_sdf = (qwing - 1.0) * 0.22
-        field = smooth_min(field, wing_sdf.astype(np.float32), 0.075)
+                        ((Z - 0.015) / 0.26) ** 2)
+        wing_sdf = (qwing - 1.0) * 0.24
+        field = smooth_min(field, wing_sdf.astype(np.float32), 0.10)
 
     # Shallow relief is sculpted into the front surface, not added as a flat face card.
     xn = X / 0.36
@@ -174,8 +179,8 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 3000
-    for _ in range(14):
+    wanted = 7500
+    for _ in range(20):
         if len(selected) >= wanted:
             break
         ids = RNG.choice(len(f), wanted * 2, replace=True, p=probs)
@@ -196,6 +201,7 @@ def main():
     if len(selected) < wanted:
         raise RuntimeError(f"only sampled {len(selected)} down fibres")
 
+    # Dense short three-sided down cones: 7,500 tufts at three triangles each.
     hv, hf, hc = [], [], []
     sides = 3
     for p, n in zip(selected, normals):
@@ -206,29 +212,28 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.76 + n * 0.42
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.022, 0.034))
-        width = float(RNG.uniform(0.0010, 0.0016))
-        centers = [p+n*0.001, p+direction*(length*0.55)+n*0.003, p+direction*length+n*0.001]
-        radii = [width, width*0.62, width*0.025]
+        length = float(RNG.uniform(0.022, 0.032))
+        width = float(RNG.uniform(0.0015, 0.0023))
+        base = p + n * 0.001
+        tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)
         if np.linalg.norm(aa) < 1e-6:
             aa = np.cross(direction, np.array([1.0, 0.0, 0.0]))
         aa /= max(np.linalg.norm(aa), 1e-8)
         bb = np.cross(direction, aa)
         start = len(hv)
-        warm = float(RNG.uniform(-0.003, 0.003))
-        for ri, (center, radius) in enumerate(zip(centers, radii)):
-            for k in range(sides):
-                ang = 2 * math.pi * k / sides
-                pos = center + radius * (math.cos(ang)*aa + math.sin(ang)*bb)
-                hv.append(pos.tolist())
-                shade = (0.985+warm-0.004*ri, 0.956+warm*0.7-0.004*ri, 0.895+warm*0.5-0.003*ri)
-                hc.append([int(np.clip(c*255, 0, 255)) for c in shade] + [255])
-        for ri in range(2):
-            a0, b0 = start + ri*sides, start + (ri+1)*sides
-            for k in range(sides):
-                kn = (k + 1) % sides
-                hf.extend([[a0+k, a0+kn, b0+kn], [a0+k, b0+kn, b0+k]])
+        warm = float(RNG.uniform(-0.010, 0.010))
+        for k in range(sides):
+            ang = 2 * math.pi * k / sides
+            pos = base + width * (math.cos(ang) * aa + math.sin(ang) * bb)
+            hv.append(pos.tolist())
+            shade = (0.970 + warm, 0.940 + warm * 0.72, 0.865 + warm * 0.55)
+            hc.append([int(np.clip(c * 255, 0, 255)) for c in shade] + [255])
+        hv.append(tip.tolist())
+        tip_shade = (0.986 + warm * 0.4, 0.958 + warm * 0.3, 0.900 + warm * 0.2)
+        hc.append([int(np.clip(c * 255, 0, 255)) for c in tip_shade] + [255])
+        for k in range(sides):
+            hf.append([start + k, start + (k + 1) % sides, start + sides])
     hair = trimesh.Trimesh(vertices=np.asarray(hv, np.float32), faces=np.asarray(hf, np.int32), vertex_colors=np.asarray(hc, np.uint8), process=False)
     hair.fix_normals()
     hair.export(out / "soft-down-groom.ply")
@@ -241,7 +246,7 @@ def main():
         "seed":seed,"source_sha256":s["sha"],"source_size":s["size"],"source_crop_rows":s["crop"],
         "source_foreground_fraction":s["fraction"],"depth_profile":"0.61 base, fuller head 0.68 with integrated SDF wing/shoulder lobes",
         "front_relief":"heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
-        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,
+        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"dense short tapered three-sided cones",
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),
         "down_vertices":len(hair.vertices),"down_triangles":len(hair.faces),"release":"ART_UNAPPROVED_NO_RELEASE"

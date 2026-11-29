@@ -1,4 +1,4 @@
-name: "Owl #172 Run464 — Blender Python dependency repair and juvenile rig transfer (isolated)"
+name: "Owl #172 Run465 — apt NumPy repair and rig-driven juvenile transfer (isolated)"
 on:
   push:
     branches:
@@ -32,26 +32,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install free Blender and its bundled Python dependency
+      - name: Install free Blender and apt NumPy for Blender's bundled Python
         run: |
           set +e
           mkdir -p qa-out
           sudo apt-get update > qa-out/apt-update.log 2>&1
-          sudo apt-get install -y blender > qa-out/apt-blender.log 2>&1
-          rc=$?
-          echo "$rc" > qa-out/blender-install.exit
+          rc=$?; echo "$rc" > qa-out/apt-update.exit
+          if [ "$rc" -eq 0 ]; then
+            sudo apt-get install -y blender python3-numpy > qa-out/apt-blender-numpy.log 2>&1
+            rc=$?; echo "$rc" > qa-out/blender-install.exit
+          else
+            echo "apt-get update failed" > qa-out/STOP_REASON.txt
+            exit 0
+          fi
           if [ "$rc" -eq 0 ]; then
             blender --version > qa-out/blender-version.txt
-            export BLENDER_SITE="$RUNNER_TEMP/blender-python-site"
-            mkdir -p "$BLENDER_SITE"
-            blender -b --python-expr "import sys, subprocess, os; subprocess.check_call([sys.executable, '-m', 'ensurepip', '--upgrade', '--user']); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check', '--target', os.environ['BLENDER_SITE'], 'numpy==1.26.4']); sys.path.insert(0, os.environ['BLENDER_SITE']); import numpy; print('Blender Python:', sys.version); print('NumPy:', numpy.__version__)" > qa-out/blender-python-deps.log 2>&1
-            pyrc=$?
-            echo "$pyrc" > qa-out/blender-python-deps.exit
-            if [ "$pyrc" -ne 0 ] || ! grep -q "NumPy:" qa-out/blender-python-deps.log; then echo "Could not install and import NumPy in Blender's bundled Python" > qa-out/STOP_REASON.txt; fi
-            echo "PYTHONPATH=$BLENDER_SITE:${PYTHONPATH:-}" >> "$GITHUB_ENV"
-            export PYTHONPATH="$BLENDER_SITE${PYTHONPATH:+:$PYTHONPATH}"
+            export BLENDER_SITE="/usr/lib/python3/dist-packages"
+            PYTHONPATH="$BLENDER_SITE" blender -b --python-expr "import sys, numpy; print('Blender Python:', sys.version); print('NumPy:', numpy.__version__); print('NumPy path:', numpy.__file__)" > qa-out/blender-python-deps.log 2>&1
+            pyrc=$?; echo "$pyrc" > qa-out/blender-python-deps.exit
+            if [ "$pyrc" -ne 0 ] || ! grep -q "NumPy:" qa-out/blender-python-deps.log; then
+              echo "Could not import apt-provided NumPy from Blender's bundled Python" > qa-out/STOP_REASON.txt
+            else
+              echo "PYTHONPATH=$BLENDER_SITE" >> "$GITHUB_ENV"
+              export PYTHONPATH="$BLENDER_SITE"
+            fi
           else
-            echo "Blender apt installation failed" > qa-out/STOP_REASON.txt
+            echo "Blender or python3-numpy apt installation failed" > qa-out/STOP_REASON.txt
           fi
           exit 0
       - name: Recover Run462 artifact and fetch pinned owner reference
@@ -261,7 +267,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: owl172-run464-blender-numpy-repair-juvenile-rig-transfer
+          name: owl172-run465-apt-numpy-juvenile-rig-transfer
           path: qa-out/
           if-no-files-found: warn
           retention-days: 14
@@ -269,11 +275,11 @@ jobs:
         if: always()
         run: |
           set +e
-          DEST="owl-pet/3d-experiments/172-tyto-castanops/run464-BLENDER-NUMPY-REPAIR-NO_RELEASE"
+          DEST="owl-pet/3d-experiments/172-tyto-castanops/run465-APT-NUMPY-RIG-TRANSFER-NO_RELEASE"
           mkdir -p "$DEST"
           cp -a qa-out/. "$DEST/"
           cat > "$DEST/README.md" <<'EOF'
-          # Run464 — Blender Python dependency repair and rig-driven juvenile transfer
+          # Run465 — Blender Python dependency repair and rig-driven juvenile transfer
 
           **Research only. Visual verdict pending independent review; not a release.**
 
@@ -292,7 +298,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "$DEST"
-          git commit -m "research: archive #172 Run463 rig-driven juvenile transfer evidence" > qa-out/archive-commit.log 2>&1
+          git commit -m "research: archive #172 Run465 apt-NumPy rig-driven juvenile transfer evidence" > qa-out/archive-commit.log 2>&1
           rc=$?; echo "$rc" > qa-out/archive-commit.exit
           if [ "$rc" -eq 0 ]; then git push origin "HEAD:${GITHUB_REF_NAME}" > qa-out/archive-push.log 2>&1; rc=$?; echo "$rc" > qa-out/archive-push.exit; fi
           exit 0

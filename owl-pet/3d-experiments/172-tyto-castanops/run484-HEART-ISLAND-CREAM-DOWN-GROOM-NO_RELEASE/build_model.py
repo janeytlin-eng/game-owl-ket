@@ -31,7 +31,7 @@ def silhouette(path):
     if len(rows) == 0:
         raise RuntimeError("empty source alpha")
     top = max(int(rows.min()), 20)
-    bottom = min(int(rows.max()), 418)
+    bottom = min(int(rows.max()), 398)
     if bottom - top < 200:
         raise RuntimeError("silhouette crop too short")
     ids = np.arange(top, bottom + 1)
@@ -83,7 +83,7 @@ def make_atlas(source, out):
     heart_gx = 6.0 * xn * hq ** 2 - 2.0 * xn * yn ** 3
     heart_gy = 6.0 * yn * hq ** 2 - 3.0 * xn * xn * yn ** 2
     heart_dist = heart_f / np.maximum(np.sqrt(heart_gx ** 2 + heart_gy ** 2), 1e-4)
-    face_mask = np.clip((0.065 - heart_dist) / 0.12, 0.0, 1.0)
+    face_mask = np.clip((0.020 - heart_dist) / 0.060, 0.0, 1.0)
     face_mask = face_mask * face_mask * (3.0 - 2.0 * face_mask)
     alpha = source_alpha * face_mask  # source_alpha is already normalized to [0, 1]
 
@@ -146,8 +146,8 @@ def main():
     # Preserve the measured contour through the body, but close only the first/last
     # 7% with a smooth cap. This removes the flat top/bottom planes without the
     # whole-body sine taper that made attempt 1 a pointed egg.
-    cap_top = np.clip(t / 0.07, 0.0, 1.0); cap_top = cap_top * cap_top * (3.0 - 2.0 * cap_top)
-    cap_bottom = np.clip((1.0 - t) / 0.07, 0.0, 1.0); cap_bottom = cap_bottom * cap_bottom * (3.0 - 2.0 * cap_bottom)
+    cap_top = np.clip(t / 0.13, 0.0, 1.0); cap_top = cap_top * cap_top * (3.0 - 2.0 * cap_top)
+    cap_bottom = np.clip((1.0 - t) / 0.16, 0.0, 1.0); cap_bottom = cap_bottom * cap_bottom * (3.0 - 2.0 * cap_bottom)
     silhouette_cap = np.minimum(cap_top, cap_bottom)
     wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002) * silhouette_cap, 0.002).astype(np.float32)
     head_factor = 1.0 + 0.080 * np.exp(-((ys - 0.42) / 0.22) ** 2)
@@ -195,7 +195,7 @@ def main():
     )
     bill_y = 0.86 - (214.0 - float(s["crop"][0])) * float(s["sy"])
     bill_bump = 0.020 * np.exp(-(((X - FACE_CX) / 0.042) ** 2) - (((Y - bill_y) / 0.066) ** 2))
-    field += (eye_dents - 0.010 * heart_fill - 0.014 * heart_rim - bill_bump) * front_surface
+    field += (eye_dents - 0.006 * heart_fill - 0.007 * heart_rim - bill_bump) * front_surface
 
     coarse = RNG.normal(0, 1, (22, 26, 20)).astype(np.float32)
     noise = zoom(coarse, (nx / 22, ny / 26, nz / 20), order=3)[:nx, :ny, :nz]
@@ -234,7 +234,7 @@ def main():
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
     probs = body.area_faces / max(float(body.area_faces.sum()), 1e-12)
     selected, normals = [], []
-    wanted = 3000
+    wanted = 9000
     for _ in range(24):
         if len(selected) >= wanted:
             break
@@ -259,7 +259,7 @@ def main():
     # Short, broad, closed four-sided mesoptile tufts. A closed base keeps
     # normals deterministic and avoids the dark open triangular flecks in attempt 1.
     hv, hf, hc = [], [], []
-    sides = 4
+    sides = 3
     for p, n in zip(selected, normals):
         n = n / max(np.linalg.norm(n), 1e-8)
         down = np.array([0.0, -1.0, 0.0])
@@ -268,8 +268,8 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.97 + n * 0.12
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.012, 0.018))
-        width = float(RNG.uniform(0.0035, 0.0048))
+        length = float(RNG.uniform(0.008, 0.012))
+        width = float(RNG.uniform(0.0040, 0.0052))
         base = p + n * 0.001
         tip = p + direction * length + n * 0.001
         aa = np.cross(direction, n)
@@ -278,7 +278,7 @@ def main():
         aa /= max(np.linalg.norm(aa), 1e-8)
         bb = np.cross(direction, aa)
         start = len(hv)
-        warm = float(RNG.uniform(-0.010, 0.010))
+        warm = float(RNG.uniform(-0.004, 0.004))
         for k in range(sides):
             ang = 2 * math.pi * k / sides
             pos = base + width * (math.cos(ang) * aa + math.sin(ang) * bb)
@@ -290,9 +290,8 @@ def main():
         hc.append([int(np.clip(c * 255, 0, 255)) for c in tip_shade] + [255])
         for k in range(sides):
             hf.append([start + k, start + (k + 1) % sides, start + sides])
-        # Close the tuft base with two triangles; its normal faces into the coat.
+        # Close the triangular tuft base; four faces per tuft keep the mobile budget.
         hf.append([start, start + 2, start + 1])
-        hf.append([start, start + 3, start + 2])
     hair = trimesh.Trimesh(vertices=np.asarray(hv, np.float32), faces=np.asarray(hf, np.int32), vertex_colors=np.asarray(hc, np.uint8), process=False)
     hair.fix_normals()
     hair.export(out / "soft-down-groom.ply")
@@ -319,7 +318,7 @@ def main():
         "source_foreground_fraction":s["fraction"],"body_scale":[SCALE_X,SCALE_Y,SCALE_Z],
         "depth_profile":"slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
         "front_relief":"scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
-        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"3,000 broad closed four-sided soft ivory mesoptile tufts",
+        "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,"down_geometry":"9,000 short broad closed three-sided ivory mesoptile tufts",
         "discarded_small_component_faces":int(discarded_faces),
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),

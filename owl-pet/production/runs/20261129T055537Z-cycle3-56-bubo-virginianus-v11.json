@@ -8,7 +8,7 @@
   "scientific_name": "Bubo virginianus",
   "historical_name": "Strix virginiana",
   "started_at": "2026-11-29T05:55:37Z",
-  "ended_at": "2026-11-29T06:03:25Z",
+  "ended_at": "2026-11-29T06:06:31Z",
   "status": "PARTIAL_ARCHIVE_BLOCKED",
   "batch_progress_before": "2/6",
   "batch_progress_after": "2/6",
@@ -63,13 +63,13 @@
     {
       "stage": "ARCHIVED",
       "status": "BLOCKED",
-      "at": "2026-11-29T06:03:25Z",
+      "at": "2026-11-29T06:06:31Z",
       "error": "fal.upload_attachment returned BLOCKED_FILE_REFERENCE for the current ImageGen attachment and selected file reference. GitHub binary path requires complete base64 content; no local-path binary upload action is exposed. No image blob or manifest entry created."
     },
     {
       "stage": "VERIFIED",
       "status": "BLOCKED",
-      "at": "2026-11-29T06:03:25Z",
+      "at": "2026-11-29T06:06:31Z",
       "error": "No GitHub image blob exists, so exact remote byte/hash/size readback is impossible. Canonical BATCH_STATE.json content was not returned by fetch_file and was not safely overwritten."
     }
   ],
@@ -156,16 +156,17 @@
   "lease": {
     "record": "owl-pet/production/leases/20261129T055537Z-cycle3-56-bubo-virginianus-v11.json",
     "status": "RELEASED",
-    "heartbeat_at": "2026-11-29T06:03:25Z",
+    "heartbeat_at": "2026-11-29T06:06:31Z",
     "expires_at": "2026-11-29T06:18:25Z",
-    "released_at": "2026-11-29T06:03:25Z"
+    "released_at": "2026-11-29T06:06:31Z"
   },
   "durable_commit_shas": {
     "source_corrections": "aca52ca70dd4b06b48c87ab32af1d57a8241625a",
     "species_record": "e7c67c1a2efd3be9847f01d9ea2c6d86182925f2",
     "visual_review": "8876bdffd520cf9b8c47159b83eba6bd4d8407e2",
     "batch_report": "04391aa210da3fd07f41b462d69a1db03f136d0c",
-    "state_patch": "d8d1eb47cf30d244d34af8763c59b9cd439e682c"
+    "state_patch": "d8d1eb47cf30d244d34af8763c59b9cd439e682c",
+    "run_record_finalization": "pending"
   },
   "credit": {
     "cycle_credited": false,

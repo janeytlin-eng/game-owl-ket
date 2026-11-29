@@ -1,3 +1,12 @@
+## 2026-11-29 12:43 +08 — #56 v9 cycle-3 partial
+
+- Resumed the oldest repository PARTIAL batch `20261129T0128Z`; the preceding `20261129T0027Z` batch is COMPLETE 6/6. Current batch remains **2/6**, `next_cycle=3`; no second PARTIAL batch is listed in the current ledger.
+- #56 *Bubo virginianus* v9 candidate generated and locally reviewed: `PASS_WITH_LIMITATIONS`; scientific verification remains false.
+- Source index increment: 1 new USFWS fledgling photo source, 3 reused source IDs, 0 corrections. No unique species or revision is credited.
+- Exact local original: `/mnt/data/56-bubo-virginianus-v9.png`, SHA-256 `7b4115d8aedac1c19ac29292fe47bbef7f0b7f0f350a8485d81c669971fffac2`.
+- GitHub image archive/readback is **BLOCKED**: no local-path binary upload action; no image blob or manifest entry was created. The run, research, review and source index are committed; do not advance cycle 3 until exact original bytes are remotely readable.
+- [Run record](production/runs/20261129T0425Z-cycle3-56-bubo-virginianus-v9.json) · [research](research/species/56-bubo-virginianus-v9.md) · [review](research/reviews/56-bubo-virginianus-v9-review.md) · [batch report](production/batches/20261129T0425Z-cycle3-56-v9-report.md)
+
 # Production checkpoint
 
 2026-11-29上海，本次实际完成6生产轮：新增物种0/修订6（56v7、64v7、65v7、66v7、67v8、68v8），6次内置imagegen局部编辑并查看。归档207/251、有编号图1596版本；原1590个图blob保留。5项局部PWL，56v7仍NEEDS_REVISION；科学全通过0，新用户确认0；全库已确认/待科学校对/待修正互斥物种数未知。65幼鸟颜色和裸部暂定，56/44/58绒纹未解。

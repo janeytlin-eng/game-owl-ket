@@ -58,15 +58,14 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update > qa-out/run479/apt-update.log 2>&1
-          sudo apt-get install -y blender > qa-out/run479/apt-install.log 2>&1
-          python -m pip install --disable-pip-version-check --target /tmp/run479-blender-pydeps "numpy==1.26.4" > qa-out/run479/blender-numpy-install.log 2>&1
-          PYTHONPATH=/tmp/run479-blender-pydeps blender -b -t 2 --python-expr "import sys,numpy; print('BLENDER_PYTHON',sys.version); print('NUMPY',numpy.__version__)" > qa-out/run479/blender-numpy-probe.log 2>&1
-          grep -q "NUMPY 1.26.4" qa-out/run479/blender-numpy-probe.log
+          sudo apt-get install -y blender python3-numpy > qa-out/run479/apt-install.log 2>&1
+          blender -b -t 2 --python-expr "import sys,numpy; print('BLENDER_PYTHON',sys.version); print('NUMPY',numpy.__version__)" > qa-out/run479/blender-numpy-probe.log 2>&1
+          grep -q "NUMPY" qa-out/run479/blender-numpy-probe.log
           blender --version > qa-out/run479/blender-version.txt
       - name: Blender mobile optimization and eight-view renders
         run: |
           set -euo pipefail
-          PYTHONPATH=/tmp/run479-blender-pydeps blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run479_render_audit.py > qa-out/run479/blender-render.log 2>&1
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run479_render_audit.py > qa-out/run479/blender-render.log 2>&1
           test -s qa-out/run479/triposr-mobile.glb
           test -s qa-out/run479/blender-render-audit.json
           python - <<'PY'

@@ -1,0 +1,69 @@
+{
+  "run": "471",
+  "source": "Run466 Hunyuan3D-2.1 generated chick mesh",
+  "variants": [
+    {
+      "variant": "chick-v1",
+      "bytes": 1321872,
+      "sha256": "a0c13f1b6b2ca13a74442131bb2ea73b3ae7267e1378987f31e59cbd8e1c2511",
+      "mesh_objects": 12,
+      "vertices": 39615,
+      "triangles": 55084,
+      "bounds": [
+        [
+          -0.6892916560173035,
+          -1.0091521739959717,
+          -0.5930908918380737
+        ],
+        [
+          0.6672500967979431,
+          0.6977972388267517,
+          0.8257496356964111
+        ]
+      ],
+      "body_triangles": 215150,
+      "groom_triangles": 45744,
+      "groom_samples": 2859,
+      "voxel_size": 0.009,
+      "smooth_iterations": 3,
+      "decimate_ratio": 0.42,
+      "face_disc": "parametric 3D heart surface with raised tube rim, layered eyes and pale horn bill",
+      "release": "ART_UNAPPROVED_NO_RELEASE"
+    },
+    {
+      "variant": "chick-v2",
+      "bytes": 1676300,
+      "sha256": "3ff4cdd1402ea38b3dce7e41fa7843a4fbb5dfb1a16295e3038f5c1711a5ab00",
+      "mesh_objects": 12,
+      "vertices": 50691,
+      "triangles": 69852,
+      "bounds": [
+        [
+          -0.704043984413147,
+          -1.0084960460662842,
+          -0.5819021463394165
+        ],
+        [
+          0.6644068360328674,
+          0.6840112805366516,
+          0.8117225766181946
+        ]
+      ],
+      "body_triangles": 310797,
+      "groom_triangles": 60512,
+      "groom_samples": 3782,
+      "voxel_size": 0.007,
+      "smooth_iterations": 4,
+      "decimate_ratio": 0.36,
+      "face_disc": "parametric 3D heart surface with raised tube rim, layered eyes and pale horn bill",
+      "release": "ART_UNAPPROVED_NO_RELEASE"
+    }
+  ],
+  "visual_status": "PENDING_HUMAN_REVIEW",
+  "release": "NO_RELEASE",
+  "limitations": [
+    "Hunyuan3D-2.1 Community License; no public/commercial release authorized here",
+    "single-view image-to-3D cannot establish unseen biological anatomy",
+    "SwiftShader browser test is not physical phone GPU certification"
+  ]
+}

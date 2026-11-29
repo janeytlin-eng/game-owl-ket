@@ -44,8 +44,8 @@ for o in parts:
     if small_front or upper_face_trim: face_parts.append(o)
 if len(body_parts)<2: raise RuntimeError("Pinned torso components Mesh.003/Mesh.001 not found")
 if not any(o.name=="Mesh.286" for o in face_parts): raise RuntimeError("Heart facial-disc component Mesh.286 not found")
-kept=set(body_parts+face_parts)
-removed=[{"name":o.name,"faces":len(o.data.polygons),"reason":"adult_wing_tail_or_perch_removed"} for o in parts if o not in kept]
+kept_names={o.name for o in body_parts+face_parts}
+removed=[{"name":o.name,"faces":len(o.data.polygons),"reason":"adult_wing_tail_or_perch_removed"} for o in parts if o.name not in kept_names]
 def join_parts(items,name):
     bpy.ops.object.select_all(action="DESELECT")
     for o in items:o.select_set(True)
@@ -53,8 +53,12 @@ def join_parts(items,name):
     bpy.ops.object.join()
     obj=bpy.context.view_layer.objects.active; obj.name=name
     return obj
+body_component_names=[o.name for o in body_parts]
+face_component_names=[o.name for o in face_parts]
 body=join_parts(body_parts,"juvenile_torso_source")
 face=join_parts(face_parts,"juvenile_heart_face_source")
+base_body_mesh=body.data.copy()
+base_face_mesh=face.data.copy()
 body_lo,body_hi,body_d,body_c=bounds(body)
 H=max(body_d.z,1e-6); W=max(body_d.x,1e-6); D=max(body_d.y,1e-6)
 (ROOT/"selection_audit.json").write_text(json.dumps({
@@ -87,8 +91,8 @@ variants=[
 reports=[]
 for spec in variants:
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-    torso=bpy.data.objects.new("cream_down_torso_"+spec["name"],body.data.copy()); bpy.context.scene.collection.objects.link(torso)
-    maskface=bpy.data.objects.new("heart_face_"+spec["name"],face.data.copy()); bpy.context.scene.collection.objects.link(maskface)
+    torso=bpy.data.objects.new("cream_down_torso_"+spec["name"],base_body_mesh.copy()); bpy.context.scene.collection.objects.link(torso)
+    maskface=bpy.data.objects.new("heart_face_"+spec["name"],base_face_mesh.copy()); bpy.context.scene.collection.objects.link(maskface)
     for obj in (torso,maskface):
         for v in obj.data.vertices:
             x,y,z=v.co; zn=(z-body_lo.z)/H
@@ -188,12 +192,12 @@ for spec in variants:
       "down_vertices":len(fuzz.data.vertices),"down_triangles":len(fuzz.data.polygons),
       "total_triangles":len(torso.data.polygons)+len(maskface.data.polygons)+len(fuzz.data.polygons),
       "tufts":len(pts),"down_blades":len(pts)*3,"bounds":[list(lo),list(hi)],
-      "kept_body_components":[o.name for o in body_parts],"kept_face_components":[o.name for o in face_parts],
+      "kept_body_components":body_component_names,"kept_face_components":face_component_names,
       "removed_components":len(removed),"rendered_views":["front","quarter","side","back"],
       "fur_length_range":[spec["fuzz_min"],spec["fuzz_max"]],"release":"NO_RELEASE"}
     reports.append(report); (ROOT/(spec["name"]+"_metrics.json")).write_text(json.dumps(report,indent=2))
     bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 (ROOT/"build_summary.json").write_text(json.dumps({"source":"Mint CC0 adult Barn Owl donor; not a scientific juvenile reference",
- "kept_body":["Mesh.003","Mesh.001"],"kept_face":["Mesh.286 plus small front facial islands"],
+ "kept_body":body_component_names,"kept_face":face_component_names,
  "removed_components":len(removed),"variants":reports,"visual_status":"PENDING_HUMAN_REVIEW","release":"NO_RELEASE"},indent=2))
 print(json.dumps(reports,indent=2))

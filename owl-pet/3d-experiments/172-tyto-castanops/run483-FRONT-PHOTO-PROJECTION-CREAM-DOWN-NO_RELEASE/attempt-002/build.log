@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/build_model.py", line 213, in <module>
+    main()
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/build_model.py", line 94, in main
+    s = silhouette(a.source)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/build_model.py", line 62, in silhouette
+    "crop": [top, bottom], "size": list(im.size),
+                                        ^^
+NameError: name 'im' is not defined. Did you mean: 'i'?

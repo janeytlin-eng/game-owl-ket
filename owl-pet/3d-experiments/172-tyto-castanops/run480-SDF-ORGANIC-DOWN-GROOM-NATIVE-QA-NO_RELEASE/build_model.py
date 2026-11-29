@@ -143,7 +143,7 @@ def make_body(out_dir: Path, source_path: Path):
     # Each tuft is a tapered, bent 3D strand, not a stack of primitive balls.
     areas = body_mesh.area_faces
     probs = areas / max(float(areas.sum()), 1e-12)
-    n_wanted = 850
+    n_wanted = 750
     selected_pts, selected_normals = [], []
     attempts = 0
     while len(selected_pts) < n_wanted and attempts < 8:

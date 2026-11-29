@@ -107,6 +107,9 @@ def main():
     t = np.clip((ys - py0) / (py1 - py0), 0, 1)
     taper = np.sqrt(np.maximum(np.sin(np.pi * t), 0))
     wy = np.maximum(np.interp(ys, s["y"], s["w"], left=0.002, right=0.002) * taper, 0.002).astype(np.float32)
+    head_factor = 1.0 + 0.045 * np.exp(-((ys - 0.42) / 0.22) ** 2)
+    neck_factor = 1.0 - 0.035 * np.exp(-((ys - 0.08) / 0.12) ** 2)
+    wy *= (head_factor * neck_factor).astype(np.float32)
     cy = np.interp(ys, s["y"], s["cx"], left=0, right=0).astype(np.float32)
     # Slightly shallower than Run482, with a fuller head and a less spherical lower body.
     depth_factor = 0.61 + 0.07 * np.exp(-((ys - 0.20) / 0.27) ** 2) - 0.035 * np.exp(-((ys + 0.30) / 0.25) ** 2)
@@ -117,6 +120,37 @@ def main():
     field = ((radial - 1) * np.minimum(W, D)).astype(np.float32)
     vertical = np.maximum(py0 - Y, Y - py1).astype(np.float32)
     field = np.maximum(field, vertical)
+
+    # Soft-union folded wing/shoulder lobes into the same watertight SDF body.
+    def smooth_min(a, b, k):
+        h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
+        return b * (1.0 - h) + a * h - k * h * (1.0 - h)
+
+    for sign in (-1.0, 1.0):
+        qwing = np.sqrt(((X - sign * 0.52) / 0.22) ** 2 +
+                        ((Y + 0.10) / 0.40) ** 2 +
+                        ((Z - 0.015) / 0.22) ** 2)
+        wing_sdf = (qwing - 1.0) * 0.22
+        field = smooth_min(field, wing_sdf.astype(np.float32), 0.075)
+
+    # Shallow relief is sculpted into the front surface, not added as a flat face card.
+    xn = X / 0.36
+    yn = (Y - 0.37) / 0.40
+    hq = xn * xn + yn * yn - 1.0
+    heart_f = hq ** 3 - xn * xn * yn ** 3
+    heart_gx = 6.0 * xn * hq ** 2 - 2.0 * xn * yn ** 3
+    heart_gy = 6.0 * yn * hq ** 2 - 3.0 * xn * xn * yn ** 2
+    heart_dist = heart_f / np.maximum(np.sqrt((heart_gx / 0.36) ** 2 + (heart_gy / 0.40) ** 2), 1e-4)
+    heart_fill = np.clip((0.045 - heart_dist) / 0.09, 0.0, 1.0)
+    heart_rim = np.exp(-((heart_dist / 0.018) ** 2))
+    front_surface = np.exp(-(((Z + D) / 0.055) ** 2))
+    eye_dents = 0.012 * (
+        np.exp(-(((X - 0.18) / 0.046) ** 2) - (((Y - 0.42) / 0.052) ** 2)) +
+        np.exp(-(((X + 0.18) / 0.046) ** 2) - (((Y - 0.42) / 0.052) ** 2))
+    )
+    bill_bump = 0.020 * np.exp(-((X / 0.045) ** 2) - (((Y - 0.25) / 0.070) ** 2))
+    field += (eye_dents - 0.010 * heart_fill - 0.014 * heart_rim - bill_bump) * front_surface
+
     coarse = RNG.normal(0, 1, (22, 26, 20)).astype(np.float32)
     noise = zoom(coarse, (nx / 22, ny / 26, nz / 20), order=3)[:nx, :ny, :nz]
     noise = gaussian_filter(noise, (1.1, 1.25, 1.0))
@@ -172,8 +206,8 @@ def main():
         tangent += 0.08 * (raw - np.dot(raw, n) * n)
         direction = tangent * 0.76 + n * 0.42
         direction /= max(np.linalg.norm(direction), 1e-8)
-        length = float(RNG.uniform(0.012, 0.022))
-        width = float(RNG.uniform(0.00075, 0.00125))
+        length = float(RNG.uniform(0.022, 0.034))
+        width = float(RNG.uniform(0.0010, 0.0016))
         centers = [p+n*0.001, p+direction*(length*0.55)+n*0.003, p+direction*length+n*0.001]
         radii = [width, width*0.62, width*0.025]
         aa = np.cross(direction, n)
@@ -196,6 +230,7 @@ def main():
                 kn = (k + 1) % sides
                 hf.extend([[a0+k, a0+kn, b0+kn], [a0+k, b0+kn, b0+k]])
     hair = trimesh.Trimesh(vertices=np.asarray(hv, np.float32), faces=np.asarray(hf, np.int32), vertex_colors=np.asarray(hc, np.uint8), process=False)
+    hair.fix_normals()
     hair.export(out / "soft-down-groom.ply")
 
     projection = {"sx":s["sx"],"sy":s["sy"],"top":s["crop"][0],"y0":0.86,"center_y":s["y"].tolist(),"center_x":s["cx"].tolist(),"atlas":atlas}
@@ -204,7 +239,8 @@ def main():
         "run":483,"attempt":a.attempt,"method":"alpha silhouette loft + front photo projection on UV-mapped continuous 3D body + 3000 short curved 3-sided down fibres",
         "provider":"local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
         "seed":seed,"source_sha256":s["sha"],"source_size":s["size"],"source_crop_rows":s["crop"],
-        "source_foreground_fraction":s["fraction"],"depth_profile":"0.61 base, fuller head 0.68",
+        "source_foreground_fraction":s["fraction"],"depth_profile":"0.61 base, fuller head 0.68 with integrated SDF wing/shoulder lobes",
+        "front_relief":"heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
         "photo_texture_atlas":atlas,"down_strands":len(selected),"down_sides":sides,
         "body_vertices":len(body.vertices),"body_triangles":len(body.faces),"body_watertight":bool(body.is_watertight),
         "body_components":components,"body_winding_consistent":bool(body.is_winding_consistent),

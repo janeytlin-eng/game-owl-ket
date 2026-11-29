@@ -4,7 +4,7 @@ import bpy, json, math, os, sys, numpy as np
 from mathutils import Vector, Matrix
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 if not args: raise RuntimeError("expected output directory")
-OUT = os.path.abspath(args[0]); os.makedirs(OUT, exist_ok=True)
+OUT = os.path.abspath(args[0]); ATTEMPT = int(args[1]) if len(args) > 1 else 1; os.makedirs(OUT, exist_ok=True)
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 
 def import_ply(path, name):
@@ -16,7 +16,7 @@ def import_ply(path, name):
         except Exception as e2: raise RuntimeError(f"PLY import failed: {e!r}/{e2!r}")
     made = [o for o in bpy.data.objects if o.name not in before and o.type == "MESH"]
     if len(made) != 1: raise RuntimeError(f"expected one mesh, got {[o.name for o in made]}")
-    o = made[0]; o.name = name; o.data = o.data.copy()
+    o = made[0]; o.name = name; o.data = o.data.copy(); o.data.name = name
     for p in o.data.polygons: p.use_smooth = True
     o.data.update()
     return o
@@ -59,7 +59,7 @@ for poly in body.data.polygons:
         uf, vf = .5*clamp(px/512.0), 1.0-clamp(py/512.0)
         ub = .70 + .12*clamp((float(v.co.x)+.72)/1.44)
         vb = .20 + .60*clamp((y+.72)/1.58)
-        w = clamp((float(v.normal.z)+.48)/.96); w = w*w*(3.0-2.0*w)
+        w = clamp((float(v.normal.z)+.25)/.20); w = w*w*(3.0-2.0*w)
         uv.data[li].uv = (uf*(1-w)+ub*w,vf*(1-w)+vb*w)
 
 down_mat = bpy.data.materials.new("Ivory_short_down_fibres_PBR"); down_mat.use_nodes = True
@@ -89,14 +89,14 @@ def curve(name,pts,rads,material,bevel,res=3):
     o.data.materials.append(material); return o
 
 def foot(x,side):
-    curve("Short_feather_hidden_tarsus_"+side,[(x,-.555,.015),(x,-.625,0),(x,-.655,-.025)],[.95,.72,.45],feet_mat,.018,3)
-    toes=[[(x,-.650,-.025),(x-.032,-.681,-.075),(x-.054,-.704,-.094)],
-          [(x,-.650,-.025),(x-.007,-.691,-.105),(x-.009,-.715,-.123)],
-          [(x,-.650,-.025),(x+.032,-.681,-.075),(x+.054,-.704,-.094)],
-          [(x,-.650,.005),(x+.009,-.681,.060),(x+.014,-.704,.083)]]
+    curve("Short_feather_hidden_tarsus_"+side,[(x,-.565,-.18),(x,-.635,-.29),(x,-.675,-.34)],[1.15,.86,.52],feet_mat,.022,3)
+    toes=[[(x,-.665,-.34),(x-.045,-.704,-.405),(x-.082,-.742,-.485)],
+          [(x,-.665,-.34),(x-.010,-.716,-.435),(x-.016,-.750,-.505)],
+          [(x,-.665,-.34),(x+.045,-.704,-.405),(x+.082,-.742,-.485)],
+          [(x,-.665,-.30),(x+.012,-.704,-.245),(x+.020,-.742,-.205)]]
     for i,p in enumerate(toes):
-        curve("Toe_"+side+"_"+str(i+1),p,[.84,.58,.28],feet_mat,.014,3)
-        curve("Claw_"+side+"_"+str(i+1),[p[-1],(p[-1][0],p[-1][1]-.009,p[-1][2]-.017)],[.72,.03],claw_mat,.0048,2)
+        curve("Toe_"+side+"_"+str(i+1),p,[.92,.66,.32],feet_mat,.017,3)
+        curve("Claw_"+side+"_"+str(i+1),[p[-1],(p[-1][0],p[-1][1]-.012,p[-1][2]-.022)],[.72,.03],claw_mat,.0055,2)
 foot(-.215,"L"); foot(.215,"R")
 
 scene=bpy.context.scene; scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=24; scene.cycles.use_denoising=False
@@ -126,7 +126,7 @@ for name,loc in views.items():
 glb=os.path.join(OUT,"tyto-castanops-juvenile-run483.glb")
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=glb,export_format="GLB",export_apply=True,export_colors=True,export_materials="EXPORT",export_texcoords=True,export_yup=False)
-stats={"run":483,"attempt":1,"blender_version":bpy.app.version_string,"render_engine":"Cycles CPU",
+stats={"run":483,"attempt":ATTEMPT,"blender_version":bpy.app.version_string,"render_engine":"Cycles CPU",
        "body_faces_before":body_before,"body_faces_after":len(body.data.polygons),"down_faces":len(down.data.polygons),
        "mesh_objects":sum(o.type=="MESH" for o in scene.objects),"glb_bytes":os.path.getsize(glb),
        "glb_path":os.path.basename(glb),"render_views":sorted(os.listdir(rd)),"release":"ART_UNAPPROVED_NO_RELEASE"}

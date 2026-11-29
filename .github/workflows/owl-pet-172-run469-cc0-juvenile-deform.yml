@@ -1,0 +1,170 @@
+name: "Owl #172 Run469 — CC0 donor juvenile sculpt and mobile WebGL audit (isolated)"
+on:
+  push:
+    branches:
+      - "research/owl172-run469-cc0-juvenile-deform"
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/run469-trigger.txt"
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run469-cc0-juvenile-deform
+  cancel-in-progress: false
+jobs:
+  juvenile-deform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            .github/workflows/owl-pet-172-run469-cc0-juvenile-deform.yml
+            owl-pet/3d-experiments/172-tyto-castanops
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download and verify exact CC0 donor
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/run469
+          curl -fLSs --retry 3 --connect-timeout 20 --max-time 180 "https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53" -o qa-out/run469/mint-barn-owl-cc0.glb
+          echo "d8cb600b65b0be40eb93d50de0fe4c3f68ba2460c5008db63b8e831a12863aa2  qa-out/run469/mint-barn-owl-cc0.glb" | sha256sum -c -
+      - name: Install free Blender and bundled NumPy
+        run: |
+          set -euo pipefail
+          sudo apt-get update > qa-out/apt-update.log 2>&1
+          sudo apt-get install -y blender python3-numpy > qa-out/apt-install.log 2>&1
+          blender --version > qa-out/blender-version.txt
+          BLENDER_NUMPY_SITE="/usr/lib/python3/dist-packages"
+          BLENDER_NUMPY_SITE="$BLENDER_NUMPY_SITE" blender -b --python-expr "import sys,os; sys.path.insert(0,os.environ['BLENDER_NUMPY_SITE']); import numpy; print('BLENDER_PYTHON_NUMPY_OK',numpy.__version__)" > qa-out/blender-numpy-probe.log 2>&1
+          grep -q "BLENDER_PYTHON_NUMPY_OK" qa-out/blender-numpy-probe.log
+          echo "BLENDER_NUMPY_SITE=$BLENDER_NUMPY_SITE" >> "$GITHUB_ENV"
+      - name: Build two donor-derived juvenile geometry variants and Cycles views
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$BLENDER_NUMPY_SITE${PYTHONPATH:+:$PYTHONPATH}"
+          blender -b -t 2 -P owl-pet/3d-experiments/172-tyto-castanops/tools/run469_cc0_juvenile_deform.py > qa-out/blender-build.log 2>&1
+          test -s qa-out/run469/juvenile-v1.glb
+          test -s qa-out/run469/juvenile-v2.glb
+          test -s qa-out/run469/build_summary.json
+      - name: Independent GLB header, hash and texture audit
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          root=Path("qa-out/run469"); out={}
+          for name in ["juvenile-v1.glb","juvenile-v2.glb"]:
+              p=root/name; b=p.read_bytes()
+              magic,version,length=struct.unpack_from("<III",b,0)
+              jlen,jtype=struct.unpack_from("<II",b,12)
+              doc=json.loads(b[20:20+jlen].decode("utf-8"))
+              out[name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"glb_magic":magic==0x46546c67,
+                "version":version,"declared_length_matches":length==len(b),"mesh_count":len(doc.get("meshes",[])),
+                "materials":len(doc.get("materials",[])),"images":len(doc.get("images",[])),
+                "skins":len(doc.get("skins",[])),"animations":len(doc.get("animations",[]))}
+              if not out[name]["glb_magic"] or version!=2 or length!=len(b): raise SystemExit("Invalid GLB: "+name)
+          (root/"independent-glb-audit.json").write_text(json.dumps(out,indent=2)); print(json.dumps(out,indent=2))
+          PY
+      - name: Three.js WebGL2 desktop and phone four-view smoke test
+        run: |
+          set -euo pipefail
+          mkdir -p qa-out/viewer/public qa-out/run469/browser
+          cp qa-out/run469/juvenile-v1.glb qa-out/viewer/public/juvenile-v1.glb
+          cp qa-out/run469/juvenile-v2.glb qa-out/viewer/public/juvenile-v2.glb
+          cd qa-out/viewer
+          printf '{"private":true,"type":"module"}\n' > package.json
+          npm install --no-audit --no-fund three@0.169.0 playwright@1.51.0 > ../npm-install.log 2>&1
+          npx playwright install chromium > ../playwright-install.log 2>&1
+          cat > index.html <<'HTML'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eee9df}canvas{display:block;width:100%;height:100%}</style></head><body><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/main.js"></script></body></html>
+          HTML
+          cat > main.js <<'JS'
+          import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+          window.qa={ready:false,errors:[]};
+          try{const r=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);const gl=r.getContext();
+          const s=new THREE.Scene();s.background=new THREE.Color(0xeee9df);s.add(new THREE.HemisphereLight(0xfff6e7,0x5c5147,2.0));const l=new THREE.DirectionalLight(0xffe8c9,2.8);l.position.set(3,5,6);s.add(l);
+          const c=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.001,100);
+          const urls={'v1':'/public/juvenile-v1.glb','v2':'/public/juvenile-v2.glb'};const models={};
+          for(const [k,u] of Object.entries(urls)){const g=await new GLTFLoader().loadAsync(u);s.add(g.scene);g.scene.visible=false;const b=new THREE.Box3().setFromObject(g.scene);models[k]={scene:g.scene,box:b,center:b.getCenter(new THREE.Vector3()),size:b.getSize(new THREE.Vector3())};}
+          window.qa.view=(model,view)=>{for(const x of Object.values(models))x.scene.visible=false;const m=models[model];m.scene.visible=true;const dirs={front:new THREE.Vector3(0,0,1),quarter:new THREE.Vector3(1,0,1).normalize(),side:new THREE.Vector3(1,0,0),back:new THREE.Vector3(0,0,-1)};
+          c.up.set(0,1,0);c.position.copy(m.center).addScaledVector(dirs[view],Math.max(...m.size.toArray())*2.8);c.lookAt(m.center);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();r.render(s,c);window.qa.current={model,view};};
+          window.qa.snapshot=()=>({webgl2:r.capabilities.isWebGL2,renderer:String(gl.getParameter(gl.RENDERER)),triangles:r.info.render.triangles,glError:gl.getError(),current:window.qa.current});
+          window.qa.ready=true;window.qa.view('v1','front');}catch(e){window.qa.errors.push(String(e));}
+          JS
+          cat > smoke.mjs <<'JS'
+          import {chromium} from 'playwright';import fs from 'node:fs';import path from 'node:path';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});const out=[];
+          for(const vp of [{name:'desktop',width:1280,height:800},{name:'phone',width:390,height:844}]){const p=await browser.newPage({viewport:{width:vp.width,height:vp.height}});p.on('pageerror',e=>out.push({viewport:vp.name,error:String(e)}));await p.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:90000});await p.waitForTimeout(250);
+          const ready=await p.evaluate(()=>({ready:!!window.qa?.ready,errors:window.qa?.errors||[]}));if(!ready.ready)throw new Error(JSON.stringify(ready));
+          for(const model of ['v1','v2'])for(const view of ['front','quarter','side','back']){await p.evaluate(x=>window.qa.view(x.model,x.view),{model,view});await p.waitForTimeout(90);const m=await p.evaluate(()=>window.qa.snapshot());if(!m.webgl2||m.glError!==0)throw new Error(JSON.stringify(m));const f=path.join('../run469/browser',model+'-'+vp.name+'-'+view+'.png');await p.screenshot({path:f});out.push({viewport:vp.name,model,...m,screenshot:f});}await p.close();}
+          await browser.close();fs.writeFileSync('../run469/browser/browser-qa.json',JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));
+          JS
+          python -m http.server 4173 --directory . > ../viewer-server.log 2>&1 & server=$!; sleep 2
+          node smoke.mjs
+          kill "$server" 2>/dev/null || true
+          cd ../..
+      - name: Build contact sheets and checksums
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --user pillow==12.3.0 > qa-out/pip-pillow.log 2>&1
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          import hashlib
+          root=Path("qa-out/run469")
+          for model in ["juvenile-v1","juvenile-v2"]:
+              sheet=Image.new("RGB",(1536,1536),(242,238,230));d=ImageDraw.Draw(sheet)
+              for i,view in enumerate(["front","quarter","side","back"]):
+                  im=Image.open(root/f"{model}_{view}.png").convert("RGB").resize((768,768))
+                  x=(i%2)*768;y=(i//2)*768;sheet.paste(im,(x,y));d.text((x+12,y+10),view.upper(),fill=(40,35,30))
+              sheet.save(root/f"{model}_cycles_contact.jpg",quality=92)
+          files=sorted(p for p in root.rglob("*") if p.is_file() and p.name!="SHA256SUMS.txt")
+          (root/"SHA256SUMS.txt").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p.relative_to(root))+"\n" for p in files))
+          print("archived_files",len(files))
+          PY
+      - name: Archive isolated Run469 evidence
+        if: always()
+        run: |
+          set +e
+          OUT="owl-pet/3d-experiments/172-tyto-castanops/run469-CC0-JUVENILE-DEFORM-ART_UNAPPROVED"
+          mkdir -p "$OUT"
+          cp -a qa-out/run469/. "$OUT/" 2>/dev/null
+          cp qa-out/blender-build.log qa-out/blender-version.txt qa-out/blender-numpy-probe.log qa-out/apt-install.log qa-out/apt-update.log "$OUT/" 2>/dev/null
+          cat > "$OUT/README.md" <<'MD'
+          # Run469 — CC0 donor-derived juvenile deformation experiment
+
+          Research only; ART_UNAPPROVED / NO_RELEASE until all-view visual review.
+
+          Source: Mint CC0 1.0 Barn Owl GLB (adult donor), SHA-256 d8cb600b65b0be40eb93d50de0fe4c3f68ba2460c5008db63b8e831a12863aa2.
+          This is not a Tyto castanops juvenile reference and does not establish juvenile biology. It is used only as a licensed 3D anatomical donor. Run469 removes only geometrically isolated display hardware, then deforms the actual donor mesh into two compact juvenile-proportion hypotheses, retains the donor heart-disc/eye geometry, recolors the embedded diffuse atlas toward cream, applies limited torso smoothing and low-amplitude 3D surface relief, exports genuine GLBs, reimports them, renders four Cycles views, and tests both variants in desktop/phone-size WebGL2.
+
+          The workflow does not alter the live cat prototype, 251-species production pipeline, source concept image, or main branch. SwiftShader is a software WebGL smoke test, not physical phone GPU/performance certification. No paid generation or paid credits are used.
+          MD
+          find "$OUT" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > "$OUT/SHA256SUMS.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run469 CC0 juvenile deformation experiment"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl172-run469-cc0-juvenile-deform
+          path: |
+            qa-out/run469
+            qa-out/blender-build.log
+            qa-out/blender-version.txt
+            qa-out/blender-numpy-probe.log
+            qa-out/apt-install.log
+            qa-out/apt-update.log
+          if-no-files-found: warn
+          retention-days: 30

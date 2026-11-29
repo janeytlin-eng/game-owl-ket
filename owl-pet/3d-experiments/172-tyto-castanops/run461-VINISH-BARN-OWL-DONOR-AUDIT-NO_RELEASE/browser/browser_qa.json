@@ -1,0 +1,404 @@
+{
+  "runner": "GitHub Ubuntu Chromium SwiftShader; iPhone-size emulation, not physical phone",
+  "checkedAt": "2026-11-29T04:25:37.058Z",
+  "cases": [
+    {
+      "device": "desktop",
+      "views": [
+        {
+          "view": "+X",
+          "file": "barn-owl-desktop-pX.png",
+          "loaded": true,
+          "frames": 41,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "barn-owl-desktop-mX.png",
+          "loaded": true,
+          "frames": 73,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "barn-owl-desktop-pY.png",
+          "loaded": true,
+          "frames": 101,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "barn-owl-desktop-mY.png",
+          "loaded": true,
+          "frames": 129,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "barn-owl-desktop-pZ.png",
+          "loaded": true,
+          "frames": 160,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "barn-owl-desktop-mZ.png",
+          "loaded": true,
+          "frames": 189,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "barn-owl-desktop-diagpXpZ.png",
+          "loaded": true,
+          "frames": 218,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "barn-owl-desktop-diagmXpZ.png",
+          "loaded": true,
+          "frames": 251,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    },
+    {
+      "device": "phone390x844",
+      "views": [
+        {
+          "view": "+X",
+          "file": "barn-owl-phone390x844-pX.png",
+          "loaded": true,
+          "frames": 55,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-X",
+          "file": "barn-owl-phone390x844-mX.png",
+          "loaded": true,
+          "frames": 95,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "+Y",
+          "file": "barn-owl-phone390x844-pY.png",
+          "loaded": true,
+          "frames": 129,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-Y",
+          "file": "barn-owl-phone390x844-mY.png",
+          "loaded": true,
+          "frames": 167,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "+Z",
+          "file": "barn-owl-phone390x844-pZ.png",
+          "loaded": true,
+          "frames": 207,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "-Z",
+          "file": "barn-owl-phone390x844-mZ.png",
+          "loaded": true,
+          "frames": 242,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "diag+X+Z",
+          "file": "barn-owl-phone390x844-diagpXpZ.png",
+          "loaded": true,
+          "frames": 275,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        },
+        {
+          "view": "diag-X+Z",
+          "file": "barn-owl-phone390x844-diagmXpZ.png",
+          "loaded": true,
+          "frames": 310,
+          "triangles": 52276,
+          "meshCount": 7,
+          "animations": [
+            "Idle",
+            "Walk",
+            "Peck",
+            "Call",
+            "Fly",
+            "Glide"
+          ],
+          "glError": 0,
+          "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "renderer": "WebKit WebGL",
+          "bounds": [
+            0.9447597136497499,
+            0.35652104438847265,
+            0.20545739138231453
+          ]
+        }
+      ],
+      "orbitCameraChanged": true,
+      "pageErrors": []
+    }
+  ]
+}

@@ -44,10 +44,10 @@ jobs:
             blender --version > qa-out/blender-version.txt
             export BLENDER_SITE="$RUNNER_TEMP/blender-python-site"
             mkdir -p "$BLENDER_SITE"
-            blender -b --python-expr "import sys, subprocess, os; subprocess.check_call([sys.executable, '-m', 'ensurepip', '--upgrade', '--user']); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check', '--target', os.environ['BLENDER_SITE'], 'numpy']); sys.path.insert(0, os.environ['BLENDER_SITE']); import numpy; print('Blender Python:', sys.version); print('NumPy:', numpy.__version__)" > qa-out/blender-python-deps.log 2>&1
+            blender -b --python-expr "import sys, subprocess, os; subprocess.check_call([sys.executable, '-m', 'ensurepip', '--upgrade', '--user']); subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check', '--target', os.environ['BLENDER_SITE'], 'numpy==1.26.4']); sys.path.insert(0, os.environ['BLENDER_SITE']); import numpy; print('Blender Python:', sys.version); print('NumPy:', numpy.__version__)" > qa-out/blender-python-deps.log 2>&1
             pyrc=$?
             echo "$pyrc" > qa-out/blender-python-deps.exit
-            if [ "$pyrc" -ne 0 ]; then echo "Could not install NumPy into Blender's bundled Python" > qa-out/STOP_REASON.txt; fi
+            if [ "$pyrc" -ne 0 ] || ! grep -q "NumPy:" qa-out/blender-python-deps.log; then echo "Could not install and import NumPy in Blender's bundled Python" > qa-out/STOP_REASON.txt; fi
             echo "PYTHONPATH=$BLENDER_SITE:${PYTHONPATH:-}" >> "$GITHUB_ENV"
             export PYTHONPATH="$BLENDER_SITE${PYTHONPATH:+:$PYTHONPATH}"
           else

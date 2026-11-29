@@ -13,16 +13,33 @@
     {
       "stage": "RESEARCH_READY",
       "at": "2026-11-29T00:47:43.302Z"
+    },
+    {
+      "stage": "IMAGE_GENERATED",
+      "at": "2026-11-29T00:49:17.351Z"
     }
   ],
   "scientifically_verified": false,
   "run_record": "owl-pet/production/runs/20261129T0027Z-cycle2-20261129T0027Z-63-scotopelia-peli-v7.json",
-  "stage": "RESEARCH_READY",
+  "stage": "IMAGE_GENERATED",
   "research": "2026-11-29上海访问。新增0复用2：WHSO-MIKKOLA-2013，Heimo Mikkola2013上传摄影图鉴，本轮实读印刷304/PDF306：成年姜褐上体暗斑/横斑，肩羽有少量buff-white；无真正耳簇、头羽松长；黑褐眼/黑喙灰蜡膜，裸草黄腿足、灰角爪暗尖；幼鸟白绒/浅黄白下体，未提供本图确切龄日。PFOW-BIRDLIFE-SA-2025-ECOLOGY，Alan Lee2025，BirdLife South Africa Red Data Book机构物种正文，https://www.birdlife.org.za/red-data-book/red-list/pels-fishing-owl/ ，本轮定向网络检索并实读Identification128–130及Ecology146–148（已续读实际正文）：深眼圆头无显面盘，成年颜色/斑条个体变异，雌略大雄更深红只定性不能定图高比，裸跗/足底刺适鱼；幼鸟浅绒保留概括不是定龄序列。本轮v6成人肩羽整体暖褐，缺少可辨少量buff-white，限定加稀疏断续淡肩羽斑，不能变成整条白肩带，保留其余自然变量/幼鸟。Scotopelia peli旧Bubo peli及更旧Strix peli对应#63/#156同种不重计。现自然树叉休息幼鸟为阶段参考设计，非巢位证明；精确羽序/日龄/首飞/性别及白肩斑数量未知。",
   "full_prompt": "Precise-object-edit of #63 Pel's Fishing Owl v6. ONLY BOTH ADULT scapular feather patch colour: reveal a FEW small irregular buff-white/very pale cream patches on the scapular/shoulder feathers, mixed with existing gingerbrown/dusky patterns. Mikkola p304 says scapulars with some buff-white. Keep sparse, broken, softly natural, no bold continuous white shoulder stripe and not symmetrical polka dots; preserve individual variation. Do NOT alter juvenile at all. Both adults retain round tuftless heads, dark eyes/blackbills/greycere, discrete shaft-and-terminal spots below, flight/tail barring, bare straw legs/toes/greyhorn darktippedclaws/grips and sizes/sexlabels. Keep young largepalewhitedown/compactformedfoldedwing/twofeetbellysupport on fork, exactage unknown/flight unverified. Preserve clearwater/riparianforest and warm naturalhistory style. Title add v7; subtle footer 'CONCEPT · SCIENTIFIC CALIBRATION PENDING'. No new age, nest or sexsize assertions.",
   "source_ids": [
     "WHSO-MIKKOLA-2013",
     "PFOW-BIRDLIFE-SA-2025-ECOLOGY"
   ],
-  "new_sources": 0
+  "new_sources": 0,
+  "image_metadata": {
+    "bytes": 2733778,
+    "sha256": "5d7053d19902ddcb60bdcdf03da27613a4241598b3f64cebbb9d0393722afe51",
+    "gitblob": "1c29deeb087e96b9c09376d9f7a04aa76d21c9ff",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "local_image": "/workspace/scratch/e37974d175c6/generated_images/exec-70061ccf-4a7a-4f19-bebb-544b0232378a.png",
+  "imagegen_wait_seconds": 40.896,
+  "editing_wait_seconds": 0,
+  "review_result": "PASS_WITH_LIMITATIONS"
 }

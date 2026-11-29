@@ -1,0 +1,39 @@
+{
+  "run": "479",
+  "provider": "open-source TripoSR, local GitHub Actions CPU only",
+  "source_repo": "https://github.com/VAST-AI-Research/TripoSR",
+  "model_repo": "https://huggingface.co/stabilityai/TripoSR",
+  "license": "MIT for TripoSR code and pretrained model; upstream LICENSE included",
+  "hardware": "GitHub-hosted CPU runner, no GPU, no paid endpoint, no API token or credits",
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "expected_source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "preprocessing": "remove edge-connected near-black background components from alpha mask; crop cleaned foreground; composite neutral gray RGB 127",
+  "marching_cubes": "scikit-image CPU patch replacing torchmcubes extension",
+  "parameters": {
+    "device": "cpu",
+    "threads": 2,
+    "chunk_size": 8192,
+    "marching_cubes_resolution": 256,
+    "density_threshold": 25.0,
+    "vertex_colors": true
+  },
+  "status": "GENERATION_FAILED",
+  "release": "ART_UNAPPROVED_NO_RELEASE",
+  "mask_cleanup": {
+    "algorithm": "edge-connected near-black component removal",
+    "threshold_rgb_max_lt": 24,
+    "edge_connected_components_removed": 1,
+    "pixels_removed": 156696,
+    "cleaned_bbox": [
+      62,
+      38,
+      401,
+      473
+    ],
+    "cleaned_input_sha256": "2a75dd6a4ab69e78796f81ddac01c4cb999d1b3e1529e1fdf752dd72848e3524",
+    "preprocessed_sha256": "c4733f8b3299a5920102fdf6470fc50228b5e12adfe55023d296b7d6a58870da"
+  },
+  "error_type": "RuntimeError",
+  "error": "Residual near-black background remains after matte cleanup",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/game-owl-ket/game-owl-ket/owl-pet/3d-experiments/172-tyto-castanops/tools/run479_triposr_cpu.py\", line 64, in <module>\n    raise RuntimeError(\"Residual near-black background remains after matte cleanup\")\nRuntimeError: Residual near-black background remains after matte cleanup\n"
+}

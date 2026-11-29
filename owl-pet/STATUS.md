@@ -29,7 +29,7 @@
 [六原图、研究、完整提示、实际检查、逐轮SHA与时间](production/batches/20261129T0128Z-six-cycle-review.md) · [账本](production/BATCH_STATE.json) · [来源索引](research/SOURCE_INDEX.md)
 
 
-## 2026-11-29 14:03 +08 — #56 v11 recovery (PARTIAL / ARCHIVE_BLOCKED)
+## 2026-11-29 14:03 +08 — #56 v11 recovery (run closed 14:06 +08) (PARTIAL / ARCHIVE_BLOCKED)
 
 - Continued oldest PARTIAL batch `20261129T0128Z`, still 2/6, next_cycle=3; other PARTIAL batches 0; unique species 207/251. #56 remains a revision/duplicate of #14, not a new species.
 - Rebuilt a local #56 v11 candidate because the v10 local image was unavailable in this run. Selected raw PNG: `/mnt/data/56-bubo-virginianus-v11.png`, 1536×1024, 3,448,523 bytes, SHA-256 `3dfd5dd5be79813a9ba59bdcedd2853b324af435c64e627e96e80aca11405aab`. Full plate and three crops opened; visual PASS_WITH_LIMITATIONS; scientific verification remains false.

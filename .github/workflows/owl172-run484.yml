@@ -1,4 +1,4 @@
-name: "Owl #172 Run484 attempt-010 clean cutout and soft side/rear down"
+name: "Owl #172 Run484 attempt-011 CC0 authored barn-owl asset scout"
 on:
   push:
     branches: ["research/owl172-run484-heart-island-cream-down"]
@@ -12,7 +12,7 @@ concurrency:
   group: owl172-run484-heart-island-cream-down
   cancel-in-progress: true
 jobs:
-  sculpt-and-qa:
+  asset-scout-and-qa:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -25,69 +25,62 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/workflows/owl172-run484.yml
+            owl-pet/3d-experiments/172-tyto-castanops/probe_mint_cc0_attempt011.py
             owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/
           sparse-checkout-cone-mode: false
-      - name: Prepare free CPU tools and immutable reference
+      - name: Prepare CC0 source and free CPU tools
         id: prepare
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-010"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-011"
           mkdir -p "$RUN"
+          MINT_URL="https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53"
+          curl -fL --retry 3 --retry-delay 2 "$MINT_URL" -o "$RUN/mint-barn-owl-cc0.glb"
+          test "$(stat -c%s "$RUN/mint-barn-owl-cc0.glb")" -eq 1857216
+          sha256sum "$RUN/mint-barn-owl-cc0.glb" | tee "$RUN/mint-source-sha256.txt"
           SOURCE_URL="https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run483-photo-projection-cream-down/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-005/source-juvenile.png"
           curl -fsSL "$SOURCE_URL" -o "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
-          echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/viewer.html" "$RUN/viewer.html"
           cp "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
+          cat > "$RUN/README.md" <<'EOF'
+          # Run484 attempt-011 — CC0 authored barn-owl asset scout
+
+          State: ASSET_SCOUT_ONLY / NOT A JUVENILE PET / NO RELEASE.
+
+          This experiment tests an independently authored, public-domain barn-owl GLB as a possible anatomical base after repeated rejection of single-view ellipsoid/photo-projection builds.
+
+          - Publisher page: https://mint.gg/free-3d-models/barn-owl
+          - Downloaded source: https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53
+          - Publisher states CC0 1.0 Universal; the model is retained as source-only pending suitability review.
+          - Owner's immutable rightmost #172 v3 mesoptile cut-out is retained separately as source-juvenile.png.
+          - Blender CPU Cycles renders and Chromium SwiftShader WebGL2 checks are exploratory tool tests, not artistic approval or a physical-phone GPU test.
+          - No Mint Modeler credits, paid generation, subscription, or purchase is used.
+          - Do not deploy or present this adult barn-owl asset as the requested juvenile pet.
+          EOF
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
-          python3 -m pip install --break-system-packages --no-deps trimesh==4.5.3
-          python3 - <<'PY'
-          import numpy,scipy,skimage,trimesh
-          from PIL import Image
-          print("CPU packages:",numpy.__version__,scipy.__version__,skimage.__version__,trimesh.__version__)
-          PY
+          sudo apt-get install -y blender python3-numpy python3-pip
           blender --version | head -n 2
-          sha256sum "$RUN/source-juvenile.png" | tee "$RUN/source-sha256.txt"
-      - name: Build upright juvenile body and heart-only face atlas
-        id: build
+          sha256sum "$RUN/mint-barn-owl-cc0.glb" "$RUN/source-juvenile.png"
+          echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
+      - name: Import CC0 GLB and render four native Blender views
+        id: blender
         if: steps.prepare.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt010.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" --attempt 10 2>&1 | tee "$RUN_OUT/build.log"
-          test -s "$RUN_OUT/sculpt-body.ply"
-          test -s "$RUN_OUT/soft-down-groom.ply"
-          test -s "$RUN_OUT/sculpt-stats.json"
-          test -s "$RUN_OUT/projection.json"
-          test -s "$RUN_OUT/juvenile-atlas.png"
-          test -s "$RUN_OUT/source-face-mask.png"
-      - name: Export GLB and render four views with CPU Cycles
-        id: blender
-        if: steps.build.outcome == 'success'
-        shell: bash
-        run: |
-          set -euo pipefail
-          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/blender_export_attempt010.py" -- "$RUN_OUT" 10 2>&1 | tee "$RUN_OUT/blender.log"
-          test -s "$RUN_OUT/blender-export.json"
-          test -s "$RUN_OUT/tyto-castanops-juvenile-run484.glb"
+          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/probe_mint_cc0_attempt011.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
+          test -s "$RUN_OUT/asset-probe.json"
           for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
-      - name: Audit GLB topology, UV texture and mobile budgets
-        id: audit
+      - name: Verify original GLB in mobile and desktop WebGL2
+        id: browser
         if: steps.blender.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/audit_glb.py" "$RUN_OUT" 2>&1 | tee "$RUN_OUT/audit.log"
-          test -s "$RUN_OUT/glb-audit.json"
-      - name: Verify Three.js WebGL2 at phone and desktop viewports
-        id: browser
-        if: steps.audit.outcome == 'success'
-        shell: bash
-        run: |
-          set -euo pipefail
           cd "$RUN_OUT"
+          cp mint-barn-owl-cc0.glb tyto-castanops-juvenile-run484.glb
           npm init -y >/dev/null
           npm pkg set type=module
           npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
@@ -96,30 +89,28 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           node browser_qa.mjs 2>&1 | tee browser.log
-          test -s "browser-qa.json"
-      - name: Persist complete or failed evidence
+          test -s browser-qa.json
+      - name: Persist source-only probe evidence
         if: always() && steps.checkout.outcome == 'success'
         shell: bash
         env:
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
-          BUILD_OUTCOME: ${{ steps.build.outcome }}
           BLENDER_OUTCOME: ${{ steps.blender.outcome }}
-          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
           BROWSER_OUTCOME: ${{ steps.browser.outcome }}
           TARGET_BRANCH: research/owl172-run484-heart-island-cream-down
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-010"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-011"
           mkdir -p "$RUN"
-          if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="ASSET_PROBE_COMPLETE_PENDING_RETARGET_REVIEW"; else STATE="ASSET_PROBE_FAILED_OR_INCOMPLETE"; fi
           cat > "$RUN/status.json" <<EOF
-          {"run":484,"attempt":10,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          {"run":484,"attempt":11,"state":"$STATE","prepare":"$PREPARE_OUTCOME","blender_import_and_renders":"$BLENDER_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
           EOF
           rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           git add "$RUN"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Run484 attempt-010 cleaned cutout and soft side/rear down QA"
+            git commit -m "Archive Run484 attempt-011 CC0 owl asset scout and four-view QA"
             git push origin "HEAD:$TARGET_BRANCH"
           fi

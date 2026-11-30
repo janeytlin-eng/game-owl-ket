@@ -1,0 +1,118 @@
+name: "Owl #172 attempt-013 rigged source inspection"
+on:
+  push:
+    branches: ["research/owl172-run484-heart-island-cream-down"]
+    paths:
+      - "owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt013.py"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-013/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: owl172-attempt013-rig-inspection
+  cancel-in-progress: true
+jobs:
+  inspect-rigged-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout isolated research branch and previous authored source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          ref: research/owl172-run484-heart-island-cream-down
+          fetch-depth: 1
+          sparse-checkout: |
+            owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt013.py
+            owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/
+          sparse-checkout-cone-mode: false
+      - name: Prepare free Blender CPU pipeline and exact source GLB
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-013"
+          PREV="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-012/vinish"
+          mkdir -p "$RUN"
+          cp "$PREV/barn-owl.glb" "$RUN/source-barn-owl.glb"
+          echo "1cda789a86924a707cd884bf1947aeb0f181ae4f339d48620c4226e750dc556c  $RUN/source-barn-owl.glb" | sha256sum -c -
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy
+          blender --version | head -n 2
+      - name: Remove collider, inspect skeleton and render fitted four views
+        id: blender
+        if: steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-013"
+          blender -b --threads 4 -noaudio --python owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt013.py -- "$RUN" "$RUN/source-barn-owl.glb" 2>&1 | tee "$RUN/blender.log"
+          test -s "$RUN/barn-owl-clean-rigged.glb"
+          test -s "$RUN/rig-inspection.json"
+          for view in front quarter side back; do test -s "$RUN/renders/$view.png"; done
+      - name: Verify cleaned rigged GLB in mobile and desktop WebGL2
+        id: browser
+        if: steps.blender.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-013"
+          cd "$RUN"
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
+          npx playwright install chromium 2>&1 | tee playwright-install.log
+          cat > viewer.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run484 attempt 013 rigged owl</title><style>html,body,#stage{margin:0;width:100%;height:100%;overflow:hidden;background:#f4ecdf}canvas{width:100%;height:100%;display:block;touch-action:none}#status{position:fixed;top:10px;left:10px;padding:8px 12px;border-radius:12px;background:#fffa;font:12px system-ui}</style></head><body><div id="stage"></div><div id="status">Loading…</div>
+          <script>window.__qa={ready:false,error:null,setView:null,info:null};window.addEventListener('error',e=>window.__qa.error=String(e.message||e.error));window.addEventListener('unhandledrejection',e=>window.__qa.error=String(e.reason));</script>
+          <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+          <script type="module">
+          import * as THREE from 'three';import {GLTFLoader} from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';import {OrbitControls} from './node_modules/three/examples/jsm/controls/OrbitControls.js';
+          const stage=document.getElementById('stage'),status=document.getElementById('status');const scene=new THREE.Scene();scene.background=new THREE.Color(0xf4ecdf);
+          const camera=new THREE.PerspectiveCamera(32,1,.001,100);camera.up.set(0,1,0);
+          const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});renderer.setPixelRatio(1);renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+          scene.add(new THREE.HemisphereLight(0xfff5e8,0x8c8174,1.35));const key=new THREE.DirectionalLight(0xffefdc,1.2);key.position.set(-3,4,4);scene.add(key);const fill=new THREE.DirectionalLight(0xe9efff,.65);fill.position.set(4,1,-2);scene.add(fill);
+          const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;let model,radius=1,triangles=0,bounds=null;
+          function setView(v){const d=radius*2.8;const p={front:[0,0,d],quarter:[d*.72,0,d*.72],side:[d,0,0],back:[0,0,-d]}[v]||[0,0,d];controls.target.set(0,0,0);camera.position.set(...p);camera.lookAt(0,0,0);controls.update();renderer.render(scene,camera)}window.__qa.setView=setView;
+          window.__qa.info=()=>({webgl2:renderer.capabilities.isWebGL2,triangles,glError:renderer.getContext().getError(),renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),version:renderer.getContext().getParameter(renderer.getContext().VERSION),bounds});
+          new GLTFLoader().load('./barn-owl-clean-rigged.glb',g=>{model=g.scene;const box=new THREE.Box3().setFromObject(model);const center=box.getCenter(new THREE.Vector3()),sphere=box.getBoundingSphere(new THREE.Sphere());radius=sphere.radius;model.position.sub(center);scene.add(model);bounds=box.getSize(new THREE.Vector3()).toArray();model.traverse(o=>{if(o.isMesh)triangles+=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3});controls.minDistance=radius*1.2;controls.maxDistance=radius*5;setView('front');status.textContent='Loaded · '+Math.round(triangles)+' triangles';window.__qa.ready=true},undefined,e=>{window.__qa.error=String(e);status.textContent='Load error '+String(e)});
+          function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(model)setView('front')}window.addEventListener('resize',resize);renderer.setAnimationLoop(()=>{if(model){controls.update();renderer.render(scene,camera)}});
+          </script></body></html>
+          EOF
+          cat > browser_qa.mjs <<'EOF'
+          import {chromium} from 'playwright';import fs from 'node:fs';
+          const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+          const errors=[],failures=[],results=[];
+          for(const [label,viewport] of [['phone',{width:390,height:844}],['desktop',{width:1280,height:800}]]){
+            const page=await browser.newPage({viewport,deviceScaleFactor:1});page.on('pageerror',e=>errors.push(label+': '+String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(label+': '+m.text())});
+            try{await page.goto('http://127.0.0.1:8765/viewer.html',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__qa.ready||window.__qa.error,null,{timeout:60000});if(!(await page.evaluate(()=>window.__qa.ready)))throw new Error(await page.evaluate(()=>window.__qa.error));
+              for(const view of ['front','quarter','side','back']){await page.evaluate(v=>window.__qa.setView(v),view);await page.waitForTimeout(180);await page.screenshot({path:label+'-'+view+'.png'});const info=await page.evaluate(()=>window.__qa.info());results.push({viewport:label,view,...info});if(!info.webgl2||info.glError!==0)throw new Error(view+' GL error '+JSON.stringify(info))}
+              await page.mouse.move(viewport.width*.5,viewport.height*.5);await page.mouse.down();await page.mouse.move(viewport.width*.64,viewport.height*.5,{steps:6});await page.mouse.up();await page.waitForTimeout(200);const info=await page.evaluate(()=>window.__qa.info());results.push({viewport:label,interaction:'drag-orbit',...info});if(!info.webgl2||info.glError!==0)throw new Error('orbit GL error');
+            }catch(e){failures.push({viewport:label,error:String(e)})}await page.close();
+          }
+          await browser.close();const report={results,errors,failures,all_passed:!errors.length&&!failures.length,renderer:'Chromium SwiftShader WebGL2; physical phone GPU not tested'};fs.writeFileSync('browser-qa.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(!report.all_passed)process.exit(2);
+          EOF
+          python3 -m http.server 8765 > http-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node browser_qa.mjs 2>&1 | tee browser.log
+          test -s browser-qa.json
+      - name: Archive attempt-013 evidence without touching production
+        if: always()
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BLENDER_OUTCOME: ${{ steps.blender.outcome }}
+          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+        run: |
+          set +e
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-013"
+          mkdir -p "$RUN"
+          STATE="CLEAN_RIGGED_SOURCE_INCOMPLETE"
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="CLEAN_RIGGED_SOURCE_COMPLETE_PENDING_ART_REVIEW"; fi
+          printf '{"run":484,"attempt":13,"state":"%s","prepare":"%s","blender":"%s","browser_webgl2":"%s","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}\n' "$STATE" "$PREPARE_OUTCOME" "$BLENDER_OUTCOME" "$BROWSER_OUTCOME" > "$RUN/status.json"
+          rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN"
+          if ! git diff --cached --quiet; then git commit -m "Archive Run484 attempt-013 clean rigged owl source and WebGL QA"; git push origin "HEAD:research/owl172-run484-heart-island-cream-down"; fi

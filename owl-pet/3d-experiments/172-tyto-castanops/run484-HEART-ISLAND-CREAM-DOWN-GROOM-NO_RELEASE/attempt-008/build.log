@@ -1,0 +1,50 @@
+{
+  "run": 484,
+  "attempt": 8,
+  "method": "source-proportioned juvenile SDF body + full-front photo projection + broad overlapping ivory down tufts",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
+  "seed": 491,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    398
+  ],
+  "source_foreground_fraction": 0.4550666809082031,
+  "body_scale": [
+    0.9,
+    1.0,
+    0.95
+  ],
+  "depth_profile": "slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
+  "front_relief": "scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
+  "photo_texture_atlas": {
+    "atlas": "juvenile-atlas.png",
+    "size": [
+      1024,
+      512
+    ],
+    "front": "complete juvenile cut-out photo projected onto the front hemisphere",
+    "rear_sides": "warm cream down with low-contrast fibre atlas",
+    "face_mask": "heart-shaped relief reference centred at source pixel (256,164)",
+    "border_connected_dark_pixels_removed": 28107,
+    "photo_alpha_coverage": 0.4433097839355469,
+    "photo_alpha_max": 1.0,
+    "dark_corner_pixels_removed": 2662
+  },
+  "down_strands": 900,
+  "down_sides": 4,
+  "down_geometry": "900 fine four-sided curved cream down fibres on the side/rear only",
+  "discarded_small_component_faces": 0,
+  "body_vertices": 66276,
+  "body_triangles": 132548,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 11700,
+  "down_triangles": 19800,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

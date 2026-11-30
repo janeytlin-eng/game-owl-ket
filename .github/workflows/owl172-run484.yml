@@ -1,4 +1,4 @@
-name: "Owl #172 Run484 attempt-006b organic round-down"
+name: "Owl #172 Run484 attempt-007 full-front juvenile and cream down"
 on:
   push:
     branches: ["research/owl172-run484-heart-island-cream-down"]
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-006"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-007"
           mkdir -p "$RUN"
           SOURCE_URL="https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run483-photo-projection-cream-down/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-005/source-juvenile.png"
           curl -fsSL "$SOURCE_URL" -o "$RUN/source-juvenile.png"
@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt006.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" --attempt 6 2>&1 | tee "$RUN_OUT/build.log"
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/build_model_attempt007.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" --attempt 7 2>&1 | tee "$RUN_OUT/build.log"
           test -s "$RUN_OUT/sculpt-body.ply"
           test -s "$RUN_OUT/soft-down-groom.ply"
           test -s "$RUN_OUT/sculpt-stats.json"
@@ -69,7 +69,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/blender_export_attempt006.py" -- "$RUN_OUT" 6 2>&1 | tee "$RUN_OUT/blender.log"
+          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/blender_export_attempt007.py" -- "$RUN_OUT" 7 2>&1 | tee "$RUN_OUT/blender.log"
           test -s "$RUN_OUT/blender-export.json"
           test -s "$RUN_OUT/tyto-castanops-juvenile-run484.glb"
           for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
@@ -109,17 +109,17 @@ jobs:
           TARGET_BRANCH: research/owl172-run484-heart-island-cream-down
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-006"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-007"
           mkdir -p "$RUN"
           if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
           cat > "$RUN/status.json" <<EOF
-          {"run":484,"attempt":6,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          {"run":484,"attempt":7,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
           EOF
           rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$RUN"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Run484 attempt-006 organic rounded juvenile sculpt and QA"
+            git commit -m "Archive Run484 attempt-007 full-front fluffy juvenile and QA"
             git push origin "HEAD:$TARGET_BRANCH"
           fi

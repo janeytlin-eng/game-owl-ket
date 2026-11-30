@@ -1,6 +1,6 @@
 # Run484 attempt-007 — full-front juvenile texture / broad cream down
 
-State: IN PROGRESS / ART_UNAPPROVED / NO_RELEASE.
+State: ART_REJECTED / NO_RELEASE (visual review archived).
 
 This attempt is independent of attempts 001–006 and uses the same immutable rightmost #172 v3 juvenile reference (SHA-256 `e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8`).
 

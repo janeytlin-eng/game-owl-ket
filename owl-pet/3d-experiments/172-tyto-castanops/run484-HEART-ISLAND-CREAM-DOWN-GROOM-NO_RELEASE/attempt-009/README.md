@@ -1,6 +1,6 @@
 # Run484 attempt-009 — exact source silhouette / soft cream mesoptile
 
-State: IN PROGRESS / ART_UNAPPROVED / NO_RELEASE.
+State: BUILD_REJECTED / NO_RELEASE (non-watertight body; failure archived).
 
 This attempt follows the actual four-view review and audit failure of attempt-008. It uses the same immutable rightmost #172 v3 juvenile reference (SHA-256 `e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8`).
 

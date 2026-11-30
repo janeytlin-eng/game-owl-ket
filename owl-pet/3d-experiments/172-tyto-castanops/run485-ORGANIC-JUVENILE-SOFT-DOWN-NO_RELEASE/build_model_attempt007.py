@@ -84,9 +84,17 @@ def make_atlas(source, out):
     heart_gy = 6.0 * yn * hq ** 2 - 3.0 * xn * xn * yn ** 2
     heart_dist = heart_f / np.maximum(np.sqrt(heart_gx ** 2 + heart_gy ** 2), 1e-4)
 
-    inside = 1.0 - np.clip((heart_dist + 0.040) / 0.080, 0.0, 1.0)
+    inside = 1.0 - np.clip((heart_dist + 0.020) / 0.055, 0.0, 1.0)
     inside = inside * inside * (3.0 - 2.0 * inside)
     alpha = source_alpha * inside
+    core = inside > 0.72
+    core_dark = int(np.count_nonzero(lum[core] < 0.50))
+    core_std = float(np.std(rgb[core]))
+    source_alpha_coverage = float(np.mean(source_alpha[core]))
+    if int(core.sum()) < 5000 or core_dark < 80 or core_std < 0.075:
+        raise RuntimeError(f"source face failed atlas QC: core={int(core.sum())}, dark={core_dark}, rgb_std={core_std:.4f}")
+    if float(alpha.max()) < 0.95:
+        raise RuntimeError(f"face atlas alpha unexpectedly empty: max={float(alpha.max()):.4f}")
 
     # Preserve the facial details, but lift the pale down toward the same warm
     # ivory as the body so the projected patch has no abrupt colour jump.
@@ -103,7 +111,7 @@ def make_atlas(source, out):
     outer_halo = np.exp(-(((heart_dist - 0.034) / 0.030) ** 2))
     warm_rim = np.array([0.72, 0.57, 0.41], dtype=np.float32)
     pale_rim = np.array([0.985, 0.956, 0.900], dtype=np.float32)
-    rim_alpha = np.clip(centerline * 0.20 + outer_halo * 0.10, 0.0, 0.28)
+    rim_alpha = np.clip(centerline * 0.24 + outer_halo * 0.14, 0.0, 0.34)
     rim_colour = pale_rim[None, None, :] * (1.0 - centerline[:, :, None] * 0.45) + warm_rim[None, None, :] * (centerline[:, :, None] * 0.45)
     composite = composite * (1.0 - rim_alpha[:, :, None]) + rim_colour * rim_alpha[:, :, None]
 
@@ -127,6 +135,11 @@ def make_atlas(source, out):
             draw.line((px - tx * length * 0.5, py - ty * length * 0.5,
                        px + tx * length * 0.5, py + ty * length * 0.5), fill=colour, width=1)
     left = face_image
+    left_pixels = np.asarray(left, dtype=np.uint8)
+    atlas_dark_pixels = int(np.count_nonzero(np.mean(left_pixels.astype(np.float32), axis=2) < 145))
+    atlas_rgb_std = float(np.std(left_pixels.astype(np.float32)))
+    if atlas_dark_pixels < 150 or atlas_rgb_std < 15.0:
+        raise RuntimeError(f"generated heart atlas is visually blank: dark={atlas_dark_pixels}, rgb_std={atlas_rgb_std:.2f}")
 
     # Side/rear tile: low-frequency cream variation plus fine, short fibre marks.
     base_rgb = np.uint8(np.clip(CREAM * 255, 0, 255))
@@ -165,6 +178,12 @@ def make_atlas(source, out):
         "face_texture_alpha_coverage": face_alpha_coverage,
         "face_texture_alpha_max": float(alpha.max()),
         "procedural_heart_rim": True,
+        "face_core_pixels": int(core.sum()),
+        "face_core_dark_pixels": core_dark,
+        "face_core_rgb_std": core_std,
+        "source_alpha_coverage_in_core": source_alpha_coverage,
+        "atlas_dark_pixels": atlas_dark_pixels,
+        "atlas_rgb_std": atlas_rgb_std,
         "tangent_down_strokes": 520
     }
 
@@ -182,7 +201,7 @@ def main():
     s = silhouette(a.source)
     atlas = make_atlas(a.source, out)
 
-    nx, ny, nz = 144, 164, 120
+    nx, ny, nz = 132, 150, 110
     xmin, xmax, ymin, ymax, zmin, zmax = -0.82, 0.82, -0.84, 0.96, -0.68, 0.68
     xs = np.linspace(xmin, xmax, nx, dtype=np.float32)
     ys = np.linspace(ymin, ymax, ny, dtype=np.float32)
@@ -293,6 +312,8 @@ def main():
     components = len(body.split(only_watertight=False))
     if not body.is_watertight or components != 1:
         raise RuntimeError(f"body topology failed: watertight={body.is_watertight}, components={components}")
+    if len(body.vertices) >= 65535:
+        raise RuntimeError(f"body mesh has {len(body.vertices)} vertices; reduce grid before Blender PLY import")
     body.export(out / "sculpt-body.ply")
 
     # Sample the continuous body. Keep the source-photo face and eyes unobscured.
@@ -396,7 +417,7 @@ def main():
     }
     (out / "projection.json").write_text(json.dumps(projection, indent=2))
     stats = {
-        "run":484,"attempt":a.attempt,"method":"rounded head/torso SDF juvenile body + feather-blended heart facial disc + longer ivory mesoptile down",
+        "run":485,"attempt":a.attempt,"method":"rounded head/torso SDF juvenile body + feather-blended heart facial disc + longer ivory mesoptile down",
         "provider":"local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
         "seed":seed,"source_sha256":s["sha"],"source_size":s["size"],"source_crop_rows":s["crop"],
         "source_foreground_fraction":s["fraction"],"body_scale":[SCALE_X,SCALE_Y,SCALE_Z],

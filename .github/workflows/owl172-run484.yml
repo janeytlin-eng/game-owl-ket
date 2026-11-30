@@ -1,4 +1,4 @@
-name: "Owl #172 Run484 attempt-011 CC0 authored barn-owl asset scout"
+name: "Owl #172 Run484 attempt-012 compare authored barn-owl bases"
 on:
   push:
     branches: ["research/owl172-run484-heart-island-cream-down"]
@@ -12,9 +12,9 @@ concurrency:
   group: owl172-run484-heart-island-cream-down
   cancel-in-progress: true
 jobs:
-  asset-scout-and-qa:
+  compare-authored-assets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - name: Checkout isolated Run484 branch
         id: checkout
@@ -25,62 +25,130 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             .github/workflows/owl172-run484.yml
-            owl-pet/3d-experiments/172-tyto-castanops/probe_mint_cc0_attempt011.py
+            owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt012.py
             owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/
           sparse-checkout-cone-mode: false
-      - name: Prepare CC0 source and free CPU tools
+      - name: Download no-cost authored assets and prepare CPU tools
         id: prepare
         shell: bash
         run: |
           set -euo pipefail
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-011"
-          mkdir -p "$RUN"
-          MINT_URL="https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53"
-          curl -fL --retry 3 --retry-delay 2 "$MINT_URL" -o "$RUN/mint-barn-owl-cc0.glb"
-          test "$(stat -c%s "$RUN/mint-barn-owl-cc0.glb")" -eq 1857216
-          sha256sum "$RUN/mint-barn-owl-cc0.glb" | tee "$RUN/mint-source-sha256.txt"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-012"
+          mkdir -p "$RUN/mint" "$RUN/vinish"
+          curl -fL --retry 3 --retry-delay 2 "https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53" -o "$RUN/mint/mint-barn-owl-cc0.glb"
+          test "$(stat -c%s "$RUN/mint/mint-barn-owl-cc0.glb")" -eq 1857216
+          curl -fL --retry 3 --retry-delay 2 "https://vinish-models.pages.dev/birds/barn-owl.glb" -o "$RUN/vinish/barn-owl.glb"
+          test "$(stat -c%s "$RUN/vinish/barn-owl.glb")" -gt 100000
+          test "$(stat -c%s "$RUN/vinish/barn-owl.glb")" -lt 10000000
+          sha256sum "$RUN/mint/mint-barn-owl-cc0.glb" "$RUN/vinish/barn-owl.glb" | tee "$RUN/source-assets-sha256.txt"
           SOURCE_URL="https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run483-photo-projection-cream-down/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-005/source-juvenile.png"
           curl -fsSL "$SOURCE_URL" -o "$RUN/source-juvenile.png"
           echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
-          cp "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/viewer.html" "$RUN/viewer.html"
-          cp "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
           cat > "$RUN/README.md" <<'EOF'
-          # Run484 attempt-011 — CC0 authored barn-owl asset scout
+          # Run484 attempt-012 — comparative authored owl bases
 
-          State: ASSET_SCOUT_ONLY / NOT A JUVENILE PET / NO RELEASE.
+          State: SOURCE_ASSET_COMPARISON_ONLY / NOT A JUVENILE PET / NO RELEASE.
 
-          This experiment tests an independently authored, public-domain barn-owl GLB as a possible anatomical base after repeated rejection of single-view ellipsoid/photo-projection builds.
+          Two real textured GLBs are downloaded, imported in Blender, rendered in four native Cycles views, and loaded through a Three.js glTF viewer under Chromium SwiftShader WebGL2. This is a source feasibility comparison, not an approved #172 character.
 
-          - Publisher page: https://mint.gg/free-3d-models/barn-owl
-          - Downloaded source: https://cdn.mint.gg/owned-artifacts/84b573359bed07b2dbee22e143ac9fd79a000e2ae4c10d7d88077a5f36902f53
-          - Publisher states CC0 1.0 Universal; the model is retained as source-only pending suitability review.
-          - Owner's immutable rightmost #172 v3 mesoptile cut-out is retained separately as source-juvenile.png.
-          - Blender CPU Cycles renders and Chromium SwiftShader WebGL2 checks are exploratory tool tests, not artistic approval or a physical-phone GPU test.
-          - No Mint Modeler credits, paid generation, subscription, or purchase is used.
-          - Do not deploy or present this adult barn-owl asset as the requested juvenile pet.
+          1. Mint Barn Owl — https://mint.gg/free-3d-models/barn-owl — publisher states CC0 1.0 Universal.
+          2. Barn Owl by vinish.dev — https://vinish.dev/free-3d-models/birds — CC BY 4.0; required credit: "Barn Owl" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. Any derivative must state that it was modified.
+
+          The owner's rightmost #172 v3 age-unknown mesoptile cut-out is stored separately as source-juvenile.png. Neither adult base is represented as the target chick. No credits, subscriptions, paid model generation or purchases are used.
+          EOF
+          cat > "$RUN/viewer.html" <<'EOF'
+          <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Run484 asset comparison</title>
+          <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f3ecdf}#stage{width:100vw;height:100dvh}canvas{display:block;width:100%;height:100%;touch-action:none}#status,#hint{position:fixed;padding:8px 11px;border-radius:10px;background:#fff9;color:#594b3e;font:12px system-ui}#status{left:10px;top:10px}#hint{right:12px;bottom:12px;font-size:11px}</style></head><body>
+          <div id="stage"></div><div id="status">Loading GLB…</div><div id="hint">Drag to rotate · pinch/scroll to zoom</div>
+          <script>window.__qa={ready:false,error:null,info:null,setView:null};window.addEventListener('error',e=>{window.__qa.error=String(e.message||e.error||'window error')});window.addEventListener('unhandledrejection',e=>{window.__qa.error=String(e.reason||'unhandled rejection')});</script>
+          <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+          <script type="module">
+          import * as THREE from './node_modules/three/build/three.module.js';
+          import {GLTFLoader} from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+          import {OrbitControls} from './node_modules/three/examples/jsm/controls/OrbitControls.js';
+          const stage=document.getElementById('stage'),status=document.getElementById('status');
+          try{
+            const scene=new THREE.Scene();scene.background=new THREE.Color(0xf3ecdf);
+            const camera=new THREE.PerspectiveCamera(34,1,.01,100);camera.up.set(0,1,0);
+            const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});
+            renderer.setPixelRatio(1);renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;stage.appendChild(renderer.domElement);
+            scene.add(new THREE.HemisphereLight(0xfff4e3,0x8a8073,1.25));
+            const key=new THREE.DirectionalLight(0xfff0dc,1.15);key.position.set(-3,4,4);scene.add(key);
+            const fill=new THREE.DirectionalLight(0xf0e6d7,.62);fill.position.set(4,1,-2);scene.add(fill);
+            const rim=new THREE.DirectionalLight(0xffe8d1,.48);rim.position.set(0,3,-4);scene.add(rim);
+            const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.enablePan=false;
+            let model=null,radius=1,triangles=0,bounds=null;
+            function setView(v){const d=Math.max(radius*3.35,2.15),p={front:[0,0,d],quarter:[d*.72,0,d*.72],side:[d,0,0],back:[0,0,-d]}[v]||[0,0,d];controls.target.set(0,0,0);camera.position.set(...p);camera.lookAt(0,0,0);controls.update();renderer.render(scene,camera)}
+            window.__qa.setView=setView;
+            window.__qa.info=()=>({webgl2:renderer.capabilities.isWebGL2,triangles,glError:renderer.getContext().getError(),viewport:[stage.clientWidth,stage.clientHeight],renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),version:renderer.getContext().getParameter(renderer.getContext().VERSION),bounds});
+            const modelUrl=new URLSearchParams(location.search).get('model')||'./mint/mint-barn-owl-cc0.glb';
+            new GLTFLoader().load(modelUrl,g=>{model=g.scene;const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),sphere=box.getBoundingSphere(new THREE.Sphere());radius=sphere.radius;model.position.sub(center);bounds=box.getSize(new THREE.Vector3()).toArray();controls.minDistance=radius*1.45;controls.maxDistance=radius*5.5;scene.add(model);model.traverse(o=>{if(o.isMesh)triangles+=o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3});setView('front');status.textContent='GLB loaded · '+Math.round(triangles)+' triangles';window.__qa.ready=true},undefined,e=>{status.textContent='GLB ERROR: '+String(e);window.__qa.error=String(e)});
+            function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(model)setView('front')}
+            window.addEventListener('resize',resize);renderer.setAnimationLoop(()=>{if(model){controls.update();renderer.render(scene,camera)}});
+          }catch(e){status.textContent='WEBGL START ERROR: '+String(e);window.__qa.error=String(e)}
+          </script></body></html>
+          EOF
+          cat > "$RUN/browser_qa.mjs" <<'EOF'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const out=process.cwd(),errors=[],failures=[],results=[];
+          const assets=[{id:'mint',model:'./mint/mint-barn-owl-cc0.glb'},{id:'vinish',model:'./vinish/barn-owl.glb'}];
+          const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+          for(const [label,viewport] of [['phone',{width:390,height:844}],['desktop',{width:1280,height:800}]]){
+            for(const asset of assets){
+              const page=await browser.newPage({viewport,deviceScaleFactor:1});
+              page.on('pageerror',e=>errors.push(label+'/'+asset.id+': pageerror '+String(e)));
+              page.on('console',m=>{if(m.type()==='error')errors.push(label+'/'+asset.id+': console '+m.text())});
+              page.on('requestfailed',r=>errors.push(label+'/'+asset.id+': request '+r.url()+' '+r.failure()?.errorText));
+              try{
+                await page.goto('http://127.0.0.1:8765/viewer.html?model='+encodeURIComponent(asset.model),{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>window.__qa&&(window.__qa.ready||window.__qa.error),null,{timeout:60000});
+                if(!(await page.evaluate(()=>window.__qa.ready)))throw new Error(await page.evaluate(()=>window.__qa.error));
+                for(const view of ['front','quarter','side','back']){
+                  await page.evaluate(v=>window.__qa.setView(v),view);await page.waitForTimeout(180);
+                  const shot=path.join(out,label+'-'+asset.id+'-'+view+'.png');await page.screenshot({path:shot});
+                  const info=await page.evaluate(()=>window.__qa.info());results.push({viewport:label,asset:asset.id,view,...info,screenshot:path.basename(shot)});
+                  if(!info.webgl2||info.glError!==0)throw new Error(view+' WebGL2 failed '+JSON.stringify(info));
+                }
+                await page.mouse.move(viewport.width*.5,viewport.height*.5);await page.mouse.down();
+                await page.mouse.move(viewport.width*.63,viewport.height*.5,{steps:5});await page.mouse.up();await page.waitForTimeout(250);
+                const info=await page.evaluate(()=>window.__qa.info());results.push({viewport:label,asset:asset.id,interaction:'drag-orbit',...info});
+                if(!info.webgl2||info.glError!==0)throw new Error('drag WebGL2 failed');
+              }catch(e){failures.push({viewport:label,asset:asset.id,error:String(e)});}
+              await page.close();
+            }
+          }
+          await browser.close();
+          const report={results,failures,console_errors:errors,all_passed:failures.length===0&&errors.length===0,renderer:'Chromium SwiftShader WebGL2; not a physical phone GPU'};
+          fs.writeFileSync(path.join(out,'browser-qa.json'),JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          if(!report.all_passed)process.exit(2);
           EOF
           sudo apt-get update
-          sudo apt-get install -y blender python3-numpy python3-pip
+          sudo apt-get install -y blender python3-numpy
           blender --version | head -n 2
-          sha256sum "$RUN/mint-barn-owl-cc0.glb" "$RUN/source-juvenile.png"
+          sha256sum "$RUN/mint/mint-barn-owl-cc0.glb" "$RUN/vinish/barn-owl.glb" "$RUN/source-juvenile.png"
           echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
-      - name: Import CC0 GLB and render four native Blender views
+      - name: Render both authored assets in four Blender Cycles views
         id: blender
         if: steps.prepare.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/probe_mint_cc0_attempt011.py" -- "$RUN_OUT" 2>&1 | tee "$RUN_OUT/blender.log"
-          test -s "$RUN_OUT/asset-probe.json"
-          for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
-      - name: Verify original GLB in mobile and desktop WebGL2
+          SCRIPT="owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt012.py"
+          blender -b --threads 4 -noaudio --python "$SCRIPT" -- "$RUN_OUT/mint" "$RUN_OUT/mint/mint-barn-owl-cc0.glb" mint 2>&1 | tee "$RUN_OUT/mint/blender.log"
+          blender -b --threads 4 -noaudio --python "$SCRIPT" -- "$RUN_OUT/vinish" "$RUN_OUT/vinish/barn-owl.glb" vinish 2>&1 | tee "$RUN_OUT/vinish/blender.log"
+          test -s "$RUN_OUT/mint/asset-probe.json"
+          test -s "$RUN_OUT/vinish/asset-probe.json"
+          for asset in mint vinish; do for view in front quarter side back; do test -s "$RUN_OUT/$asset/renders/$view.png"; done; done
+      - name: Verify both GLBs in mobile and desktop WebGL2
         id: browser
         if: steps.blender.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUN_OUT"
-          cp mint-barn-owl-cc0.glb tyto-castanops-juvenile-run484.glb
           npm init -y >/dev/null
           npm pkg set type=module
           npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
@@ -90,7 +158,7 @@ jobs:
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           node browser_qa.mjs 2>&1 | tee browser.log
           test -s browser-qa.json
-      - name: Persist source-only probe evidence
+      - name: Persist comparative source evidence
         if: always() && steps.checkout.outcome == 'success'
         shell: bash
         env:
@@ -100,17 +168,17 @@ jobs:
           TARGET_BRANCH: research/owl172-run484-heart-island-cream-down
         run: |
           set +e
-          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-011"
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/attempt-012"
           mkdir -p "$RUN"
-          if [ "$PREPARE_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="ASSET_PROBE_COMPLETE_PENDING_RETARGET_REVIEW"; else STATE="ASSET_PROBE_FAILED_OR_INCOMPLETE"; fi
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="ASSET_COMPARISON_COMPLETE_PENDING_ART_REVIEW"; else STATE="ASSET_COMPARISON_FAILED_OR_INCOMPLETE"; fi
           cat > "$RUN/status.json" <<EOF
-          {"run":484,"attempt":11,"state":"$STATE","prepare":"$PREPARE_OUTCOME","blender_import_and_renders":"$BLENDER_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          {"run":484,"attempt":12,"state":"$STATE","prepare":"$PREPARE_OUTCOME","blender_four_view_imports":"$BLENDER_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
           EOF
           rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$RUN"
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Run484 attempt-011 CC0 owl asset scout and four-view QA"
+            git commit -m "Archive Run484 attempt-012 comparative owl asset probes and WebGL2 QA"
             git push origin "HEAD:$TARGET_BRANCH"
           fi

@@ -1,6 +1,6 @@
 # Run484 attempt-008 — clean silhouette / soft side-rear down
 
-State: IN PROGRESS / ART_UNAPPROVED / NO_RELEASE.
+State: ART_REJECTED / TECHNICAL_GATE_FAILED / NO_RELEASE (four-view review archived).
 
 This attempt follows the actual four-view rejection of attempt-007. It reuses the immutable rightmost #172 v3 juvenile reference (SHA-256 `e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8`) and changes the cutout cleanup, body silhouette, UV transition and groom.
 

@@ -1,4 +1,5 @@
-name: "Owl #172 Run485 attempt-007 sculpted juvenile soft down"
+name: "Owl #172 Run485 attempt-007b sculpted juvenile soft down"
+# Retry trigger after reducing the PLY body below the importer index limit
 on:
   push:
     branches: ["research/owl172-run485-organic-juvenile-soft-down"]

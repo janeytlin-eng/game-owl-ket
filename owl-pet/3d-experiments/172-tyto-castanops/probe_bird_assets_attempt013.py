@@ -29,7 +29,7 @@ center=Vector([(mins[i]+maxs[i])*.5 for i in range(3)])
 height_axis=max(range(3),key=lambda i:dims[i])
 up=Vector((1 if height_axis==0 else 0,1 if height_axis==1 else 0,1 if height_axis==2 else 0))
 other=[i for i in range(3) if i!=height_axis]
-depth_axis_i=min(other,key=lambda i:dims[i])
+depth_axis_i=max(other,key=lambda i:dims[i])
 width_axis_i=next(i for i in other if i!=depth_axis_i)
 depth=Vector(tuple(1 if i==depth_axis_i else 0 for i in range(3)))
 width=Vector(tuple(1 if i==width_axis_i else 0 for i in range(3)))

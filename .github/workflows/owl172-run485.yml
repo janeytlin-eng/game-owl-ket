@@ -1,0 +1,126 @@
+name: "Owl #172 Run485 attempt-007 sculpted juvenile soft down"
+on:
+  push:
+    branches: ["research/owl172-run485-organic-juvenile-soft-down"]
+    paths:
+      - ".github/workflows/owl172-run485.yml"
+      - "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: owl172-run485-organic-juvenile-soft-down
+  cancel-in-progress: true
+jobs:
+  sculpt-and-qa:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout isolated Run485 research branch
+        id: checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          ref: research/owl172-run485-organic-juvenile-soft-down
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows/owl172-run485.yml
+            owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/
+          sparse-checkout-cone-mode: false
+      - name: Prepare free CPU tools and immutable reference
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/attempt-007"
+          mkdir -p "$RUN"
+          SOURCE_URL="https://raw.githubusercontent.com/janeytlin-eng/game-owl-ket/research/owl172-run483-photo-projection-cream-down/owl-pet/3d-experiments/172-tyto-castanops/run483-FRONT-PHOTO-PROJECTION-CREAM-DOWN-NO_RELEASE/attempt-005/source-juvenile.png"
+          curl -fsSL "$SOURCE_URL" -o "$RUN/source-juvenile.png"
+          echo "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8  $RUN/source-juvenile.png" | sha256sum -c -
+          echo "RUN_OUT=$RUN" >> "$GITHUB_ENV"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/viewer.html" "$RUN/viewer.html"
+          cp "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/browser_qa.mjs" "$RUN/browser_qa.mjs"
+          sudo apt-get update
+          sudo apt-get install -y blender python3-numpy python3-scipy python3-skimage python3-pil python3-pip python3-networkx
+          python3 -m pip install --break-system-packages --no-deps trimesh==4.5.3
+          python3 - <<'PY'
+          import numpy,scipy,skimage,trimesh
+          from PIL import Image
+          print("CPU packages:",numpy.__version__,scipy.__version__,skimage.__version__,trimesh.__version__)
+          PY
+          blender --version | head -n 2
+          sha256sum "$RUN/source-juvenile.png" | tee "$RUN/source-sha256.txt"
+      - name: Build sculpted juvenile and feather-blended heart atlas
+        id: build
+        if: steps.prepare.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/build_model_attempt007.py" --out "$RUN_OUT" --source "$RUN_OUT/source-juvenile.png" --attempt 7 2>&1 | tee "$RUN_OUT/build.log"
+          test -s "$RUN_OUT/sculpt-body.ply"
+          test -s "$RUN_OUT/soft-down-groom.ply"
+          test -s "$RUN_OUT/sculpt-stats.json"
+          test -s "$RUN_OUT/projection.json"
+          test -s "$RUN_OUT/juvenile-atlas.png"
+          test -s "$RUN_OUT/source-face-mask.png"
+      - name: Export GLB and render four views with CPU Cycles
+        id: blender
+        if: steps.build.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender -b --threads 4 -noaudio --python "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/blender_export_attempt007.py" -- "$RUN_OUT" 7 2>&1 | tee "$RUN_OUT/blender.log"
+          test -s "$RUN_OUT/blender-export.json"
+          test -s "$RUN_OUT/tyto-castanops-juvenile-run485.glb"
+          for view in front quarter side back; do test -s "$RUN_OUT/renders/$view.png"; done
+      - name: Audit GLB topology, UV texture and mobile budgets
+        id: audit
+        if: steps.blender.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/audit_glb.py" "$RUN_OUT" 2>&1 | tee "$RUN_OUT/audit.log"
+          test -s "$RUN_OUT/glb-audit.json"
+      - name: Verify Three.js WebGL2 at phone and desktop viewports
+        id: browser
+        if: steps.audit.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_OUT"
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund three@0.160.0 playwright@1.51.0 2>&1 | tee npm-install.log
+          npx playwright install chromium 2>&1 | tee playwright-install.log
+          python3 -m http.server 8765 --directory "$PWD" > http-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          node browser_qa.mjs 2>&1 | tee browser.log
+          test -s "browser-qa.json"
+      - name: Persist complete or failed evidence
+        if: always() && steps.checkout.outcome == 'success'
+        shell: bash
+        env:
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+          BLENDER_OUTCOME: ${{ steps.blender.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+          BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+          TARGET_BRANCH: research/owl172-run485-organic-juvenile-soft-down
+        run: |
+          set +e
+          RUN="owl-pet/3d-experiments/172-tyto-castanops/run485-ORGANIC-JUVENILE-SOFT-DOWN-NO_RELEASE/attempt-007"
+          mkdir -p "$RUN"
+          if [ "$PREPARE_OUTCOME" = success ] && [ "$BUILD_OUTCOME" = success ] && [ "$BLENDER_OUTCOME" = success ] && [ "$AUDIT_OUTCOME" = success ] && [ "$BROWSER_OUTCOME" = success ]; then STATE="PIPELINE_COMPLETE_PENDING_VISUAL_REVIEW"; else STATE="PIPELINE_FAILED_OR_INCOMPLETE"; fi
+          cat > "$RUN/status.json" <<EOF
+          {"run":485,"attempt":7,"state":"$STATE","prepare":"$PREPARE_OUTCOME","build":"$BUILD_OUTCOME","blender_export":"$BLENDER_OUTCOME","glb_audit":"$AUDIT_OUTCOME","browser_webgl2":"$BROWSER_OUTCOME","release":"ART_UNAPPROVED_NO_RELEASE","physical_phone_gpu":"NOT_TESTED","paid_generation":false}
+          EOF
+          rm -rf "$RUN/node_modules" "$RUN/package.json" "$RUN/package-lock.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Run485 attempt-007 sculpt and mobile QA [skip ci]"
+            git push origin "HEAD:$TARGET_BRANCH"
+          fi

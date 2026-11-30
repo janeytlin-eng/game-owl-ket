@@ -1,0 +1,51 @@
+{
+  "run": 484,
+  "attempt": 7,
+  "method": "rounded head/torso SDF juvenile body + feather-blended heart facial disc + longer ivory mesoptile down",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
+  "seed": 491,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    398
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "body_scale": [
+    0.94,
+    1.05,
+    0.97
+  ],
+  "depth_profile": "slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
+  "front_relief": "scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
+  "photo_texture_atlas": {
+    "atlas": "juvenile-atlas.png",
+    "size": [
+      1024,
+      512
+    ],
+    "front": "source facial interior + procedural soft heart rim",
+    "rear_sides": "warm cream down with fine fibre marks",
+    "face_mask": "soft signed-distance heart mask centred at source pixel (256,164)",
+    "border_connected_dark_pixels_removed": 0,
+    "face_texture_alpha_coverage": 0.13879013061523438,
+    "face_texture_alpha_max": 1.0,
+    "procedural_heart_rim": true,
+    "tangent_down_strokes": 520
+  },
+  "down_strands": 4200,
+  "down_sides": 3,
+  "down_geometry": "4,200 longer two-stage tapered curved three-sided ivory mesoptile fibres",
+  "discarded_small_component_faces": 0,
+  "body_vertices": 69634,
+  "body_triangles": 139264,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 29400,
+  "down_triangles": 42000,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}

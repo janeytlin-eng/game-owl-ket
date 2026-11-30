@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/owl172-run484.yml"
       - "owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/**"
+      - "owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt013.py"
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,6 +28,7 @@ jobs:
           sparse-checkout: |
             .github/workflows/owl172-run484.yml
             owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt012.py
+            owl-pet/3d-experiments/172-tyto-castanops/probe_bird_assets_attempt013.py
             owl-pet/3d-experiments/172-tyto-castanops/run484-HEART-ISLAND-CREAM-DOWN-GROOM-NO_RELEASE/
           sparse-checkout-cone-mode: false
       - name: Download no-cost authored assets and prepare CPU tools

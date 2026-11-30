@@ -71,6 +71,7 @@ def make_atlas(source, out):
     arr = cleaned.astype(np.float32) / 255.0
     rgb = arr[:, :, :3]
     source_alpha = arr[:, :, 3]
+    lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
     yy, xx = np.mgrid[0:arr.shape[0], 0:arr.shape[1]].astype(np.float32)
 
     # Build a clean, softly feathered heart boundary. The source photo supplies
@@ -98,7 +99,6 @@ def make_atlas(source, out):
 
     # Preserve the facial details, but lift the pale down toward the same warm
     # ivory as the body so the projected patch has no abrupt colour jump.
-    lum = rgb[:, :, 0] * 0.2126 + rgb[:, :, 1] * 0.7152 + rgb[:, :, 2] * 0.0722
     dark_corner = (xx > 360) & (yy < 160)
     alpha[dark_corner] = 0.0
     lift = np.clip((lum - 0.16) / 0.62, 0.0, 1.0) * 0.50

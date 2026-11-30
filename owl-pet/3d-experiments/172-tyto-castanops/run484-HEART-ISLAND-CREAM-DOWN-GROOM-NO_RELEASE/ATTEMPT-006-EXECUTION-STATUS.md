@@ -1,21 +1,23 @@
-# Run484 attempt-006 execution checkpoint
+# Run484 attempt-006 execution and visual checkpoint
 
-Checked: 2026-11-30 07:44 Asia/Shanghai.
+Checked: 2026-11-30 09:38 Asia/Shanghai.
 
-## First execution
+## Corrected execution is now verified
 
-- CPU preparation completed.
-- The first build failed before Blender export. The log reports a negative floating-point value from `sin(pi*u)` being raised to fractional power 0.72, producing NaNs; the marching-cubes body then failed the watertight check (one connected component, not watertight).
-- No GLB, Blender renders, GLB audit or WebGL2 results exist for that failed execution.
-- Exact failure note: `attempt-006/FAILURE-001.md`.
+The earlier SDF NaN issue was fixed by clamping the sine profile. A subsequent dedicated workflow run completed all stages:
 
-## Correction and current blocker
+- GitHub Actions run: [46326818033](https://github.com/janeytlin-eng/game-owl-ket/actions/runs/46326818033)
+- Prepare, CPU build, Blender export, GLB audit and browser WebGL2: all success.
+- GLB: 1,833,852 bytes; SHA-256 `7ac0415b8eea2b134c36f0070703faf86e9d277f237d38dc2365637ba46792f7`.
+- 30,176 vertices / 45,528 triangles; body one watertight component; UV, vertex colour and PBR texture present.
+- Chromium SwiftShader WebGL2 passed 390×844 and 1280×800, four views and drag-orbit, no GL or console errors.
 
-- Builder correction committed: clamp `sin(pi*u)` to [0,1] before fractional power in `build_model_attempt006.py`.
-- The isolated workflow was updated to attempt-006 and its branch path filter restored. Follow-up commits were made to retrigger it.
-- As of this check, the branch still points to the last evidence/documentation commit and the archived `status.json` / `build.log` still contain the first failed execution. No newer build output or GLB has appeared, so the corrected script has **not yet been verified by a new execution**.
-- The current GitHub connection can read/write repository files and inspect known workflow runs, but does not expose a direct workflow-dispatch/list-runs operation. Commit-triggered execution for the corrected revision has not been confirmed. If it remains idle, the dedicated `Owl #172 Run484 attempt-006b organic round-down` workflow needs a manual `workflow_dispatch` on `research/owl172-run484-heart-island-cream-down` or an authorized Actions-write trigger.
+## Visual decision
 
-## Release
+**ART_REJECTED / NO_RELEASE.** The actual front, quarter, side and back renders were opened. The body still reads as a smooth pale egg, the heart disc looks pasted on, and the down fibres read as dark stubble. See `attempt-006/VISUAL_REVIEW.md`.
 
-`ART_UNAPPROVED / NO_RELEASE`. No model is available to inspect for attempt-006. No paid generation service, credit or quota was used. The main prototype and 251-species production pipeline remain untouched.
+## Next
+
+Attempt-007 is prepared as an independent iteration: full-front source photo projection on the continuous 3D body, a subtle cream side/rear atlas, broader overlapping down tufts, slight body narrowing and a restrained procedural PBR bump. No attempt-006 asset is overwritten.
+
+The main owl-pet prototype, original concept and 251-species production pipeline remain unchanged. No paid generation service, credit or quota was used. SwiftShader is not a physical phone GPU test.

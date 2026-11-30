@@ -1,0 +1,50 @@
+{
+  "run": 484,
+  "attempt": 7,
+  "method": "source-proportioned juvenile SDF body + full-front photo projection + broad overlapping ivory down tufts",
+  "provider": "local CPU / Blender / NumPy / SciPy / scikit-image / Pillow; no paid endpoint",
+  "seed": 490,
+  "source_sha256": "e439928a9ef08d3be266106cb5f2766b6f5a9f2c414d44e8da55ba81732153b8",
+  "source_size": [
+    512,
+    512
+  ],
+  "source_crop_rows": [
+    38,
+    398
+  ],
+  "source_foreground_fraction": 0.562286376953125,
+  "body_scale": [
+    0.9,
+    1.0,
+    0.95
+  ],
+  "depth_profile": "slimmer depth, fuller head, subtle integrated shoulder fullness; no detached wing lobes",
+  "front_relief": "scaled heart disc, recessed eyes and raised bill sculpted into continuous SDF surface",
+  "photo_texture_atlas": {
+    "atlas": "juvenile-atlas.png",
+    "size": [
+      1024,
+      512
+    ],
+    "front": "complete juvenile cut-out photo projected onto the front hemisphere",
+    "rear_sides": "warm cream down with low-contrast fibre atlas",
+    "face_mask": "heart-shaped relief reference centred at source pixel (256,164)",
+    "border_connected_dark_pixels_removed": 0,
+    "photo_alpha_coverage": 0.5169296264648438,
+    "photo_alpha_max": 1.0,
+    "dark_corner_pixels_removed": 10858
+  },
+  "down_strands": 2400,
+  "down_sides": 3,
+  "down_geometry": "2,400 broad two-stage tapered curved three-sided ivory down tufts",
+  "discarded_small_component_faces": 0,
+  "body_vertices": 64659,
+  "body_triangles": 129314,
+  "body_watertight": true,
+  "body_components": 1,
+  "body_winding_consistent": true,
+  "down_vertices": 16800,
+  "down_triangles": 24000,
+  "release": "ART_UNAPPROVED_NO_RELEASE"
+}
